@@ -4213,10 +4213,10 @@
         const durations = {blacky:5000,shake:1800,confetti:6200,glitch:1400,fog:5000,invert:2500,pixel:4200,spin:2400,ice:4200,static:3600,googly:4200,frog:4400,skeleton:3900,ghost:4200,rocket:2700,cat:4200,dog:4200,penguin:4400,monkey:3900,shark:3600,banana:3300,duck:4200,pizza:3600,ufo:3400,robot:3900,chicken:4000,lightning:1800,potato:3600,koala:5600,koalaClassic:5000,elite:4800,albo:5000,pinky:5200,peterle:5000,mel:3600,blackangel:5000,fire:3200};
         if (action === 'blacky') {
           const img = document.createElement('img');
-          img.src = 'https://playfinity-game.github.io/assets/blackangel16051983/1795902585009.jpg';
+          img.src = 'https://playfinity-game.github.io/assets/blackangel16051983/file_0000000041e08210830aecfdf1d33263.png';
           img.alt = 'Blacky';
           img.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:82vw;max-height:82vh;object-fit:contain;z-index:10001;filter:drop-shadow(0 0 24px rgba(255,0,127,.8));';
-          img.onerror = () => { img.remove(); root.querySelector('.pf-effect-label').textContent = 'Bild blacky.jpg fehlt noch im Animationsordner'; };
+          img.onerror = () => { img.remove(); root.querySelector('.pf-effect-label').textContent = 'Blacky-PNG konnte nicht geladen werden'; };
           root.appendChild(img);
         }
         else if (action === 'shake') document.body.classList.add('pf-admin-shake');
