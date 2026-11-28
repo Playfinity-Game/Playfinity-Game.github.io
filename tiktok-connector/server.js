@@ -306,7 +306,7 @@ const server = http.createServer(async (request, response) => {
       catch (error) { return sendJson(response, error.statusCode || 400, { error: "Ungültige Anfrage." }); }
       const playerId = typeof body.playerId === "string" ? body.playerId : "";
       const action = typeof body.action === "string" ? body.action : "";
-      const prize = typeof body.prize === "string" ? body.prize.replace(/\\s+/g, " ").trim().slice(0, 80) : "";
+      const prize = typeof body.prize === "string" ? body.prize.replace(/\s+/g, " ").trim().slice(0, 80) : "";
       if (!/^[a-f0-9]{16}$/.test(playerId) || !["shake","confetti","glitch","fog","invert","pixel","spin","ice","static","googly","frog","skeleton","ghost","rocket","blackangel","washer"].includes(action) || (action === "washer" && !prize)) {
         return sendJson(response, 400, { error: "Ungültiger Spieler, Troll-Effekt oder Gewinntext." });
       }
