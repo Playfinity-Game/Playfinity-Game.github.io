@@ -1,4 +1,4 @@
-const ACTIONS = new Set(["shake", "flip", "confetti", "freeze", "message"]);
+const ACTIONS = new Set(["shake", "flip", "confetti", "freeze", "message", "washer"]);
 
 export function createTrollAdminState() {
   let emergencyStop = true;
