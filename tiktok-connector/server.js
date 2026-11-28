@@ -464,7 +464,7 @@ const server = http.createServer(async (request, response) => {
     const player = activePlayers.get(String(body.playerId || ""));
     if (!player || player.socket.readyState !== WebSocket.OPEN || Date.now() - player.lastSeenAt > 10 * 60_000 || player.game === "menu") return sendJson(response,404,{error:"Spieler ist nicht mehr verbunden."});
     if (!PLAYER_TROLL_ACTIONS.has(body.action)) return sendJson(response,400,{error:"Unbekannte Troll-Aktion."});
-    const prize = typeof body.prize === "string" ? body.prize.replace(/\\s+/g, " ").trim().slice(0, 80) : "";
+    const prize = typeof body.prize === "string" ? body.prize.replace(/\s+/g, " ").trim().slice(0, 80) : "";
     if (body.action === "washer" && !prize) return sendJson(response,400,{error:"Bitte einen Gewinntext angeben."});
     player.socket.send(JSON.stringify({type:"admin_troll",action:body.action,...(body.action === "washer" ? {prize} : {})}));
     return sendJson(response,200,{ok:true,playerId:player.id,action:body.action,...(body.action === "washer" ? {prize} : {})});
