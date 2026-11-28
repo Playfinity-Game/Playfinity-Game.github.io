@@ -1670,7 +1670,18 @@
       },
 
       handleAdminAction(action) {
-        if (action === 'shake') {
+        if (action === 'blackangel') {
+          const overlay = document.createElement('div');
+          overlay.className = 'pf-albo-gif-troll';
+          Object.assign(overlay.style, { position:'fixed', inset:'0', zIndex:'100000', display:'grid', placeItems:'center', background:'rgba(0,0,0,.72)', pointerEvents:'none' });
+          const img = document.createElement('img');
+          img.src = 'https://raw.githubusercontent.com/Playfinity-Game/Playfinity-Game.github.io/main/assets/blackangel16051983/1795902224868.gif';
+          img.alt = 'ALBO GIF-TROLL';
+          Object.assign(img.style, { maxWidth:'92vw', maxHeight:'88vh', objectFit:'contain', filter:'drop-shadow(0 0 24px rgba(255,215,0,.9))' });
+          overlay.appendChild(img);
+          document.body.appendChild(overlay);
+          window.setTimeout(() => overlay.remove(), 5000);
+        } else if (action === 'shake') {
           document.body.animate(
             [{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(0)' }],
             { duration: 550, iterations: 2 }
