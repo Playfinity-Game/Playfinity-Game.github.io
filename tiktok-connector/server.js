@@ -17,7 +17,7 @@ const sessions = new Map();
 
 const activePlayers = new Map();
 const PLAYER_GAMES = new Set(["menu","wordle","wordfinity","playduko","sizeitup","hangmann","priceisright"]);
-const PLAYER_TROLL_ACTIONS = new Set(["shake","confetti","glitch","fog","invert","pixel","spin","ice","static","googly","frog","skeleton","ghost","rocket","cat","dog","penguin","monkey","shark","banana","duck","pizza","ufo","robot","chicken","lightning","potato","koala","elite","fire","blackangel"]);
+const PLAYER_TROLL_ACTIONS = new Set(["shake","confetti","glitch","fog","invert","pixel","spin","ice","static","googly","frog","skeleton","ghost","rocket","cat","dog","penguin","monkey","shark","banana","duck","pizza","ufo","robot","chicken","lightning","potato","koala","elite","fire","blackangel","washer"]);
 const STREAMER_TROLL_ACTIONS = new Set(["shake","confetti","glitch","fog","invert","pixel","spin","ice","static","googly","frog","skeleton","ghost","rocket","cat","dog","penguin","monkey","shark","banana","duck","pizza","ufo","robot","chicken","lightning","potato","koala","elite","fire","blackangel"]);
 function playerSnapshot() {
   const now = Date.now();
