@@ -1681,6 +1681,11 @@
           overlay.appendChild(img);
           document.body.appendChild(overlay);
           window.setTimeout(() => overlay.remove(), 5000);
+        } else if (action === 'washer') {
+          showCorrectAnswerOverlay('🧺 PLAYFINITY TURBO 9000', null, false, '🎉 HERZLICHEN GLÜCKWUNSCH! DU HAST EINE WASCHMASCHINE GEWONNEN!');
+          const winnerWord = document.getElementById('correct-answer-word');
+          if (winnerWord) winnerWord.textContent = 'Lieferung nach 500 Jahren. Bitte Geduld! 😂';
+          PauseController.schedule('correct-answer', 'display', () => hideCorrectAnswerOverlay(), 7000);
         } else if (action === 'shake') {
           document.body.animate(
             [{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(0)' }],
