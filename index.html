@@ -4216,7 +4216,7 @@
           const screen = PlayfinityRouter.currentScreen;
           const gameNames = {wordle:'FIVE-X',hangmann:'HANGMAN',priceisright:'GUESSWHAT'};
           const game = gameNames[screen] || String(screen || 'SPIEL').toUpperCase();
-          const prizeText = String(prize || '🧺 PLAYFINITY TURBO 9000').replace(/[\\u0000-\\u001F\\u007F]/g, '').slice(0, 80);
+          const prizeText = String(prize || '🧺 PLAYFINITY TURBO 9000').replace(/[\u0000-\u001F\u007F]/g, '').slice(0, 80);
           showPlayfinityWinner({
             game,
             winner: 'Lokaler Spieler',
