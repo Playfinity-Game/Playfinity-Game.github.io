@@ -2521,7 +2521,7 @@
         if (PauseController.paused || activeLiveSource !== source) return;
         const screen = PlayfinityRouter.currentScreen;
         // Blacky-Bild-Trigger: Jeder Zuschauer darf im Live von @blackangel16051983 "blacky" schreiben.
-        if (/^\s*blacky\s*$/i.test(String(text || ''))) {
+        if (/^\s*!?blacky\s*$/i.test(String(text || ''))) {
           let streamUsername = '';
           try {
             const storage = document.body.classList.contains('stream-mode') ? sessionStorage : localStorage;
