@@ -85,10 +85,14 @@
       font-size: 1.4rem;
       font-weight: 900;
       letter-spacing: 2px;
-      background: linear-gradient(110deg, var(--neon-cyan) 8%, #fff 48%, var(--neon-pink) 92%);
+      background: linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5);
+      background-size: 250% 100%;
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+      color: transparent;
+      text-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+      animation: pfLogoColorFlow 7s ease-in-out infinite alternate;
     }
 
     .menu-toggle {
@@ -1482,7 +1486,8 @@
   @keyframes pfFloatOrb { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(28px,-24px) scale(1.08); } 100% { transform: translate(-20px,22px) scale(.96); } }
   #screen-menu { max-width: 1100px; }
   .launcher-heading { text-align: center; margin: clamp(18px,4vw,34px) 0 28px; }
-  .launcher-title { font-size: clamp(2.1rem,7vw,3.4rem); font-weight: 950; letter-spacing: .075em; background: linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .launcher-title { font-size: clamp(2.1rem,7vw,3.4rem); font-weight: 950; letter-spacing: .075em; background: linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:pfLogoColorFlow 7s ease-in-out infinite alternate; }
+  @keyframes pfLogoColorFlow { from { background-position:0% 50%; } to { background-position:100% 50%; } }
   .launcher-line { height: 3px; width: min(260px,65%); margin: 13px auto 0; border-radius: 999px; background: linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5); box-shadow: 0 0 14px rgba(241,91,181,.55); }
   .category-section { width:100%; margin: 0 0 28px; }
   .category-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:0 4px; }
@@ -1505,7 +1510,7 @@
     .category-title { font-size:.92rem; }
     .category-section { margin-bottom:24px; }
   }
-  @media(prefers-reduced-motion:reduce) { .orb { animation:none; } .row-track { scroll-behavior:auto; } }
+  @media(prefers-reduced-motion:reduce) { .orb,.logo-text,.launcher-title { animation:none; } .row-track { scroll-behavior:auto; } }
 
   </style>
 </head>
