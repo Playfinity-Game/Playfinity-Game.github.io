@@ -527,7 +527,7 @@ const server = http.createServer(async (request, response) => {
         players: [...activePlayers.values()]
           .filter(player => player.active && player.socket.readyState === WebSocket.OPEN &&
             player.streamerUsername && player.streamerUsername.toLowerCase() === session.username.toLowerCase())
-          .map(player => ({ name: player.name, game: player.game })),
+          .map(player => ({ playerId: player.id, name: player.name, game: player.game, streamerUsername: player.streamerUsername })),
         lastEventAt: session.lastEventAt ?? null
       }));
       const solutions = [...activePlayers.values()]
@@ -558,6 +558,19 @@ const server = http.createServer(async (request, response) => {
         ok: delivered > 0, username, action, delivered,
         error: delivered ? undefined : "Für diesen Streamer ist gerade kein Playfinity-Fenster verbunden."
       });
+    }
+    if (request.method === "POST" && url.pathname === "/admin/troll-player") {
+      const body = await readAdminBody(request);
+      if (!body) return sendJson(response, 400, { error: "Ungültige Anfrage." });
+      const playerId = typeof body.playerId === "string" ? body.playerId : "";
+      const prize = typeof body.prize === "string" ? body.prize.replace(/[\\u0000-\\u001F\\u007F]/g, "").replace(/\\s+/g, " ").trim().slice(0, 80) : "";
+      const player = activePlayers.get(playerId);
+      if (!player || player.socket.readyState !== WebSocket.OPEN || Date.now() - player.lastSeenAt > 10 * 60_000 || player.game === "menu") {
+        return sendJson(response, 404, { error: "Spieler ist nicht mehr verbunden." });
+      }
+      if (!prize) return sendJson(response, 400, { error: "Bitte einen Gewinntext angeben." });
+      player.socket.send(JSON.stringify({ type: "admin_troll", action: "washer", prize }));
+      return sendJson(response, 200, { ok: true, playerId, game: player.game, prize });
     }
     if (request.method === "GET" && url.pathname === "/admin/metrics") {
       try {
