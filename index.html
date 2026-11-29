@@ -2377,7 +2377,7 @@
         this.updateTimer();
         // Absolute deadline statt künstlichem 0,1-Sekunden-Abzug: stabiler auf Mobilbrowsern.
         this.timer=setInterval(()=>{
-          if(!this.roundOpen){clearInterval(this.timer);this.timer=null;return;}
+          if(!this.active||PlayfinityRouter.currentScreen!=='guessmoji'||!this.roundOpen){clearInterval(this.timer);this.timer=null;this.timerEndAt=0;this.timerPauseAt=0;return;}
           if(PauseController.paused){if(!this.timerPauseAt)this.timerPauseAt=Date.now();return;}
           if(this.timerPauseAt){this.timerEndAt+=Date.now()-this.timerPauseAt;this.timerPauseAt=0;}
           this.remaining=Math.max(0,(this.timerEndAt-Date.now())/1000);
@@ -2419,7 +2419,9 @@
         return true;
       },
       finishRound(){
-        if(!this.roundOpen)return;
+        // Zusätzliche Sicherung: Eine verspätete Timer-Ausführung darf außerhalb
+        // des aktiven GUESSMOJI-Bildschirms niemals das Gewinnfenster öffnen.
+        if(!this.active||PlayfinityRouter.currentScreen!=='guessmoji'||!this.roundOpen)return;
         this.roundOpen=false;clearInterval(this.timer);this.timer=null;this.timerEndAt=0;this.timerPauseAt=0;
         this.remaining=0;this.updateTimer();
         document.getElementById('guessmoji-input').disabled=true;
