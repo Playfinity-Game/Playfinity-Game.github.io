@@ -270,6 +270,115 @@
       padding-bottom: 18px;
     }
 
+    .featured-game-wrap {
+      width: 100%;
+      margin: 0 0 clamp(16px, 2.5vw, 24px);
+    }
+
+    .featured-game-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 9px 3px;
+      color: var(--text-muted);
+      font-size: .7rem;
+      font-weight: 850;
+      letter-spacing: .16em;
+    }
+
+    .featured-game-label span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neon-purple);
+      box-shadow: 0 0 10px var(--neon-purple);
+    }
+
+    .featured-game-card {
+      min-height: 224px;
+      padding: clamp(20px, 4vw, 30px);
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+      border-color: rgba(176, 38, 255, .48);
+      background: linear-gradient(110deg, rgba(30, 24, 62, .98), rgba(15, 19, 43, .96) 68%, rgba(12, 31, 52, .96));
+    }
+
+    .featured-game-card .card-title {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      letter-spacing: .015em;
+    }
+
+    .featured-game-card .card-desc {
+      max-width: 470px;
+      font-size: .95rem;
+    }
+
+    .featured-game-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 0 0 190px;
+      align-self: stretch;
+    }
+
+    .featured-game-mark {
+      color: transparent;
+      background: linear-gradient(145deg, var(--neon-cyan), var(--neon-purple) 60%, var(--neon-pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      font-size: clamp(5rem, 12vw, 8rem);
+      line-height: .95;
+      font-weight: 1000;
+      filter: drop-shadow(0 0 20px rgba(176, 38, 255, .28));
+      opacity: .9;
+    }
+
+    .featured-game-side .btn-play-card {
+      font-size: .95rem;
+      white-space: nowrap;
+    }
+
+    .arcade-grid .game-card {
+      min-height: 164px;
+      padding: 18px;
+    }
+
+    @media (max-width: 560px) {
+      .featured-game-card {
+        min-height: 190px;
+        padding: 18px 16px;
+        gap: 8px;
+      }
+
+      .featured-game-card .card-title {
+        font-size: clamp(1.7rem, 7vw, 2.25rem);
+      }
+
+      .featured-game-card .card-desc {
+        font-size: .78rem;
+      }
+
+      .featured-game-side {
+        flex-basis: 82px;
+      }
+
+      .featured-game-mark {
+        font-size: 4.3rem;
+      }
+
+      .featured-game-side .btn-play-card {
+        font-size: .7rem;
+      }
+
+      .arcade-grid .game-card {
+        min-height: 174px;
+        padding: 14px 12px;
+      }
+    }
+
     .game-card {
       background: linear-gradient(145deg, rgba(22, 25, 52, .94), rgba(13, 15, 34, .96));
       border: 1px solid var(--border-glow);
@@ -1504,6 +1613,21 @@
         <h1>PLAYFINITY</h1>
       </div>
 
+      <div class="featured-game-wrap">
+        <div class="featured-game-label"><span></span> MEISTGESPIELT</div>
+        <div class="game-card card-purple featured-game-card" onclick="PlayfinityRouter.go('wordfinity')">
+          <div>
+            <div class="card-badge" style="color:var(--neon-purple)">Semantisches Worträtsel</div>
+            <div class="card-title"><span style="color:var(--neon-cyan)">WORD</span><span style="color:var(--neon-pink)">FINITY</span></div>
+            <div class="card-desc">Finde das geheime Wort. Je ähnlicher dein Wort, desto besser dein Rang.</div>
+          </div>
+          <div class="featured-game-side">
+            <div class="featured-game-mark" aria-hidden="true">W</div>
+            <span class="btn-play-card" style="color:var(--neon-purple)">Jetzt spielen&nbsp; ›</span>
+          </div>
+        </div>
+      </div>
+
       <div class="arcade-grid">
         <!-- Wordle Card -->
         <div class="game-card" onclick="PlayfinityRouter.go('wordle')">
@@ -1550,16 +1674,6 @@
             <div class="card-desc">15 Fragen. Eine falsche Antwort – und du bist raus. Überlebt der Chat das Finale?</div>
           </div>
           <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-purple)">Test starten ›</span></div>
-        </div>
-
-        <!-- Wordfinity -->
-        <div class="game-card card-purple" onclick="PlayfinityRouter.go('wordfinity')">
-          <div>
-            <div class="card-badge" style="color:var(--neon-purple)">Semantisches Worträtsel</div>
-            <div class="card-title"><span style="color:var(--neon-cyan)">WORD</span><span style="color:var(--neon-pink)">FINITY</span></div>
-            <div class="card-desc">Finde das geheime Wort. Je ähnlicher dein Wort, desto besser dein Rang.</div>
-          </div>
-          <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-purple)">Starten ›</span></div>
         </div>
 
         <!-- Hangman Card -->
