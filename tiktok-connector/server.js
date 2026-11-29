@@ -727,8 +727,13 @@ const server = http.createServer(async (request, response) => {
     // TikTok LIVE Studio browser sources can omit the Origin header. This endpoint
     // only creates an unguessable source ID; the normal control endpoint remains origin-checked.
     if (request.headers.origin && request.headers.origin !== "null" && !originAllowed(request)) { console.warn("[StreamSource] Registration rejected; Origin:", request.headers.origin, "Host:", request.headers.host || "(missing)"); return sendJson(response, 403, { error: "Origin not allowed", receivedOrigin: request.headers.origin }); }
+    let raw = "";
+    for await (const chunk of request) { raw += chunk; if (raw.length > 1024) return sendJson(response, 413, { error: "Anfrage zu groß." }); }
+    let body; try { body = JSON.parse(raw || "{}"); } catch { return sendJson(response, 400, { error: "Ungültige Anfrage." }); }
+    const ownerUsername = normalizeStreamKey(body.username);
+    if (!ownerUsername) return sendJson(response, 400, { error: "Streamername fehlt. Bitte die persönliche Stream-URL aus /steuerung verwenden." });
     const id = randomBytes(12).toString("hex");
-    streamSources.set(id, { id, socket: null, room: null, lastView: null, createdAt: Date.now() });
+    streamSources.set(id, { id, ownerUsername, socket: null, room: null, lastView: null, createdAt: Date.now() });
     return sendJson(response, 200, { ok: true, sourceId: id, websocketPath: "/stream-source/" + id }, { "access-control-allow-origin": request.headers.origin || "*", vary: "Origin" });
   }
   if (request.method === "POST" && url.pathname === "/api/stream-control/connect") {
@@ -812,9 +817,16 @@ websocketServer.on("player-connection", (websocket) => {
   websocket.on("error", () => activePlayers.delete(id));
 });
 
+function sourcesFor(username) {
+  return [...streamSources.values()]
+    .filter(s => s.ownerUsername === username && s.socket?.readyState === WebSocket.OPEN)
+    .map(s => ({ id: s.id, label: "Quelle @" + username + " · " + s.id.slice(0, 4).toUpperCase(), claimed: !!s.room }));
+}
 function sendSourceList() {
-  const sources = [...streamSources.values()].filter(s => s.socket?.readyState === WebSocket.OPEN).map(s => ({ id: s.id, label: "Streamquelle · " + s.id.slice(0, 5).toUpperCase(), claimed: !!s.room }));
-  for (const room of streamControlRooms.values()) for (const client of room.clients) if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify({ type: "sources", sources }));
+  for (const [username, room] of streamControlRooms) {
+    const sources = sourcesFor(username);
+    for (const client of room.clients) if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify({ type: "sources", sources }));
+  }
 }
 websocketServer.on("stream-source-connection", (websocket, id) => {
   const source = streamSources.get(id);
@@ -842,13 +854,12 @@ websocketServer.on("stream-control-connection", (websocket, encodedKey) => {
   const room = streamControlRooms.get(key) || { clients: new Set(), lastSeen: Date.now(), sourceId: null };
   room.lastSeen = Date.now(); room.clients.add(websocket); streamControlRooms.set(key, room);
   websocket.send(JSON.stringify({ type: "stream-control-connected", username: key }));
-  websocket.send(JSON.stringify({ type: "sources", sources: [...streamSources.values()].filter(s => s.socket?.readyState === WebSocket.OPEN).map(s => ({ id: s.id, label: "Streamquelle · " + s.id.slice(0,5).toUpperCase(), claimed: !!s.room })) }));
+  websocket.send(JSON.stringify({ type: "sources", sources: sourcesFor(key) }));
   websocket.on("message", raw => {
     if (Buffer.byteLength(raw) > 4096) return;
     let msg; try { msg = JSON.parse(String(raw)); } catch { return; }
     if (msg.type === "sources-request") {
-      const sources = [...streamSources.values()].filter(source => source.socket?.readyState === WebSocket.OPEN).map(source => ({ id: source.id, label: "Streamquelle · " + source.id.slice(0, 5).toUpperCase(), claimed: !!source.room }));
-      websocket.send(JSON.stringify({ type: "sources", sources }));
+      websocket.send(JSON.stringify({ type: "sources", sources: sourcesFor(key) }));
       return;
     }
     if (msg.type === "preview-start" || msg.type === "preview-stop") {
