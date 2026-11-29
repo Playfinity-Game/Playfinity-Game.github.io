@@ -208,11 +208,23 @@ function attachTikTokListeners(session, connection) {
         session.chatEventsReceived += 1;
         session.lastChatAt = eventAt;
       }
-      const delivered = broadcast(session, eventPayload(name, data));
-      if (name === "chat" && delivered > 0) {
-        session.chatEventsForwarded += 1;
-        session.chatClientDeliveries += delivered;
-        session.lastChatForwardedAt = eventAt;
+      try {
+        const payload = eventPayload(name, data);
+        const delivered = broadcast(session, payload);
+        if (name === "chat") {
+          if (delivered > 0) {
+            session.chatEventsForwarded += 1;
+            session.chatClientDeliveries += delivered;
+            session.lastChatForwardedAt = eventAt;
+          }
+          const commentLength = payload.comment.length;
+          const logLine = `[TikTokChat] @${session.username}: Chat-Nachricht empfangen (Textlänge: ${commentLength}, verbundene Clients: ${session.clients.size}, zugestellt an: ${delivered}).`;
+          if (!commentLength) console.warn(logLine + " WARNUNG: Nachrichtentext leer oder unbekanntes TikTok-Payload-Format.");
+          else if (!delivered) console.warn(logLine + " FEHLER: Kein verbundener Chat-Client zum Weiterleiten.");
+          else console.log(logLine);
+        }
+      } catch (error) {
+        console.error(`[TikTokChat] @${session.username}: Fehler beim Verarbeiten/Weiterleiten eines ${name}-Events:`, error?.stack || error?.message || error);
       }
     });
   }
@@ -220,6 +232,7 @@ function attachTikTokListeners(session, connection) {
   connection.on("error", (error) => {
     session.lastConnectorError = String(error?.message || "TikTok-Verbindung fehlgeschlagen").slice(0, 300);
     session.lastConnectorErrorAt = new Date().toISOString();
+    console.error(`[TikTok] @${session.username}: Fehler im TikTok-Connector:`, error?.stack || error?.message || error);
     broadcast(session, {
       type: "connector_error",
       message: session.lastConnectorError
@@ -278,6 +291,7 @@ async function startSession(username, clientId = "default") {
   attachTikTokListeners(session, connection);
 
   await connection.connect();
+  console.log(`[TikTok] @${username}: TikTok-LIVE-Verbindung erfolgreich aufgebaut; warte auf Chat-Events.`);
   sessions.set(token, session);
   sessionsByUsername.set(sessionKey, token);
   return session;
@@ -637,6 +651,7 @@ const server = http.createServer(async (request, response) => {
             attachTikTokListeners(session, nextConnection);
             try {
               await nextConnection.connect();
+              console.log(`[TikTok] @${username}: TikTok-LIVE-Verbindung erfolgreich wiederhergestellt; warte auf Chat-Events.`);
               const previousConnection = session.connection;
               session.connection = nextConnection;
               session.lastConnectorError = null;
@@ -870,6 +885,10 @@ websocketServer.on("connection", (websocket, _request, session) => {
     streamer: session.username,
     receivedAt: new Date().toISOString()
   }));
+
+  websocket.on("error", (error) => {
+    console.error(`[TikTokChat] @${session.username}: WebSocket-Clientfehler:`, error?.message || error);
+  });
 
   websocket.on("close", () => {
     session.clients.delete(websocket);
