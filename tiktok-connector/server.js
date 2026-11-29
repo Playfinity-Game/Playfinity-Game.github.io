@@ -653,7 +653,7 @@ const server = http.createServer(async (request, response) => {
       }
       return sendJson(response, 200, { ok: true, username: session.username, websocketPath: `/ws/${session.token}`, message: "TikTok LIVE neu verbunden." }, { "access-control-allow-origin": request.headers.origin, "vary": "Origin" });
     } catch (error) {
-      console.error("[TikTok] Reconnect fehlgeschlagen:", error?.stack || error?.message || error);
+      console.error("[TikTok] Reconnect für @" + username + " fehlgeschlagen (" + (error?.name || "Error") + (error?.code ? "/" + error.code : "") + "):", error?.stack || error?.message || error);
       return sendJson(response, 502, { error: "TikTok-LIVE konnte nicht neu verbunden werden. Ist der Account gerade live?", detail: String(error?.message || "Unbekannter Verbindungsfehler").slice(0, 300) }, { "access-control-allow-origin": request.headers.origin, "vary": "Origin" });
     }
   }
@@ -692,7 +692,7 @@ const server = http.createServer(async (request, response) => {
         "vary": "Origin"
       });
     } catch (error) {
-      console.error("[TikTok] Verbindung fehlgeschlagen:", error?.stack || error?.message || error);
+      console.error("[TikTok] Verbindung für @" + username + " fehlgeschlagen (" + (error?.name || "Error") + (error?.code ? "/" + error.code : "") + "):", error?.stack || error?.message || error);
       return sendJson(response, 502, {
         error: "TikTok-LIVE konnte nicht erreicht werden. Ist der Account gerade live?",
         detail: String(error?.message || "Unbekannter Verbindungsfehler").slice(0, 300)
