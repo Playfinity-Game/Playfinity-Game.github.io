@@ -153,6 +153,96 @@ body.stream-mode main{height:100%!important;min-height:0!important;overflow-x:hi
 body.stream-mode .screen{height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;}
 body.stream-mode .screen.active{height:auto!important;max-height:none!important;overflow:visible!important;}
 body.stream-mode .screen.active>*{max-height:none!important;}
-`;d.head.appendChild(s);new MutationObserver(updateTitle).observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});setInterval(updateTitle,1000)}catch(_){}}); 
+
+/* Stream-Menü: alle Spiele kompakt und gleichzeitig sichtbar */
+body.stream-mode #screen-menu {
+  max-width: 100% !important;
+  padding: 8px 10px 12px !important;
+}
+body.stream-mode #screen-menu .launcher-heading {
+  margin: 2px 0 8px !important;
+}
+body.stream-mode #screen-menu .launcher-title {
+  font-size: clamp(1.35rem, 4.2vw, 2rem) !important;
+  line-height: 1.05 !important;
+}
+body.stream-mode #screen-menu .launcher-line {
+  width: min(180px, 55%) !important;
+  margin-top: 7px !important;
+}
+body.stream-mode #screen-menu .category-section {
+  margin: 0 0 9px !important;
+}
+body.stream-mode #screen-menu .category-header {
+  margin-bottom: 3px !important;
+  padding: 0 4px !important;
+}
+body.stream-mode #screen-menu .category-title {
+  font-size: clamp(.72rem, 2.2vw, .9rem) !important;
+  letter-spacing: .08em !important;
+}
+body.stream-mode #screen-menu .see-all-btn,
+body.stream-mode #screen-menu .dots {
+  display: none !important;
+}
+body.stream-mode #screen-menu .row-track,
+body.stream-mode #screen-menu .category-section.is-expanded .row-track {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 7px !important;
+  width: 100% !important;
+  padding: 4px !important;
+  overflow: visible !important;
+  scroll-snap-type: none !important;
+}
+body.stream-mode #screen-menu .row-track > .game-card,
+body.stream-mode #screen-menu .category-section.is-expanded .row-track > .game-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 112px !important;
+  height: 100% !important;
+  padding: 9px !important;
+  flex: initial !important;
+  scroll-snap-align: none !important;
+  border-radius: 12px !important;
+}
+body.stream-mode #screen-menu .card-badge {
+  font-size: .56rem !important;
+  padding: 3px 7px !important;
+  margin-bottom: 6px !important;
+  letter-spacing: .06em !important;
+}
+body.stream-mode #screen-menu .card-title {
+  font-size: clamp(.82rem, 2.8vw, 1.05rem) !important;
+  line-height: 1.1 !important;
+  margin-bottom: 4px !important;
+}
+body.stream-mode #screen-menu .card-desc {
+  font-size: clamp(.61rem, 1.9vw, .72rem) !important;
+  line-height: 1.25 !important;
+}
+body.stream-mode #screen-menu .card-footer {
+  margin-top: 7px !important;
+}
+body.stream-mode #screen-menu .btn-play-card {
+  font-size: .68rem !important;
+}
+body.stream-mode #screen-menu .row-track > .game-card.is-active {
+  transform: translateY(-1px) scale(1.015) !important;
+}
+@media (max-width: 380px) {
+  body.stream-mode #screen-menu { padding-left: 7px !important; padding-right: 7px !important; }
+  body.stream-mode #screen-menu .row-track,
+  body.stream-mode #screen-menu .category-section.is-expanded .row-track {
+    gap: 5px !important;
+    padding: 3px !important;
+  }
+  body.stream-mode #screen-menu .row-track > .game-card {
+    padding: 7px !important;
+    min-height: 104px !important;
+  }
+}d.head.appendChild(s);new MutationObserver(updateTitle).observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});setInterval(updateTitle,1000)}catch(_){}}); 
 connectSource();
 </script></body></html>
