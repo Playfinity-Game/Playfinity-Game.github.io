@@ -4202,7 +4202,7 @@
         this.socket.send(JSON.stringify({type:'presence', game:this.game, active:document.visibilityState==='visible', streamerUsername:this.streamerUsername, solution: typeof solution === 'string' ? solution : ''}));
       },
       setGame(game) {
-        this.game = ['menu','wordle','wordfinity','sizeitup','hangmann','priceisright'].includes(game) ? game : 'menu';
+        this.game = ['menu','wordle','wordfinity','playduko','sizeitup','hangmann','guessmoji','priceisright'].includes(game) ? game : 'menu';
         this.sendPresence();
       },
       showEffect(action, prize = '') {
