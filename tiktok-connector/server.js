@@ -870,7 +870,7 @@ websocketServer.on("stream-control-connection", (websocket, encodedKey) => {
     }
     if (msg.type === "claim" && typeof msg.sourceId === "string") {
       const source = streamSources.get(msg.sourceId);
-      if (!source || source.socket?.readyState !== WebSocket.OPEN) { websocket.send(JSON.stringify({ type: "claim-error", message: "Diese Streamquelle ist nicht mehr verfügbar." })); return; }
+      if (!source || source.ownerUsername !== key || source.socket?.readyState !== WebSocket.OPEN) { websocket.send(JSON.stringify({ type: "claim-error", message: "Diese Streamquelle gehört nicht zu diesem TikTok-Benutzerkonto oder ist nicht mehr verfügbar." })); return; }
       if (source.room && source.room !== room) { websocket.send(JSON.stringify({ type: "claim-error", message: "Diese Streamquelle wird bereits gesteuert." })); return; }
       if (room.sourceId && room.sourceId !== source.id) { const previous=streamSources.get(room.sourceId); if(previous) previous.room=null; }
       room.sourceId=source.id; source.room=room;
