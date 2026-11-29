@@ -4220,11 +4220,12 @@
           showPlayfinityWinner({
             game,
             winner: 'Lokaler Spieler',
-            answer: '',
-            meta: '🎉 HERZLICHEN GLÜCKWUNSCH! DEIN GEWINN: ' + prizeText + '! 😂',
+            answer: prizeText,
+            meta: '🎉 RICHTIG ERRATEN! HERZLICHEN GLÜCKWUNSCH!',
             onNext: () => {}
           });
           document.getElementById('pf-winner-name').textContent = 'DU HAST GEWONNEN!';
+          document.getElementById('pf-winner-answer').textContent = 'DEIN GEWINN: ' + prizeText;
           PauseController.schedule('washer-troll', 'display', () => hideCorrectAnswerOverlay(), 7000);
         }
         else if (action === 'blacky') {
