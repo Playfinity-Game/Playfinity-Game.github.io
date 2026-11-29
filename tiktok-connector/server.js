@@ -563,7 +563,7 @@ const server = http.createServer(async (request, response) => {
       const body = await readAdminBody(request);
       if (!body) return sendJson(response, 400, { error: "Ungültige Anfrage." });
       const playerId = typeof body.playerId === "string" ? body.playerId : "";
-      const prize = typeof body.prize === "string" ? body.prize.replace(/[\\u0000-\\u001F\\u007F]/g, "").replace(/\\s+/g, " ").trim().slice(0, 80) : "";
+      const prize = typeof body.prize === "string" ? body.prize.replace(/[\u0000-\u001F\u007F]/g, "").replace(/\s+/g, " ").trim().slice(0, 80) : "";
       const player = activePlayers.get(playerId);
       if (!player || player.socket.readyState !== WebSocket.OPEN || Date.now() - player.lastSeenAt > 10 * 60_000 || player.game === "menu") {
         return sendJson(response, 404, { error: "Spieler ist nicht mehr verbunden." });
