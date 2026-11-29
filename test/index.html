@@ -1506,9 +1506,26 @@
   .category-section.is-expanded .row-track > .game-card { width:auto; max-width:none; min-height:190px; }
   @media(max-width:560px) {
     #screen-menu { padding-left:12px; padding-right:12px; }
-    .row-track > .game-card { flex-basis: min(78%,275px); }
     .category-title { font-size:.92rem; }
     .category-section { margin-bottom:24px; }
+    /* Auf Handys alle Spiele direkt untereinander statt horizontalem Karussell. */
+    .see-all-btn,.dots { display:none !important; }
+    .row-track {
+      display:grid;
+      grid-template-columns:minmax(0,1fr);
+      gap:12px;
+      overflow:visible;
+      padding:10px 4px 14px;
+      scroll-snap-type:none;
+    }
+    .row-track > .game-card {
+      width:100%;
+      max-width:none;
+      min-width:0;
+      min-height:170px;
+      flex:none;
+      scroll-snap-align:none;
+    }
   }
   @media(prefers-reduced-motion:reduce) { .orb,.logo-text,.launcher-title { animation:none; } .row-track { scroll-behavior:auto; } }
 
