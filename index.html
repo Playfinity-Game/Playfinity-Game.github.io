@@ -1609,10 +1609,27 @@
       }
     }
 
+  
+
+    /* Schwebende Neon-Orbs aus dem Testdesign – nur Hintergrundeffekt */
+    body { isolation: isolate; position: relative; }
+    .orb-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(85px); opacity: .30; animation: pfFloatOrb 16s ease-in-out infinite alternate; }
+    .orb--cyan { width: 280px; height: 280px; background: #00f5d4; top: 10%; left: -70px; }
+    .orb--purple { width: 320px; height: 320px; background: #9b5de5; top: 42%; right: -90px; animation-delay: -5s; }
+    .orb--pink { width: 260px; height: 260px; background: #f15bb5; bottom: 5%; left: 16%; animation-delay: -9s; }
+    @keyframes pfFloatOrb { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(28px,-24px) scale(1.08); } 100% { transform: translate(-20px,22px) scale(.96); } }
+    @media (prefers-reduced-motion: reduce) { .orb { animation: none !important; } }
+
   </style>
 </head>
 
 <body>
+  <div class="orb-bg" aria-hidden="true">
+    <div class="orb orb--cyan"></div>
+    <div class="orb orb--purple"></div>
+    <div class="orb orb--pink"></div>
+  </div>
 
   <div id="pf-admin-effect" aria-hidden="true"><div class="pf-effect-label"></div></div>
 
