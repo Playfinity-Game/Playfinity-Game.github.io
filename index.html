@@ -2062,6 +2062,7 @@
     const HangmannGame = {
       initialized:false, words:[], wordQueue:[], target:null, roundId:null, guessed:new Set(), errors:0, locked:false, hintShown:false, chatGuessEnabled:false, fallTimer:null,
       normalize(value){return value.replace(/ß/g,'ẞ').toLocaleUpperCase('de-DE');},
+      setChatGuessEnabled(enabled){this.chatGuessEnabled=!!enabled;const toggle=document.getElementById('hangmann-chat-enabled');if(toggle)toggle.checked=this.chatGuessEnabled;try{localStorage.setItem('hangmann-chat-enabled',String(this.chatGuessEnabled))}catch(_){}},
       async init(){
         if(!this.initialized){
           document.getElementById('hangmann-new').addEventListener('click',()=>this.newRound());
@@ -2250,6 +2251,7 @@
         }
       }
     };
+    window.PlayfinityHangmannGame=HangmannGame;
 
     const GuessmojiGame = {
       initialized:false, round:0, totalRounds:700, current:null, timer:null, timerEndAt:0, timerPauseAt:0, remaining:20, duration:20, roundId:'',
