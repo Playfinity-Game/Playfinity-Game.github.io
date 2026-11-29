@@ -54,8 +54,82 @@
 }
 .free .frame { border-radius: 0; border: 0; }
 
+
+/* Vollständige PLAYFINITY-Hintergrundgestaltung der Hauptseite – Stream-Hülle */
+:root {
+  --pf-cyan: #00f5d4;
+  --pf-purple: #9b5de5;
+  --pf-pink: #f15bb5;
+}
+html, body { background-color:#050816; }
+body {
+  isolation:isolate;
+  position:relative;
+  background:
+    radial-gradient(circle at 15% 15%,rgba(176,38,255,.14) 0%,transparent 40%),
+    radial-gradient(circle at 85% 85%,rgba(0,240,255,.12) 0%,transparent 40%),
+    radial-gradient(circle at 50% 50%,rgba(255,0,127,.06) 0%,transparent 60%),
+    #050816;
+}
+.orb-bg {
+  position:fixed; inset:0; z-index:0;
+  pointer-events:none; overflow:hidden;
+}
+.orb {
+  position:absolute; border-radius:50%;
+  filter:blur(85px); opacity:.30;
+  animation:pfFloatOrb 16s ease-in-out infinite alternate;
+}
+.orb--cyan { width:280px;height:280px;background:#00f5d4;top:10%;left:-70px; }
+.orb--purple { width:320px;height:320px;background:#9b5de5;top:42%;right:-90px;animation-delay:-5s; }
+.orb--pink { width:260px;height:260px;background:#f15bb5;bottom:5%;left:16%;animation-delay:-9s; }
+@keyframes pfFloatOrb {
+  0% { transform:translate(0,0) scale(1); }
+  50% { transform:translate(28px,-24px) scale(1.08); }
+  100% { transform:translate(-20px,22px) scale(.96); }
+}
+.stage { position:relative; z-index:1; }
+.frame {
+  border:1px solid rgba(0,245,212,.5);
+  background:linear-gradient(145deg,rgba(8,13,34,.97),rgba(12,9,29,.97));
+  box-shadow:
+    0 0 0 1px rgba(155,93,229,.18),
+    0 0 22px rgba(0,245,212,.22),
+    0 0 46px rgba(155,93,229,.20),
+    0 18px 55px rgba(0,0,0,.58);
+}
+.brandbar {
+  position:relative;
+  background:linear-gradient(110deg,rgba(7,18,38,.98),rgba(24,13,48,.98) 58%,rgba(42,12,39,.98));
+  border-bottom:1px solid rgba(0,245,212,.55);
+  box-shadow:0 3px 18px rgba(0,240,255,.12);
+}
+.brand {
+  background:linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5,#00f5d4);
+  background-size:250% 100%;
+  animation:pfStreamLogo 7s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 12px rgba(0,240,255,.28));
+}
+.game-name {
+  color:#f4f6ff;
+  text-shadow:0 0 12px rgba(0,245,212,.22);
+}
+.source-status { text-shadow:0 0 10px rgba(255,209,102,.18); }
+.scorebar {
+  background:linear-gradient(110deg,rgba(9,19,42,.98),rgba(31,13,48,.98),rgba(42,12,39,.98));
+  border-top:1px solid rgba(241,91,181,.6);
+  box-shadow:0 -3px 18px rgba(241,91,181,.12);
+}
+.score-value {
+  color:var(--pf-cyan);
+  text-shadow:0 0 8px rgba(0,245,212,.35),0 0 18px rgba(0,245,212,.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb,.brand,.frame::before { animation:none !important; }
+}
+
 </style></head>
-<body class="portrait"><main class="stage"><section class="frame"><header class="brandbar"><div class="brand">PLAYFINITY</div><div class="game-name" id="gameName">SPIEL WIRD GELADEN</div><div class="source-status" id="sourceStatus">STREAMQUELLE WIRD VERBUNDEN …</div></header><iframe id="game" title="PLAYFINITY Spiel" src="/?stream=1#menu" allow="autoplay" scrolling="no"></iframe><footer class="scorebar"><div><div class="score-label">PUNKTE DER AKTUELLEN RUNDE</div><div class="score-value" id="scoreValue">IM SPIEL</div></div></footer></section></main>
+<body class="portrait"><div class="orb-bg" aria-hidden="true"><div class="orb orb--cyan"></div><div class="orb orb--purple"></div><div class="orb orb--pink"></div></div><main class="stage"><section class="frame"><header class="brandbar"><div class="brand">PLAYFINITY</div><div class="game-name" id="gameName">SPIEL WIRD GELADEN</div><div class="source-status" id="sourceStatus">STREAMQUELLE WIRD VERBUNDEN …</div></header><iframe id="game" title="PLAYFINITY Spiel" src="/?stream=1#menu" allow="autoplay" scrolling="no"></iframe><footer class="scorebar"><div><div class="score-label">PUNKTE DER AKTUELLEN RUNDE</div><div class="score-value" id="scoreValue">IM SPIEL</div></div></footer></section></main>
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" referrerpolicy="no-referrer"></script>
 <script>
 const API='https://playfinity-game-github-io.onrender.com',body=document.body,game=document.getElementById('game'),gameName=document.getElementById('gameName'),sourceStatus=document.getElementById('sourceStatus');let sourceSocket=null,latestView=null,sourceRetry=null;function setSourceStatus(message,ok=false){if(!sourceStatus)return;sourceStatus.textContent=String(message||'');sourceStatus.className='source-status'+(ok? ' ok':(/FEHLER|ABGELEHNT|GETRENNT/i.test(String(message))?' error':''));}
