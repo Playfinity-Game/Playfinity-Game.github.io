@@ -1460,10 +1460,59 @@
     .lcs-player-list{font-size:.78rem;color:#d5d8e8;line-height:1.8;overflow-wrap:anywhere}
     @media(max-width:520px){.lcs-options{grid-template-columns:1fr 1fr}.lcs-question{min-height:90px}.lcs-lists{grid-template-columns:1fr}}
 
-</style>
+
+  /* Konsolen-Launcher: Kategorie-Scrollreihen und schwebende Neon-Orbs */
+  :root {
+    --bg-dark: #050816;
+    --neon-cyan: #00f5d4;
+    --neon-purple: #9b5de5;
+    --neon-pink: #f15bb5;
+  }
+  body { background: #050816; isolation: isolate; position: relative; }
+  .orb-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(85px); opacity: .30; animation: pfFloatOrb 16s ease-in-out infinite alternate; }
+  .orb--cyan { width: 280px; height: 280px; background: #00f5d4; top: 10%; left: -70px; }
+  .orb--purple { width: 320px; height: 320px; background: #9b5de5; top: 42%; right: -90px; animation-delay: -5s; }
+  .orb--pink { width: 260px; height: 260px; background: #f15bb5; bottom: 5%; left: 16%; animation-delay: -9s; }
+  @keyframes pfFloatOrb { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(28px,-24px) scale(1.08); } 100% { transform: translate(-20px,22px) scale(.96); } }
+  #screen-menu { max-width: 1100px; }
+  .launcher-heading { text-align: center; margin: clamp(18px,4vw,34px) 0 28px; }
+  .launcher-title { font-size: clamp(2.1rem,7vw,3.4rem); font-weight: 950; letter-spacing: .075em; background: linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .launcher-line { height: 3px; width: min(260px,65%); margin: 13px auto 0; border-radius: 999px; background: linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5); box-shadow: 0 0 14px rgba(241,91,181,.55); }
+  .category-section { width:100%; margin: 0 0 28px; }
+  .category-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:0 4px; }
+  .category-title { color:var(--text-main); font-size:1.02rem; font-weight:850; letter-spacing:.09em; text-transform:uppercase; }
+  .see-all-btn { flex:none; border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:6px 12px; background:rgba(255,255,255,.05); color:var(--text-main); font:700 .75rem var(--font-main); cursor:pointer; }
+  .see-all-btn:hover { border-color:#00f5d4; color:#00f5d4; }
+  .row-track { display:flex; align-items:stretch; gap:14px; width:100%; overflow-x:auto; overflow-y:visible; scroll-snap-type:x mandatory; scroll-behavior:smooth; padding:12px 8px 18px; scrollbar-width:none; }
+  .row-track::-webkit-scrollbar { display:none; }
+  .row-track > .game-card { flex:0 0 min(78%,290px); max-width:310px; min-width:0; scroll-snap-align:start; min-height:190px; background:rgba(14,20,44,.82); backdrop-filter:blur(12px); }
+  .row-track > .game-card.is-active { transform:translateY(-2px) scale(1.025); border-color:#f15bb5; box-shadow:0 0 0 1px #00f5d4,0 0 22px rgba(0,245,212,.28),0 0 28px rgba(241,91,181,.34); z-index:2; }
+  .row-track > .game-card.is-active .btn-play-card { color:#050816 !important; background:linear-gradient(90deg,#00f5d4,#f15bb5); border-radius:999px; padding:7px 14px; }
+  .dots { display:flex; justify-content:center; align-items:center; gap:6px; margin-top:4px; min-height:8px; }
+  .dots .dot { display:block; width:7px; height:7px; border:0; border-radius:999px; background:rgba(255,255,255,.24); padding:0; cursor:pointer; transition:width .2s,background .2s; }
+  .dots .dot.active { width:20px; background:linear-gradient(90deg,#00f5d4,#f15bb5); }
+  .category-section.is-expanded .row-track { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); overflow:visible; }
+  .category-section.is-expanded .row-track > .game-card { width:auto; max-width:none; min-height:190px; }
+  @media(max-width:560px) {
+    #screen-menu { padding-left:12px; padding-right:12px; }
+    .row-track > .game-card { flex-basis: min(78%,275px); }
+    .category-title { font-size:.92rem; }
+    .category-section { margin-bottom:24px; }
+  }
+  @media(prefers-reduced-motion:reduce) { .orb { animation:none; } .row-track { scroll-behavior:auto; } }
+
+  </style>
 </head>
 
 <body>
+  <div class="orb-bg" aria-hidden="true">
+    <div class="orb orb--cyan"></div>
+    <div class="orb orb--purple"></div>
+    <div class="orb orb--pink"></div>
+  </div>
+
+
 
   <div id="pf-admin-effect" aria-hidden="true"><div class="pf-effect-label"></div></div>
 
@@ -1504,96 +1553,119 @@
         <h1>PLAYFINITY</h1>
       </div>
 
-      <div class="arcade-grid">
-        <!-- Wordle Card -->
-        <div class="game-card" onclick="PlayfinityRouter.go('wordle')">
-          <div>
-            <div class="card-badge" style="color: var(--neon-green)">Worträtsel</div>
-            <div class="card-title"><span style="color:var(--neon-cyan)">FIVE</span><span style="color:var(--neon-pink)">X</span></div>
-            <div class="card-desc">Rate das deutsche 5-Buchstaben-Wort mit unbegrenzten Versuchen und Farbhilfen.</div>
-          </div>
-          <div class="card-footer">
-            <span class="btn-play-card">Starten ›</span>
-          </div>
-        </div>
 
-        <!-- PLAYDUKO Testversion -->
-        <div class="game-card card-gold" onclick="window.location.href='./playduko/'">
-          <div>
-            <div class="card-badge" style="color: var(--neon-gold)">Zahlenspiel</div>
-            <div class="card-title"><span style="color:var(--neon-cyan)">Play</span><span style="color:var(--neon-pink)">Duko</span></div>
-            <div class="card-desc">Finde die fehlenden Zahlen und löse das Sudoku.</div>
-          </div>
-          <div class="card-footer">
-            <span class="btn-play-card" style="color:var(--neon-gold)">Starten ›</span>
-          </div>
-        </div>
-
-        <!-- MEGASIZE Testversion -->
-        <div class="game-card card-pink" onclick="window.location.href='./megsize/'">
-          <div>
-            <div class="card-badge" style="color: var(--neon-pink)">Testversion</div>
-            <div class="card-title"><span style="color:var(--neon-pink)">MEGA</span><span style="color:var(--neon-gold)">SIZE</span></div>
-            <div class="card-desc">Schätze echte Größen: Passe die rote Silhouette an und sammle Punkte in sechs Runden.</div>
-          </div>
-          <div class="card-footer">
-            <span class="btn-play-card" style="color: var(--neon-pink)">Test starten ›</span>
-          </div>
-        </div>
-
-
-        <!-- LAST CHAT STANDING -->
-        <div class="game-card card-purple" onclick="PlayfinityRouter.go('lastchat')">
-          <div>
-            <div class="card-badge" style="color:var(--neon-purple)">15-Stufen-Eliminationsquiz</div>
-            <div class="card-title"><span style="color:var(--neon-purple)">LAST CHAT</span><br><span style="color:var(--neon-cyan)">STANDING</span></div>
-            <div class="card-desc">15 Fragen. Eine falsche Antwort – und du bist raus. Überlebt der Chat das Finale?</div>
-          </div>
-          <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-purple)">Test starten ›</span></div>
-        </div>
-
-        <!-- Wordfinity -->
-        <div class="game-card card-purple" onclick="PlayfinityRouter.go('wordfinity')">
-          <div>
-            <div class="card-badge" style="color:var(--neon-purple)">Semantisches Worträtsel</div>
-            <div class="card-title"><span style="color:var(--neon-cyan)">WORD</span><span style="color:var(--neon-pink)">FINITY</span></div>
-            <div class="card-desc">Finde das geheime Wort. Je ähnlicher dein Wort, desto besser dein Rang.</div>
-          </div>
-          <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-purple)">Starten ›</span></div>
-        </div>
-
-        <!-- Hangman Card -->
-        <div class="game-card card-gold" onclick="PlayfinityRouter.go('hangmann')">
-          <div>
-            <div class="card-badge" style="color:var(--neon-gold)">Buchstaben-Rätsel</div>
-            <div class="card-title"><span style="color:var(--neon-cyan)">Hang</span><span style="color:var(--neon-pink)">man</span></div>
-            <div class="card-desc">Errate das gesuchte Nomen Buchstabe für Buchstabe – mit Kategorie-Tipp und Galgenfigur.</div>
-          </div>
-          <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-gold)">Starten ›</span></div>
-        </div>
-
-        <!-- GUESSMOJI Card -->
-        <div class="game-card card-guessmoji" onclick="PlayfinityRouter.go('guessmoji')">
-          <div>
-            <div class="card-badge" style="color:var(--neon-purple)">Emoji-Worträtsel</div>
-            <div class="card-title"><span style="color:var(--neon-cyan)">GUESS</span><span style="color:var(--neon-pink)">MOJI</span></div>
-            <div class="card-desc">Errate zufällige Wörter aus Emoji-Kombinationen. Jede richtige Lösung bringt 10 Punkte!</div>
-          </div>
-          <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-purple)">Jetzt raten ›</span></div>
-        </div>
-
-        <!-- Zahlen schätzen Card -->
-        <div class="game-card card-gold" onclick="PlayfinityRouter.go('priceisright')">
-          <div>
-            <div class="card-badge" style="color: var(--neon-gold)">ARCADE QUIZ</div>
-            <div class="card-title"><span style="color:var(--neon-cyan)">GUESS</span><span style="color:var(--neon-gold)">WHAT</span></div>
-            <div class="card-desc">Wie gut kannst du schätzen? Schätze Fakten, Rekorde und Gaming-Wissen. Wer liegt am nächsten?</div>
-          </div>
-          <div class="card-footer">
-            <span class="btn-play-card" style="color: var(--neon-gold)">Starten ›</span>
-          </div>
-        </div>
+      <div class="launcher-heading">
+        <h1 class="launcher-title">PLAYFINITY</h1>
+        <div class="launcher-line"></div>
       </div>
+      <section class="category-section" data-category="wortraetsel">
+        <div class="category-header">
+          <h2 class="category-title">WORTRÄTSEL</h2>
+          <button class="see-all-btn" type="button" aria-expanded="false">Alle ansehen &gt;</button>
+        </div>
+        <div class="row-track" aria-label="WORTRÄTSEL">
+          <!-- Wordle Card -->
+                  <div class="game-card" onclick="PlayfinityRouter.go('wordle')">
+                    <div>
+                      <div class="card-badge" style="color: var(--neon-green)">Worträtsel</div>
+                      <div class="card-title"><span style="color:var(--neon-cyan)">FIVE</span><span style="color:var(--neon-pink)">X</span></div>
+                      <div class="card-desc">Rate das deutsche 5-Buchstaben-Wort mit unbegrenzten Versuchen und Farbhilfen.</div>
+                    </div>
+                    <div class="card-footer">
+                      <span class="btn-play-card">Starten ›</span>
+                    </div>
+                  </div>
+          <!-- Wordfinity -->
+                  <div class="game-card card-purple" onclick="PlayfinityRouter.go('wordfinity')">
+                    <div>
+                      <div class="card-badge" style="color:var(--neon-purple)">Semantisches Worträtsel</div>
+                      <div class="card-title"><span style="color:var(--neon-cyan)">WORD</span><span style="color:var(--neon-pink)">FINITY</span></div>
+                      <div class="card-desc">Finde das geheime Wort. Je ähnlicher dein Wort, desto besser dein Rang.</div>
+                    </div>
+                    <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-purple)">Starten ›</span></div>
+                  </div>
+          <!-- Hangman Card -->
+                  <div class="game-card card-gold" onclick="PlayfinityRouter.go('hangmann')">
+                    <div>
+                      <div class="card-badge" style="color:var(--neon-gold)">Buchstaben-Rätsel</div>
+                      <div class="card-title"><span style="color:var(--neon-cyan)">Hang</span><span style="color:var(--neon-pink)">man</span></div>
+                      <div class="card-desc">Errate das gesuchte Nomen Buchstabe für Buchstabe – mit Kategorie-Tipp und Galgenfigur.</div>
+                    </div>
+                    <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-gold)">Starten ›</span></div>
+                  </div>
+          <!-- GUESSMOJI Card -->
+                  <div class="game-card card-guessmoji" onclick="PlayfinityRouter.go('guessmoji')">
+                    <div>
+                      <div class="card-badge" style="color:var(--neon-purple)">Emoji-Worträtsel</div>
+                      <div class="card-title"><span style="color:var(--neon-cyan)">GUESS</span><span style="color:var(--neon-pink)">MOJI</span></div>
+                      <div class="card-desc">Errate zufällige Wörter aus Emoji-Kombinationen. Jede richtige Lösung bringt 10 Punkte!</div>
+                    </div>
+                    <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-purple)">Jetzt raten ›</span></div>
+                  </div>
+        </div>
+        <div class="dots" aria-label="Kartenposition"></div>
+      </section>
+      <section class="category-section" data-category="quiz-show">
+        <div class="category-header">
+          <h2 class="category-title">QUIZ &amp; SHOW</h2>
+          <button class="see-all-btn" type="button" aria-expanded="false">Alle ansehen &gt;</button>
+        </div>
+        <div class="row-track" aria-label="QUIZ &amp; SHOW">
+          <!-- LAST CHAT STANDING -->
+                  <div class="game-card card-purple" onclick="PlayfinityRouter.go('lastchat')">
+                    <div>
+                      <div class="card-badge" style="color:var(--neon-purple)">15-Stufen-Eliminationsquiz</div>
+                      <div class="card-title"><span style="color:var(--neon-purple)">LAST CHAT</span><br><span style="color:var(--neon-cyan)">STANDING</span></div>
+                      <div class="card-desc">15 Fragen. Eine falsche Antwort – und du bist raus. Überlebt der Chat das Finale?</div>
+                    </div>
+                    <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-purple)">Test starten ›</span></div>
+                  </div>
+          <!-- Zahlen schätzen Card -->
+                  <div class="game-card card-gold" onclick="PlayfinityRouter.go('priceisright')">
+                    <div>
+                      <div class="card-badge" style="color: var(--neon-gold)">ARCADE QUIZ</div>
+                      <div class="card-title"><span style="color:var(--neon-cyan)">GUESS</span><span style="color:var(--neon-gold)">WHAT</span></div>
+                      <div class="card-desc">Wie gut kannst du schätzen? Schätze Fakten, Rekorde und Gaming-Wissen. Wer liegt am nächsten?</div>
+                    </div>
+                    <div class="card-footer">
+                      <span class="btn-play-card" style="color: var(--neon-gold)">Starten ›</span>
+                    </div>
+                  </div>
+                </div>
+        </div>
+        <div class="dots" aria-label="Kartenposition"></div>
+      </section>
+      <section class="category-section" data-category="zahlen-schaetzen">
+        <div class="category-header">
+          <h2 class="category-title">ZAHLEN &amp; SCHÄTZEN</h2>
+          <button class="see-all-btn" type="button" aria-expanded="false">Alle ansehen &gt;</button>
+        </div>
+        <div class="row-track" aria-label="ZAHLEN &amp; SCHÄTZEN">
+          <!-- PLAYDUKO Testversion -->
+                  <div class="game-card card-gold" onclick="window.location.href='./playduko/'">
+                    <div>
+                      <div class="card-badge" style="color: var(--neon-gold)">Zahlenspiel</div>
+                      <div class="card-title"><span style="color:var(--neon-cyan)">Play</span><span style="color:var(--neon-pink)">Duko</span></div>
+                      <div class="card-desc">Finde die fehlenden Zahlen und löse das Sudoku.</div>
+                    </div>
+                    <div class="card-footer">
+                      <span class="btn-play-card" style="color:var(--neon-gold)">Starten ›</span>
+                    </div>
+                  </div>
+          <!-- MEGASIZE Testversion -->
+                  <div class="game-card card-pink" onclick="window.location.href='./megsize/'">
+                    <div>
+                      <div class="card-badge" style="color: var(--neon-pink)">Testversion</div>
+                      <div class="card-title"><span style="color:var(--neon-pink)">MEGA</span><span style="color:var(--neon-gold)">SIZE</span></div>
+                      <div class="card-desc">Schätze echte Größen: Passe die rote Silhouette an und sammle Punkte in sechs Runden.</div>
+                    </div>
+                    <div class="card-footer">
+                      <span class="btn-play-card" style="color: var(--neon-pink)">Test starten ›</span>
+                    </div>
+                  </div>
+        </div>
+        <div class="dots" aria-label="Kartenposition"></div>
+      </section>
     </section>
 
     <!-- SCREEN 2: WORDLE -->
@@ -3966,6 +4038,57 @@
       PlayfinityPlayerPresence.init();
       LastChatStanding.init();
     });
-  </script>
+  
+    // Launcher-Reihen: aktive Karte folgt Auswahl und Scrollposition.
+    document.querySelectorAll('#screen-menu .category-section').forEach((section) => {
+      const track = section.querySelector('.row-track');
+      const cards = [...track.querySelectorAll('.game-card')];
+      const dotsRoot = section.querySelector('.dots');
+      const seeAll = section.querySelector('.see-all-btn');
+      cards.forEach((card, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot' + (index === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Spielkarte ' + (index + 1) + ' anzeigen');
+        dot.addEventListener('click', () => cards[index].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'}));
+        dotsRoot.appendChild(dot);
+      });
+      const dots = [...dotsRoot.querySelectorAll('.dot')];
+      function setActiveCard(target) {
+        const idx = cards.indexOf(target);
+        if (idx < 0) return;
+        cards.forEach((card, i) => card.classList.toggle('is-active', i === idx));
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
+      }
+      cards.forEach(card => {
+        card.addEventListener('pointerenter', () => setActiveCard(card));
+        card.addEventListener('focusin', () => setActiveCard(card));
+        card.addEventListener('click', () => setActiveCard(card));
+      });
+      let scrollFrame = 0;
+      track.addEventListener('scroll', () => {
+        if (scrollFrame) cancelAnimationFrame(scrollFrame);
+        scrollFrame = requestAnimationFrame(() => {
+          const center = track.getBoundingClientRect().left + track.clientWidth * .45;
+          let closest = cards[0], minDist = Infinity;
+          cards.forEach(card => {
+            const rect = card.getBoundingClientRect();
+            const dist = Math.abs(rect.left + rect.width / 2 - center);
+            if (dist < minDist) { minDist = dist; closest = card; }
+          });
+          setActiveCard(closest);
+          scrollFrame = 0;
+        });
+      }, {passive:true});
+      seeAll.addEventListener('click', () => {
+        const expanded = section.classList.toggle('is-expanded');
+        seeAll.setAttribute('aria-expanded', String(expanded));
+        seeAll.textContent = expanded ? 'Weniger anzeigen ↑' : 'Alle ansehen >';
+        dotsRoot.hidden = expanded;
+      });
+      if (cards[0]) setActiveCard(cards[0]);
+    });
+
+</script>
 </body>
 </html>
