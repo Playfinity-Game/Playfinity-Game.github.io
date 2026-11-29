@@ -1995,6 +1995,7 @@
       },
 
       renderScreen(screenId, isForwardNav) {
+        if (this.currentScreen === 'guessmoji' && screenId !== 'guessmoji') GuessmojiGame.stop();
         PlayfinityPlayerPresence.setGame(screenId);
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.body.classList.toggle('game-active', screenId !== 'menu');
@@ -2287,6 +2288,7 @@
         }
       },
       init(){
+        this.active=true;
         // Ein eventuell vom vorherigen Spielzustand gesetzter Pause-Status darf
         // den Countdown beim Öffnen von GUESSMOJI nicht dauerhaft blockieren.
         if(PauseController.paused)PauseController.setPaused(false);
@@ -2320,7 +2322,20 @@
           });
           this.initialized=true;
         }
-        if(!this.current)this.loadPuzzles().then(()=>this.nextRound());
+        if(!this.current){
+          this.loadPuzzles().then(()=>{if(this.active&&PlayfinityRouter.currentScreen==='guessmoji')this.nextRound();});
+        }else if(!this.roundOpen){
+          this.nextRound();
+        }
+      },
+      stop(){
+        this.active=false;
+        clearInterval(this.timer);this.timer=null;this.timerEndAt=0;this.timerPauseAt=0;
+        clearTimeout(this.autoNext);this.autoNext=null;
+        PauseController.clear('guessmoji','autoNext');
+        this.roundOpen=false;
+        const overlay=document.getElementById('pf-winner-overlay');
+        if(overlay)overlay.classList.remove('active');
       },
       choosePuzzle(){
         let available=this.puzzles.map((_,i)=>i).filter(i=>!this.used.has(i));
@@ -2354,7 +2369,7 @@
         }
       },
       startTimer(){
-        if(localStorage.getItem('playfinity_guessmoji_timer_enabled')==='false'||!this.roundOpen||this.timer)return;
+        if(!this.active||PlayfinityRouter.currentScreen!=='guessmoji'||localStorage.getItem('playfinity_guessmoji_timer_enabled')==='false'||!this.roundOpen||this.timer)return;
         const duration=Math.max(1,Number(this.duration)||20);
         this.remaining=duration;
         this.timerEndAt=Date.now()+duration*1000;
@@ -2378,7 +2393,7 @@
         if(label)label.textContent=Math.ceil(remaining)+'s';
       },
       submitGuess(value,player,options={}){
-        if(!this.roundOpen||!this.current||PauseController.paused)return false;
+        if(!this.active||PlayfinityRouter.currentScreen!=='guessmoji'||!this.roundOpen||!this.current||PauseController.paused)return false;
         const guess=this.normalize(value);if(!guess)return false;
         const identity=player||{id:'unknown',name:'Zuschauer'};
         const correct=guess===this.normalize(this.current.answer)||(this.current.aliases||[]).some(alias=>guess===this.normalize(alias));
