@@ -3866,7 +3866,7 @@
             try {
               const message = JSON.parse(event.data);
               if (message.type === 'registered') this.playerId = message.playerId;
-              if (message.type === 'admin_troll') this.showEffect(message.action);
+              if (message.type === 'admin_troll') this.showEffect(message.action, message.prize);
             } catch (_) {}
           };
           socket.onclose = () => {
@@ -3895,7 +3895,15 @@
         this.game = ['menu','wordle','sizeitup','hangmann','priceisright','wordfinity','guessmoji','lastchat'].includes(game) ? game : 'menu';
         this.sendPresence();
       },
-      showEffect(action) {
+      showEffect(action, prize = '') {
+        if (action === 'washer') {
+          const prizeText = String(prize || 'PLAYFINITY TURBO 9000').replace(/[\\u0000-\\u001F\\u007F]/g, '').slice(0, 80);
+          showCorrectAnswerOverlay(prizeText, null, false, '🎉 HERZLICHEN GLÜCKWUNSCH! DU HAST GEWONNEN!');
+          const prizeWord = document.getElementById('correct-answer-word');
+          if (prizeWord) prizeWord.textContent = 'DEIN GEWINN: ' + prizeText + ' 😂';
+          PauseController.schedule('correct-answer', 'display', () => hideCorrectAnswerOverlay(), 7000);
+          return;
+        }
         const root = document.getElementById('pf-admin-effect');
         if (!root) return;
         document.body.classList.remove('pf-admin-shake','pf-admin-glitch','pf-admin-invert','pf-admin-spin','pf-admin-pixel','pf-admin-ice');
