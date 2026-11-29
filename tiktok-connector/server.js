@@ -734,6 +734,7 @@ const server = http.createServer(async (request, response) => {
     if (!ownerUsername) return sendJson(response, 400, { error: "Streamername fehlt. Bitte die persönliche Stream-URL aus /steuerung verwenden." });
     const id = randomBytes(12).toString("hex");
     streamSources.set(id, { id, ownerUsername, socket: null, room: null, lastView: null, createdAt: Date.now() });
+    console.log("[StreamSource] Registration created for @" + ownerUsername);
     return sendJson(response, 200, { ok: true, sourceId: id, websocketPath: "/stream-source/" + id }, { "access-control-allow-origin": request.headers.origin || "*", vary: "Origin" });
   }
   if (request.method === "POST" && url.pathname === "/api/stream-control/connect") {
@@ -776,6 +777,7 @@ server.on("upgrade", (request, socket, head) => {
     // The source ID is a random 96-bit capability created by the registration endpoint.
     // Permit missing Origin from TikTok LIVE Studio, but still validate any supplied Origin.
     if (origin && origin !== "null" && !originAllowed(request)) { console.warn("[StreamSource] WebSocket rejected; Origin:", origin); socket.write("HTTP/1.1 403 Forbidden\\r\\n\\r\\n"); socket.destroy(); return; }
+    console.log("[StreamSource] WebSocket upgrade accepted; Origin:", origin || "(missing)");
     websocketServer.handleUpgrade(request, socket, head, websocket => websocketServer.emit("stream-source-connection", websocket, pathname.slice("/stream-source/".length)));
     return;
   }
@@ -830,7 +832,8 @@ function sendSourceList() {
 }
 websocketServer.on("stream-source-connection", (websocket, id) => {
   const source = streamSources.get(id);
-  if (!source) { websocket.close(1008, "Unknown source"); return; }
+  if (!source) { console.warn("[StreamSource] WebSocket opened with unknown/expired source ID."); websocket.close(1008, "Unknown source"); return; }
+  console.log("[StreamSource] WebSocket connected for @" + source.ownerUsername);
   source.socket = websocket;
   websocket.send(JSON.stringify({ type: "source-connected" }));
   websocket.on("message", raw => {
