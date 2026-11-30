@@ -897,7 +897,7 @@
     }
 
     /* ==========================================================================
-       7. SIZE IT UP SCREEN
+       7. MEGASIZE SCREEN
        ========================================================================== */
     .size-stage-card {
       background: var(--bg-card);
@@ -1708,8 +1708,8 @@
       </div>
     </section>
 
-    <!-- SCREEN 4: SIZE IT UP -->
-    <section class="screen" id="screen-sizeitup">
+    <!-- SCREEN 4: MEGASIZE -->
+    <section class="screen" id="screen-megasize">
       <div class="size-stage-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="font-weight:800; font-size:1.1rem;" id="size-round-label">Runde 1 / 5</span>
@@ -2060,7 +2060,7 @@
         if (screenId === 'wordle' && !WordleGame.initialized) WordleGame.startNewGame();
         if (screenId === 'hangmann') HangmannGame.init();
         if (screenId === 'wordfinity') WordfinityGame.init();
-        if (screenId === 'sizeitup' && !SizeItUpGame.initialized) SizeItUpGame.init();
+        if (screenId === 'megasize' && !SizeItUpGame.initialized) SizeItUpGame.init();
         if (screenId === 'guesswhat' && !PriceIsRightGame.initialized) PriceIsRightGame.init();
       }
     };
@@ -3517,7 +3517,7 @@
     };
 
     /* ==========================================================================
-       5. SIZE IT UP ENGINE (METRISCHE SVG-VEKTOREN & BODENLINIEN-SKALIERUNG)
+       5. MEGASIZE ENGINE (METRISCHE SVG-VEKTOREN & BODENLINIEN-SKALIERUNG)
        ========================================================================== */
     const SizeItUpGame = {
       initialized: false,
@@ -3990,7 +3990,7 @@
         this.socket.send(JSON.stringify({type:'presence', game:this.game, active:document.visibilityState==='visible', streamerUsername:this.streamerUsername, solution: typeof solution === 'string' ? solution : ''}));
       },
       setGame(game) {
-        this.game = ['menu','wordle','sizeitup','hangmann','guesswhat','wordfinity','guessmoji','lastchat'].includes(game) ? game : 'menu';
+        this.game = ['menu','wordle','megasize','hangmann','guesswhat','wordfinity','guessmoji','lastchat'].includes(game) ? game : 'menu';
         this.sendPresence();
       },
       showEffect(action, prize = '') {
