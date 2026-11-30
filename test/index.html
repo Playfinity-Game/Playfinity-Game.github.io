@@ -1458,6 +1458,18 @@
     .lcs-solo-settings label{display:block;text-align:left;color:#cbd5e1;font-weight:800;font-size:.75rem}
     .lcs-solo-settings select{width:100%;margin-top:6px;padding:10px;border:1px solid #475569;border-radius:8px;background:#0f172a;color:white;font:700 .9rem var(--font-main)}
     .lcs-start-button{width:100%;margin:8px 0 14px;background:linear-gradient(100deg,#073b55,#32164d);letter-spacing:.08em}
+    .lcs-shell.intro .lcs-start-button{display:none!important}
+    .lcs-shell.intro .lcs-mode-picker{position:absolute;inset:auto 12px 22px;z-index:2;display:block;padding:0;background:transparent;backdrop-filter:none}
+    .lcs-shell.intro .lcs-mode-card{width:min(430px,100%);margin:0 auto;padding:13px 14px;border:1px solid #a78bfa88;border-radius:17px;background:rgba(5,9,29,.84);box-shadow:0 10px 35px #000b}
+    .lcs-shell.intro .lcs-mode-heading{margin-bottom:10px;color:#facc15;font-size:.78rem;letter-spacing:.14em}
+    .lcs-shell.intro .lcs-mode-buttons{gap:9px}
+    .lcs-shell.intro .lcs-mode-buttons button{padding:12px 10px;border-radius:12px;border-color:#facc15;background:linear-gradient(110deg,#172b55,#33204f);box-shadow:0 0 16px #8b5cf644}
+    .lcs-shell.intro .lcs-mode-buttons button+button{border-color:#22d3ee;background:linear-gradient(110deg,#102b43,#20204a)}
+    .lcs-shell.intro .lcs-mode-buttons button strong{font-size:clamp(.9rem,4vw,1.08rem);letter-spacing:.035em}
+    .lcs-shell.intro .lcs-mode-buttons button small{font-size:.72rem;font-weight:950;letter-spacing:.16em;color:#facc15;opacity:1}
+    .lcs-shell.intro .lcs-solo-settings{margin-top:9px;padding-top:8px}
+    .lcs-shell.intro .lcs-mode-note{display:none}
+
     .lcs-question{font:850 clamp(1.15rem,3vw,1.75rem)/1.35 var(--font-main);padding:22px 12px;min-height:105px;display:grid;place-items:center;border:1px solid #67e8f9aa;border-radius:16px;background:rgba(13,18,43,.86);box-shadow:0 0 18px #22d3ee33}
     .lcs-question:empty{display:none}
     .lcs-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
@@ -1641,12 +1653,12 @@
           <button class="see-all-btn" type="button" aria-expanded="false">Alle ansehen &gt;</button>
         </div>
         <div class="row-track" aria-label="QUIZ &amp; SHOW">
-          <!-- LAST CHAT STANDING -->
+          <!-- PLAYFINITY MILLIONÄR -->
                   <div class="game-card card-purple" onclick="PlayfinityRouter.go('lastchat')">
                     <div>
-                      <div class="card-badge" style="color:var(--neon-purple)">15-Stufen-Eliminationsquiz</div>
-                      <div class="card-title"><span style="color:var(--neon-purple)">LAST CHAT</span><br><span style="color:var(--neon-cyan)">STANDING</span></div>
-                      <div class="card-desc">15 Fragen. Eine falsche Antwort – und du bist raus. Überlebt der Chat das Finale?</div>
+                      <div class="card-badge" style="color:var(--neon-purple)">QUIZSHOW · SOLO &amp; MEHRSPIELER</div>
+                      <div class="card-title"><span style="color:var(--neon-purple)">PLAYFINITY</span><br><span style="color:var(--neon-cyan)">MILLIONÄR</span></div>
+                      <div class="card-desc">Spiele allein um die Million oder tritt mit deinem Chat bei Last Chat Standing an.</div>
                     </div>
                     <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-purple)">Test starten ›</span></div>
                   </div>
@@ -1893,15 +1905,15 @@
         <div class="lcs-money-ladder" id="lcs-money-ladder" aria-label="Gewinnleiter"></div>
         <div class="lcs-chair-intro" aria-label="Playfinity Startanimation"><img src="../assets/1795889735286.gif" alt="Animierter Stuhl von Playfinity" loading="eager" decoding="async"></div>
         <button type="button" class="lcs-start-button" id="lcs-open-mode">SPIEL STARTEN</button>
-        <div class="lcs-mode-picker" id="lcs-mode-picker" hidden>
+        <div class="lcs-mode-picker" id="lcs-mode-picker">
           <div class="lcs-mode-card">
             <div class="lcs-mode-heading">SPIELMODUS WÄHLEN</div>
             <div class="lcs-mode-buttons">
-              <button type="button" data-lcs-mode="solo"><strong>🎮 QUIZMASTER</strong><small>Alleine spielen</small></button>
-              <button type="button" data-lcs-mode="live"><strong>🔴 LIVE MIT CHAT</strong><small>Zuschauer spielen über den Chat mit</small></button>
+              <button type="button" data-lcs-mode="solo"><strong>PLAYFINITY MILLIONÄR</strong><small>SOLO</small></button>
+              <button type="button" data-lcs-mode="live"><strong>LAST CHAT STANDING</strong><small>MEHRSPIELER</small></button>
             </div>
             <div class="lcs-solo-settings">
-              <label for="lcs-solo-time">Zeitlimit für Quizmaster</label>
+              <label for="lcs-solo-time">Zeitlimit für Solo</label>
               <select id="lcs-solo-time"><option value="30">30 Sekunden</option><option value="60">60 Sekunden</option><option value="90">90 Sekunden</option><option value="0">Ohne Zeitlimit</option></select>
             </div>
             <div class="lcs-mode-note" id="lcs-mode-note">Wähle einen Spielmodus.</div>
@@ -2889,7 +2901,7 @@
       },
       updateGameTitle(){
         const title=document.getElementById('lcs-title');
-        if(title) title.innerHTML=this.gameMode==='solo'?'QUIZ MASTER':'LAST CHAT <span>STANDING</span>';
+        if(title) title.innerHTML=this.gameMode==='solo'?'PLAYFINITY <span>MILLIONÄR</span>':'LAST CHAT <span>STANDING</span>';
       },
       openSecret(){
         const popup=window.open('./last-chat-streamer.html','playfinityLCSStreamer','popup=yes,width=560,height=900');
@@ -2970,7 +2982,7 @@
         const title=document.getElementById('lcs-title');
         if(title) title.textContent='PLAYFINITY';
         const picker=document.getElementById('lcs-mode-picker');
-        if(picker) picker.hidden=true;
+        if(picker) picker.hidden=false;
         window.scrollTo(0,0);
       },
       reset(announce=true){
