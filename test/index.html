@@ -2991,7 +2991,7 @@
         const level=this.stage<5?'easy':this.stage<10?'medium':'hard';
         const selected=this.chooseQuestion(level);
         if(!selected){this.phase='finished';this.render();this.broadcast({type:'notice',text:'Keine Fragen für '+level+' vorhanden. Bitte den passenden ZIP-Fragenpool laden.'});return;}
-        this.stage++;this.question=selected;this.seconds=this.timerDuration;this.phase='question';this.optionsVisible=false;
+        this.stage++;this.question=selected;this.seconds=this.timerDuration;this.phase='question';this.optionsVisible=false;this.joker5050Hidden=[];
         this.players.forEach(p=>{p.answer=null;p.locked=false;p.result='waiting';});
         this.render();this.broadcast({type:'round',state:this.snapshot()});
         if(this.timerEnabled){
