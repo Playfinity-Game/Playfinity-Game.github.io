@@ -744,8 +744,10 @@ const server = http.createServer(async (request, response) => {
     let raw = "";
     for await (const chunk of request) { raw += chunk; if (raw.length > 1024) return sendJson(response, 413, { error: "Anfrage zu groß." }); }
     let body; try { body = JSON.parse(raw || "{}"); } catch { return sendJson(response, 400, { error: "Ungültige Anfrage." }); }
-    const ownerUsername = normalizeStreamKey(body.username);
-    if (!ownerUsername) return sendJson(response, 400, { error: "Streamername fehlt. Bitte die persönliche Stream-URL aus /steuerung verwenden." });
+    // Legacy test streams intentionally have no streamer identity. Keep them
+    // discoverable by every connected control room, while personal sources remain scoped.
+    const ownerUsername = body.username == null || body.username === "" ? "__test__" : normalizeStreamKey(body.username);
+    if (!ownerUsername) return sendJson(response, 400, { error: "Ungültiger Streamername." });
     const id = randomBytes(12).toString("hex");
     streamSources.set(id, { id, ownerUsername, socket: null, room: null, lastView: null, createdAt: Date.now() });
     console.log("[StreamSource] Registration created for @" + ownerUsername);
