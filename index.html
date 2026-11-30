@@ -2861,6 +2861,9 @@
       disconnectButton: document.getElementById('tiktok-disconnect-button'),
       reconnectButton: document.getElementById('tiktok-reconnect-button'),
       reconnecting: false,
+      connecting: false,
+      reconnectTimer: null,
+      reconnectAttempts: 0,
 
       savedUsernameKey: 'playfinity_tiktok_username_v1',
 
@@ -2922,11 +2925,27 @@
         }
       },
 
+      scheduleReconnect() {
+        clearTimeout(this.reconnectTimer);
+        let savedUsername = '';
+        try { savedUsername = this.getUsernameStorage().getItem(this.savedUsernameKey) || ''; } catch (error) {}
+        if (!savedUsername) return;
+        this.reconnectAttempts = Math.min(this.reconnectAttempts + 1, 6);
+        const delay = Math.min(1000 * (2 ** (this.reconnectAttempts - 1)), 30000);
+        this.reconnectTimer = setTimeout(() => {
+          const input = document.getElementById('tiktok-username');
+          if (input) input.value = savedUsername;
+          if (!this.connected && !this.connecting) this.connect();
+        }, delay);
+      },
+
       async connect() {
-        if (this.connected) return;
+        if (this.connected || this.connecting || (this.ws && this.ws.readyState < WebSocket.CLOSING)) return;
+        this.connecting = true;
         const input = document.getElementById('tiktok-username');
         const username = (input?.value || '').trim().replace(/^@/, '');
         if (!/^[A-Za-z0-9._]{2,24}$/.test(username)) {
+          this.connecting = false;
           this.setStatus('Bitte gib einen gültigen TikTok-@Namen ein.', 'error');
           input?.focus();
           return;
@@ -2950,11 +2969,22 @@
             throw new Error(detail ? baseMessage + ' Ursache: ' + detail : baseMessage);
           }
 
+          // Ein verspäteter Connect darf eine inzwischen manuell getrennte Quelle nicht wieder öffnen.
+          let stillWanted = '';
+          try { stillWanted = this.getUsernameStorage().getItem(this.savedUsernameKey) || ''; } catch (error) {}
+          if (stillWanted.toLowerCase() !== username.toLowerCase()) {
+            this.connecting = false;
+            return;
+          }
           const socketUrl = this.baseUrl.replace(/^https:/, 'wss:') + data.websocketPath;
           const socket = new WebSocket(socketUrl);
           this.ws = socket;
 
           socket.onopen = () => {
+            if (this.ws !== socket) { socket.close(); return; }
+            this.connecting = false;
+            this.reconnectAttempts = 0;
+            clearTimeout(this.reconnectTimer);
             this.connected = true;
             activeLiveSource = 'tiktok';
             TikFinity.pausedForTikTok = true;
@@ -2992,22 +3022,28 @@
           socket.onerror = () => this.setStatus('WebSocket-Verbindung zu TikTok konnte nicht hergestellt werden.', this.connected ? 'error-connected' : 'error');
 
           socket.onclose = () => {
+            // Alte Socket-Callbacks dürfen keine inzwischen neue Verbindung überschreiben.
+            if (this.ws !== socket) return;
             const wasActive = activeLiveSource === 'tiktok';
             this.connected = false;
+            this.connecting = false;
             this.ws = null;
             PlayfinityPlayerPresence.setStreamer('');
             if (wasActive) {
               activeLiveSource = 'none';
-              this.setStatus('TikTok LIVE getrennt. TikFinity wird wieder aktiviert.', 'idle');
+              this.setStatus('TikTok LIVE getrennt – automatischer Wiederverbindungsversuch …', 'idle');
               TikFinity.pausedForTikTok = false;
               TikFinity.connect();
             }
+            this.scheduleReconnect();
           };
         } catch (error) {
           this.connected = false;
+          this.connecting = false;
           this.setStatus(error.message || 'TikTok LIVE konnte nicht verbunden werden.', 'error');
           TikFinity.pausedForTikTok = false;
           if (!TikFinity.connected) TikFinity.connect();
+          this.scheduleReconnect();
         }
       },
 
@@ -3051,17 +3087,22 @@
         const input = document.getElementById('tiktok-username');
         if (input) input.value = normalized;
         try { storage.setItem(this.savedUsernameKey, normalized); } catch (error) {}
-        return this.connect().then(async () => {
-          for (let attempt = 0; attempt < 100; attempt++) {
-            if (this.connected) return true;
+        if (!this.connected && !this.connecting && (!this.ws || this.ws.readyState >= WebSocket.CLOSING)) this.connect();
+        return (async () => {
+          for (let attempt = 0; attempt < 150; attempt++) {
+            if (this.connected && this.getUsernameStorage().getItem(this.savedUsernameKey)?.toLowerCase() === normalized.toLowerCase()) return true;
             await new Promise(resolve => setTimeout(resolve, 200));
           }
           return false;
-        });
+        })();
       },
 
       disconnect() {
         try { this.getUsernameStorage().removeItem(this.savedUsernameKey); } catch (error) {}
+        clearTimeout(this.reconnectTimer);
+        this.reconnectTimer = null;
+        this.reconnectAttempts = 0;
+        this.connecting = false;
         const socket = this.ws;
         this.ws = null;
         this.connected = false;
