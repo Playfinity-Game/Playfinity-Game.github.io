@@ -1399,7 +1399,10 @@
     @media(max-width:520px){.lcs-timer-row{gap:7px;width:100%;margin-bottom:12px}.lcs-joker-preview{width:36px;height:36px;border-radius:10px;font-size:1.12rem}.lcs-jokers-preview{gap:5px}.lcs-timer-row .lcs-timer{padding:7px 9px;font-size:clamp(1.35rem,5vw,1.8rem)}}
     .lcs-shell.result-view #lcs-question{margin-top:4px;border-color:#facc15;background:rgba(30,24,12,.94);color:#fff7b2;box-shadow:0 0 18px #facc1544}
 
-    .lcs-shell.intro .lcs-start-button{margin-top:104px}
+    .lcs-chair-intro{display:none;width:min(100%,520px);margin:8px auto 16px;text-align:center;line-height:0}
+    .lcs-shell.intro .lcs-chair-intro{display:block}
+    .lcs-chair-intro img{display:block;width:100%;max-height:34vh;object-fit:contain;margin:0 auto;border:1px solid rgba(34,211,238,.32);border-radius:16px;box-shadow:0 0 22px rgba(34,211,238,.14),0 12px 30px rgba(0,0,0,.32)}
+    .lcs-shell.intro .lcs-start-button{margin-top:0}
     .lcs-shell:not(.intro) .lcs-start-button{display:none}
     .lcs-title{font-size:clamp(2.1rem,8vw,4rem);line-height:1.02;font-weight:1000;margin:10px 0 16px;letter-spacing:-.04em}
     .lcs-title span{color:#c084fc;text-shadow:0 0 22px #8b5cf688}
@@ -1885,6 +1888,7 @@
           <div><small>RUNDE</small><strong id="lcs-stage">0 / 15</strong></div>
         </div>
         <div class="lcs-money-ladder" id="lcs-money-ladder" aria-label="Gewinnleiter"></div>
+        <div class="lcs-chair-intro" aria-label="Playfinity Startanimation"><img src="../assets/1795889735286.gif" alt="Animierter Stuhl von Playfinity" loading="eager" decoding="async"></div>
         <button type="button" class="lcs-start-button" id="lcs-open-mode">SPIEL STARTEN</button>
         <div class="lcs-mode-picker" id="lcs-mode-picker" hidden>
           <div class="lcs-mode-card">
