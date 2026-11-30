@@ -580,13 +580,13 @@
     .key-btn.correct { background: var(--neon-green); color: #000; }
     .key-btn.present { background: var(--neon-gold); color: #000; }
     .key-btn.absent { background: #181a30; color: #555c7a; opacity: 0.6; }
-    .screen#screen-wordle { min-height: calc(100vh - 64px); }
-    .screen#screen-wordle .wordle-container { justify-content:flex-start; gap:10px; padding-top:4px; }
+    .screen#screen-fivex { min-height: calc(100vh - 64px); }
+    .screen#screen-fivex .wordle-container { justify-content:flex-start; gap:10px; padding-top:4px; }
     @media(max-width:600px){
       .wordle-mobile-entry{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:42px;color:var(--text-main);font-size:1rem;line-height:1.25;text-align:center}
       .wordle-mobile-letters{min-height:1.25em;letter-spacing:.12em}
       .wordle-mobile-word{min-height:1.25em;font-weight:800;color:var(--neon-cyan)}
-      header{padding:10px 12px;gap:7px}.logo-text{font-size:1.08rem;letter-spacing:1px}.btn-nav-back{padding:5px 8px;font-size:.68rem}.menu-toggle{flex-shrink:0}.screen#screen-wordle{padding:8px 12px 12px;min-height:calc(100dvh - 58px)}.wordle-container{justify-content:flex-start;gap:clamp(6px,1.5vh,12px);padding-top:0}.wordle-grid{margin:0 auto;gap:4px;max-width:min(300px,82vw);overflow:hidden}.wordle-row{gap:4px}.wordle-cell{border-radius:6px;font-size:1.2rem}.keyboard{margin-top:0;gap:4px}.keyboard-row{gap:4px}.key-btn{height:clamp(38px,5.8vh,44px);font-size:.92rem}}
+      header{padding:10px 12px;gap:7px}.logo-text{font-size:1.08rem;letter-spacing:1px}.btn-nav-back{padding:5px 8px;font-size:.68rem}.menu-toggle{flex-shrink:0}.screen#screen-fivex{padding:8px 12px 12px;min-height:calc(100dvh - 58px)}.wordle-container{justify-content:flex-start;gap:clamp(6px,1.5vh,12px);padding-top:0}.wordle-grid{margin:0 auto;gap:4px;max-width:min(300px,82vw);overflow:hidden}.wordle-row{gap:4px}.wordle-cell{border-radius:6px;font-size:1.2rem}.keyboard{margin-top:0;gap:4px}.keyboard-row{gap:4px}.key-btn{height:clamp(38px,5.8vh,44px);font-size:.92rem}}
 
     /* ==========================================================================
        6. KONTEXTO SCREEN
@@ -1078,7 +1078,7 @@
     .wordle-result-guesses{margin:10px auto;max-width:360px;text-align:left;font-size:.85rem;display:grid;gap:5px}
     .wordle-result-guess{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.08);padding:4px 0}
     .pir-correct-winners{margin:10px 0;padding:10px;border:1px solid rgba(0,255,157,.35);border-radius:10px;color:var(--neon-green)}
-    .screen#screen-wordle .round-result.visible{max-height:45vh;overflow:auto}
+    .screen#screen-fivex .round-result.visible{max-height:45vh;overflow:auto}
 
     /* HANGMANN */
     .hangmann-wrap{width:100%;max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
@@ -1339,7 +1339,7 @@
       }
       body.game-active main > .screen.active { display: flex; }
       body.game-active main > .screen.active > * { min-height: 0; }
-      body.game-active .screen#screen-wordle { min-height: 0; height: 100%; }
+      body.game-active .screen#screen-fivex { min-height: 0; height: 100%; }
       body.game-active .hangmann-wrap,
       body.game-active .kontexto-wrap,
       body.game-active .wordle-container,
@@ -1765,7 +1765,7 @@
           <button class="see-all-btn" type="button" aria-expanded="false">Alle ansehen &gt;</button>
         </div>
         <div class="row-track" aria-label="Worträtsel">
-          <div class="game-card" onclick="PlayfinityRouter.go('wordle')">
+          <div class="game-card" onclick="PlayfinityRouter.go('fivex')">
             <div>
               <div class="card-badge" style="color:var(--neon-green)">Worträtsel</div>
               <div class="card-title"><span style="color:var(--neon-cyan)">FIVE</span><span style="color:var(--neon-pink)">X</span></div>
@@ -1807,7 +1807,7 @@
           <button class="see-all-btn" type="button" aria-expanded="false">Alle ansehen &gt;</button>
         </div>
         <div class="row-track" aria-label="Quiz und Show">
-          <div class="game-card card-gold" onclick="PlayfinityRouter.go('priceisright')">
+          <div class="game-card card-gold" onclick="PlayfinityRouter.go('guesswhat')">
             <div>
               <div class="card-badge" style="color:var(--neon-gold)">ARCADE QUIZ</div>
               <div class="card-title"><span style="color:var(--neon-cyan)">GUESS</span><span style="color:var(--neon-gold)">WHAT</span></div>
@@ -1882,7 +1882,7 @@
     </section>
 
     <!-- SCREEN 2: WORDLE -->
-    <section class="screen" id="screen-wordle">
+    <section class="screen" id="screen-fivex">
       <h1 class="screen-game-title"><span>FIVE</span><span>X</span></h1>
       <div class="wordle-container">
         <div class="wordle-mobile-entry" aria-live="polite" aria-label="Aktuelle Eingabe">
@@ -2014,7 +2014,7 @@
     </section>
 
     <!-- SCREEN 5: GUESSWHAT -->
-    <section class="screen" id="screen-priceisright">
+    <section class="screen" id="screen-guesswhat">
       <div class="pir-card">
         <div class="guesswhat-brand">
           <div class="guesswhat-title"><span class="guesswhat-word">GUESS</span><span class="guesswhat-what">WHAT</span></div>
@@ -2274,11 +2274,11 @@
 
       onEnterGame(screenId) {
         if (screenId === 'guessmoji') GuessmojiGame.init();
-        if (screenId === 'wordle' && !WordleGame.initialized) WordleGame.startNewGame();
+        if (screenId === 'fivex' && !WordleGame.initialized) WordleGame.startNewGame();
         if (screenId === 'hangmann') HangmannGame.init();
         if (screenId === 'wordfinity') WordfinityGame.init();
         if (screenId === 'sizeitup' && !SizeItUpGame.initialized) SizeItUpGame.init();
-        if (screenId === 'priceisright' && !PriceIsRightGame.initialized) PriceIsRightGame.init();
+        if (screenId === 'guesswhat' && !PriceIsRightGame.initialized) PriceIsRightGame.init();
         if (screenId === 'playduko') PlayDukoGame.init();
       }
     };
@@ -2830,17 +2830,17 @@
           return;
         }
         // Eigene Nachrichten des Streamers sind keine Zuschauer-Tipps.
-        if (screen === 'priceisright' && this.isStreamerChatMessage(user)) return;
+        if (screen === 'guesswhat' && this.isStreamerChatMessage(user)) return;
         if (screen === 'guessmoji' && text.trim()) {
           // GUESSMOJI wertet den vollständigen Antworttext einschließlich Mehrwort-Antworten aus.
           GuessmojiGame.submitGuess(text, user, {source:'chat'});
-        } else if (screen === 'wordle' && /^[A-Za-zÄÖÜäöüß]{5}$/u.test(text)) {
+        } else if (screen === 'fivex' && /^[A-Za-zÄÖÜäöüß]{5}$/u.test(text)) {
           // ß bleibt beim Großschreiben ein einzelner Buchstabe (ẞ), statt zu "SS" zu expandieren.
           WordleGame.submitGuess(text.replace(/ß/g, 'ẞ').toLocaleUpperCase('de-DE'), user);
         } else if (screen === 'wordfinity' && /^[\p{L}\p{N}]+(?:[-'][\p{L}\p{N}]+)*$/u.test(text) && !text.startsWith('!')) {
           WordfinityGame.submitGuess(text, user, {source:'chat'});
-        } else if (screen === 'priceisright' && /^-?\d+(?:[.,]\d+)?$/.test(text)) {
-          // GUESSWHAT heißt intern weiterhin "priceisright" und nimmt Zahlenschätzungen an.
+        } else if (screen === 'guesswhat' && /^-?\d+(?:[.,]\d+)?$/.test(text)) {
+          // GUESSWHAT verwendet den internen Spielcode "guesswhat" und nimmt Zahlenschätzungen an.
           PriceIsRightGame.submitChatGuess(Number(text.replace(',', '.')), user);
         } else if (screen === 'hangmann' && HangmannGame.chatGuessEnabled && text.trim()) {
           // HANGMAN bleibt absichtlich gesperrt, solange Chat-Mitraten nicht aktiviert ist.
@@ -3426,7 +3426,7 @@
       },
 
       handlePhysicalKey(e) {
-        if (PauseController.paused || PlayfinityRouter.currentScreen !== 'wordle') return;
+        if (PauseController.paused || PlayfinityRouter.currentScreen !== 'fivex') return;
         if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
         if (e.key === 'Enter') {
           this.submitCurrentGuess();
@@ -3463,7 +3463,7 @@
       },
 
       submitStreamerGuess() {
-        if (PauseController.paused || PlayfinityRouter.currentScreen !== 'wordle') return;
+        if (PauseController.paused || PlayfinityRouter.currentScreen !== 'fivex') return;
         const input = document.getElementById('wordle-streamer-input');
         const word = (input?.value || '').trim().toLocaleUpperCase('de-DE');
         if (!/^[A-ZÄÖÜ]{5}$/.test(word)) {
@@ -4367,7 +4367,7 @@
 
     function showCorrectAnswerOverlay(answer, onContinue, manualContinue = false, message = 'Du hast das Wort erraten!', winnerName = '') {
       const screen=PlayfinityRouter.currentScreen;
-      const gameNames={wordle:'FIVE-X',hangmann:'HANGMAN',priceisright:'GUESSWHAT'};
+      const gameNames={fivex:'FIVE-X',hangmann:'HANGMAN',priceisright:'GUESSWHAT'};
       const game=gameNames[screen]||String(screen||'SPIEL').toUpperCase();
       showPlayfinityWinner({game,winner:winnerName||'Lokaler Spieler',answer,meta:message,onNext:onContinue||(()=>{})});
       return;
@@ -4519,11 +4519,11 @@
       },
       sendPresence() {
         if (!this.socket || this.socket.readyState !== WebSocket.OPEN) return;
-        const solution = this.game === 'wordle' ? WordleGame.targetWord : this.game === 'wordfinity' ? (WordfinityGame.puzzle?.woerter?.[0] || '') : this.game === 'hangmann' ? HangmannGame.target?.word : '';
+        const solution = this.game === 'fivex' ? WordleGame.targetWord : this.game === 'wordfinity' ? (WordfinityGame.puzzle?.woerter?.[0] || '') : this.game === 'hangmann' ? HangmannGame.target?.word : '';
         this.socket.send(JSON.stringify({type:'presence', game:this.game, active:document.visibilityState==='visible', streamerUsername:this.streamerUsername, solution: typeof solution === 'string' ? solution : ''}));
       },
       setGame(game) {
-        this.game = ['menu','wordle','wordfinity','playduko','sizeitup','hangmann','guessmoji','priceisright'].includes(game) ? game : 'menu';
+        this.game = ['menu','fivex','wordfinity','playduko','sizeitup','hangmann','guessmoji','guesswhat'].includes(game) ? game : 'menu';
         this.sendPresence();
       },
       showEffect(action, prize = '') {
@@ -4537,7 +4537,7 @@
         if (action === 'washer') {
           // Gewinn-Troll: dasselbe echte Gewinnerfenster, ohne Punkte zu vergeben.
           const screen = PlayfinityRouter.currentScreen;
-          const gameNames = {wordle:'FIVE-X',hangmann:'HANGMAN',priceisright:'GUESSWHAT'};
+          const gameNames = {fivex:'FIVE-X',hangmann:'HANGMAN',priceisright:'GUESSWHAT'};
           const game = gameNames[screen] || String(screen || 'SPIEL').toUpperCase();
           const prizeText = String(prize || '🧺 PLAYFINITY TURBO 9000').replace(/[\u0000-\u001F\u007F]/g, '').slice(0, 80);
           showPlayfinityWinner({
@@ -4815,7 +4815,7 @@
         let ok = false;
         try {
           const target = data.view.game;
-          if (['menu','wordle','wordfinity','playduko','sizeitup','hangmann','guessmoji','priceisright'].includes(target)) {
+          if (['menu','fivex','wordfinity','playduko','sizeitup','hangmann','guessmoji','guesswhat'].includes(target)) {
             if (PlayfinityRouter.currentScreen !== target) PlayfinityRouter.go(target);
             ok = PlayfinityRouter.currentScreen === target;
           }
