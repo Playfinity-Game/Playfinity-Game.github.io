@@ -690,13 +690,13 @@
     .key-btn.correct { background: var(--neon-green); color: #000; }
     .key-btn.present { background: var(--neon-gold); color: #000; }
     .key-btn.absent { background: #181a30; color: #555c7a; opacity: 0.6; }
-    .screen#screen-wordle { min-height: calc(100vh - 64px); }
-    .screen#screen-wordle .wordle-container { justify-content:flex-start; gap:10px; padding-top:4px; }
+    .screen#screen-fivex { min-height: calc(100vh - 64px); }
+    .screen#screen-fivex .wordle-container { justify-content:flex-start; gap:10px; padding-top:4px; }
     @media(max-width:600px){
       .wordle-mobile-entry{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:42px;color:var(--text-main);font-size:1rem;line-height:1.25;text-align:center}
       .wordle-mobile-letters{min-height:1.25em;letter-spacing:.12em}
       .wordle-mobile-word{min-height:1.25em;font-weight:800;color:var(--neon-cyan)}
-      header{padding:10px 12px;gap:7px}.logo-text{font-size:1.08rem;letter-spacing:1px}.btn-nav-back{padding:5px 8px;font-size:.68rem}.menu-toggle{flex-shrink:0}.screen#screen-wordle{padding:8px 12px 12px;min-height:calc(100dvh - 58px)}.wordle-container{justify-content:flex-start;gap:clamp(6px,1.5vh,12px);padding-top:0}.wordle-grid{margin:0 auto;gap:4px;max-width:min(300px,82vw);overflow:hidden}.wordle-row{gap:4px}.wordle-cell{border-radius:6px;font-size:1.2rem}.keyboard{margin-top:0;gap:4px}.keyboard-row{gap:4px}.key-btn{height:clamp(38px,5.8vh,44px);font-size:.92rem}}
+      header{padding:10px 12px;gap:7px}.logo-text{font-size:1.08rem;letter-spacing:1px}.btn-nav-back{padding:5px 8px;font-size:.68rem}.menu-toggle{flex-shrink:0}.screen#screen-fivex{padding:8px 12px 12px;min-height:calc(100dvh - 58px)}.wordle-container{justify-content:flex-start;gap:clamp(6px,1.5vh,12px);padding-top:0}.wordle-grid{margin:0 auto;gap:4px;max-width:min(300px,82vw);overflow:hidden}.wordle-row{gap:4px}.wordle-cell{border-radius:6px;font-size:1.2rem}.keyboard{margin-top:0;gap:4px}.keyboard-row{gap:4px}.key-btn{height:clamp(38px,5.8vh,44px);font-size:.92rem}}
 
     /* ==========================================================================
        6. KONTEXTO SCREEN
@@ -1135,7 +1135,7 @@
     .wordle-result-guesses{margin:10px auto;max-width:360px;text-align:left;font-size:.85rem;display:grid;gap:5px}
     .wordle-result-guess{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.08);padding:4px 0}
     .pir-correct-winners{margin:10px 0;padding:10px;border:1px solid rgba(0,255,157,.35);border-radius:10px;color:var(--neon-green)}
-    .screen#screen-wordle .round-result.visible{max-height:45vh;overflow:auto}
+    .screen#screen-fivex .round-result.visible{max-height:45vh;overflow:auto}
 
     /* HANGMANN */
     .hangmann-wrap{width:100%;max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
@@ -1588,7 +1588,7 @@
         </div>
         <div class="row-track" aria-label="WORTRÄTSEL">
           <!-- Wordle Card -->
-                  <div class="game-card" onclick="PlayfinityRouter.go('wordle')">
+                  <div class="game-card" onclick="PlayfinityRouter.go('fivex')">
                     <div>
                       <div class="card-badge" style="color: var(--neon-green)">Worträtsel</div>
                       <div class="card-title"><span style="color:var(--neon-cyan)">FIVE</span><span style="color:var(--neon-pink)">X</span></div>
@@ -1692,7 +1692,7 @@
     </section>
 
     <!-- SCREEN 2: WORDLE -->
-    <section class="screen" id="screen-wordle">
+    <section class="screen" id="screen-fivex">
       <div class="wordle-container">
         <div class="wordle-mobile-entry" aria-live="polite" aria-label="Aktuelle Eingabe">
           <div class="wordle-mobile-letters" id="wordle-mobile-letters"></div>
@@ -1822,7 +1822,7 @@
     </section>
 
     <!-- SCREEN 5: GUESSWHAT -->
-    <section class="screen" id="screen-priceisright">
+    <section class="screen" id="screen-guesswhat">
       <div class="pir-card">
         <div class="guesswhat-brand">
           <div class="guesswhat-title"><span class="guesswhat-word">GUESS</span><span class="guesswhat-what">WHAT</span></div>
@@ -2708,7 +2708,7 @@
         if (screen === 'guesswhat' && this.isStreamerChatMessage(user)) return;
         if (screen === 'lastchat') { LastChatStanding.handleChat(user, text); }
         else if (screen === 'guessmoji' && text.trim()) { GuessmojiGame.submitGuess(text, user, {source:'chat'}); }
-        else if (screen === 'wordle' && /^[A-Za-zÄÖÜäöüß]{5}$/.test(text)) {
+        else if (screen === 'fivex' && /^[A-Za-zÄÖÜäöüß]{5}$/.test(text)) {
           WordleGame.submitGuess(text.toUpperCase(), user);
         } else if (screen === 'guesswhat' && /^-?\d+(?:[.,]\d+)?$/.test(text)) {
           PriceIsRightGame.submitChatGuess(Number(text.replace(',', '.')), user);
