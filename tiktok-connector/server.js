@@ -927,7 +927,8 @@ websocketServer.on("connection", (websocket, _request, session) => {
   websocket.on("close", () => {
     session.clients.delete(websocket);
     if (session.clients.size === 0) {
-      session.idleTimer = setTimeout(() => stopSession(session), 30_000);
+      // Kurze Browser-/Netzwerkunterbrechungen überbrücken; der Client verbindet sich automatisch erneut.
+      session.idleTimer = setTimeout(() => stopSession(session), 120_000);
       session.idleTimer.unref?.();
     }
   });
