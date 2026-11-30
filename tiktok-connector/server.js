@@ -415,7 +415,7 @@ const server = http.createServer(async (request, response) => {
   // The game itself remains hosted on GitHub Pages.
   if ((url.pathname === "/stream" || url.pathname === "/stream/") && (request.method === "GET" || request.method === "HEAD")) {
     try {
-      const html = await readFile(new URL("../stream/index.html", import.meta.url), "utf8");
+      const html = await readFile(new URL("./stream.html", import.meta.url), "utf8");
       const page = html.replace('src="/?stream=1#menu"', 'src="https://playfinity-game.github.io/?stream=1#menu"');
       response.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store, max-age=0" });
       return response.end(request.method === "HEAD" ? undefined : page);
