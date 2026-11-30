@@ -90,7 +90,7 @@ function originAllowed(request) {
     });
     // The public Playfinity site is always an approved origin. Normalize configured
     // values as well, so an accidental trailing slash cannot cause HTTP 403.
-    return normalizedOrigin === "https://playfinity-game.github.io" || configuredOrigins.includes(normalizedOrigin);
+    return normalizedOrigin === "https://playfinity-game.github.io" || normalizedOrigin === "https://playfinity-game-github-io.onrender.com" || configuredOrigins.includes(normalizedOrigin);
   } catch {
     return false;
   }
