@@ -411,6 +411,20 @@ async function handleUsageMetrics(request, response) {
 const server = http.createServer(async (request, response) => {
   const url = new URL(request.url || "/", "http://localhost");
 
+  // Serve the stream shell from Render as a cache-independent fallback.
+  // The game itself remains hosted on GitHub Pages.
+  if ((url.pathname === "/stream" || url.pathname === "/stream/") && (request.method === "GET" || request.method === "HEAD")) {
+    try {
+      const html = await readFile(new URL("../stream/index.html", import.meta.url), "utf8");
+      const page = html.replace('src="/?stream=1#menu"', 'src="https://playfinity-game.github.io/?stream=1#menu"');
+      response.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store, max-age=0" });
+      return response.end(request.method === "HEAD" ? undefined : page);
+    } catch (error) {
+      console.error("[StreamPage] Could not serve stream shell:", error?.message || error);
+      return sendJson(response, 500, { error: "Stream-Seite konnte nicht geladen werden." });
+    }
+  }
+
   if (url.pathname === "/api/metrics") return handleUsageMetrics(request, response);
 
   if (url.pathname === "/internal/admin-snapshot" && request.method === "GET") {
