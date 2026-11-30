@@ -128,6 +128,15 @@ body {
   .orb,.brand,.frame::before { animation:none !important; }
 }
 
+
+/* PLAYFINITY Neon-Feinschliff: Stream-Rahmen passend zum Hauptmenü */
+.frame{border-color:rgba(32,201,183,.55);box-shadow:0 0 12px rgba(32,201,183,.2),0 0 34px rgba(112,71,235,.2),0 18px 55px rgba(0,0,0,.55)}
+.brandbar{border-bottom-color:rgba(32,201,183,.62);box-shadow:0 4px 18px rgba(32,201,183,.12),0 0 20px rgba(112,71,235,.1)}
+.game-name{text-shadow:0 0 8px rgba(32,201,183,.28)}
+.source-status.ok{text-shadow:0 0 8px rgba(112,240,176,.38)}
+.scorebar{background:linear-gradient(110deg,rgba(8,27,42,.98),rgba(27,14,48,.98));border-top-color:rgba(32,201,183,.5);box-shadow:0 -4px 18px rgba(32,201,183,.1)}
+.score-value{text-shadow:0 0 10px rgba(32,201,183,.48)}
+
 </style></head>
 <body class="portrait"><div class="orb-bg" aria-hidden="true"><div class="orb orb--cyan"></div><div class="orb orb--purple"></div><div class="orb orb--pink"></div></div><main class="stage"><section class="frame"><header class="brandbar"><div class="brand">PLAYFINITY</div><div class="game-name" id="gameName">SPIEL WIRD GELADEN</div><div class="source-status" id="sourceStatus">STREAMQUELLE WIRD VERBUNDEN …</div></header><iframe id="game" title="PLAYFINITY Spiel" src="/?stream=1#menu" allow="autoplay" scrolling="no"></iframe><footer class="scorebar"><div><div class="score-label">PUNKTE DER AKTUELLEN RUNDE</div><div class="score-value" id="scoreValue">IM SPIEL</div></div></footer></section></main>
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" referrerpolicy="no-referrer"></script>
