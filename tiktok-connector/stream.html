@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#070814"><title>PLAYFINITY Stream</title>
+<style>
+:root{color-scheme:dark;--cyan:#00f0ff;--pink:#ff007f}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;scrollbar-width:none;background:#070814;color:#f4f6ff;font-family:system-ui,sans-serif}body{display:flex;flex-direction:column;background:radial-gradient(circle at 15% 15%,#b026ff20,transparent 40%),radial-gradient(circle at 85% 85%,#00f0ff18,transparent 42%),#070814}.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}.frame{height:100%;width:auto;max-width:100%;aspect-ratio:9/16;display:flex;flex-direction:column;min-width:0;min-height:0;background:#070814;overflow:hidden;box-shadow:0 0 35px #0009}.brandbar{flex:0 0 auto;min-height:54px;padding:7px 14px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(110deg,#0b1830,#17102a 60%,#250d25);border-bottom:1px solid #00f0ff66}.brand{font-size:clamp(17px,3vw,24px);font-weight:1000;letter-spacing:.18em;background:linear-gradient(110deg,var(--cyan),#b026ff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.game-name{font-size:11px;font-weight:800;letter-spacing:.12em;color:#d9e5ff;margin-top:2px;text-transform:uppercase}.source-status{font-size:9px;font-weight:700;letter-spacing:.08em;color:#ffd166;margin-top:3px;text-transform:uppercase}.source-status.ok{color:#70f0b0}.source-status.error{color:#ff8295}iframe{display:block;width:100%;height:100%;min-height:0;flex:1;border:0;background:#070814;overflow:hidden}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}.scorebar{flex:0 0 auto;min-height:55px;display:flex;align-items:center;justify-content:center;padding:7px 12px;background:linear-gradient(110deg,#10162c,#21102c);border-top:1px solid #ff007f66;text-align:center}.score-label{font-size:10px;font-weight:800;letter-spacing:.13em;color:#c5cce4}.score-value{font-size:clamp(17px,3vw,23px);font-weight:1000;color:var(--cyan)}.hide-score .scorebar{display:none}.wide .frame{width:min(100%,calc(100vh*16/9));height:min(100%,calc(100vw*9/16));aspect-ratio:16/9}.free .frame{width:100%;height:100%;aspect-ratio:auto}
+
+/* PLAYFINITY Neon-Design – nur die Stream-Hülle, keine Stream-Logik */
+.frame {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(0, 240, 255, .42);
+  border-radius: 18px;
+  box-shadow: 0 0 18px rgba(0,240,255,.16), 0 0 42px rgba(176,38,255,.14), 0 18px 55px rgba(0,0,0,.55);
+}
+.frame::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0% 12%, rgba(0,245,212,.22), transparent 34%),
+    radial-gradient(ellipse at 100% 48%, rgba(155,93,229,.24), transparent 38%),
+    radial-gradient(ellipse at 25% 100%, rgba(241,91,181,.18), transparent 36%);
+  animation: pfStreamGlow 16s ease-in-out infinite alternate;
+}
+.frame > * { position: relative; z-index: 1; }
+.brandbar {
+  background: linear-gradient(110deg, rgba(7,18,38,.98), rgba(24,13,48,.98) 58%, rgba(42,12,39,.98));
+  border-bottom: 1px solid rgba(0,245,212,.55);
+  box-shadow: 0 3px 18px rgba(0,240,255,.09);
+}
+.brand {
+  background: linear-gradient(90deg, #00f5d4, #9b5de5, #f15bb5, #00f5d4);
+  background-size: 250% 100%;
+  animation: pfStreamLogo 7s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 12px rgba(0,240,255,.22));
+}
+.scorebar {
+  background: linear-gradient(110deg, rgba(9,19,42,.98), rgba(31,13,48,.98), rgba(42,12,39,.98));
+  border-top: 1px solid rgba(241,91,181,.6);
+  box-shadow: 0 -3px 18px rgba(241,91,181,.08);
+}
+.score-value { text-shadow: 0 0 14px rgba(0,240,255,.35); }
+@keyframes pfStreamLogo {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes pfStreamGlow {
+  0% { opacity: .58; transform: scale(1); }
+  100% { opacity: .95; transform: scale(1.035); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand, .frame::before { animation: none !important; }
+}
+.free .frame { border-radius: 0; border: 0; }
+
+
+/* Vollständige PLAYFINITY-Hintergrundgestaltung der Hauptseite – Stream-Hülle */
+:root {
+  --pf-cyan: #00f5d4;
+  --pf-purple: #9b5de5;
+  --pf-pink: #f15bb5;
+}
+html, body { background-color:#050816; }
+body {
+  isolation:isolate;
+  position:relative;
+  background:
+    radial-gradient(circle at 15% 15%,rgba(176,38,255,.14) 0%,transparent 40%),
+    radial-gradient(circle at 85% 85%,rgba(0,240,255,.12) 0%,transparent 40%),
+    radial-gradient(circle at 50% 50%,rgba(255,0,127,.06) 0%,transparent 60%),
+    #050816;
+}
+.orb-bg {
+  position:fixed; inset:0; z-index:0;
+  pointer-events:none; overflow:hidden;
+}
+.orb {
+  position:absolute; border-radius:50%;
+  filter:blur(85px); opacity:.30;
+  animation:pfFloatOrb 16s ease-in-out infinite alternate;
+}
+.orb--cyan { width:280px;height:280px;background:#00f5d4;top:10%;left:-70px; }
+.orb--purple { width:320px;height:320px;background:#9b5de5;top:42%;right:-90px;animation-delay:-5s; }
+.orb--pink { width:260px;height:260px;background:#f15bb5;bottom:5%;left:16%;animation-delay:-9s; }
+@keyframes pfFloatOrb {
+  0% { transform:translate(0,0) scale(1); }
+  50% { transform:translate(28px,-24px) scale(1.08); }
+  100% { transform:translate(-20px,22px) scale(.96); }
+}
+.stage { position:relative; z-index:1; }
+.frame {
+  border:1px solid rgba(0,245,212,.5);
+  background:linear-gradient(145deg,rgba(8,13,34,.97),rgba(12,9,29,.97));
+  box-shadow:
+    0 0 0 1px rgba(155,93,229,.18),
+    0 0 22px rgba(0,245,212,.22),
+    0 0 46px rgba(155,93,229,.20),
+    0 18px 55px rgba(0,0,0,.58);
+}
+.brandbar {
+  position:relative;
+  background:linear-gradient(110deg,rgba(7,18,38,.98),rgba(24,13,48,.98) 58%,rgba(42,12,39,.98));
+  border-bottom:1px solid rgba(0,245,212,.55);
+  box-shadow:0 3px 18px rgba(0,240,255,.12);
+}
+.brand {
+  background:linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5,#00f5d4);
+  background-size:250% 100%;
+  animation:pfStreamLogo 7s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 12px rgba(0,240,255,.28));
+}
+.game-name {
+  color:#f4f6ff;
+  text-shadow:0 0 12px rgba(0,245,212,.22);
+}
+.source-status { text-shadow:0 0 10px rgba(255,209,102,.18); }
+.scorebar {
+  background:linear-gradient(110deg,rgba(9,19,42,.98),rgba(31,13,48,.98),rgba(42,12,39,.98));
+  border-top:1px solid rgba(241,91,181,.6);
+  box-shadow:0 -3px 18px rgba(241,91,181,.12);
+}
+.score-value {
+  color:var(--pf-cyan);
+  text-shadow:0 0 8px rgba(0,245,212,.35),0 0 18px rgba(0,245,212,.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb,.brand,.frame::before { animation:none !important; }
+}
+
+</style></head>
+<body class="portrait"><div class="orb-bg" aria-hidden="true"><div class="orb orb--cyan"></div><div class="orb orb--purple"></div><div class="orb orb--pink"></div></div><main class="stage"><section class="frame"><header class="brandbar"><div class="brand">PLAYFINITY</div><div class="game-name" id="gameName">SPIEL WIRD GELADEN</div><div class="source-status" id="sourceStatus">STREAMQUELLE WIRD VERBUNDEN …</div></header><iframe id="game" title="PLAYFINITY Spiel" src="/?stream=1#menu" allow="autoplay" scrolling="no"></iframe><footer class="scorebar"><div><div class="score-label">PUNKTE DER AKTUELLEN RUNDE</div><div class="score-value" id="scoreValue">IM SPIEL</div></div></footer></section></main>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" referrerpolicy="no-referrer"></script>
+<script>
+const API='https://playfinity-game-github-io.onrender.com',body=document.body,game=document.getElementById('game'),gameName=document.getElementById('gameName'),sourceStatus=document.getElementById('sourceStatus');let sourceSocket=null,latestView=null,sourceRetry=null;const streamParams=new URLSearchParams(location.search),isTestMode=streamParams.get('test')==='1'||!streamParams.get('streamer');function setSourceStatus(message,ok=false){if(!sourceStatus)return;sourceStatus.textContent=String(message||'');sourceStatus.className='source-status'+(ok? ' ok':(/FEHLER|ABGELEHNT|GETRENNT/i.test(String(message))?' error':''));}
+function applyView(v){if(!v)return;latestView=v;const f=['portrait','wide','free'].includes(v.format)?v.format:'portrait';body.classList.remove('portrait','wide','free');body.classList.add(f);body.classList.toggle('hide-score',v.showScore===false);if(v.game&&['menu','wordle','wordfinity','playduko','sizeitup','hangmann','guessmoji','priceisright'].includes(v.game)){try{if(game.contentWindow.PlayfinityRouter&&game.contentWindow.PlayfinityRouter.currentScreen!==v.game)game.contentWindow.PlayfinityRouter.go(v.game)}catch(_){}}if(v.hangmanChatEnabled!==undefined){try{game.contentWindow.PlayfinityHangmannGame?.setChatGuessEnabled(v.hangmanChatEnabled)}catch(_){}}if(v.streamerUsername&&!isTestMode){(async()=>{for(let attempt=0;attempt<30;attempt++){try{const connector=game.contentWindow.PlayfinityTikTokConnector;if(connector&&typeof connector.connectForStream==='function'){const connected=await connector.connectForStream(v.streamerUsername);if(sourceSocket&&sourceSocket.readyState===WebSocket.OPEN)sourceSocket.send(JSON.stringify({type:'chat-status',connected:connected===true}));setSourceStatus(connected?'STREAMQUELLE VERBUNDEN':'STREAMQUELLE VERBUNDEN · CHAT NICHT VERBUNDEN',true);return}}catch(_){}await new Promise(resolve=>setTimeout(resolve,200))}})()}}
+let previewTimer=null,previewBusy=false;function stopPreview(){clearInterval(previewTimer);previewTimer=null;previewBusy=false;}async function capturePreview(){if(previewBusy||!sourceSocket||sourceSocket.readyState!==WebSocket.OPEN||typeof window.html2canvas!=='function'||!game.contentDocument?.body)return;previewBusy=true;try{const frame=document.querySelector('.frame'),frameRect=frame.getBoundingClientRect(),gameRect=game.getBoundingClientRect();const gameCanvas=await window.html2canvas(game.contentDocument.body,{backgroundColor:'#070814',scale:0.85,useCORS:true,logging:false,removeContainer:true,windowWidth:game.clientWidth,windowHeight:game.clientHeight,width:game.clientWidth,height:game.clientHeight,scrollX:0,scrollY:0});const canvas=await window.html2canvas(frame,{backgroundColor:'#070814',scale:0.85,useCORS:true,logging:false,removeContainer:true});const ctx=canvas.getContext('2d'),ratio=canvas.width/frameRect.width;ctx.drawImage(gameCanvas,(gameRect.left-frameRect.left)*ratio,(gameRect.top-frameRect.top)*ratio,gameRect.width*ratio,gameRect.height*ratio);let data=canvas.toDataURL('image/jpeg',0.52);if(data.length>700000)data=canvas.toDataURL('image/jpeg',0.38);if(data.length<=700000&&sourceSocket&&sourceSocket.readyState===WebSocket.OPEN)sourceSocket.send(JSON.stringify({type:'preview-frame',data}));}catch(e){console.warn('[PLAYFINITY Preview]',e);const state=document.getElementById('sourceStatus');if(state)state.title='Vorschau konnte nicht vollständig aufgenommen werden.'}finally{previewBusy=false;}}function startPreview(){if(previewTimer)return;capturePreview();previewTimer=setInterval(capturePreview,1400);}
+async function connectSource(){clearTimeout(sourceRetry);setSourceStatus('STREAMQUELLE WIRD VERBUNDEN …');try{const sourceUsername=(new URLSearchParams(location.search).get('streamer')||'__test__').trim().replace(/^@/,'').toLowerCase();const registerController=new AbortController();const registerTimeout=setTimeout(()=>registerController.abort(),90000);let r;try{r=await fetch(API+'/api/stream-source/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:sourceUsername}),signal:registerController.signal})}finally{clearTimeout(registerTimeout)}const d=await r.json();if(!r.ok||!d.websocketPath)throw new Error('HTTP '+r.status+' – Registrierung abgelehnt');sourceSocket=new WebSocket(API.replace(/^https:/,'wss:')+d.websocketPath);let sourceConnectTimer=setTimeout(()=>{if(sourceSocket&&sourceSocket.readyState===WebSocket.CONNECTING){setSourceStatus('WEBSOCKET-TIMEOUT – SERVER ANTWORTET NICHT');sourceSocket.close();}},12000);sourceSocket.onopen=()=>{clearTimeout(sourceConnectTimer);setSourceStatus(isTestMode?'TEST-STREAM VERBUNDEN':'STREAMQUELLE VERBUNDEN',true)};sourceSocket.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.type==='preview-start'){startPreview();return}if(m.type==='preview-stop'){stopPreview();return}if(m.type==='view'){const v=m.view;applyView(v);const requestId=m.requestId||null;(async()=>{let ok=false;for(let attempt=0;attempt<30;attempt++){try{const router=game.contentWindow.PlayfinityRouter;if(router&&typeof router.go==='function'&&v&&['menu','wordle','wordfinity','playduko','sizeitup','hangmann','guessmoji','priceisright'].includes(v.game)){if(router.currentScreen!==v.game)router.go(v.game);ok=router.currentScreen===v.game;if(ok)break}}catch(_){}await new Promise(resolve=>setTimeout(resolve,200))}if(sourceSocket&&sourceSocket.readyState===WebSocket.OPEN)sourceSocket.send(JSON.stringify({type:'view-applied',requestId,game:v?.game||'menu',ok}))})()}}catch(_){}};sourceSocket.onerror=()=>{clearTimeout(sourceConnectTimer);setSourceStatus('WEBSOCKET-FEHLER – VERBINDUNG WIRD ERNEUT VERSUCHT')};sourceSocket.onclose=()=>{clearTimeout(sourceConnectTimer);stopPreview();setSourceStatus('VERBINDUNG GETRENNT – NEUSTART …');sourceRetry=setTimeout(connectSource,4000)}}catch(e){const message=e&&e.name==='AbortError'?'SERVER ANTWORTET NICHT (90-S-TIMEOUT)':'REGISTRIERUNG FEHLGESCHLAGEN: '+String(e.message||e).slice(0,70);setSourceStatus(message);sourceRetry=setTimeout(connectSource,5000)}}
+function updateTitle(){try{const d=game.contentDocument,a=d.querySelector('.screen.active');if(!a)return;const t=a.querySelector('.screen-game-title,h1,h2,.hero-title h1,.card-title');gameName.textContent=(t?.innerText||a.id.replace(/^screen-/,'').replace(/-/g,' ')).trim()||'PLAYFINITY LIVE'}catch(_){}}
+game.addEventListener('load',()=>{if(latestView)applyView(latestView);updateTitle();try{const d=game.contentDocument,s=d.createElement('style');s.textContent=`body.stream-mode .hangmann-chat-toggle-top{display:none!important}body.stream-mode header{display:none!important}body.stream-mode main{min-height:0;height:100%;overflow:hidden!important}body.stream-mode .screen{max-width:none!important;width:100%!important;min-height:100%;padding:clamp(8px,2.2vw,18px)!important}body.stream-mode .screen.active{flex:1}body.stream-mode .hero-title{margin:8px 0 14px}body.stream-mode .hero-title h1{font-size:clamp(1.7rem,5vw,3rem)}body.stream-mode .arcade-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}body.stream-mode .game-card{padding:14px;min-height:130px}body.stream-mode .pf-text-frame{display:none!important}html,body{overflow:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}*{scrollbar-width:none!important;-ms-overflow-style:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+/* Einheitliche, stream-only Spielfläche: Inhalte passen sich dem verfügbaren Platz an. */
+body.stream-mode main{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;min-height:0!important;height:100%!important;}
+body.stream-mode .screen{box-sizing:border-box!important;flex:1 1 auto!important;min-width:0!important;min-height:0!important;height:100%!important;max-height:100%!important;margin:0 auto!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;}
+body.stream-mode .screen.active{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:clamp(6px,1.2vh,12px)!important;}
+body.stream-mode .screen.active>*{max-width:100%!important;min-width:0!important;}
+body.stream-mode .screen.active h1{font-size:clamp(1.25rem,4.2vw,2.25rem)!important;margin-block:4px 8px!important;}
+body.stream-mode .screen.active button,body.stream-mode .screen.active input,body.stream-mode .screen.active select{max-width:100%;}
+@media(max-height:760px){body.stream-mode .screen{padding:6px 10px!important}body.stream-mode .screen.active{gap:5px!important}body.stream-mode .screen.active h1{font-size:clamp(1.15rem,3.8vw,1.8rem)!important;margin-block:2px 5px!important}}
+@media(orientation:landscape){body.stream-mode .screen{padding:6px 12px!important}body.stream-mode .screen.active{gap:5px!important}body.stream-mode .screen.active>*{max-height:100%;}}
+
+/* Scrollen bleibt möglich; nur die sichtbare Scroll-Leiste wird ausgeblendet. */
+body.stream-mode main{height:100%!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;}
+body.stream-mode .screen{height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;}
+body.stream-mode .screen.active{height:auto!important;max-height:none!important;overflow:visible!important;}
+body.stream-mode .screen.active>*{max-height:none!important;}
+
+/* Stream-Menü: alle Spiele kompakt und gleichzeitig sichtbar */
+body.stream-mode #screen-menu {
+  max-width: 100% !important;
+  padding: 8px 10px 12px !important;
+}
+body.stream-mode #screen-menu .launcher-heading {
+  margin: 2px 0 8px !important;
+}
+body.stream-mode #screen-menu .launcher-title {
+  font-size: clamp(1.35rem, 4.2vw, 2rem) !important;
+  line-height: 1.05 !important;
+}
+body.stream-mode #screen-menu .launcher-line {
+  width: min(180px, 55%) !important;
+  margin-top: 7px !important;
+}
+body.stream-mode #screen-menu .category-section {
+  margin: 0 0 9px !important;
+}
+body.stream-mode #screen-menu .category-header {
+  margin-bottom: 3px !important;
+  padding: 0 4px !important;
+}
+body.stream-mode #screen-menu .category-title {
+  font-size: clamp(.72rem, 2.2vw, .9rem) !important;
+  letter-spacing: .08em !important;
+}
+body.stream-mode #screen-menu .see-all-btn,
+body.stream-mode #screen-menu .dots {
+  display: none !important;
+}
+body.stream-mode #screen-menu .row-track,
+body.stream-mode #screen-menu .category-section.is-expanded .row-track {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 7px !important;
+  width: 100% !important;
+  padding: 4px !important;
+  overflow: visible !important;
+  scroll-snap-type: none !important;
+}
+body.stream-mode #screen-menu .row-track > .game-card,
+body.stream-mode #screen-menu .category-section.is-expanded .row-track > .game-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 112px !important;
+  height: 100% !important;
+  padding: 9px !important;
+  flex: initial !important;
+  scroll-snap-align: none !important;
+  border-radius: 12px !important;
+}
+body.stream-mode #screen-menu .card-badge {
+  font-size: .56rem !important;
+  padding: 3px 7px !important;
+  margin-bottom: 6px !important;
+  letter-spacing: .06em !important;
+}
+body.stream-mode #screen-menu .card-title {
+  font-size: clamp(.82rem, 2.8vw, 1.05rem) !important;
+  line-height: 1.1 !important;
+  margin-bottom: 4px !important;
+}
+body.stream-mode #screen-menu .card-desc {
+  font-size: clamp(.61rem, 1.9vw, .72rem) !important;
+  line-height: 1.25 !important;
+}
+body.stream-mode #screen-menu .card-footer {
+  margin-top: 7px !important;
+}
+body.stream-mode #screen-menu .btn-play-card {
+  font-size: .68rem !important;
+}
+body.stream-mode #screen-menu .row-track > .game-card.is-active {
+  transform: translateY(-1px) scale(1.015) !important;
+}
+@media (max-width: 380px) {
+  body.stream-mode #screen-menu { padding-left: 7px !important; padding-right: 7px !important; }
+  body.stream-mode #screen-menu .row-track,
+  body.stream-mode #screen-menu .category-section.is-expanded .row-track {
+    gap: 5px !important;
+    padding: 3px !important;
+  }
+  body.stream-mode #screen-menu .row-track > .game-card {
+    padding: 7px !important;
+    min-height: 104px !important;
+  }
+}d.head.appendChild(s);new MutationObserver(updateTitle).observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});setInterval(updateTitle,1000)}catch(_){}}); 
+connectSource();
+</script></body></html>
