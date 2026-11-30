@@ -2808,6 +2808,7 @@
           return;
         }
         if (screen === 'playduko') {
+          // PLAYDOKU: Chat-Tipp im Format A1 5; der interne Screen-/Modulname bleibt historisch "playduko".
           // Beide Show-Commands sind exklusiv für den Stream von @elite_1964.
           if (/^\s*!?(koala|elite|albo|pinky|peterle|mel)\s*$/i.test(String(text || ''))) {
             let streamUsername = '';
@@ -2831,14 +2832,18 @@
         // Eigene Nachrichten des Streamers sind keine Zuschauer-Tipps.
         if (screen === 'priceisright' && this.isStreamerChatMessage(user)) return;
         if (screen === 'guessmoji' && text.trim()) {
+          // GUESSMOJI wertet den vollständigen Antworttext einschließlich Mehrwort-Antworten aus.
           GuessmojiGame.submitGuess(text, user, {source:'chat'});
-        } else if (screen === 'wordle' && /^[A-Za-zÄÖÜäöüß]{5}$/.test(text)) {
-          WordleGame.submitGuess(text.toUpperCase(), user);
-        } else if (screen === 'wordfinity' && /^[A-Za-zÄÖÜäöüß-]+$/.test(text) && !text.startsWith('!')) {
+        } else if (screen === 'wordle' && /^[A-Za-zÄÖÜäöüß]{5}$/u.test(text)) {
+          // ß bleibt beim Großschreiben ein einzelner Buchstabe (ẞ), statt zu "SS" zu expandieren.
+          WordleGame.submitGuess(text.replace(/ß/g, 'ẞ').toLocaleUpperCase('de-DE'), user);
+        } else if (screen === 'wordfinity' && /^[\p{L}\p{N}]+(?:[-'][\p{L}\p{N}]+)*$/u.test(text) && !text.startsWith('!')) {
           WordfinityGame.submitGuess(text, user, {source:'chat'});
         } else if (screen === 'priceisright' && /^-?\d+(?:[.,]\d+)?$/.test(text)) {
+          // GUESSWHAT heißt intern weiterhin "priceisright" und nimmt Zahlenschätzungen an.
           PriceIsRightGame.submitChatGuess(Number(text.replace(',', '.')), user);
         } else if (screen === 'hangmann' && HangmannGame.chatGuessEnabled && text.trim()) {
+          // HANGMAN bleibt absichtlich gesperrt, solange Chat-Mitraten nicht aktiviert ist.
           const chatMessage = text.trim();
           if (/^[A-Za-zÄÖÜäöüß]$/.test(chatMessage)) {
             HangmannGame.guess(chatMessage,user);
@@ -3311,7 +3316,7 @@
           this.wordPoolLoadPromise = fetch('data/fivex-words.json', { cache: 'no-store' })
             .then(response => { if (!response.ok) throw new Error('FIVE-X-Wortliste konnte nicht geladen werden'); return response.json(); })
             .then(words => {
-              if (!Array.isArray(words) || words.length < 1000 || words.some(word => !/^[A-ZÄÖÜ]{5}$/.test(word))) throw new Error('FIVE-X-Wortliste ist ungültig');
+              if (!Array.isArray(words) || words.length < 1000 || words.some(word => !/^[A-ZÄÖÜẞ]{5}$/.test(word))) throw new Error('FIVE-X-Wortliste ist ungültig');
               this.wordPool = [...new Set(words)];
               this.shuffleWordPool();
               return true;
@@ -3474,7 +3479,7 @@
       },
 
       submitGuess(word, player = null) {
-        if (PauseController.paused || this.roundLocked || !/^[A-ZÄÖÜ]{5}$/.test(word)) return;
+        if (PauseController.paused || this.roundLocked || !/^[A-ZÄÖÜẞ]{5}$/.test(word)) return;
         if (this.guesses.some(item => item.word === word)) return;
         // Exakte Auswertung mit Berücksichtigung doppelter Buchstaben
         const targetArr = this.targetWord.split('');
