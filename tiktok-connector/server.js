@@ -821,8 +821,8 @@ websocketServer.on("player-connection", (websocket) => {
 
 function sourcesFor(username) {
   return [...streamSources.values()]
-    .filter(s => s.ownerUsername === username && s.socket?.readyState === WebSocket.OPEN)
-    .map(s => ({ id: s.id, label: "Quelle @" + username + " · " + s.id.slice(0, 4).toUpperCase(), claimed: !!s.room }));
+    .filter(s => (s.ownerUsername === username || s.ownerUsername === "__test__") && s.socket?.readyState === WebSocket.OPEN)
+    .map(s => ({ id: s.id, label: s.ownerUsername === "__test__" ? "Test-Stream · " + s.id.slice(0, 4).toUpperCase() : "Quelle @" + username + " · " + s.id.slice(0, 4).toUpperCase(), claimed: !!s.room }));
 }
 function sendSourceList() {
   for (const [username, room] of streamControlRooms) {
@@ -877,7 +877,7 @@ websocketServer.on("stream-control-connection", (websocket, encodedKey) => {
     }
     if (msg.type === "claim" && typeof msg.sourceId === "string") {
       const source = streamSources.get(msg.sourceId);
-      if (!source || source.ownerUsername !== key || source.socket?.readyState !== WebSocket.OPEN) { websocket.send(JSON.stringify({ type: "claim-error", message: "Diese Streamquelle gehört nicht zu diesem TikTok-Benutzerkonto oder ist nicht mehr verfügbar." })); return; }
+      if (!source || (source.ownerUsername !== key && source.ownerUsername !== "__test__") || source.socket?.readyState !== WebSocket.OPEN) { websocket.send(JSON.stringify({ type: "claim-error", message: "Diese Streamquelle gehört nicht zu diesem TikTok-Benutzerkonto oder ist nicht mehr verfügbar." })); return; }
       if (source.room && source.room !== room) { websocket.send(JSON.stringify({ type: "claim-error", message: "Diese Streamquelle wird bereits gesteuert." })); return; }
       if (room.sourceId && room.sourceId !== source.id) { const previous=streamSources.get(room.sourceId); if(previous) previous.room=null; }
       room.sourceId=source.id; source.room=room;
