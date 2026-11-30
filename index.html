@@ -4736,6 +4736,21 @@
       document.body.classList.toggle('stream-mode', params.get('stream') === '1' || streamTest);
       initPlayfinityTextFrames();
       window.PlayfinityRouter = PlayfinityRouter;
+      window.addEventListener('message', event => {
+        const data = event.data;
+        if (event.origin !== 'https://playfinity-game-github-io.onrender.com' && event.origin !== location.origin) return;
+        if (!data || data.type !== 'pf-stream-command' || !data.view) return;
+        let ok = false;
+        try {
+          const target = data.view.game;
+          if (['menu','wordle','wordfinity','playduko','sizeitup','hangmann','guessmoji','priceisright'].includes(target)) {
+            if (PlayfinityRouter.currentScreen !== target) PlayfinityRouter.go(target);
+            ok = PlayfinityRouter.currentScreen === target;
+          }
+          if (data.view.hangmanChatEnabled !== undefined) window.PlayfinityHangmannGame?.setChatGuessEnabled(data.view.hangmanChatEnabled);
+        } catch (_) {}
+        if (event.source) event.source.postMessage({ type: 'pf-stream-applied', requestId: data.requestId || null, game: data.view.game || 'menu', ok }, event.origin);
+      });
       PlayfinityRouter.init();
       if (streamTest) {
         initStreamIsolationTest();
