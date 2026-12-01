@@ -2477,10 +2477,21 @@
           if(input){input.select();}
         }
       },
+      handleChatMessage(player,text){
+        if(!this.target||this.locked)return;
+        const message=String(text??'').normalize('NFC').trim();
+        if(!message)return;
+        const chars=Array.from(message);
+        if(chars.length===1&&/^\\p{L}$/u.test(chars[0])){
+          this.guess(chars[0],player);
+          return;
+        }
+        this.submitChatGuess(player,message);
+      },
       guess(letter,player=null){
         if(!this.target||this.locked)return;
-        const key=this.normalize(letter);
-        if(!/^[A-ZÄÖÜẞ]$/.test(key)||this.guessed.has(key))return;
+        const key=this.normalize(String(letter??'').normalize('NFC'));
+        if(!/^\\p{L}$/u.test(key)||this.guessed.has(key))return;
         this.guessed.add(key);
         if(this.normalize(this.target.word).includes(key)){
           if(player)PlayfinityScores.awardHangmann(player,1,this.roundId,'letter:'+key);
@@ -2861,14 +2872,10 @@
         } else if (screen === 'guesswhat' && /^-?\d+(?:[.,]\d+)?$/.test(text)) {
           // GUESSWHAT verwendet den internen Spielcode "guesswhat" und nimmt Zahlenschätzungen an.
           PriceIsRightGame.submitChatGuess(Number(text.replace(',', '.')), user);
-        } else if (screen === 'hangmann' && (HangmannGame.chatGuessEnabled || document.body.classList.contains('stream-mode')) && text.trim()) {
-          // HANGMAN bleibt absichtlich gesperrt, solange Chat-Mitraten nicht aktiviert ist.
-          const chatMessage = text.trim();
-          if (/^[A-Za-zÄÖÜäöüß]$/.test(chatMessage)) {
-            HangmannGame.guess(chatMessage,user);
-          } else {
-            HangmannGame.submitChatGuess(user, chatMessage);
-          }
+        } else if (screen === 'hangmann' && (HangmannGame.chatGuessEnabled || document.body.classList.contains('stream-mode')) && String(text||'').trim()) {
+          // HANGMAN: Unicode-Buchstaben (einschließlich ẞ) als Einzelbuchstaben,
+          // vollständige Kommentare als Lösungsversuch behandeln.
+          HangmannGame.handleChatMessage(user,text);
         }
       }
     };
