@@ -7,17 +7,17 @@ Dieses Dokument hält die drei geplanten Telefonjoker für **Last Chat Standing*
 ### 🧠 Professor Wolfgang – Der Schlaue
 Der Wissensexperte. Wirkt ruhig, gebildet und selbstsicher. Seine Stärke ist Allgemeinwissen.
 
-### 🍀 Dr. Zufall – Der Glücksritter
-Der unberechenbare Kandidat. Manchmal liegt er genial richtig, manchmal komplett daneben.
-
 ### 👑 Jaqueline – Die Rätsel-Queen
 Schlagfertig, clever und quizbegeistert. Eine starke Allrounderin mit besonderem Gespür für Rätsel und Quizfragen.
+
+### 🍀 Dr. Olaf – Der Glücksritter
+Der unberechenbare Kandidat. Manchmal liegt er genial richtig, manchmal komplett daneben.
 
 ## Geplanter Ablauf
 
 1. Spieler drückt auf den Telefonjoker.
 2. Ein kleines Auswahlfenster öffnet sich mit den drei Charakteren.
-3. Spieler wählt Professor Wolfgang, Dr. Zufall oder Jaqueline.
+3. Spieler wählt Professor Wolfgang, Jaqueline oder Dr. Olaf.
 4. Ein kurzer Anruf wird simuliert.
 5. Die gewählte Person nennt eine Antwort. Diese kann richtig oder falsch sein.
 
