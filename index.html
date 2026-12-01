@@ -2983,7 +2983,10 @@
         }, delay);
       },
 
-      async connect() {
+      async connect(force = false) {
+        // Stream-Embeds laufen oft in einem vom Browser als verborgen
+        // eingestuften iframe. Der Chat muss dort trotzdem starten dürfen.
+        if (!force && document.visibilityState !== 'visible') return;
         if (this.connected || this.connecting || (this.ws && this.ws.readyState < WebSocket.CLOSING)) return;
         this.connecting = true;
         const input = document.getElementById('tiktok-username');
@@ -3142,7 +3145,7 @@
           this.connected = false;
           try { staleSocket.close(4000, 'Stale TikTok socket replaced'); } catch (error) {}
         }
-        if (!this.connected && !this.connecting) this.connect();
+        if (!this.connected && !this.connecting) this.connect(true);
         return (async () => {
           for (let attempt = 0; attempt < 150; attempt++) {
             if (this.connected && this.getUsernameStorage().getItem(this.savedUsernameKey)?.toLowerCase() === normalized.toLowerCase()) return true;
