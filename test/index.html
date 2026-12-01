@@ -2498,7 +2498,7 @@
       },
       renderWord(){
         const word=this.normalize(this.target.word);
-        document.getElementById('hangmann-word').innerHTML=Array.from(word).map(ch=>ch===' '?'<span class="hangmann-slot hangmann-space" aria-hidden="true"></span>:ch==='-'?'<span class="hangmann-slot" aria-hidden="true">-</span>':'<span class="hangmann-slot">'+(this.guessed.has(ch)?ch:'')+'</span>').join('');
+        document.getElementById('hangmann-word').innerHTML=Array.from(word).map(ch=>ch===' '?'<span class="hangmann-slot hangmann-space" aria-hidden="true"></span>':ch==='-'?'<span class="hangmann-slot" aria-hidden="true">-</span>':'<span class="hangmann-slot">'+(this.guessed.has(ch)?ch:'')+'</span>').join('');
       },
       renderKeyboard(){
         document.querySelectorAll('#hangmann-keyboard [data-letter]').forEach(button=>{
