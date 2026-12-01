@@ -4866,6 +4866,15 @@
           }
           if (data.view.hangmanChatEnabled !== undefined) window.PlayfinityHangmannGame?.setChatGuessEnabled(data.view.hangmanChatEnabled);
           if (data.view.hangmanAutoCategory !== undefined) window.PlayfinityHangmannGame?.setAutoCategory(data.view.hangmanAutoCategory);
+          const wordfinityAction = data.view.wordfinityAction;
+          if (wordfinityAction && target === 'wordfinity' && PlayfinityRouter.currentScreen === 'wordfinity') {
+            if (WordfinityGame.puzzle && !WordfinityGame.won) {
+              if (wordfinityAction === 'category') WordfinityGame.showCategory();
+              else if (wordfinityAction === 'letter') WordfinityGame.showFirstLetter();
+              else if (wordfinityAction === 'hint') WordfinityGame.showHint();
+              else ok = false;
+            } else ok = false;
+          }
         } catch (_) {}
         if (event.source) event.source.postMessage({ type: 'pf-stream-applied', requestId: data.requestId || null, game: data.view.game || 'menu', ok }, event.origin);
       });
