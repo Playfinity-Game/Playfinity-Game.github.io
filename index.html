@@ -3131,7 +3131,18 @@
         const input = document.getElementById('tiktok-username');
         if (input) input.value = normalized;
         try { storage.setItem(this.savedUsernameKey, normalized); } catch (error) {}
-        if (!this.connected && !this.connecting && (!this.ws || this.ws.readyState >= WebSocket.CLOSING)) this.connect();
+
+        // Eine veraltete, noch offene WebSocket-Referenz darf einen neuen
+        // Verbindungsaufbau nicht blockieren. In diesem Zustand ist "connected"
+        // bereits false, connect() würde wegen der alten Socket-Referenz aber
+        // sofort zurückkehren.
+        if (!this.connected && !this.connecting && this.ws && this.ws.readyState < WebSocket.CLOSING) {
+          const staleSocket = this.ws;
+          this.ws = null;
+          this.connected = false;
+          try { staleSocket.close(4000, 'Stale TikTok socket replaced'); } catch (error) {}
+        }
+        if (!this.connected && !this.connecting) this.connect();
         return (async () => {
           for (let attempt = 0; attempt < 150; attempt++) {
             if (this.connected && this.getUsernameStorage().getItem(this.savedUsernameKey)?.toLowerCase() === normalized.toLowerCase()) return true;
