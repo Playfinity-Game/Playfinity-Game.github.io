@@ -4890,10 +4890,12 @@
           const playdukoAction = data.view.playdukoAction;
           if (playdukoAction === 'hint' && target === 'playduko' && PlayfinityRouter.currentScreen === 'playduko') {
             // Das erste Sudoku wird beim Öffnen asynchron erzeugt; kurz auf das Spielfeld warten.
-            for (let attempt = 0; attempt < 20 && !ok; attempt++) {
-              ok = PlayDukoGame.showHint() === true;
-              if (!ok) await new Promise(resolve => setTimeout(resolve, 100));
+            let hintApplied = false;
+            for (let attempt = 0; attempt < 20 && !hintApplied; attempt++) {
+              hintApplied = PlayDukoGame.showHint() === true;
+              if (!hintApplied) await new Promise(resolve => setTimeout(resolve, 100));
             }
+            ok = hintApplied;
           }
         } catch (_) {}
         if (event.source) event.source.postMessage({ type: 'pf-stream-applied', requestId: data.requestId || null, game: data.view.game || 'menu', ok }, event.origin);
