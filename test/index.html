@@ -2343,7 +2343,7 @@
        ========================================================================== */
     const HangmannGame = {
       initialized:false, words:[], wordQueue:[], target:null, guessed:new Set(), errors:0, locked:false, hintShown:false, chatGuessEnabled:false, fallTimer:null,
-      normalize(value){return value.replace(/ß/g,'ẞ').toLocaleUpperCase('de-DE');},
+      normalize(value){return String(value||'').replace(/ß/g,'ẞ').replace(/[-‐‑‒–—]/g,'').toLocaleUpperCase('de-DE');},
       async init(){
         if(!this.initialized){
           document.getElementById('hangmann-new').addEventListener('click',()=>this.newRound());
@@ -2365,7 +2365,7 @@
           try{
             const response=await fetch('data/hangmann-nouns.json',{cache:'no-cache'});
             if(!response.ok)throw new Error('Wortliste nicht erreichbar');
-            const payload=await response.json();this.words=(payload.words||[]).filter(item=>item&&item.word&&item.category&&!/[-‐‑‒–—]/u.test(item.word)&&!/\s/u.test(item.word));this.wordQueue=[];
+            const payload=await response.json();this.words=(payload.words||[]).filter(item=>item&&item.word&&item.category&&!/\s/u.test(item.word));this.wordQueue=[];
             if(!this.words.length){
               status.textContent='Unsere eigene Hangman-Wortliste wird gerade gemeinsam aufgebaut.';
               document.getElementById('hangmann-category').textContent='Kategorie-Tipp: folgt bald';
@@ -2488,7 +2488,7 @@
         this.guessed.add(key);
         if(this.normalize(this.target.word).includes(key)){
           this.renderWord();
-          if(Array.from(this.normalize(this.target.word)).every(ch=>ch===' '||this.guessed.has(ch)))this.finish(true);
+          if(Array.from(this.normalize(this.target.word)).every(ch=>ch===' '||ch==='-'||this.guessed.has(ch)))this.finish(true);
         }else{
           this.errors++;const part=document.querySelector('[data-part="'+this.errors+'"]');if(part)part.classList.add('shown');
           document.getElementById('hangmann-errors').textContent='Versuche: '+(10-this.errors);
@@ -2498,7 +2498,7 @@
       },
       renderWord(){
         const word=this.normalize(this.target.word);
-        document.getElementById('hangmann-word').innerHTML=Array.from(word).map(ch=>ch===' '?'<span class="hangmann-slot hangmann-space" aria-hidden="true"></span>':'<span class="hangmann-slot">'+(this.guessed.has(ch)?ch:'')+'</span>').join('');
+        document.getElementById('hangmann-word').innerHTML=Array.from(word).map(ch=>ch===' '?'<span class="hangmann-slot hangmann-space" aria-hidden="true"></span>:ch==='-'?'<span class="hangmann-slot" aria-hidden="true">-</span>':'<span class="hangmann-slot">'+(this.guessed.has(ch)?ch:'')+'</span>').join('');
       },
       renderKeyboard(){
         document.querySelectorAll('#hangmann-keyboard [data-letter]').forEach(button=>{
