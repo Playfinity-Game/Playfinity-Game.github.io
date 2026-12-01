@@ -3664,6 +3664,7 @@
         });
       },
       resetHintDisplays(){
+        const hintButton=document.getElementById('wordfinity-hint');if(hintButton)delete hintButton.dataset.streamTip;
         ['wordfinity-category-display','wordfinity-letter-display'].forEach(id=>{
           const node=document.getElementById(id);
           if(node){node.textContent='';node.hidden=true;}
