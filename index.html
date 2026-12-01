@@ -1499,28 +1499,10 @@
       to { background-position: 100% 50%; }
     }
 
-    .header-actions {
-      position: absolute;
-      inset: 0 12px;
-      width: auto;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      pointer-events: none;
-      z-index: 3;
-    }
-    .header-actions > button { pointer-events: auto; position: relative; }
-    .header-actions .btn-nav-back {
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      white-space: nowrap;
-    }
-    #pause-toggle { display: inline-flex; align-items: center; justify-content: center; margin: 0 0 0 auto; flex: 0 0 38px; min-width: 38px; height: 36px; padding: 0; }
-    #menu-toggle { display: inline-flex; align-items: center; justify-content: center; margin: 0; flex: 0 0 38px; position: relative; z-index: 4; }
+    /* Kopfzeile wie auf /test/: Logo mittig, Aktionen direkt im Header. */
+    .pause-toggle { margin-left: auto; margin-right: 8px; flex-shrink: 0; position: relative; z-index: 2; }
+    #menu-toggle { margin-left: auto; flex-shrink: 0; position: relative; z-index: 2; }
+    body.game-active #menu-toggle { margin-left: 0; }
     .app-menu { z-index: 650; }
 
     .screen.active:not(#screen-menu)::before {
@@ -1732,13 +1714,11 @@
     <div class="brand" id="brand-home">
       <div class="logo-text">PLAYFINITY</div>
     </div>
-    <div class="header-actions">
-      <button class="btn-nav-back" id="btn-back">
-        <span>‹ Zurück zum Hub</span>
-      </button>
-      <button class="pause-toggle" id="pause-toggle" type="button" aria-pressed="false" aria-label="Spiel pausieren">Ⅱ</button>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
-    </div>
+    <button class="btn-nav-back" id="btn-back">
+      <span>‹ Zurück zum Hub</span>
+    </button>
+    <button class="pause-toggle" id="pause-toggle" type="button" aria-pressed="false" aria-label="Spiel pausieren">Ⅱ</button>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
   </header>
   <nav class="app-menu" id="app-menu" aria-label="PLAYFINITY Menü">
     <button data-menu-action="home" id="menu-home-action">⌂ &nbsp; Startseite</button>
