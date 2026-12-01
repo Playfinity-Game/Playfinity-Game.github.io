@@ -2326,6 +2326,11 @@
     /* ==========================================================================
        HANGMANN GAME
        ========================================================================== */
+    function reportStreamSolution(game,answer){
+      if(!document.body.classList.contains('stream-mode'))return;
+      try{window.parent.postMessage({type:'pf-stream-solution-state',game:String(game||''),answer:String(answer??'').slice(0,200)},'https://playfinity-game.github.io')}catch(_){}
+    }
+
     const HangmannGame = {
       initialized:false, words:[], wordQueue:[], target:null, roundId:null, guessed:new Set(), errors:0, locked:false, hintShown:false, chatGuessEnabled:false, fallTimer:null,
       normalize(value){return value.replace(/ß/g,'ẞ').toLocaleUpperCase('de-DE');},
@@ -2429,6 +2434,7 @@
         const candidates=otherCategoryIndexes.length?otherCategoryIndexes:this.wordQueue.map((_,index)=>index);
         const selectedIndex=candidates[randomIndex(candidates.length)];
         this.target=this.wordQueue.splice(selectedIndex,1)[0];
+        reportStreamSolution('hangmann',this.target.word);
         this.roundId=window.crypto?.randomUUID?.()||('hangmann-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
         try{
           localStorage.setItem(queueKey,JSON.stringify(this.wordQueue.map(item=>wordKey(item))));
@@ -2613,6 +2619,7 @@
         clearInterval(this.timer);this.timer=null;this.timerEndAt=0;this.timerPauseAt=0;clearTimeout(this.autoNext);
         if(this.round>=this.totalRounds){this.round=0;this.used.clear();}
         this.round++;this.roundId='gm-'+Date.now()+'-'+this.round;this.current=this.choosePuzzle();this.remaining=this.duration;this.roundOpen=true;this.solvedPlayers.clear();this.correctPlayers.clear();
+        reportStreamSolution('guessmoji',this.current.answer);
         document.getElementById('guessmoji-category').textContent=this.current.category;
         const level=this.current.difficulty;
         const marker=document.getElementById('guessmoji-difficulty');
@@ -2804,6 +2811,7 @@
 
       routeLiveChat(user, text, source = 'tikfinity') {
         if (PauseController.paused || activeLiveSource !== source) return;
+        if(document.body.classList.contains('stream-mode')){try{window.parent.postMessage({type:'pf-stream-chat-activity'},'https://playfinity-game.github.io')}catch(_){}}
         const screen = PlayfinityRouter.currentScreen;
         // Blacky-Bild-Trigger: Jeder Zuschauer darf im Live von @blackangel16051983 "blacky" schreiben.
         if (/^\s*!?blacky\s*$/i.test(String(text || ''))) {
@@ -3372,6 +3380,7 @@
         // Zufällige Reihenfolge ohne Wiederholung, bis der komplette Pool einmal gespielt wurde.
         if (this.wordPoolIndex >= this.wordPool.length) this.shuffleWordPool();
         this.targetWord = this.wordPool[this.wordPoolIndex++];
+        reportStreamSolution('fivex',this.targetWord);
         this.guesses = [];
         this.currentGuess = '';
         const result = document.getElementById('wordle-round-result');
@@ -3867,6 +3876,7 @@
           if(words.length<2)throw new Error('Für das ausgewählte Rätsel fehlen Ranglisteneinträge.');
           this.usedTargets.add(selected.target);this.saveUsedTargets();
           this.puzzle={woerter:words,kategorie:data.kategorie,target:selected.target,id:data.id};
+          reportStreamSolution('wordfinity',this.puzzle.target);
           this.setControls(true);
           if(localStorage.getItem('playfinity_wordfinity_auto_category')==='true')this.showCategory();
           document.getElementById('wordfinity-status').textContent='Viel Spaß beim Rätseln!';
@@ -4223,6 +4233,7 @@
         }
 
         this.currentQuestion = available[Math.floor(Math.random() * available.length)];
+        reportStreamSolution('guesswhat',String(this.currentQuestion.a)+' '+String(this.currentQuestion.u||''));
         
         // UI aktualisieren
         document.getElementById('pir-badge').innerText = this.currentQuestion.cat;
