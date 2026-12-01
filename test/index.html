@@ -2094,7 +2094,7 @@
       onEnterGame(screenId) {
         if (screenId === 'lastchat') LastChatStanding.init();
         if (screenId === 'guessmoji') GuessmojiGame.init();
-        if (screenId === 'wordle' && !WordleGame.initialized) WordleGame.startNewGame();
+        if (screenId === 'fivex') WordleGame.startNewGame();
         if (screenId === 'hangmann') HangmannGame.init();
         if (screenId === 'wordfinity') WordfinityGame.init();
         if (screenId === 'megasize' && !SizeItUpGame.initialized) SizeItUpGame.init();
@@ -2110,7 +2110,7 @@
       initialized:false, puzzle:null, guesses:[], roundToken:0, won:false,
       lastChatGuess:null, lastKeywordEffectAt:0, extraWords:[],
       usedTargets:new Set(), puzzleDeck:[],
-      baseUrl:'https://dinaj-1992.github.io/wordfinity-daten/raetsel/',
+      baseUrl:'https://raw.githubusercontent.com/Dinaj-1992/wordfinity-daten/main/',
       normalize(value){return String(value||'').trim().toLocaleLowerCase('de-DE');},
       escape(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));},
       async init(){
@@ -2151,9 +2151,10 @@
           }
         });
       },
-      puzzleManifestUrl:'https://dinaj-1992.github.io/wordfinity-daten/puzzle-index.json',
-      isSuitablePuzzle(data,id){
-        return !!(data&&Number(data.id)===Number(id)&&Array.isArray(data.woerter)&&data.woerter.length===20000&&typeof data.kategorie==='string'&&data.kategorie.trim()&&typeof data.woerter[0]==='string'&&data.woerter[0].trim());
+      puzzleManifestUrl:'https://raw.githubusercontent.com/Dinaj-1992/wordfinity-daten/main/puzzle-index.json',
+      isSuitablePuzzle(data,entry){
+        const target=this.normalize(entry?.zielwort||data?.zielwort||'');
+        return !!(data&&Number(data.id)===Number(entry?.id)&&Array.isArray(data.woerter)&&data.woerter.length>=1000&&typeof data.kategorie==='string'&&data.kategorie.trim()&&target&&this.normalize(data.woerter[0])===target);
       },
       async newRound(){
         const token=++this.roundToken;
@@ -2168,13 +2169,13 @@
           const manifestResponse=await fetch(this.puzzleManifestUrl,{cache:'no-cache'});
           if(!manifestResponse.ok)throw new Error('Rätsel-Index konnte nicht geladen werden.');
           const manifest=await manifestResponse.json();
-          if(!manifest||manifest.count!==600||!Array.isArray(manifest.puzzleIds)||manifest.puzzleIds.length!==600||new Set(manifest.puzzleIds).size!==600||!manifest.puzzleIds.every(id=>Number.isInteger(id)&&id>=4034&&id<=4633)){
-            throw new Error('Der geprüfte 600er-Rätsel-Index ist ungültig.');
+          if(!Array.isArray(manifest)||manifest.length<1000||!manifest.every(entry=>Number.isInteger(Number(entry?.id))&&typeof entry?.datei==='string'&&entry.datei.startsWith('raetsel/')&&Number(entry.anzahl)>=1000)){
+            throw new Error('Der veröffentlichte Rätsel-Index hat ein ungültiges Format.');
           }
           if(token!==this.roundToken)return;
           if(!this.puzzleDeck.length){
+            this.puzzleDeck=manifest.filter(entry=>Number.isInteger(Number(entry.id))&&entry.datei);
             if(this.usedTargets.size)this.usedTargets.clear();
-            this.puzzleDeck=[...manifest.puzzleIds];
             for(let i=this.puzzleDeck.length-1;i>0;i--){
               const j=Math.floor(Math.random()*(i+1));
               [this.puzzleDeck[i],this.puzzleDeck[j]]=[this.puzzleDeck[j],this.puzzleDeck[i]];
@@ -2182,14 +2183,14 @@
           }
           let data=null;
           while(this.puzzleDeck.length){
-            const id=this.puzzleDeck.pop();
-            document.getElementById('wordfinity-status').textContent='Lade geprüftes Rätsel '+id+' …';
-            const response=await fetch('https://dinaj-1992.github.io/wordfinity-daten/raetsel/'+id+'.json',{cache:'no-cache'});
+            const entry=this.puzzleDeck.pop();
+            document.getElementById('wordfinity-status').textContent='Lade geprüftes Rätsel '+entry.id+' …';
+            const response=await fetch(this.baseUrl+entry.datei,{cache:'no-cache'});
             if(!response.ok)continue;
             const candidate=await response.json();
             if(token!==this.roundToken)return;
-            if(!this.isSuitablePuzzle(candidate,id))continue;
-            const target=this.normalize(candidate.woerter[0]);
+            if(!this.isSuitablePuzzle(candidate,entry))continue;
+            const target=this.normalize(entry.zielwort||candidate.zielwort||candidate.woerter[0]);
             if(this.usedTargets.has(target))continue;
             data=candidate;
             this.usedTargets.add(target);
@@ -2198,19 +2199,21 @@
           if(token!==this.roundToken)return;
           if(!data&&this.usedTargets.size){
             this.usedTargets.clear();
-            this.puzzleDeck=[...manifest.puzzleIds];
+            this.puzzleDeck=manifest.slice();
             for(let i=this.puzzleDeck.length-1;i>0;i--){
               const j=Math.floor(Math.random()*(i+1));
               [this.puzzleDeck[i],this.puzzleDeck[j]]=[this.puzzleDeck[j],this.puzzleDeck[i]];
             }
-            const id=this.puzzleDeck.pop();
-            const response=await fetch('https://dinaj-1992.github.io/wordfinity-daten/raetsel/'+id+'.json',{cache:'no-cache'});
-            if(response.ok){
-              const candidate=await response.json();
-              if(this.isSuitablePuzzle(candidate,id)){data=candidate;this.usedTargets.add(this.normalize(candidate.woerter[0]));}
+            const entry=this.puzzleDeck.pop();
+            if(entry){
+              const response=await fetch(this.baseUrl+entry.datei,{cache:'no-cache'});
+              if(response.ok){
+                const candidate=await response.json();
+                if(this.isSuitablePuzzle(candidate,entry)){data=candidate;this.usedTargets.add(this.normalize(entry.zielwort||candidate.zielwort||candidate.woerter[0]));}
+              }
             }
           }
-          if(!data)throw new Error('Kein gültiges Rätsel aus den 600 geprüften Daten gefunden.');
+          if(!data)throw new Error('Kein gültiges Rätsel aus den veröffentlichten Daten gefunden.');
           this.puzzle=data;
           this.setControls(true);
           document.getElementById('wordfinity-status').textContent='Los geht’s! Welches Wort passt am besten?';
@@ -3621,7 +3624,7 @@
 
       async loadWordPool() {
         if (!this.wordPoolLoadPromise) {
-          this.wordPoolLoadPromise = fetch('data/fivex-words.json', { cache: 'no-store' })
+          this.wordPoolLoadPromise = fetch('../data/fivex-words.json', { cache: 'no-store' })
             .then(response => { if (!response.ok) throw new Error('FIVE-X-Wortliste konnte nicht geladen werden'); return response.json(); })
             .then(words => {
               if (!Array.isArray(words) || words.length < 1000 || words.some(word => !/^[A-ZÄÖÜ]{5}$/.test(word))) throw new Error('FIVE-X-Wortliste ist ungültig');
@@ -3730,7 +3733,7 @@
       },
 
       handlePhysicalKey(e) {
-        if (PauseController.paused || PlayfinityRouter.currentScreen !== 'wordle') return;
+        if (PauseController.paused || PlayfinityRouter.currentScreen !== 'fivex') return;
         if (e.target instanceof HTMLElement && e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
         if (e.key === 'Enter') {
           this.submitCurrentGuess();
@@ -4422,7 +4425,11 @@
         let ok = false;
         try {
           const target = data.view.game;
-          if (['menu','fivex','wordfinity','playduko','megasize','hangmann','guessmoji','guesswhat'].includes(target)) {
+          if (target === 'playduko') {
+            window.location.href = './playduko/?stream=1';
+            return;
+          }
+          if (['menu','fivex','wordfinity','megasize','hangmann','guessmoji','guesswhat'].includes(target)) {
             if (PlayfinityRouter.currentScreen !== target) PlayfinityRouter.go(target);
             ok = PlayfinityRouter.currentScreen === target;
           }
