@@ -3770,7 +3770,7 @@
       },
 
       submitStreamerGuess() {
-        if (PauseController.paused || PlayfinityRouter.currentScreen !== 'wordle') return;
+        if (PauseController.paused || PlayfinityRouter.currentScreen !== 'fivex') return;
         const input = document.getElementById('wordle-streamer-input');
         const word = (input?.value || '').trim().toLocaleUpperCase('de-DE');
         if (!/^[A-ZÄÖÜ]{5}$/.test(word)) return;
