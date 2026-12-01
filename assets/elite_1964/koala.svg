@@ -21,8 +21,8 @@
 <g class="arm-branch"><path d="M74 126 Q92 102 118 84" fill="none" stroke="#582F0E" stroke-width="3" stroke-linecap="round"/><ellipse cx="92" cy="112" rx="10" ry="5.5" transform="rotate(-35 92 112)" fill="url(#euca-grad)"/><ellipse cx="110" cy="98" rx="10" ry="5.5" transform="rotate(20 110 98)" fill="url(#euca-grad)"/><ellipse class="bitten-leaf" cx="115" cy="84" rx="12" ry="6.5" transform="rotate(-25 115 84)" fill="#A7C957"/><ellipse cx="78" cy="120" rx="11" ry="8" transform="rotate(-20 78 120)" fill="#8D99AE"/></g>
 <polygon class="crumb" points="92,102 95,100 94,105" fill="#A7C957"/><polygon class="crumb" points="100,104 103,102 102,106" fill="#84A98C" style="animation-delay:.1s"/>
 </g>
-<g class="bamboo-text" stroke="url(#bamboo-grad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="M175 55 L175 130 M212 58 L177 94 L214 130"/><ellipse cx="246" cy="108" rx="17" ry="21"/><ellipse cx="296" cy="108" rx="16" ry="21"/><path d="M312 88 L312 129 M336 56 L336 129"/><ellipse cx="372" cy="108" rx="16" ry="21"/><path d="M388 88 L388 129 M414 56 L414 129 M442 88 L416 110 L444 129 M466 89 L466 129"/><circle cx="466" cy="70" r="3" fill="#A7C957" stroke="none"/><ellipse cx="505" cy="108" rx="16" ry="21"/><path d="M521 56 L521 129"/>
-<g stroke="#386641" stroke-width="2.5"><path d="M170 80 L180 80 M170 110 L180 110 M331 82 L341 82 M331 108 L341 108 M409 82 L419 82 M409 112 L419 112 M516 78 L526 78 M516 105 L526 105"/></g>
-<g fill="#A7C957" stroke="none"><path d="M175 65 Q158 52 152 64 Q164 70 175 65 Z"/><path d="M336 68 Q353 55 358 67 Q346 73 336 68 Z"/><path d="M521 64 Q539 50 545 62 Q532 69 521 64 Z"/></g>
+<g class="bamboo-text" fill="url(#bamboo-grad)" stroke="#386641" stroke-width="2.5" stroke-linejoin="round">
+<text x="170" y="126" font-family="Trebuchet MS, Arial, sans-serif" font-size="66" font-weight="900" letter-spacing="1">Koalakid</text>
+<g fill="#A7C957" stroke="none"><path d="M175 65 Q158 52 152 64 Q164 70 175 65 Z"/><path d="M336 68 Q353 55 358 67 Q346 73 336 68 Z"/><path d="M565 64 Q583 50 589 62 Q576 69 565 64 Z"/></g>
+<g stroke="#386641" stroke-width="2.5"><path d="M170 80 L180 80 M170 110 L180 110 M331 82 L341 82 M331 108 L341 108 M516 78 L526 78 M516 105 L526 105"/></g>
 </g></g></svg>
