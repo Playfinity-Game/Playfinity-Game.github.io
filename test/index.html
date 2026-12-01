@@ -1550,6 +1550,21 @@
   }
   @media(prefers-reduced-motion:reduce) { .orb,.logo-text,.launcher-title { animation:none; } .row-track { scroll-behavior:auto; } }
 
+    /* Eingebettete Stream-Ansicht: kompakte Navigation wie in der Live-Version. */
+    body.stream-mode header {
+      min-height: 48px;
+      padding: 6px 12px;
+      justify-content: flex-end;
+      background: rgba(7, 8, 20, 0.72);
+    }
+    body.stream-mode .brand,
+    body.stream-mode .pause-toggle { display: none !important; }
+    body.stream-mode .app-menu [data-menu-action="leaderboard"],
+    body.stream-mode .app-menu [data-menu-action="profile"],
+    body.stream-mode .app-menu [data-menu-action="help"] { display: none !important; }
+    body.stream-mode main { min-height: calc(100vh - 48px); }
+    body.stream-mode .screen { max-width: 100%; }
+
   </style>
 </head>
 
@@ -4398,6 +4413,23 @@
 
     // Beim Laden der Plattform initialisieren
     window.addEventListener('DOMContentLoaded', () => {
+      const streamParams = new URLSearchParams(window.location.search);
+      document.body.classList.toggle('stream-mode', streamParams.get('stream') === '1');
+      window.addEventListener('message', event => {
+        if (event.origin !== location.origin && event.origin !== 'https://playfinity-game-github-io.onrender.com') return;
+        const data = event.data;
+        if (!data || data.type !== 'pf-stream-command' || !data.view) return;
+        let ok = false;
+        try {
+          const target = data.view.game;
+          if (['menu','fivex','wordfinity','playduko','megasize','hangmann','guessmoji','guesswhat'].includes(target)) {
+            if (PlayfinityRouter.currentScreen !== target) PlayfinityRouter.go(target);
+            ok = PlayfinityRouter.currentScreen === target;
+          }
+          if (data.view.hangmanChatEnabled !== undefined) window.PlayfinityHangmannGame?.setChatGuessEnabled(data.view.hangmanChatEnabled);
+        } catch (_) {}
+        if (event.source) event.source.postMessage({ type: 'pf-stream-applied', requestId: data.requestId || null, game: data.view.game || 'menu', ok }, event.origin);
+      });
       PlayfinityRouter.init();
       TikFinity.init();
       TikTokConnector.init();
