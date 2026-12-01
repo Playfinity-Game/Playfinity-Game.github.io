@@ -3987,7 +3987,7 @@
       },
       showFirstLetter(){
         if(!this.puzzle)return;
-        const first=Array.from(this.puzzle.woerter[0])[0].toLocaleUpperCase('de-DE');
+        const first=Array.from(this.puzzle.target||'')[0]?.toLocaleUpperCase('de-DE')||'';
         const button=document.getElementById('wordfinity-letter');
         reportStreamSolution('wordfinity',this.puzzle.target,{category:this.puzzle.kategorie,firstLetter:first,tip:document.getElementById('wordfinity-hint')?.dataset.streamTip||''});
         button.classList.add('is-revealed');
