@@ -4418,12 +4418,6 @@
     window.addEventListener('DOMContentLoaded', () => {
       const streamParams = new URLSearchParams(window.location.search);
       document.body.classList.toggle('stream-mode', streamParams.get('stream') === '1');
-      let streamSolutionEnabled=false;
-      const solutionBanner=document.createElement('div');
-      solutionBanner.id='pf-stream-solution';
-      solutionBanner.style.cssText='display:none;position:fixed;z-index:99999;left:5%;right:5%;bottom:22px;margin:auto;max-width:900px;padding:15px 20px;border:2px solid #00f0ff;border-radius:16px;background:rgba(5,10,28,.96);box-shadow:0 0 28px #00eaff66;color:#fff;text-align:center;font:900 clamp(18px,3vw,30px)/1.25 system-ui,sans-serif;pointer-events:none;backdrop-filter:blur(10px)';
-      solutionBanner.innerHTML='<span style="display:block;color:#00f0ff;font-size:.55em;letter-spacing:.18em;margin-bottom:5px">LÖSUNG</span><span id="pf-stream-solution-value"></span>';
-      document.body.appendChild(solutionBanner);
       function currentStreamSolution(){
         const screen=PlayfinityRouter.currentScreen;
         if(screen==='fivex')return WordleGame.targetWord||'';
@@ -4435,12 +4429,10 @@
         return '';
       }
       setInterval(()=>{
-        const allowed=streamSolutionEnabled&&PlayfinityRouter.currentScreen!=='playduko'&&PlayfinityRouter.currentScreen!=='menu';
-        const answer=allowed?currentStreamSolution():'';
-        solutionBanner.style.display=answer?'block':'none';
-        const value=document.getElementById('pf-stream-solution-value');
-        if(value&&answer)value.textContent=answer;
-      },400);
+        const game=PlayfinityRouter.currentScreen;
+        const answer=game!=='playduko'&&game!=='menu'?currentStreamSolution():'';
+        try{window.parent.postMessage({type:'pf-stream-solution-state',game,answer:String(answer||'')},location.origin);}catch(_){}
+      },500);
       window.addEventListener('message', event => {
         if (event.origin !== location.origin && event.origin !== 'https://playfinity-game-github-io.onrender.com') return;
         const data = event.data;
@@ -4457,7 +4449,7 @@
             ok = PlayfinityRouter.currentScreen === target;
           }
           if (data.view.hangmanChatEnabled !== undefined) window.PlayfinityHangmannGame?.setChatGuessEnabled(data.view.hangmanChatEnabled);
-          streamSolutionEnabled=target!=='playduko'&&data.view.showSolution===true;
+
         } catch (_) {}
         if (event.source) event.source.postMessage({ type: 'pf-stream-applied', requestId: data.requestId || null, game: data.view.game || 'menu', ok }, event.origin);
       });
