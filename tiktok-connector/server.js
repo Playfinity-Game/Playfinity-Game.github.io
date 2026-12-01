@@ -749,7 +749,7 @@ const server = http.createServer(async (request, response) => {
     const ownerUsername = body.username == null || body.username === "" ? "__test__" : normalizeStreamKey(body.username);
     if (!ownerUsername) return sendJson(response, 400, { error: "Ungültiger Streamername." });
     const id = randomBytes(12).toString("hex");
-    streamSources.set(id, { id, ownerUsername, socket: null, room: null, lastView: null, createdAt: Date.now() });
+    streamSources.set(id, { id, ownerUsername, socket: null, room: null, lastView: null, chatConnected: null, createdAt: Date.now() });
     console.log("[StreamSource] Registration created for @" + ownerUsername);
     return sendJson(response, 200, { ok: true, sourceId: id, websocketPath: "/stream-source/" + id }, { "access-control-allow-origin": request.headers.origin || "*", vary: "Origin" });
   }
@@ -856,6 +856,8 @@ websocketServer.on("stream-source-connection", (websocket, id) => {
     if (Buffer.byteLength(raw) > 750_000) return;
     let message; try { message = JSON.parse(String(raw)); } catch { return; }
     if (message.type === "chat-status" && typeof message.connected === "boolean") {
+      // Cache status even if the control panel has not claimed this source yet.
+      source.chatConnected = message.connected;
       if (source.room) for (const client of source.room.clients) if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify({ type: "chat-status", connected: message.connected }));
       return;
     }
@@ -898,6 +900,8 @@ websocketServer.on("stream-control-connection", (websocket, encodedKey) => {
       if (room.sourceId && room.sourceId !== source.id) { const previous=streamSources.get(room.sourceId); if(previous) previous.room=null; }
       room.sourceId=source.id; source.room=room;
       websocket.send(JSON.stringify({ type: "claimed", sourceId: source.id }));
+      // Replay cached TikTok chat state if it arrived before this source was claimed.
+      if (typeof source.chatConnected === "boolean") websocket.send(JSON.stringify({ type: "chat-status", connected: source.chatConnected }));
       if (source.lastView) source.socket.send(JSON.stringify({ type: "view", view: source.lastView }));
       sendSourceList(); return;
     }
