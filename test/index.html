@@ -2882,6 +2882,55 @@
         const existingHardIds=new Set(this.levelPools.hard.map(q=>q.id));
         this.levelPools.hard=[...this.levelPools.hard,...suppliedHardQuestions.filter(q=>!existingHardIds.has(q.id))];
 
+        // Abwechslungsreicher Zusatzpool: Alltag, Natur, Kultur, Sprache, Sport und Wissenschaft.
+        // Wird in beiden Spielmodi verwendet und ergänzt vorhandene/importierte Fragen ohne Duplikate.
+        const varietyEasy=[
+          {id:'easy-variety-001',category:'Natur',q:'Welcher dieser Vögel kann nicht fliegen?',o:['Adler','Pinguin','Schwalbe','Spatz'],a:1},
+          {id:'easy-variety-002',category:'Essen',q:'Aus welcher Frucht werden Rosinen hergestellt?',o:['Trauben','Äpfel','Pflaumen','Kirschen'],a:0},
+          {id:'easy-variety-003',category:'Sprache',q:'Was ist das Gegenteil von „dunkel“?',o:['Leise','Hell','Langsam','Kalt'],a:1},
+          {id:'easy-variety-004',category:'Sport',q:'Wie viele Spieler stehen bei einer Fußballmannschaft regulär gleichzeitig auf dem Feld?',o:['9','10','11','12'],a:2},
+          {id:'easy-variety-005',category:'Welt',q:'Welche dieser Städte liegt in Italien?',o:['Lissabon','Prag','Oslo','Florenz'],a:3},
+          {id:'easy-variety-006',category:'Natur',q:'Welches Tier ist ein Säugetier?',o:['Delfin','Krokodil','Forelle','Eidechse'],a:0},
+          {id:'easy-variety-007',category:'Alltag',q:'Womit kann man die Himmelsrichtung bestimmen?',o:['Thermometer','Kompass','Stoppuhr','Waage'],a:1},
+          {id:'easy-variety-008',category:'Musik',q:'Wie viele Saiten hat eine klassische Gitarre normalerweise?',o:['4','5','6','8'],a:2},
+          {id:'easy-variety-009',category:'Wissenschaft',q:'Welcher Stoff wird von Pflanzen bei der Fotosynthese aufgenommen?',o:['Sauerstoff','Helium','Stickstoff','Kohlenstoffdioxid'],a:3},
+          {id:'easy-variety-010',category:'Kultur',q:'In welchem Land steht der Eiffelturm?',o:['Frankreich','Spanien','Belgien','Österreich'],a:0},
+          {id:'easy-variety-011',category:'Natur',q:'Wie nennt man die Verwandlung einer Raupe zum Schmetterling?',o:['Bestäubung','Metamorphose','Verdunstung','Gärung'],a:1},
+          {id:'easy-variety-012',category:'Alltag',q:'Welches Gerät misst den Luftdruck?',o:['Barometer','Tachometer','Hygrometer','Voltmeter'],a:0}
+        ];
+        const varietyMedium=[
+          {id:'medium-variety-001',category:'Geschichte',q:'In welchem Jahr fiel die Berliner Mauer?',o:['1987','1989','1991','1993'],a:1},
+          {id:'medium-variety-002',category:'Natur',q:'Welches Meerestier besitzt drei Herzen?',o:['Hai','Delfin','Oktopus','Seestern'],a:2},
+          {id:'medium-variety-003',category:'Geografie',q:'Welcher Fluss fließt durch Wien, Bratislava, Budapest und Belgrad?',o:['Rhein','Seine','Elbe','Donau'],a:3},
+          {id:'medium-variety-004',category:'Wissenschaft',q:'Welches Metall ist bei Raumtemperatur flüssig?',o:['Quecksilber','Eisen','Aluminium','Kupfer'],a:0},
+          {id:'medium-variety-005',category:'Literatur',q:'Wer schrieb „Die unendliche Geschichte“?',o:['Astrid Lindgren','Michael Ende','Erich Kästner','Otfried Preußler'],a:1},
+          {id:'medium-variety-006',category:'Sport',q:'Wie lang ist ein Marathon offiziell?',o:['40 km','41 km','42,195 km','45 km'],a:2},
+          {id:'medium-variety-007',category:'Kunst',q:'Welche Kunstrichtung wird besonders mit Claude Monet verbunden?',o:['Kubismus','Surrealismus','Pop-Art','Impressionismus'],a:3},
+          {id:'medium-variety-008',category:'Essen',q:'Welche Hülsenfrucht ist die Grundlage von klassischem Hummus?',o:['Kichererbse','Linse','Sojabohne','Erbse'],a:0},
+          {id:'medium-variety-009',category:'Geografie',q:'Welches Land hat die Form eines langen Stiefels?',o:['Griechenland','Italien','Portugal','Kroatien'],a:1},
+          {id:'medium-variety-010',category:'Musik',q:'Welches Instrument gehört typischerweise zu den Holzblasinstrumenten?',o:['Trompete','Posaune','Klarinette','Tuba'],a:2},
+          {id:'medium-variety-011',category:'Wissenschaft',q:'Wie heißt der Vorgang, bei dem Wasser von flüssig zu gasförmig wird?',o:['Gefrieren','Kondensieren','Schmelzen','Verdampfen'],a:3},
+          {id:'medium-variety-012',category:'Technik',q:'Was gibt die Einheit „Watt“ an?',o:['Leistung','Spannung','Widerstand','Druck'],a:0}
+        ];
+        const varietyHard=[
+          {id:'hard-variety-001',category:'Geschichte',q:'Welcher Frieden beendete 1648 den Dreißigjährigen Krieg?',o:['Westfälischer Frieden','Augsburger Religionsfrieden','Wiener Kongress','Prager Frieden'],a:0},
+          {id:'hard-variety-002',category:'Wissenschaft',q:'Welches chemische Element besitzt die Ordnungszahl 74?',o:['Tantal','Wolfram','Osmium','Rhenium'],a:1},
+          {id:'hard-variety-003',category:'Geografie',q:'Welcher Staat ist vollständig von Südafrika umschlossen?',o:['Eswatini','Botswana','Lesotho','Namibia'],a:2},
+          {id:'hard-variety-004',category:'Literatur',q:'Wer verfasste den Roman „Der Prozess“?',o:['Hermann Hesse','Thomas Mann','Robert Musil','Franz Kafka'],a:3},
+          {id:'hard-variety-005',category:'Astronomie',q:'Wie heißt der größte Mond des Saturn?',o:['Titan','Europa','Ganymed','Kallisto'],a:0},
+          {id:'hard-variety-006',category:'Kunst',q:'Wer schuf das Gemälde „Guernica“?',o:['Salvador Dalí','Pablo Picasso','Joan Miró','Francisco Goya'],a:1},
+          {id:'hard-variety-007',category:'Wissenschaft',q:'Welche Teilchenzahl entspricht einem Mol ungefähr?',o:['6,02 × 10²⁰','6,02 × 10²²','6,022 × 10²³','6,02 × 10²⁴'],a:2},
+          {id:'hard-variety-008',category:'Geografie',q:'Welche Meerenge trennt Asien von Nordamerika?',o:['Straße von Gibraltar','Bosporus','Skagerrak','Beringstraße'],a:3},
+          {id:'hard-variety-009',category:'Musik',q:'Welcher Komponist schrieb den Zyklus „Die vier Jahreszeiten“?',o:['Antonio Vivaldi','Johann Sebastian Bach','Georg Friedrich Händel','Joseph Haydn'],a:0},
+          {id:'hard-variety-010',category:'Biologie',q:'Wie heißt die Zellorganelle, die als Hauptort der ATP-Bildung gilt?',o:['Ribosom','Mitochondrium','Lysosom','Golgi-Apparat'],a:1},
+          {id:'hard-variety-011',category:'Geschichte',q:'Welche antike Stadt wurde 79 n. Chr. beim Ausbruch des Vesuvs verschüttet?',o:['Sparta','Theben','Pompeji','Knossos'],a:2},
+          {id:'hard-variety-012',category:'Sprache',q:'Wie nennt man ein Wort, das vorwärts und rückwärts gelesen gleich bleibt?',o:['Anagramm','Homonym','Synonym','Palindrom'],a:3}
+        ];
+        const mergeVariety=(level,questions)=>{const known=new Set(this.levelPools[level].map(q=>q.id));this.levelPools[level]=[...this.levelPools[level],...questions.filter(q=>!known.has(q.id))];};
+        mergeVariety('easy',varietyEasy);
+        mergeVariety('medium',varietyMedium);
+        mergeVariety('hard',varietyHard);
+
         // Fallback für den ersten Solo-Level: Ohne gespeicherten Easy-Pool
         // endete das Spiel bislang sofort, obwohl Medium/Hard bereits geladen waren.
         if(!Array.isArray(this.levelPools.easy)||!this.levelPools.easy.length){
