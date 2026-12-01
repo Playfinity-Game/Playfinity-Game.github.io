@@ -2851,7 +2851,7 @@
         } else if (screen === 'guesswhat' && /^-?\d+(?:[.,]\d+)?$/.test(text)) {
           // GUESSWHAT verwendet den internen Spielcode "guesswhat" und nimmt Zahlenschätzungen an.
           PriceIsRightGame.submitChatGuess(Number(text.replace(',', '.')), user);
-        } else if (screen === 'hangmann' && HangmannGame.chatGuessEnabled && text.trim()) {
+        } else if (screen === 'hangmann' && (HangmannGame.chatGuessEnabled || document.body.classList.contains('stream-mode')) && text.trim()) {
           // HANGMAN bleibt absichtlich gesperrt, solange Chat-Mitraten nicht aktiviert ist.
           const chatMessage = text.trim();
           if (/^[A-Za-zÄÖÜäöüß]$/.test(chatMessage)) {
