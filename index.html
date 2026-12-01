@@ -2482,7 +2482,7 @@
         const message=String(text??'').normalize('NFC').trim();
         if(!message)return;
         const chars=Array.from(message);
-        if(chars.length===1&&/^\\p{L}$/u.test(chars[0])){
+        if(chars.length===1&&/^\p{L}$/u.test(chars[0])){
           this.guess(chars[0],player);
           return;
         }
@@ -2491,7 +2491,7 @@
       guess(letter,player=null){
         if(!this.target||this.locked)return;
         const key=this.normalize(String(letter??'').normalize('NFC'));
-        if(!/^\\p{L}$/u.test(key)||this.guessed.has(key))return;
+        if(!/^\p{L}$/u.test(key)||this.guessed.has(key))return;
         this.guessed.add(key);
         if(this.normalize(this.target.word).includes(key)){
           if(player)PlayfinityScores.awardHangmann(player,1,this.roundId,'letter:'+key);
