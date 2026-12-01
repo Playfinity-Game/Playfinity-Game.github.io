@@ -3022,8 +3022,8 @@
               const message = JSON.parse(event.data);
               if (message.type === 'chat') {
                 const user = {
-                  id: String(message.user?.username || message.user?.nickname || 'unknown'),
-                  name: String(message.user?.nickname || message.user?.username || 'Zuschauer')
+                  id: String(message.user?.username || message.user?.uniqueId || message.user?.unique_id || message.user?.userId || message.user?.id || message.user?.nickname || 'unknown'),
+                  name: String(message.user?.nickname || message.user?.displayName || message.user?.display_name || message.user?.name || message.user?.username || message.user?.uniqueId || message.user?.unique_id || 'Zuschauer')
                 };
                 TikFinity.lastUserName = user.name;
                 TikFinity.routeLiveChat(user, String(message.comment || '').trim(), 'tiktok');
