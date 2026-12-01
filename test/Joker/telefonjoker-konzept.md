@@ -13,13 +13,16 @@ Schlagfertig, clever und quizbegeistert. Eine starke Allrounderin mit besonderem
 ### 🍀 Dr. Olaf – Der Glücksritter
 Der unberechenbare Kandidat. Manchmal liegt er genial richtig, manchmal komplett daneben.
 
-## Geplanter Ablauf
+## Nutzung und Ablauf
 
-1. Spieler drückt auf den Telefonjoker.
-2. Ein kleines Auswahlfenster öffnet sich mit den drei Charakteren.
-3. Spieler wählt Professor Wolfgang, Jaqueline oder Dr. Olaf.
-4. Ein kurzer Anruf wird simuliert.
-5. Die gewählte Person nennt eine Antwort. Diese kann richtig oder falsch sein.
+- Pro Spielrunde kann der Telefonjoker **nur ein einziges Mal** verwendet werden.
+- Sobald der Spieler auf den Telefonjoker drückt, öffnet sich die Auswahl mit den drei Personen.
+- Der Spieler wählt genau eine Person aus: Professor Wolfgang, Jaqueline oder Dr. Olaf.
+- Anschließend wird der Anruf kurz simuliert und die gewählte Person gibt ihre Antwort mit der Ansage: **„Die Antwort ist …“**
+- Ob die genannte Antwort richtig oder falsch ist, wird anhand der Trefferwahrscheinlichkeit der ausgewählten Person für die aktuelle Frage bestimmt.
+- Bei einem Treffer nennt die Person die richtige Lösung. Wenn der Zufall anhand der Trefferquote keinen Treffer ergibt, nennt sie eine falsche Antwort aus den verfügbaren Antwortmöglichkeiten.
+- Nach der Nutzung ist der Telefonjoker für den Rest dieser Spielrunde gesperrt. Es kann keine zweite Person angerufen werden.
+
 
 ## Trefferwahrscheinlichkeiten
 
