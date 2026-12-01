@@ -861,7 +861,11 @@ websocketServer.on("stream-source-connection", (websocket, id) => {
       if (source.room) for (const client of source.room.clients) if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify({ type: "chat-status", connected: message.connected }));
       return;
     }
-    if (message.type === "solution-state" && typeof message.answer === "string") {\n      if (source.room) for (const client of source.room.clients) if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify({ type: "solution-state", game: String(message.game || ""), answer: message.answer.slice(0, 200) }));\n      return;\n    }\n    if (message.type === "preview-frame" && typeof message.data === "string" && message.data.length <= 700_000) {
+    if (message.type === "solution-state" && typeof message.answer === "string") {
+      if (source.room) for (const client of source.room.clients) if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify({ type: "solution-state", game: String(message.game || ""), answer: message.answer.slice(0, 200) }));
+      return;
+    }
+    if (message.type === "preview-frame" && typeof message.data === "string" && message.data.length <= 700_000) {
       if (source.room) for (const client of source.room.clients) if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify({ type: "preview-frame", data: message.data, capturedAt: Date.now() }));
       return;
     }
