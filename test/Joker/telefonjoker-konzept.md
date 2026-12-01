@@ -1,6 +1,6 @@
 # ☎️ Telefonjoker – Charakterkonzept
 
-Dieses Dokument hält die drei geplanten Telefonjoker für **Last Chat Standing** fest. Es ist zunächst nur ein Konzept und noch keine Implementierung im Spiel.
+Dieses Dokument beschreibt den Telefonjoker für **Playfinity Millionär** und **Last Chat Standing**. Beide Spielmodi verwenden dieselbe Spielmechanik.
 
 ## Die drei Charaktere
 
@@ -15,13 +15,13 @@ Der unberechenbare Kandidat. Manchmal liegt er genial richtig, manchmal komplett
 
 ## Nutzung und Ablauf
 
-- Pro Spielrunde kann der Telefonjoker **nur ein einziges Mal** verwendet werden.
+- Pro vollständigem Spiel kann der Telefonjoker **nur ein einziges Mal** verwendet werden – unabhängig davon, ob Playfinity Millionär oder Last Chat Standing gespielt wird.
 - Sobald der Spieler auf den Telefonjoker drückt, öffnet sich die Auswahl mit den drei Personen.
 - Der Spieler wählt genau eine Person aus: Professor Wolfgang, Jaqueline oder Dr. Olaf.
 - Anschließend wird der Anruf kurz simuliert und die gewählte Person gibt ihre Antwort mit der Ansage: **„Die Antwort ist …“**
 - Ob die genannte Antwort richtig oder falsch ist, wird anhand der Trefferwahrscheinlichkeit der ausgewählten Person für die aktuelle Frage bestimmt.
 - Bei einem Treffer nennt die Person die richtige Lösung. Wenn der Zufall anhand der Trefferquote keinen Treffer ergibt, nennt sie eine falsche Antwort aus den verfügbaren Antwortmöglichkeiten.
-- Nach der Nutzung ist der Telefonjoker für den Rest dieser Spielrunde gesperrt. Es kann keine zweite Person angerufen werden.
+- Nach der Nutzung ist der Telefonjoker bis zum Start eines neuen Spiels gesperrt. Es kann keine zweite Person angerufen werden.
 
 
 ## Trefferwahrscheinlichkeiten
@@ -50,4 +50,4 @@ Jeder Telefonjoker hat eine eigene Trefferquote. Die Chancen sinken mit steigend
 
 ## Status
 
-**Nur gespeichert – noch nicht im Spiel eingebaut.**
+**Im Testspiel eingebaut:** gemeinsames Telefonjoker-Fenster und Antwortmechanik für Playfinity Millionär und Last Chat Standing. Die Trefferquoten bleiben im Code verborgen.
