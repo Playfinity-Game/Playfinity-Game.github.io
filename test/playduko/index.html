@@ -23,9 +23,10 @@ h1{text-align:center;font-size:clamp(2rem,7vw,3.4rem);margin:12px 0 18px}.play{c
 .board-tools{display:flex;justify-content:flex-end;width:100%;max-width:720px;margin:0 auto 4px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.action{flex:1;min-width:76px}.primary{background:linear-gradient(110deg,#00d9ef,#1685ff)!important;color:#06101e!important;border:0!important}.hint{flex:0 0 48px;font-size:1.3rem!important;color:var(--gold)!important;border-color:rgba(255,208,0,.45)!important;padding:8px!important}.hint:hover{background:#403719!important;border-color:var(--gold)!important}
 .board.solved{box-shadow:0 0 0 2px #76ffc8,0 0 24px #76ffc855}
 @media(max-width:680px){.wrap{padding:16px 12px 32px}.panel{padding:12px}.numbers{gap:5px}.numbers button{padding:10px 2px}}
-</style>
+body.stream-mode header{display:none!important}body.stream-mode .wrap{width:100%;padding:8px 8px 14px}body.stream-mode h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:4px 0 8px}body.stream-mode .panel{padding:8px}body.stream-mode .numbers{gap:4px;margin-top:8px}body.stream-mode .numbers button{padding:7px 2px}body.stream-mode .actions{gap:5px;margin-top:8px}body.stream-mode .action{padding:8px 3px;font-size:.82rem} </style>
 </head>
 <body>
+<script>if(new URLSearchParams(location.search).get('stream')==='1')document.body.classList.add('stream-mode');</script>
 <header><div class="brand"><div class="logo-text">PLAYFINITY</div></div><a href="../">← Zur Testseite</a></header>
 <main class="wrap">
 <h1><span class="play">Play</span><span class="duko">Duko</span></h1>
