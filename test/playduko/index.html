@@ -39,7 +39,14 @@ body.stream-mode header{display:none!important}body.stream-mode .wrap{width:100%
 </div>
 </main>
 <script>
+window.addEventListener('message',event=>{
+  if(event.origin!==location.origin)return;
+  const data=event.data;
+  if(!data||data.type!=='pf-stream-command')return;
+  if(event.source)event.source.postMessage({type:'pf-stream-applied',requestId:data.requestId||null,game:'playduko',ok:true},event.origin);
+});
 (()=>{
+
 let currentPuzzle=null,grid=[],selected=-1,lastPuzzle="",hintedIndex=-1,checked=false,pendingNumber=null;
 const board=document.querySelector("#board"),numbers=document.querySelector("#numbers"),difficulty=document.querySelector("#difficulty"),submitButton=document.querySelector("#submit-number");
 const row=i=>Math.floor(i/9),col=i=>i%9,box=(r,c)=>Math.floor(r/3)*3+Math.floor(c/3);
