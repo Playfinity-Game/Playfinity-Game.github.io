@@ -1397,6 +1397,28 @@
     .lcs-joker-preview:last-child{border-color:#22d3ee;box-shadow:0 0 12px #22d3ee44,inset 0 0 10px #22d3ee22}
     .lcs-joker-preview small{font-size:.8rem;font-weight:1000;letter-spacing:.02em}.lcs-joker-preview:disabled{opacity:.35;filter:grayscale(1);cursor:not-allowed}.lcs-joker-preview:not(:disabled):active{transform:scale(.92)}
     @media(max-width:520px){.lcs-timer-row{gap:7px;width:100%;margin-bottom:12px}.lcs-joker-preview{width:36px;height:36px;border-radius:10px;font-size:1.12rem}.lcs-jokers-preview{gap:5px}.lcs-timer-row .lcs-timer{padding:7px 9px;font-size:clamp(1.35rem,5vw,1.8rem)}}
+    #lcs-phone-overlay{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,5,18,.86);backdrop-filter:blur(10px)}
+    #lcs-phone-overlay[hidden]{display:none}
+    .lcs-phone-card{width:min(520px,100%);max-height:min(90vh,850px);overflow:auto;padding:22px 18px 18px;border:1px solid rgba(168,85,247,.7);border-radius:24px;background:radial-gradient(ellipse at 50% 0%,rgba(91,33,182,.3),transparent 58%),linear-gradient(160deg,#11152d,#080d20 72%);box-shadow:0 0 42px rgba(139,92,246,.2),0 24px 80px #000b;color:#fff;text-align:center}
+    .lcs-phone-kicker{font-size:.68rem;font-weight:950;letter-spacing:.2em;color:#67e8f9}
+    .lcs-phone-heading{margin:7px 0 5px;font-size:clamp(1.45rem,6vw,2rem);font-weight:1000}
+    .lcs-phone-subtitle{margin:0 auto 17px;max-width:360px;color:#b9c3dc;font-size:.86rem;line-height:1.45}
+    .lcs-phone-contacts{display:grid;gap:11px}
+    .lcs-phone-contact{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:14px;width:100%;padding:10px;text-align:left;border:1px solid rgba(139,92,246,.48);border-radius:17px;background:linear-gradient(110deg,rgba(30,41,85,.82),rgba(12,17,40,.95));color:#fff;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
+    .lcs-phone-contact:hover,.lcs-phone-contact:focus-visible{transform:translateY(-2px);border-color:#67e8f9;box-shadow:0 0 18px rgba(34,211,238,.18);outline:none}
+    .lcs-phone-contact img{display:block;width:104px;height:104px;object-fit:cover;object-position:center 25%;border-radius:12px;border:1px solid rgba(250,204,21,.45);background:#10152c}
+    .lcs-phone-contact strong{display:block;font-size:1rem;font-weight:950;margin-bottom:4px}
+    .lcs-phone-contact small{display:block;color:#b9c3dc;font-size:.78rem;line-height:1.4}
+    .lcs-phone-contact:disabled{opacity:.55;cursor:default;transform:none}
+    .lcs-phone-close{width:100%;margin-top:15px;padding:11px 14px;border:1px solid rgba(148,163,184,.35);border-radius:12px;background:rgba(148,163,184,.08);color:#cbd5e1;font-weight:850;cursor:pointer}
+    .lcs-phone-call-view{padding:22px 8px 8px}
+    .lcs-phone-call-avatar{width:138px;height:138px;object-fit:cover;object-position:center 25%;border-radius:22px;border:2px solid #facc15;box-shadow:0 0 28px rgba(250,204,21,.22);animation:lcsPhonePulse 1.2s ease-in-out infinite}
+    .lcs-phone-call-status{margin:17px 0 8px;color:#67e8f9;font-size:.8rem;font-weight:950;letter-spacing:.15em}
+    .lcs-phone-call-answer{margin:12px auto;padding:16px;border:1px solid rgba(250,204,21,.5);border-radius:16px;background:rgba(250,204,21,.08);font-size:1.12rem;font-weight:950;line-height:1.45}
+    .lcs-phone-call-answer strong{display:block;color:#fde68a;font-size:1.28rem;margin-top:7px}
+    @keyframes lcsPhonePulse{50%{transform:scale(1.035);box-shadow:0 0 36px rgba(34,211,238,.28)}}
+    @media(max-width:420px){.lcs-phone-card{padding:18px 12px 14px}.lcs-phone-contact{grid-template-columns:86px 1fr;gap:11px}.lcs-phone-contact img{width:86px;height:86px}}
+    @media(prefers-reduced-motion:reduce){.lcs-phone-contact,.lcs-phone-call-avatar{animation:none;transition:none}}
     .lcs-shell.result-view #lcs-question{margin-top:4px;border-color:#facc15;background:rgba(30,24,12,.94);color:#fff7b2;box-shadow:0 0 18px #facc1544}
     .lcs-shell.result-view #lcs-result{display:none!important}
     .lcs-shell.result-view #lcs-question{width:min(100%,620px);min-height:110px;margin:12px auto 16px;padding:24px 20px;display:flex;align-items:center;justify-content:center;font-size:clamp(1.25rem,4.8vw,2rem);font-weight:1000;line-height:1.25;border-width:2px;border-radius:18px;box-shadow:0 0 28px #facc1566, inset 0 0 22px #facc151c}
@@ -1910,10 +1932,10 @@
         <h1 class="lcs-title" id="lcs-title">PLAYFINITY</h1>
         <div class="lcs-timer-row">
           <div class="lcs-timer" id="lcs-time">20</div>
-          <div class="lcs-jokers-preview" aria-label="Joker – Funktionen folgen später">
+          <div class="lcs-jokers-preview" aria-label="Joker">
             <button type="button" class="lcs-joker-preview" id="lcs-joker-5050" title="50:50 Joker" aria-label="50:50 Joker" disabled><small>½</small></button>
             <div class="lcs-joker-preview" title="Publikumsjoker" aria-label="Publikumsjoker">👥</div>
-            <div class="lcs-joker-preview" title="Telefonjoker" aria-label="Telefonjoker">☎</div>
+            <button type="button" class="lcs-joker-preview" id="lcs-joker-phone" title="Telefonjoker" aria-label="Telefonjoker">☎</button>
           </div>
         </div>
         <div class="lcs-stats">
@@ -1944,6 +1966,30 @@
       </div>
     </section>
   </main>
+
+  <div id="lcs-phone-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="lcs-phone-heading">
+    <div class="lcs-phone-card">
+      <div class="lcs-phone-kicker">PLAYFINITY · TELEFONJOKER</div>
+      <h2 class="lcs-phone-heading" id="lcs-phone-heading">Wen möchtest du anrufen?</h2>
+      <p class="lcs-phone-subtitle" id="lcs-phone-subtitle">Wähle eine Person. Du kannst den Telefonjoker pro Spiel nur einmal einsetzen.</p>
+      <div class="lcs-phone-contacts" id="lcs-phone-contacts">
+        <button type="button" class="lcs-phone-contact" data-phone-person="wolfgang">
+          <img src="../assets/image_55b3ff77.jpeg" alt="Professor Wolfgang">
+          <span><strong>Professor Wolfgang</strong><small>Der Allwissende · Vertraut auf sein Wissen.</small></span>
+        </button>
+        <button type="button" class="lcs-phone-contact" data-phone-person="jaqueline">
+          <img src="../assets/image_2efce2ec.jpeg" alt="Jaqueline">
+          <span><strong>Jaqueline</strong><small>Die Rätsel-Queen · Clever und schlagfertig.</small></span>
+        </button>
+        <button type="button" class="lcs-phone-contact" data-phone-person="olaf">
+          <img src="../assets/image_12d85f47.jpeg" alt="Dr. Olaf">
+          <span><strong>Dr. Olaf</strong><small>Der Glücksritter · Immer für eine Überraschung gut.</small></span>
+        </button>
+      </div>
+      <div id="lcs-phone-call-view" class="lcs-phone-call-view" hidden aria-live="polite"></div>
+      <button type="button" class="lcs-phone-close" id="lcs-phone-close">Schließen</button>
+    </div>
+  </div>
 
   <div id="pf-winner-overlay" role="dialog" aria-modal="true" aria-labelledby="pf-winner-brand">
     <div id="pf-winner-card">
@@ -2768,7 +2814,7 @@
 
     /* LAST CHAT STANDING – round engine */
     const LastChatStanding = {
-      initialized:false, channel:null, players:new Map(), eliminated:[], stage:0, question:null, timer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerPhoneUsed:false,
+      initialized:false, channel:null, players:new Map(), eliminated:[], stage:0, question:null, timer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerPhoneUsed:false, phoneCallTimer:null,
       seconds:30, timerDuration:30, timerEnabled:true, chatEnabled:true, phase:'idle', optionsVisible:false,
       levelPools:{easy:[],medium:[],hard:[]}, pool:[], usedKey:'playfinity_lcs_used_question_ids_v1', usedIds:[],
       init(){
@@ -3238,6 +3284,10 @@
         document.getElementById('lcs-open-mode')?.addEventListener('click',()=>{modeModal.hidden=false;});
          document.getElementById('lcs-next-question')?.addEventListener('click',()=>this.command(this.phase==='finished'?'new-game':'next'));
         document.getElementById('lcs-joker-5050')?.addEventListener('click',()=>this.command('joker-5050'));
+        document.getElementById('lcs-joker-phone')?.addEventListener('click',()=>this.openPhoneJoker());
+        document.getElementById('lcs-phone-close')?.addEventListener('click',()=>this.closePhoneJoker());
+        document.querySelectorAll('[data-phone-person]').forEach(button=>button.addEventListener('click',()=>this.callPhoneJoker(button.dataset.phonePerson)));
+        document.getElementById('lcs-phone-overlay')?.addEventListener('click',event=>{if(event.target.id==='lcs-phone-overlay')this.closePhoneJoker();});
         document.querySelectorAll('[data-lcs-mode]').forEach(button=>button.addEventListener('click',()=>{const solo=button.dataset.lcsMode==='solo';if(solo){const chosen=Number(document.getElementById('lcs-solo-time')?.value||30);this.timerEnabled=chosen>0;this.timerDuration=chosen>0?chosen:30;this.seconds=this.timerDuration;}modeModal.hidden=true;this.command(solo?'mode-solo':'mode-live');}));
         this.render();
       },
@@ -3318,7 +3368,57 @@
         this.usedIds.push(String(picked.id||picked.uid||picked.q));this.saveUsed();
         return picked;
       },
+      openPhoneJoker(){
+        if(this.phase!=='question'||!this.question||this.jokerPhoneUsed)return;
+        const overlay=document.getElementById('lcs-phone-overlay');
+        const contacts=document.getElementById('lcs-phone-contacts');
+        const callView=document.getElementById('lcs-phone-call-view');
+        const close=document.getElementById('lcs-phone-close');
+        document.getElementById('lcs-phone-heading').textContent='Wen möchtest du anrufen?';
+        document.getElementById('lcs-phone-subtitle').textContent='Wähle eine Person. Du kannst den Telefonjoker pro Spiel nur einmal einsetzen.';
+        contacts.hidden=false;callView.hidden=true;callView.innerHTML='';close.textContent='Abbrechen';
+        overlay.hidden=false;
+      },
+      closePhoneJoker(){
+        if(this.phoneCallTimer){clearTimeout(this.phoneCallTimer);this.phoneCallTimer=null;}
+        const overlay=document.getElementById('lcs-phone-overlay');
+        if(overlay)overlay.hidden=true;
+      },
+      callPhoneJoker(personKey){
+        if(this.phase!=='question'||!this.question||this.jokerPhoneUsed)return;
+        const people={
+          wolfgang:{name:'Professor Wolfgang',image:'../assets/image_55b3ff77.jpeg',rates:[100,100,100,100,100,70,68,66,64,62,52,50,48,46,44]},
+          jaqueline:{name:'Jaqueline',image:'../assets/image_2efce2ec.jpeg',rates:[100,100,100,100,100,67,65,63,61,60,49,47,45,43,41]},
+          olaf:{name:'Dr. Olaf',image:'../assets/image_12d85f47.jpeg',rates:[100,100,100,100,100,64,62,60,60,60,46,44,42,40,40]}
+        };
+        const person=people[personKey];if(!person)return;
+        this.jokerPhoneUsed=true;
+        const probability=person.rates[Math.max(0,Math.min(14,this.stage-1))];
+        const gotIt=Math.random()*100<probability;
+        const answerIndex=gotIt?this.question.a:[0,1,2,3].filter(index=>index!==this.question.a)[Math.floor(Math.random()*3)];
+        const answerLetter=String.fromCharCode(65+answerIndex);
+        const overlay=document.getElementById('lcs-phone-overlay');
+        const contacts=document.getElementById('lcs-phone-contacts');
+        const callView=document.getElementById('lcs-phone-call-view');
+        const close=document.getElementById('lcs-phone-close');
+        contacts.hidden=true;callView.hidden=false;close.textContent='Zurück zum Spiel';
+        document.getElementById('lcs-phone-heading').textContent=person.name;
+        document.getElementById('lcs-phone-subtitle').textContent='Der Anruf wird aufgebaut …';
+        callView.innerHTML='<img class="lcs-phone-call-avatar" src="'+person.image+'" alt="'+this.escape(person.name)+'">'+
+          '<div class="lcs-phone-call-status">☎ VERBINDUNG WIRD HERGESTELLT …</div>';
+        this.render();
+        this.broadcast({type:'settings',state:this.snapshot()});
+        this.phoneCallTimer=setTimeout(()=>{
+          if(!this.question||this.phase!=='question'){this.closePhoneJoker();return;}
+          document.getElementById('lcs-phone-subtitle').textContent=person.name+' hat eine Antwort für dich.';
+          callView.innerHTML='<img class="lcs-phone-call-avatar" src="'+person.image+'" alt="'+this.escape(person.name)+'">'+
+            '<div class="lcs-phone-call-status">ANRUF VERBUNDEN</div>'+
+            '<div class="lcs-phone-call-answer">„Die Antwort ist …“<strong>'+answerLetter+' · '+this.escape(this.question.o[answerIndex])+'</strong></div>';
+          this.phoneCallTimer=null;
+        },1100);
+      },
       backToIntro(){
+        this.closePhoneJoker();
         this.reset(true);
         this.gameMode='live';
         const title=document.getElementById('lcs-title');
@@ -3328,7 +3428,7 @@
         window.scrollTo(0,0);
       },
       reset(announce=true){
-        clearInterval(this.timer);this.players.clear();this.eliminated=[];this.stage=0;this.question=null;this.seconds=this.timerDuration;this.phase='idle';this.optionsVisible=false;
+        clearInterval(this.timer);this.closePhoneJoker();this.players.clear();this.eliminated=[];this.stage=0;this.question=null;this.seconds=this.timerDuration;this.phase='idle';this.optionsVisible=false;
         this.joker5050Used=false;this.joker5050Hidden=[];this.jokerAudienceUsed=false;this.jokerPhoneUsed=false;this.usedIds=this.getUsed();this.render();if(announce)this.broadcast({type:'reset'});
       },
       join(user){
@@ -3396,6 +3496,7 @@
         const showAnswer=['timeup','resolved','finished'].includes(this.phase);
         $('lcs-question').textContent=this.question?(showAnswer?'RICHTIGE ANTWORT: '+String.fromCharCode(65+this.question.a)+' · '+this.question.o[this.question.a]:this.question.q):'';
         const joker5050=$('lcs-joker-5050');if(joker5050){joker5050.disabled=this.phase!=='question'||!this.question||this.joker5050Used;joker5050.title=this.joker5050Used?'50:50 bereits benutzt':'50:50 Joker – zwei falsche Antworten entfernen';joker5050.setAttribute('aria-label',joker5050.title);}
+        const phoneJoker=$('lcs-joker-phone');if(phoneJoker){phoneJoker.disabled=this.phase!=='question'||!this.question||this.jokerPhoneUsed;phoneJoker.title=this.jokerPhoneUsed?'Telefonjoker bereits benutzt':'Telefonjoker – eine Person anrufen';phoneJoker.setAttribute('aria-label',phoneJoker.title);}
         const opts=$('lcs-options');opts.hidden=showAnswer||!this.question||(!this.optionsVisible&&!(this.gameMode==='solo'&&this.phase==='question'));opts.innerHTML='';
         if(this.question&&!opts.hidden)this.question.o.forEach((v,i)=>{if(this.joker5050Hidden.includes(i))return;const d=document.createElement(this.gameMode==='solo'&&this.phase==='question'?'button':'div');const soloPlayer=this.gameMode==='solo'?this.players.get('solo-host'):null;const chosen=soloPlayer&&soloPlayer.answer===String.fromCharCode(65+i);d.className='lcs-option '+(chosen?'selected ':'')+(i===this.question.a&&(this.phase==='resolved'||this.phase==='finished')?'correct':'');d.innerHTML='<b>'+String.fromCharCode(65+i)+'</b>'+this.escape(v);if(this.gameMode==='solo'&&this.phase==='question'){d.type='button';d.disabled=!!(soloPlayer&&soloPlayer.locked);d.style.cursor=d.disabled?'default':'pointer';d.addEventListener('click',()=>this.command('solo-answer',{answer:String.fromCharCode(65+i)}));}opts.appendChild(d);});
         $('lcs-result').hidden=this.phase!=='resolved'&&this.phase!=='finished';
