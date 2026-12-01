@@ -2777,8 +2777,8 @@
           {id:'easy-extra-009',q:'Auf welchem Kontinent liegt Deutschland?',o:['Asien','Afrika','Europa','Australien'],a:2},
           {id:'easy-extra-010',q:'Welches Getränk wird aus Kakaobohnen hergestellt?',o:['Kakao','Apfelsaft','Limonade','Tee'],a:0},
           {id:'easy-extra-011',q:'Wie heißt der Tag nach Montag?',o:['Sonntag','Dienstag','Mittwoch','Freitag'],a:1},
-          {id:'easy-extra-012',q:'Welches Tier gibt Wolle?',o:['Schaf','Frosch','Adler','Hai'],a:0},
-          {id:'easy-extra-013',q:'Wie viele Finger hat ein Mensch normalerweise an beiden Händen zusammen?',o:['8','9','10','12'],a:2},
+          {id:'easy-extra-012',q:'Von welchem Tier stammt die Wolle?',o:['Schaf','Frosch','Adler','Hai'],a:0},
+          {id:'easy-extra-013',q:'Wie viele Finger hat ein Mensch normalerweise insgesamt an beiden Händen?',o:['8','9','10','12'],a:2},
           {id:'easy-extra-014',q:'Welche Form hat ein Fußball?',o:['Würfel','Kugel','Pyramide','Zylinder'],a:1},
           {id:'easy-extra-015',q:'Was braucht eine Pflanze zum Wachsen?',o:['Plastik','Wasser','Benzin','Salz'],a:1},
           {id:'easy-extra-016',q:'Welches Fahrzeug fährt auf Schienen?',o:['Bus','Fahrrad','Zug','Auto'],a:2},
@@ -2796,7 +2796,7 @@
           {id:'easy-extra-028',q:'Wie nennt man ein junges Pferd?',o:['Kalb','Fohlen','Lamm','Küken'],a:1},
           {id:'easy-extra-029',q:'Welcher Gegenstand zeigt die Uhrzeit an?',o:['Uhr','Teller','Schere','Bürste'],a:0},
           {id:'easy-extra-030',q:'Wie viele Tage hat ein Wochenende?',o:['1','2','3','4'],a:1},
-          {id:'easy-extra-031',q:'Welches Obst ist bekannt für seine Kerne in der Mitte und wächst oft am Baum?',o:['Apfel','Kartoffel','Salat','Gurke'],a:0},
+          {id:'easy-extra-031',q:'Welches Obst hat seine Kerne in der Mitte und wächst oft an Bäumen?',o:['Apfel','Kartoffel','Salat','Gurke'],a:0},
           {id:'easy-extra-032',q:'Was trägt man an den Füßen?',o:['Handschuhe','Mütze','Schuhe','Schal'],a:2},
           {id:'easy-extra-033',q:'Welches Tier wird auch „König der Tiere“ genannt?',o:['Elefant','Löwe','Hase','Delfin'],a:1},
           {id:'easy-extra-034',q:'Wie viele Ecken hat ein Quadrat?',o:['3','4','5','6'],a:1},
@@ -2815,14 +2815,14 @@
           {id:'easy-extra-047',q:'Welche Farbe hat Gras meistens?',o:['Lila','Orange','Grün','Schwarz'],a:2},
           {id:'easy-extra-048',q:'Was ist ein Apfel?',o:['Obst','Werkzeug','Kleidungsstück','Fahrzeug'],a:0},
           {id:'easy-extra-049',q:'Welches Verkehrsmittel fährt auf dem Wasser?',o:['Flugzeug','Schiff','Zug','Motorrad'],a:1},
-          {id:'easy-extra-050',q:'Wie nennt man Wasser, das als Gas in der Luft ist?',o:['Eis','Nebel','Wasserdampf','Hagel'],a:2}
+          {id:'easy-extra-050',q:'Wie nennt man Wasser, das sich in gasförmigem Zustand in der Luft befindet?',o:['Eis','Nebel','Wasserdampf','Hagel'],a:2}
         ];
         const existingEasyIds=new Set(this.levelPools.easy.map(q=>q.id));
         this.levelPools.easy=[...this.levelPools.easy,...extraEasyQuestions.filter(q=>!existingEasyIds.has(q.id))];
 
         // Weitere 50 leichte Community-Fragen (Tech, Gaming, Cartoons).
         const suppliedEasyQuestions=[
-          {id:'easy-community-001',q:'Wofür steht WLAN bzw. Wi-Fi im Alltag?',o:['Kabelloses Internet-Netzwerk','Wasserdichtes Ladekabel','Weltweite Lichtgeschwindigkeit','Windows-Laufwerk-Anzeige'],a:0},
+          {id:'easy-community-001',q:'Was ermöglichen WLAN und Wi-Fi im Alltag?',o:['Kabelloses Internet-Netzwerk','Wasserdichtes Ladekabel','Weltweite Lichtgeschwindigkeit','Windows-Laufwerk-Anzeige'],a:0},
           {id:'easy-community-002',q:'Wie nennt man das Gerät, mit dem man den Zeiger am PC bewegt?',o:['Hamster','Maus','Ratte','Katze'],a:1},
           {id:'easy-community-003',q:'Welche Taste löscht Zeichen links vom Cursor?',o:['Leertaste','Enter','Backspace','Shift'],a:2},
           {id:'easy-community-004',q:'Welches Unternehmen stellt das iPhone her?',o:['Samsung','Microsoft','Sony','Apple'],a:3},
@@ -2836,8 +2836,8 @@
           {id:'easy-community-012',q:'Was bewirkt der Flugmodus?',o:['Handy wird leichter','Bildschirm steht Kopf','Fotos wandern in die Cloud','Funkverbindungen werden deaktiviert'],a:3},
           {id:'easy-community-013',q:'Was bedeutet Download?',o:['Daten herunterladen','Computer herunterfahren','Datei löschen','Bildschirm dimmen'],a:0},
           {id:'easy-community-014',q:'Wofür steht PDF?',o:['Persönliche Daten-Datei','Portable Document Format','Privates Digital-Foto','Programm-Druck-Funktion'],a:1},
-          {id:'easy-community-015',q:'Welches Unternehmen betreibt die Suchmaschine mit dem bunten G?',o:['Yahoo','Bing','Google','DuckDuckGo'],a:2},
-          {id:'easy-community-016',q:'Wie heißt der Pfeil, der die Mausposition am Bildschirm zeigt?',o:['Navigations-Strich','Klick-Punkt','Bildschirm-Nadel','Cursor'],a:3},
+          {id:'easy-community-015',q:'Welches Unternehmen betreibt die Suchmaschine, deren Logo ein buntes G zeigt?',o:['Yahoo','Bing','Google','DuckDuckGo'],a:2},
+          {id:'easy-community-016',q:'Wie nennt man den Pfeil, der auf dem Bildschirm die Position der Maus anzeigt?',o:['Navigations-Strich','Klick-Punkt','Bildschirm-Nadel','Cursor'],a:3},
           {id:'easy-community-017',q:'Womit überträgt man Musik kabellos auf kurze Distanz zu Kopfhörern?',o:['Bluetooth','Infrarot-Kabel','HDMI-Funk','LAN-Stecker'],a:0},
           {id:'easy-community-018',q:'Welchen Beruf hat Super Mario?',o:['Bäcker','Klempner','Feuerwehrmann','Briefträger'],a:1},
           {id:'easy-community-019',q:'In welchem Spiel baut man aus Blöcken und kämpft gegen Creeper?',o:['Roblox','Terraria','Minecraft','Fortnite'],a:2},
@@ -2848,7 +2848,7 @@
           {id:'easy-community-024',q:'Welches Tier ist Sonic?',o:['Fuchs','Hase','Eichhörnchen','Igel'],a:3},
           {id:'easy-community-025',q:'Wie heißt das Eingabegerät mit Knöpfen und Sticks für Konsolenspiele?',o:['Controller','Router','Prozessor','Monitor'],a:0},
           {id:'easy-community-026',q:'Wie heißt Marios grüner Dinosaurier-Freund?',o:['Toad','Yoshi','Wario','Luigi'],a:1},
-          {id:'easy-community-027',q:'Aus welchem Fahrzeug springen Fortnite-Spieler zu Rundenbeginn?',o:['U-Boot','Rakete','Schlachtenbus','Heißluftballon'],a:2},
+          {id:'easy-community-027',q:'Aus welchem Fahrzeug springen die Fortnite-Spieler zu Beginn einer Runde?',o:['U-Boot','Rakete','Schlachtenbus','Heißluftballon'],a:2},
           {id:'easy-community-028',q:'Welche Farbe trägt Link klassischerweise in The Legend of Zelda?',o:['Rot','Gelb','Lila','Grün'],a:3},
           {id:'easy-community-029',q:'Wie nennt man die höchste erreichte Punktzahl in einem Spiel?',o:['Highscore','Lowlevel','Checkpoint','Spawnpoint'],a:0},
           {id:'easy-community-030',q:'Wofür steht AFK im Multiplayer-Chat?',o:['Alle Feinde Kämpfen','Away From Keyboard','Auf Fast-Klick','Alles Fürs Team'],a:1},
@@ -2856,21 +2856,21 @@
           {id:'easy-community-032',q:'Wie heißt Marios Bruder in grüner Kleidung?',o:['Waluigi','Toad','Donkey Kong','Luigi'],a:3},
           {id:'easy-community-033',q:'Wie heißt ein besonders starker Gegner am Ende eines Levels?',o:['Endboss','NPC-Händler','Statist','Bot-Helfer'],a:0},
           {id:'easy-community-034',q:'Welche Sportart spielt man in EA Sports FC?',o:['Basketball','Fußball','Eishockey','Tennis'],a:1},
-          {id:'easy-community-035',q:'In welcher Frucht wohnt SpongeBob?',o:['Kokosnuss','Wassermelone','Ananas','Banane'],a:2},
-          {id:'easy-community-036',q:'Welches Tier ist SpongeBobs bester Freund Patrick?',o:['Tintenfisch','Krabbe','Seepferdchen','Seestern'],a:3},
+          {id:'easy-community-035',q:'In welcher Frucht befindet sich SpongeBobs Haus?',o:['Kokosnuss','Wassermelone','Ananas','Banane'],a:2},
+          {id:'easy-community-036',q:'Welches Meerestier ist Patrick, SpongeBobs bester Freund?',o:['Tintenfisch','Krabbe','Seepferdchen','Seestern'],a:3},
           {id:'easy-community-037',q:'In welcher Stadt leben die Simpsons?',o:['Springfield','Gotham City','Entenhausen','Bikini Bottom'],a:0},
           {id:'easy-community-038',q:'Welche Farbe haben Papa Schlumpfs Mütze und Hose?',o:['Weiß','Rot','Gelb','Grün'],a:1},
           {id:'easy-community-039',q:'Wie heißt der Pokémon-Trainer aus Alabastia?',o:['Rocko','Gary Eich','Ash Ketchum','Professor Eich'],a:2},
           {id:'easy-community-040',q:'Welches Tier ist Tom aus Tom und Jerry?',o:['Hund','Maus','Vogel','Katze'],a:3},
           {id:'easy-community-041',q:'Welches Tier ist Jerry aus Tom und Jerry?',o:['Maus','Hamster','Kater','Frosch'],a:0},
-          {id:'easy-community-042',q:'Wie heißt der sprechende Hund aus der Geister-Rätsel-Serie?',o:['Pluto','Scooby-Doo','Goofy','Snoopy'],a:1},
-          {id:'easy-community-043',q:'Welche Farbe hat Marges hohe Turmfrisur?',o:['Blond','Pink','Blau','Grün'],a:2},
+          {id:'easy-community-042',q:'Wie heißt der sprechende Hund aus der Zeichentrickserie mit den Geisterjägern?',o:['Pluto','Scooby-Doo','Goofy','Snoopy'],a:1},
+          {id:'easy-community-043',q:'Welche Farbe haben Marges hoch aufgetürmten Haare?',o:['Blond','Pink','Blau','Grün'],a:2},
           {id:'easy-community-044',q:'Welches Tier ist Peppa Wutz?',o:['Schaf','Pony','Hase','Schwein'],a:3},
           {id:'easy-community-045',q:'Was isst Winnie Puuh am liebsten?',o:['Honig','Erdbeeren','Schokolade','Karotten'],a:0},
-          {id:'easy-community-046',q:'Welcher Simpson sagt oft „Ay, caramba!“?',o:['Homer','Bart','Lisa','Maggie'],a:1},
+          {id:'easy-community-046',q:'Welcher Simpson verwendet oft den Ausruf „Ay, caramba!“?',o:['Homer','Bart','Lisa','Maggie'],a:1},
           {id:'easy-community-047',q:'Welche Kleidung trägt Donald Duck meistens?',o:['Ritterpanzer','Astronautenanzug','Blauer Matrosenanzug','Smoking'],a:2},
           {id:'easy-community-048',q:'Wie heißt Disneys berühmte Maus?',o:['Jerry Mouse','Speedy Gonzales','Stuart Little','Micky Maus'],a:3},
-          {id:'easy-community-049',q:'Was verleiht Popeye große Muskelkraft?',o:['Eine Dose Spinat','Ein Glas Milch','Eine Banane','Ein Stück Käse'],a:0},
+          {id:'easy-community-049',q:'Was isst Popeye, um besonders stark zu werden?',o:['Eine Dose Spinat','Ein Glas Milch','Eine Banane','Ein Stück Käse'],a:0},
           {id:'easy-community-050',q:'Welcher geizige Onkel badet in seinem Geldspeicher?',o:['Gustav Gans','Dagobert Duck','Daniel Düsentrieb','Kater Karlo'],a:1}
         ];
         const suppliedEasyIds=new Set(this.levelPools.easy.map(q=>q.id));
@@ -2888,15 +2888,15 @@
           {id:'easy-variety-001',category:'Natur',q:'Welcher dieser Vögel kann nicht fliegen?',o:['Adler','Pinguin','Schwalbe','Spatz'],a:1},
           {id:'easy-variety-002',category:'Essen',q:'Aus welcher Frucht werden Rosinen hergestellt?',o:['Trauben','Äpfel','Pflaumen','Kirschen'],a:0},
           {id:'easy-variety-003',category:'Sprache',q:'Was ist das Gegenteil von „dunkel“?',o:['Leise','Hell','Langsam','Kalt'],a:1},
-          {id:'easy-variety-004',category:'Sport',q:'Wie viele Spieler stehen bei einer Fußballmannschaft regulär gleichzeitig auf dem Feld?',o:['9','10','11','12'],a:2},
+          {id:'easy-variety-004',category:'Sport',q:'Wie viele Spieler einer Fußballmannschaft dürfen regulär gleichzeitig auf dem Platz stehen?',o:['9','10','11','12'],a:2},
           {id:'easy-variety-005',category:'Welt',q:'Welche dieser Städte liegt in Italien?',o:['Lissabon','Prag','Oslo','Florenz'],a:3},
           {id:'easy-variety-006',category:'Natur',q:'Welches Tier ist ein Säugetier?',o:['Delfin','Krokodil','Forelle','Eidechse'],a:0},
           {id:'easy-variety-007',category:'Alltag',q:'Womit kann man die Himmelsrichtung bestimmen?',o:['Thermometer','Kompass','Stoppuhr','Waage'],a:1},
           {id:'easy-variety-008',category:'Musik',q:'Wie viele Saiten hat eine klassische Gitarre normalerweise?',o:['4','5','6','8'],a:2},
-          {id:'easy-variety-009',category:'Wissenschaft',q:'Welcher Stoff wird von Pflanzen bei der Fotosynthese aufgenommen?',o:['Sauerstoff','Helium','Stickstoff','Kohlenstoffdioxid'],a:3},
+          {id:'easy-variety-009',category:'Wissenschaft',q:'Welches Gas nehmen Pflanzen bei der Fotosynthese auf?',o:['Sauerstoff','Helium','Stickstoff','Kohlenstoffdioxid'],a:3},
           {id:'easy-variety-010',category:'Kultur',q:'In welchem Land steht der Eiffelturm?',o:['Frankreich','Spanien','Belgien','Österreich'],a:0},
           {id:'easy-variety-011',category:'Natur',q:'Wie nennt man die Verwandlung einer Raupe zum Schmetterling?',o:['Bestäubung','Metamorphose','Verdunstung','Gärung'],a:1},
-          {id:'easy-variety-012',category:'Alltag',q:'Welches Gerät misst den Luftdruck?',o:['Barometer','Tachometer','Hygrometer','Voltmeter'],a:0}
+          {id:'easy-variety-012',category:'Alltag',q:'Mit welchem Gerät misst man den Luftdruck?',o:['Barometer','Tachometer','Hygrometer','Voltmeter'],a:0}
         ];
         const varietyMedium=[
           {id:'medium-variety-001',category:'Geschichte',q:'In welchem Jahr fiel die Berliner Mauer?',o:['1987','1989','1991','1993'],a:1},
