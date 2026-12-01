@@ -2326,15 +2326,17 @@
     /* ==========================================================================
        HANGMANN GAME
        ========================================================================== */
-    function reportStreamSolution(game,answer){
+    function reportStreamSolution(game,answer,details={}){
       if(!document.body.classList.contains('stream-mode'))return;
-      try{window.parent.postMessage({type:'pf-stream-solution-state',game:String(game||''),answer:String(answer??'').slice(0,200)},'https://playfinity-game.github.io')}catch(_){}
+      const payload={type:'pf-stream-solution-state',game:String(game||''),answer:String(answer??'').slice(0,200),category:String(details.category||''),firstLetter:String(details.firstLetter||''),tip:String(details.tip||''),autoCategory:details.autoCategory===true};
+      try{window.parent.postMessage(payload,'https://playfinity-game.github.io')}catch(_){}
     }
 
     const HangmannGame = {
       initialized:false, words:[], wordQueue:[], target:null, roundId:null, guessed:new Set(), errors:0, locked:false, hintShown:false, chatGuessEnabled:false, fallTimer:null,
       normalize(value){return value.replace(/ß/g,'ẞ').toLocaleUpperCase('de-DE');},
       setChatGuessEnabled(enabled){this.chatGuessEnabled=!!enabled;const toggle=document.getElementById('hangmann-chat-enabled');if(toggle)toggle.checked=this.chatGuessEnabled;try{localStorage.setItem('hangmann-chat-enabled',String(this.chatGuessEnabled))}catch(_){}},
+      setAutoCategory(enabled){try{localStorage.setItem('playfinity_hangmann_auto_category',String(!!enabled))}catch(_){}if(this.target){const label=document.getElementById('hangmann-category');const hint=document.getElementById('hangmann-hint');if(label)label.textContent=enabled?this.target.category:'Kategorie-Tipp: Noch verborgen';if(hint)hint.hidden=!!enabled;}reportStreamSolution('hangmann',this.target?.word||'',{category:this.target?.category||'',autoCategory:!!enabled});},
       async init(){
         if(!this.initialized){
           document.getElementById('hangmann-new').addEventListener('click',()=>this.newRound());
@@ -2434,7 +2436,7 @@
         const candidates=otherCategoryIndexes.length?otherCategoryIndexes:this.wordQueue.map((_,index)=>index);
         const selectedIndex=candidates[randomIndex(candidates.length)];
         this.target=this.wordQueue.splice(selectedIndex,1)[0];
-        reportStreamSolution('hangmann',this.target.word);
+        reportStreamSolution('hangmann',this.target.word,{category:this.target.category,autoCategory:localStorage.getItem('playfinity_hangmann_auto_category')==='true'});
         this.roundId=window.crypto?.randomUUID?.()||('hangmann-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
         try{
           localStorage.setItem(queueKey,JSON.stringify(this.wordQueue.map(item=>wordKey(item))));
@@ -3876,7 +3878,7 @@
           if(words.length<2)throw new Error('Für das ausgewählte Rätsel fehlen Ranglisteneinträge.');
           this.usedTargets.add(selected.target);this.saveUsedTargets();
           this.puzzle={woerter:words,kategorie:data.kategorie,target:selected.target,id:data.id};
-          reportStreamSolution('wordfinity',this.puzzle.target);
+          reportStreamSolution('wordfinity',this.puzzle.target,{category:this.puzzle.kategorie,firstLetter:Array.from(this.puzzle.target)[0]?.toLocaleUpperCase('de-DE')||''});
           this.setControls(true);
           if(localStorage.getItem('playfinity_wordfinity_auto_category')==='true')this.showCategory();
           document.getElementById('wordfinity-status').textContent='Viel Spaß beim Rätseln!';
@@ -3969,6 +3971,7 @@
       showCategory(){
         if(!this.puzzle)return;
         const button=document.getElementById('wordfinity-category');
+        reportStreamSolution('wordfinity',this.puzzle.target,{category:this.puzzle.kategorie,firstLetter:Array.from(this.puzzle.target)[0]?.toLocaleUpperCase('de-DE')||'',tip:document.getElementById('wordfinity-hint')?.dataset.streamTip||''});
         button.classList.add('is-revealed');
         button.innerHTML="<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#20C9B7\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"filter: drop-shadow(0 0 6px rgba(32, 201, 183, 0.7)); flex-shrink: 0;\" aria-hidden=\"true\"><path d=\"M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z\"></path><line x1=\"7\" y1=\"7\" x2=\"7.01\" y2=\"7\"></line></svg><small>Kategorie</small><strong>"+this.escape(this.puzzle.kategorie)+'</strong>';
         button.title='Kategorie: '+this.puzzle.kategorie;
@@ -3978,6 +3981,7 @@
         if(!this.puzzle)return;
         const first=Array.from(this.puzzle.woerter[0])[0].toLocaleUpperCase('de-DE');
         const button=document.getElementById('wordfinity-letter');
+        reportStreamSolution('wordfinity',this.puzzle.target,{category:this.puzzle.kategorie,firstLetter:first,tip:document.getElementById('wordfinity-hint')?.dataset.streamTip||''});
         button.classList.add('is-revealed');
         button.innerHTML="<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"filter: drop-shadow(0 0 6px rgba(112, 71, 235, 0.7)); flex-shrink: 0;\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" stroke=\"#7047EB\" fill=\"rgba(112, 71, 235, 0.15)\" /><path d=\"M9 16l3-8 3 8\" stroke=\"#FFFFFF\" /><path d=\"M10 14h4\" stroke=\"#FFFFFF\" /></svg><small>Buchstabe</small><strong>"+this.escape(first)+'</strong>';
         button.title='Anfangsbuchstabe: '+first;
@@ -4006,6 +4010,9 @@
           document.getElementById('wordfinity-status').textContent='Kein neuer Tipp verfügbar.';
           return;
         }
+        const tipText=hintWord+' (#'+selectedRank+')';
+        const hintButton=document.getElementById('wordfinity-hint');if(hintButton)hintButton.dataset.streamTip=tipText;
+        reportStreamSolution('wordfinity',this.puzzle.target,{category:this.puzzle.kategorie,firstLetter:Array.from(this.puzzle.target)[0]?.toLocaleUpperCase('de-DE')||'',tip:tipText});
       }
     };
 
@@ -4850,6 +4857,7 @@
             ok = PlayfinityRouter.currentScreen === target;
           }
           if (data.view.hangmanChatEnabled !== undefined) window.PlayfinityHangmannGame?.setChatGuessEnabled(data.view.hangmanChatEnabled);
+          if (data.view.hangmanAutoCategory !== undefined) window.PlayfinityHangmannGame?.setAutoCategory(data.view.hangmanAutoCategory);
         } catch (_) {}
         if (event.source) event.source.postMessage({ type: 'pf-stream-applied', requestId: data.requestId || null, game: data.view.game || 'menu', ok }, event.origin);
       });
