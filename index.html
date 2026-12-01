@@ -2334,7 +2334,7 @@
 
     const HangmannGame = {
       initialized:false, words:[], wordQueue:[], target:null, roundId:null, guessed:new Set(), errors:0, locked:false, hintShown:false, chatGuessEnabled:false, fallTimer:null,
-      normalize(value){return value.replace(/ß/g,'ẞ').toLocaleUpperCase('de-DE');},
+      normalize(value){return String(value??'').normalize('NFC').replace(/ß/g,'ẞ').toLocaleUpperCase('de-DE');},
       setChatGuessEnabled(enabled){this.chatGuessEnabled=!!enabled;const toggle=document.getElementById('hangmann-chat-enabled');if(toggle)toggle.checked=this.chatGuessEnabled;try{localStorage.setItem('hangmann-chat-enabled',String(this.chatGuessEnabled))}catch(_){}},
       setAutoCategory(enabled){try{localStorage.setItem('playfinity_hangmann_auto_category',String(!!enabled))}catch(_){}if(this.target){const label=document.getElementById('hangmann-category');const hint=document.getElementById('hangmann-hint');if(label)label.textContent=enabled?this.target.category:'Kategorie-Tipp: Noch verborgen';if(hint)hint.hidden=!!enabled;}reportStreamSolution('hangmann',this.target?.word||'',{category:this.target?.category||'',autoCategory:!!enabled});},
       async init(){
@@ -2872,7 +2872,7 @@
         } else if (screen === 'guesswhat' && /^-?\d+(?:[.,]\d+)?$/.test(text)) {
           // GUESSWHAT verwendet den internen Spielcode "guesswhat" und nimmt Zahlenschätzungen an.
           PriceIsRightGame.submitChatGuess(Number(text.replace(',', '.')), user);
-        } else if (screen === 'hangmann' && (HangmannGame.chatGuessEnabled || document.body.classList.contains('stream-mode')) && String(text||'').trim()) {
+        } else if (screen === 'hangmann' && String(text||'').trim()) {
           // HANGMAN: Unicode-Buchstaben (einschließlich ẞ) als Einzelbuchstaben,
           // vollständige Kommentare als Lösungsversuch behandeln.
           HangmannGame.handleChatMessage(user,text);
