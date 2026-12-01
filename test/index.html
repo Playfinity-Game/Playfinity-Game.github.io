@@ -2111,7 +2111,7 @@
       lastChatGuess:null, lastKeywordEffectAt:0, extraWords:[],
       usedTargets:new Set(), puzzleDeck:[],
       baseUrl:'https://raw.githubusercontent.com/Dinaj-1992/wordfinity-daten/main/',
-      normalize(value){return String(value||'').trim().toLocaleLowerCase('de-DE');},
+      normalize(value){return String(value||'').normalize('NFC').trim().toLocaleLowerCase('de-DE').replace(/[-‐‑‒–—]/gu,'');},
       escape(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));},
       async init(){
         if(!this.initialized){
@@ -2233,7 +2233,7 @@
         if(!word||/\s/u.test(word))return false;
         const previous=this.guesses.find(item=>item.word===word);
         if(previous)return false;
-        const preparedRank=this.puzzle.woerter.indexOf(word)+1;
+        const preparedRank=this.puzzle.woerter.findIndex(item=>this.normalize(item)===word)+1;
         let rank=preparedRank;
         if(rank===0){
           const extraIndex=this.extraWords.indexOf(word);
