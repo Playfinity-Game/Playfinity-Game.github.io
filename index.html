@@ -2207,11 +2207,9 @@
                 }else if(GuessmojiGame.timer){
                   GuessmojiGame.timerEndAt=Date.now()+duration*1000;
                   GuessmojiGame.timerPauseAt=0;
-                }else if(window.matchMedia('(max-width: 768px)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
-                  // Auf Mobilgeräten läuft der Timer auch nach einer Zeitänderung automatisch.
-                  GuessmojiGame.startTimer();
                 }
-                // Desktop startet weiterhin erst beim ersten gültigen Tipp.
+                // Auch mobil startet der Countdown erst mit dem ersten gültigen Versuch.
+                // Eine Zeitänderung vor dem ersten Versuch setzt nur die Anzeige zurück.
                 GuessmojiGame.updateTimer();
               }
               if(localStorage.getItem('playfinity_guesswhat_timer_enabled')!=='false'&&GuessWhatGame.roundOpen){
@@ -2569,9 +2567,7 @@
           document.getElementById('guessmoji-entry').addEventListener('submit',event=>{
             event.preventDefault();
             const guess=input.value.trim();
-            // Mobile: Countdown bereits im nativen Formular-Submit starten,
-            // bevor weitere Verarbeitung oder Fokuswechsel stattfinden.
-            if(guess&&this.roundOpen&&localStorage.getItem('playfinity_guessmoji_timer_enabled')!=='false')this.startTimer();
+            // Der Countdown startet mit dem ersten gültigen Versuch in submitGuess().
             if(guess)this.submitGuess(guess,{id:'local-player',name:'Du'});
             input.value='';
             // Fokus nicht erzwingen: iOS/Android dürfen die Bildschirmtastatur selbst verwalten.
@@ -2629,15 +2625,7 @@
         this.updateTimer();
         document.getElementById('guessmoji-input').disabled=false;
         document.getElementById('guessmoji-guesses').innerHTML='';
-        // Handy: Countdown läuft ab Anzeige des neuen Rätsels automatisch.
-        // Desktop bleibt unverändert: Start erst mit dem ersten gültigen Tipp aus dem Chat.
-        const mobileDevice=window.matchMedia('(max-width: 768px)').matches||window.matchMedia('(pointer: coarse)').matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-        if(mobileDevice&&localStorage.getItem('playfinity_guessmoji_timer_enabled')!=='false'){
-          // Einen eventuell veralteten Timer-Handle verwerfen und die Runde
-          // beim Anzeigen des Rätsels garantiert mit einem frischen Countdown starten.
-          if(this.timer){clearInterval(this.timer);this.timer=null;}
-          this.startTimer();
-        }
+
       },
       startTimer(){
         if(!this.active||PlayfinityRouter.currentScreen!=='guessmoji'||localStorage.getItem('playfinity_guessmoji_timer_enabled')==='false'||!this.roundOpen||this.timer)return;
