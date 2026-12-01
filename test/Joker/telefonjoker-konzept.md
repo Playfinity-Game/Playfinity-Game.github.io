@@ -23,7 +23,27 @@ Der unberechenbare Kandidat. Manchmal liegt er genial richtig, manchmal komplett
 
 ## Trefferwahrscheinlichkeiten
 
-Die Trefferchance soll abhängig von der Schwierigkeit der Frage sein. Die konkreten Prozentwerte und individuellen Stärken der Charaktere werden später festgelegt und getestet.
+Jeder Telefonjoker hat eine eigene Trefferquote. Die Chancen sinken mit steigender Frage-Schwierigkeit.
+
+| Frage | Professor Wolfgang | Jaqueline | Dr. Olaf |
+|---:|---:|---:|---:|
+| 1 | 100 % | 100 % | 100 % |
+| 2 | 100 % | 100 % | 100 % |
+| 3 | 100 % | 100 % | 100 % |
+| 4 | 100 % | 100 % | 100 % |
+| 5 | 100 % | 100 % | 100 % |
+| 6 | 70 % | 67 % | 64 % |
+| 7 | 68 % | 65 % | 62 % |
+| 8 | 66 % | 63 % | 60 % |
+| 9 | 64 % | 61 % | 60 % |
+| 10 | 62 % | 60 % | 60 % |
+| 11 | 52 % | 49 % | 46 % |
+| 12 | 50 % | 47 % | 44 % |
+| 13 | 48 % | 45 % | 42 % |
+| 14 | 46 % | 43 % | 40 % |
+| 15 | 44 % | 41 % | 40 % |
+
+**Grundlage:** Fragen 1–5: alle drei 100 %. Fragen 6–10: ungefähr 60–70 %, mit unterschiedlichen Werten je Charakter. Fragen 11–15: ungefähr 40–52 %, ebenfalls individuell unterschiedlich.
 
 ## Status
 
