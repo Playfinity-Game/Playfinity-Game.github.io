@@ -2908,8 +2908,16 @@
 
       init() {
         const input = document.getElementById('tiktok-username');
+        const streamParams = new URLSearchParams(window.location.search);
+        const streamUsername = (streamParams.get('streamer') || '').trim().replace(/^@/, '');
         let savedUsername = '';
-        try { savedUsername = this.getUsernameStorage().getItem(this.savedUsernameKey) || ''; } catch (error) {}
+        try {
+          const storage = this.getUsernameStorage();
+          if (document.body.classList.contains('stream-mode') && /^[A-Za-z0-9._]{2,24}$/.test(streamUsername)) {
+            storage.setItem(this.savedUsernameKey, streamUsername);
+          }
+          savedUsername = storage.getItem(this.savedUsernameKey) || '';
+        } catch (error) {}
         if (input && savedUsername) input.value = savedUsername;
         this.connectButton?.addEventListener('click', () => this.connect());
         this.disconnectButton?.addEventListener('click', () => this.disconnect());
