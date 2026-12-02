@@ -1659,13 +1659,6 @@
       "aliases": []
     },
     {
-      "emojis": "🐂 + 🌊",
-      "answer": "Oxford",
-      "category": "Länder & Orte",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
       "emojis": "🍎 + 🗽",
       "answer": "New York",
       "category": "Länder & Orte",
@@ -1929,13 +1922,6 @@
       "answer": "Hafenstadt",
       "category": "Länder & Orte",
       "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🏝️ + 🌊",
-      "answer": "Inselwelt",
-      "category": "Länder & Orte",
-      "difficulty": "schwer",
       "aliases": []
     },
     {
