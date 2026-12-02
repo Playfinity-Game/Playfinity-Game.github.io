@@ -1979,7 +1979,6 @@
             <div class="lcs-solo-settings lcs-live-settings">
               <label for="lcs-live-time">Zeitlimit für Last Chat Standing</label>
               <select id="lcs-live-time"><option value="30">30 Sekunden</option><option value="60">60 Sekunden</option><option value="90">90 Sekunden</option><option value="0">Ohne Zeitlimit (manuell auflösen)</option></select>
-              <label class="lcs-setting-check"><input type="checkbox" id="lcs-live-chat" checked> Chat darf direkt mit A, B, C oder D antworten</label>
               <label class="lcs-setting-check"><input type="checkbox" id="lcs-live-options" checked> Antwortmöglichkeiten im Stream anzeigen</label>
             </div>
             <div class="lcs-mode-note" id="lcs-mode-note">Wähle einen Spielmodus.</div>
@@ -3335,7 +3334,7 @@
           else {
             const chosen=Number(document.getElementById('lcs-live-time')?.value||30);
             this.timerEnabled=chosen>0;this.timerDuration=chosen>0?chosen:30;this.seconds=this.timerDuration;
-            this.chatEnabled=!!document.getElementById('lcs-live-chat')?.checked;
+            this.chatEnabled=true;
             this.optionsVisible=!!document.getElementById('lcs-live-options')?.checked;
           }
           modeModal.hidden=true;this.command(solo?'mode-solo':'mode-live');
@@ -3380,7 +3379,7 @@
       },
       command(action,payload={}){
         if(action==='mode-solo'){this.gameMode='solo';this.updateGameTitle();this.chatEnabled=false;this.reset(false);if(!this.levelPools.easy.length&&!this.levelPools.medium.length&&!this.levelPools.hard.length)this.loadDemoQuestions();this.players.set('solo-host',{id:'solo-host',name:'Du',answer:null,locked:false,result:'waiting'});this.startRound();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:'Solo-Test gestartet.'});}
-        if(action==='mode-live'){const showOptions=this.optionsVisible;this.gameMode='live';this.updateGameTitle();this.reset(false);this.optionsVisible=showOptions;this.phase='idle';this.render();this.startRound();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:this.chatEnabled?'Spiel gestartet – Chat kann sofort mit A, B, C oder D antworten.':'Spiel gestartet – Chat-Teilnahme ist deaktiviert.'});}
+        if(action==='mode-live'){const showOptions=this.optionsVisible;this.gameMode='live';this.updateGameTitle();this.reset(false);this.optionsVisible=showOptions;this.phase='idle';this.render();this.startRound();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:'Spiel gestartet – jeder kann sofort mit A, B, C oder D im Chat mitspielen.'});}
         if(action==='lobby'){this.gameMode='live';this.updateGameTitle();this.reset(false);this.phase='lobby';this.render();this.broadcast({type:'notice',text:'Lobby geöffnet – erste A–D-Antwort genügt.'});}
         if(action==='start'){if(this.gameMode==='solo'&&this.phase==='idle'){this.players.clear();this.players.set('solo-host',{id:'solo-host',name:'Du',answer:null,locked:false,result:'waiting'});this.startRound();}else if(this.phase==='lobby'||this.phase==='idle')this.startRound();}
         if(action==='joker-phone')this.openPhoneJoker();
