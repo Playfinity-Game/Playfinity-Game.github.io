@@ -5150,7 +5150,9 @@
       initialized:false, puzzle:null, guesses:[], roundToken:0, won:false,
       lastChatGuess:null, lastKeywordEffectAt:0, extraWords:[],
       usedTargets:new Set(), puzzleDeck:[],
-      normalize(value){return String(value||'').trim().toLocaleLowerCase('de-DE');},
+      // Wordfinity führt mehrteilige Einträge für die Eingabe als ein zusammenhängendes Wort.
+      // So werden z. B. „botanischer Garten“ und „botanischerGarten“ identisch gewertet.
+      normalize(value){return String(value||'').normalize('NFC').replace(/[\\s\\u00a0]+/gu,'').toLocaleLowerCase('de-DE');},
       escape(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));},
       async init(){
         if(!this.initialized){
@@ -5172,7 +5174,7 @@
               return;
             }
             if(!/^[\p{L}\p{N}]+(?:[-'][\p{L}\p{N}]+)*$/u.test(word)){
-              document.getElementById('wordfinity-status').textContent='Bitte gib ein einzelnes Wort ohne Leerzeichen ein.';
+              document.getElementById('wordfinity-status').textContent='Bitte gib die Wörter zusammengeschrieben ein.';
               input.select();
               return;
             }
@@ -5438,7 +5440,7 @@
         if(!this.puzzle||this.won)return false;
         if(!word||/\s/u.test(word))return false;
         if(!/^[\p{L}\p{N}]+(?:[-'][\p{L}\p{N}]+)*$/u.test(word)){
-          if(options.source==='chat'||options.source==='manual')document.getElementById('wordfinity-status').textContent='Bitte nur ein einzelnes Wort ohne Leerzeichen eingeben.';
+          if(options.source==='chat'||options.source==='manual')document.getElementById('wordfinity-status').textContent='Bitte die Wörter zusammengeschrieben eingeben.';
           return false;
         }
         const previous=this.guesses.find(item=>item.word===word);
