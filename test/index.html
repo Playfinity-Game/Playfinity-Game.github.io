@@ -3408,7 +3408,7 @@
         const subtitle=document.getElementById('lcs-audience-subtitle');
         const button=document.getElementById('lcs-joker-audience');
         if(button){button.disabled=true;button.title='Publikumsjoker bereits benutzt';}
-        subtitle.textContent='Einen Moment bitte – die Stimmen werden ausgezählt …';
+        subtitle.textContent='Einmal pro Spiel: Das Publikum stimmt ab. Einen Moment bitte – die Stimmen werden ausgezählt …';
         bars.innerHTML='<div class="lcs-audience-note">📊 Das Publikum stimmt ab …</div>';
         overlay.hidden=false;
         this.jokerAudienceTimer=setTimeout(()=>{
@@ -3562,9 +3562,9 @@
         $('lcs-status').textContent=({idle:'Bereit',lobby:this.chatEnabled?'LOBBY OFFEN · Erste A–D-Antwort genügt.':'LOBBY OFFEN · Live-Teilnahme deaktiviert.',question:'ANTWORTEN! · A, B, C oder D in den Chat schreiben.',revealed:'Antwortmöglichkeiten werden angezeigt.',timeup:'ZEIT ABGELAUFEN · Jetzt auflösen.',resolved:'Runde ausgewertet · Wer bleibt im Spiel?',finished:'SPIEL BEENDET'})[this.phase]||'Bereit';
         const showAnswer=['timeup','resolved','finished'].includes(this.phase);
         $('lcs-question').textContent=this.question?(showAnswer?'RICHTIGE ANTWORT: '+String.fromCharCode(65+this.question.a)+' · '+this.question.o[this.question.a]:this.question.q):'';
-        const joker5050=$('lcs-joker-5050');if(joker5050){joker5050.disabled=this.phase!=='question'||!this.question||this.joker5050Used;joker5050.title=this.joker5050Used?'50:50 bereits benutzt':'50:50 Joker – zwei falsche Antworten entfernen';joker5050.setAttribute('aria-label',joker5050.title);}
-        const phoneJoker=$('lcs-joker-phone');if(phoneJoker){phoneJoker.disabled=this.phase!=='question'||!this.question||this.jokerPhoneUsed;phoneJoker.title=this.jokerPhoneUsed?'Telefonjoker bereits benutzt':'Telefonjoker – eine Person anrufen';phoneJoker.setAttribute('aria-label',phoneJoker.title);}
-        const audienceJoker=$('lcs-joker-audience');if(audienceJoker){audienceJoker.disabled=this.phase!=='question'||!this.question||this.jokerAudienceUsed;audienceJoker.title=this.jokerAudienceUsed?'Publikumsjoker bereits benutzt':'Publikumsjoker – das Publikum stimmt ab';audienceJoker.setAttribute('aria-label',audienceJoker.title);}
+        const joker5050=$('lcs-joker-5050');if(joker5050){joker5050.disabled=this.phase!=='question'||!this.question||this.joker5050Used;joker5050.title=this.joker5050Used?'50:50 bereits benutzt':'50:50 Joker – entfernt zwei falsche Antworten; einmal pro Spiel';joker5050.setAttribute('aria-label',joker5050.title);}
+        const phoneJoker=$('lcs-joker-phone');if(phoneJoker){phoneJoker.disabled=this.phase!=='question'||!this.question||this.jokerPhoneUsed;phoneJoker.title=this.jokerPhoneUsed?'Telefonjoker bereits benutzt':'Telefonjoker – eine Person anrufen; einmal pro Spiel';phoneJoker.setAttribute('aria-label',phoneJoker.title);}
+        const audienceJoker=$('lcs-joker-audience');if(audienceJoker){audienceJoker.disabled=this.phase!=='question'||!this.question||this.jokerAudienceUsed;audienceJoker.title=this.jokerAudienceUsed?'Publikumsjoker bereits benutzt':'Publikumsjoker – das Publikum stimmt ab; einmal pro Spiel';audienceJoker.setAttribute('aria-label',audienceJoker.title);}
         const opts=$('lcs-options');opts.hidden=showAnswer||!this.question||(!this.optionsVisible&&!(this.gameMode==='solo'&&this.phase==='question'));opts.innerHTML='';
         if(this.question&&!opts.hidden)this.question.o.forEach((v,i)=>{if(this.joker5050Hidden.includes(i))return;const d=document.createElement(this.gameMode==='solo'&&this.phase==='question'?'button':'div');const soloPlayer=this.gameMode==='solo'?this.players.get('solo-host'):null;const chosen=soloPlayer&&soloPlayer.answer===String.fromCharCode(65+i);d.className='lcs-option '+(chosen?'selected ':'')+(i===this.question.a&&(this.phase==='resolved'||this.phase==='finished')?'correct':'');d.innerHTML='<b>'+String.fromCharCode(65+i)+'</b>'+this.escape(v);if(this.gameMode==='solo'&&this.phase==='question'){d.type='button';d.disabled=!!(soloPlayer&&soloPlayer.locked);d.style.cursor=d.disabled?'default':'pointer';d.addEventListener('click',()=>this.command('solo-answer',{answer:String.fromCharCode(65+i)}));}opts.appendChild(d);});
         $('lcs-result').hidden=this.phase!=='resolved'&&this.phase!=='finished';
