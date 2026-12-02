@@ -710,7 +710,6 @@
     .kontexto-inline-hint{display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px;min-width:42px;padding:0;line-height:1;vertical-align:middle;border:1px solid rgba(0,240,255,.32);border-radius:10px;background:rgba(0,240,255,.09);color:var(--neon-cyan);font-size:1.2rem;cursor:pointer;transition:all .2s;box-sizing:border-box}
     .kontexto-inline-hint:hover:not(:disabled){background:rgba(0,240,255,.16);box-shadow:0 0 12px rgba(0,240,255,.2)}
     .kontexto-inline-hint:disabled{opacity:.4;cursor:default}
-    .kontexto-category-hint{display:block;width:100%;box-sizing:border-box;margin:0;padding:11px 14px;border:1px solid rgba(176,38,255,.35);border-radius:10px;background:rgba(176,38,255,.09);color:#e5c7ff;font-size:.88rem;font-weight:700;text-align:center;overflow-wrap:anywhere}
     .guess-hint-tag{margin-left:8px;color:var(--neon-gold);font-size:.65rem;font-weight:800;letter-spacing:.06em}
     .guess-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;color:var(--text-muted);font-size:.72rem}
     .guess-legend span{display:inline-flex;align-items:center;gap:6px}
@@ -751,8 +750,6 @@
     #screen-wordfinity .kontexto-inline-hint.is-revealed small{font-size:.61rem;line-height:1.1;color:#9fb6d9}
     #screen-wordfinity .kontexto-inline-hint.is-revealed strong{min-width:0;color:#fff;font-size:.77rem;line-height:1.2;font-weight:850;overflow-wrap:anywhere}
     #screen-wordfinity .kontexto-inline-hint.is-revealed:disabled{cursor:default}
-    #screen-wordfinity .kontexto-hint-labels{display:flex;gap:8px;width:100%}
-    #screen-wordfinity .kontexto-category-hint{padding:9px 11px;border-radius:10px;font-size:.78rem;text-align:center;background:rgba(176,38,255,.12);border-color:rgba(176,38,255,.35)}
     #screen-wordfinity .wordfinity-entry{display:flex;gap:9px;width:100%;padding:7px;border:1px solid rgba(0,229,255,.22);border-radius:16px;background:rgba(10,14,32,.78);box-shadow:0 8px 24px rgba(0,0,0,.18)}
     #screen-wordfinity .wordfinity-entry .game-input{min-width:0;height:50px;border:1px solid rgba(0,229,255,.22);border-radius:11px;background:rgba(5,8,22,.8);font-size:1rem}
     #screen-wordfinity .wordfinity-entry .btn-action{min-width:128px;height:50px;border-radius:11px;padding:0 15px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:.82rem;letter-spacing:.035em;box-shadow:0 4px 14px rgba(0,170,255,.18)}
@@ -2486,10 +2483,6 @@
             <button type="button" class="kontexto-inline-hint" id="wordfinity-category" aria-label="Kategorie anzeigen" title="Kategorie anzeigen" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#20C9B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 6px rgba(32, 201, 183, 0.7)); flex-shrink: 0;" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg><small>Kategorie</small></button>
             <button type="button" class="kontexto-inline-hint" id="wordfinity-letter" aria-label="Anfangsbuchstaben anzeigen" title="Anfangsbuchstaben anzeigen" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 6px rgba(112, 71, 235, 0.7)); flex-shrink: 0;" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#7047EB" fill="rgba(112, 71, 235, 0.15)" /><path d="M9 16l3-8 3 8" stroke="#FFFFFF" /><path d="M10 14h4" stroke="#FFFFFF" /></svg><small>Buchstabe</small></button>
             <button type="button" class="kontexto-inline-hint" id="wordfinity-hint" aria-label="Ähnliches Wort anzeigen" title="Ähnliches Wort anzeigen" disabled><span>💡</span><small>Tipp</small></button>
-          </div>
-          <div class="kontexto-hint-labels">
-            <div class="kontexto-category-hint" id="wordfinity-category-display" aria-live="polite" hidden></div>
-            <div class="kontexto-category-hint" id="wordfinity-letter-display" aria-live="polite" hidden></div>
           </div>
         </div>
 
@@ -5318,10 +5311,6 @@
       },
       resetHintDisplays(){
         const hintButton=document.getElementById('wordfinity-hint');if(hintButton)delete hintButton.dataset.streamTip;
-        ['wordfinity-category-display','wordfinity-letter-display'].forEach(id=>{
-          const node=document.getElementById(id);
-          if(node){node.textContent='';node.hidden=true;}
-        });
         ['wordfinity-category','wordfinity-letter','wordfinity-hint'].forEach(id=>{
           const node=document.getElementById(id);
           if(node){
