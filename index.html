@@ -1792,6 +1792,10 @@
     .lcs-shell{width:100%;max-width:820px;margin:0 auto;text-align:center;padding:8px 0 14px;font-family:var(--font-main)}
     .lcs-shell.intro .lcs-timer-row,.lcs-shell.intro .lcs-stats,.lcs-shell.intro .lcs-status{display:none}
     .lcs-shell.result-view .lcs-timer-row,.lcs-shell.result-view .lcs-status,.lcs-shell.result-view #lcs-options{display:none!important}
+    .lcs-shell.result-view.solo-answer-reveal #lcs-options{display:grid!important}
+    #screen-lastchat .lcs-option.solo-correct{border:2px solid #34f5a1!important;background:linear-gradient(100deg,rgba(6,95,70,.98),rgba(4,120,87,.9))!important;color:#ecfff7!important;box-shadow:0 0 12px #34f5a1,0 0 28px #34f5a188!important;animation:lcs-answer-flash .55s ease-in-out 5 alternate}
+    #screen-lastchat .lcs-option.solo-wrong{border:2px solid #ff4d6d!important;background:linear-gradient(100deg,rgba(127,29,29,.98),rgba(153,27,27,.9))!important;color:#fff1f2!important;box-shadow:0 0 12px #ff4d6d,0 0 28px #ff4d6d88!important;animation:lcs-answer-flash .55s ease-in-out 5 alternate}
+    @keyframes lcs-answer-flash{from{filter:brightness(.85)}to{filter:brightness(1.45)}}
     .lcs-timer-row{display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,430px);margin:0 auto 16px}
     .lcs-timer-row .lcs-timer{flex:1;width:auto;min-width:0;margin:0}
     .lcs-jokers-preview{display:flex;align-items:center;gap:7px;flex:none}
@@ -4106,7 +4110,7 @@
           const p=this.players.get('solo-host');const correct=!!p?.answer&&'ABCD'.indexOf(p.answer)===this.question.a;
           if(!correct){if(p)this.eliminated.unshift({...p,reason:p.answer?'Falsch':'Keine Antwort',eliminatedAtStage:this.stage,eliminatedAtPrize:(['500 €','1.000 €','2.000 €','3.000 €','5.000 €','7.000 €','10.000 €','20.000 €','30.000 €','50.000 €','100.000 €','250.000 €','500.000 €','750.000 €','1.000.000 €'][this.stage-1]||'—')});this.players.clear();this.millionWon=false;this.phase='finished';}
           else {p.result='correct';p.correctAnswers=(Number(p.correctAnswers)||0)+1;this.millionWon=this.stage>=15;this.phase=this.stage>=15?'finished':'resolved';}
-          this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});if(this.phase==='finished'&&this.millionWon)this.showFinalResults();if(this.phase==='resolved')this.allWrongTimer=setTimeout(()=>{if(this.phase==='resolved')this.startRound();},6000);return;
+          this.optionsVisible=true;this.soloAnswerReveal=!!p?.answer;clearTimeout(this.soloRevealTimer);this.soloRevealTimer=setTimeout(()=>{this.soloAnswerReveal=false;this.render();},3000);this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});if(this.phase==='finished'&&this.millionWon)this.showFinalResults();if(this.phase==='resolved')this.allWrongTimer=setTimeout(()=>{if(this.phase==='resolved')this.startRound();},6000);return;
         }
         const roundPlayers=[...this.players.entries()];
         const correctPlayers=roundPlayers.filter(([,p])=>p.answer&&'ABCD'.indexOf(p.answer)===this.question.a);
@@ -4138,6 +4142,7 @@
         if(shell){
           shell.classList.toggle('intro',this.phase==='idle');
           shell.classList.toggle('result-view',['timeup','resolved','finished'].includes(this.phase));
+          shell.classList.toggle('solo-answer-reveal',this.gameMode==='solo'&&!!this.soloAnswerReveal&&['resolved','finished'].includes(this.phase));
         }
         $('lcs-stage').textContent=this.stage+' / 15';$('lcs-time').textContent=this.timerEnabled?this.seconds:'—';
          const ladder=$('lcs-money-ladder');
@@ -4160,8 +4165,8 @@
         const joker5050=$('lcs-joker-5050');if(joker5050){joker5050.disabled=this.phase!=='question'||!this.question||this.joker5050Used;joker5050.title=this.joker5050Used?'50:50 bereits benutzt':'50:50 Joker – entfernt zwei falsche Antworten; einmal pro Spiel';joker5050.setAttribute('aria-label',joker5050.title);}
         const phoneJoker=$('lcs-joker-phone');if(phoneJoker){phoneJoker.disabled=this.phase!=='question'||!this.question||this.jokerPhoneUsed;phoneJoker.title=this.jokerPhoneUsed?'Telefonjoker bereits benutzt':'Telefonjoker – eine Person anrufen; einmal pro Spiel';phoneJoker.setAttribute('aria-label',phoneJoker.title);}
         const audienceJoker=$('lcs-joker-audience');if(audienceJoker){audienceJoker.disabled=this.phase!=='question'||!this.question||this.jokerAudienceUsed;audienceJoker.title=this.jokerAudienceUsed?'Publikumsjoker bereits benutzt':'Publikumsjoker – das Publikum stimmt ab; einmal pro Spiel';audienceJoker.setAttribute('aria-label',audienceJoker.title);}
-        const opts=$('lcs-options');opts.hidden=showAnswer||!this.question||(!this.optionsVisible&&!(this.gameMode==='solo'&&this.phase==='question'));opts.innerHTML='';
-        if(this.question&&!opts.hidden)this.question.o.forEach((v,i)=>{if(this.joker5050Hidden.includes(i))return;const d=document.createElement(this.gameMode==='solo'&&this.phase==='question'?'button':'div');const soloPlayer=this.gameMode==='solo'?this.players.get('solo-host'):null;const chosen=soloPlayer&&soloPlayer.answer===String.fromCharCode(65+i);d.className='lcs-option '+(chosen?'selected ':'')+(i===this.question.a&&(this.phase==='resolved'||this.phase==='finished')?'correct':'');d.innerHTML='<b>'+String.fromCharCode(65+i)+'</b>'+this.escape(v);if(this.gameMode==='solo'&&this.phase==='question'){d.type='button';d.disabled=!!(soloPlayer&&soloPlayer.locked);d.style.cursor=d.disabled?'default':'pointer';d.addEventListener('click',()=>this.command('solo-answer',{answer:String.fromCharCode(65+i)}));}opts.appendChild(d);});
+        const opts=$('lcs-options');const soloReveal=this.gameMode==='solo'&&!!this.soloAnswerReveal&&['resolved','finished'].includes(this.phase);opts.hidden=(showAnswer&&!soloReveal)||!this.question||(!this.optionsVisible&&!(this.gameMode==='solo'&&this.phase==='question'));opts.innerHTML='';
+        if(this.question&&!opts.hidden)this.question.o.forEach((v,i)=>{if(this.joker5050Hidden.includes(i))return;const d=document.createElement(this.gameMode==='solo'&&this.phase==='question'?'button':'div');const soloPlayer=this.gameMode==='solo'?this.players.get('solo-host'):null;const chosen=soloPlayer&&soloPlayer.answer===String.fromCharCode(65+i);d.className='lcs-option '+(chosen?'selected ':'')+(i===this.question.a&&(this.phase==='resolved'||this.phase==='finished')?'correct ':'')+(soloReveal&&chosen?(i===this.question.a?'solo-correct':'solo-wrong'):'');d.innerHTML='<b>'+String.fromCharCode(65+i)+'</b>'+this.escape(v);if(this.gameMode==='solo'&&this.phase==='question'){d.type='button';d.disabled=!!(soloPlayer&&soloPlayer.locked);d.style.cursor=d.disabled?'default':'pointer';d.addEventListener('click',()=>this.command('solo-answer',{answer:String.fromCharCode(65+i)}));}opts.appendChild(d);});
         const liveComments=$('lcs-live-comments'),liveCommentsList=$('lcs-live-comments-list'),liveCommentsCount=$('lcs-live-comments-count');
         if(liveComments&&liveCommentsList&&liveCommentsCount){
           liveComments.hidden=this.gameMode!=='live'||this.phase!=='question';
@@ -4182,7 +4187,7 @@
          const nextQuestion=$('lcs-next-question');
          if(nextQuestion){nextQuestion.classList.toggle('visible',this.phase==='resolved'||this.phase==='finished');nextQuestion.disabled=this.phase!=='resolved'&&this.phase!=='finished';nextQuestion.textContent=this.phase==='finished'?'NEUES SPIEL ↻':'NÄCHSTE RUNDE ›';}
         $('lcs-result').textContent=this.phase==='resolved'?(this.gameMode==='live'&&[...this.players.values()].every(p=>p.result==='wrong-retry')?'Niemand hatte die richtige Antwort · Neue Runde startet gleich!':'Richtig: '+String.fromCharCode(65+this.question.a)+' · '+(this.gameMode==='solo'?'Du bist weiter!':'Verblieben: '+this.players.size)):this.phase==='finished'?(this.gameMode==='solo'?(this.players.size?'🏆 DU HAST GEWONNEN!':'❌ GAME OVER'):(this.players.size?'🏆 Gewinner: '+[...this.players.values()].map(p=>p.name).join(', '):'Keine Überlebenden')):'';
-        if(this.gameMode==='solo'&&this.question&&['resolved','finished'].includes(this.phase)){
+        if(this.gameMode==='solo'&&this.soloAnswerReveal&&this.question&&['resolved','finished'].includes(this.phase)){
           const soloAnswer=this.players.get('solo-host')?.answer||this.eliminated.find(player=>player.eliminatedAtStage===this.stage)?.answer;
           if(soloAnswer&&'ABCD'.includes(soloAnswer)){
             const answerIndex='ABCD'.indexOf(soloAnswer);
