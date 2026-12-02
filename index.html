@@ -5278,7 +5278,7 @@
               document.getElementById('wordfinity-status').textContent='Diese Runde ist bereits gelöst. Starte ein neues Rätsel.';
               return;
             }
-            if(!/^[\p{L}\p{N}]+(?:[-'][\p{L}\p{N}]+)*$/u.test(word)){
+            if(!/^[\p{L}]+$/u.test(word)){
               document.getElementById('wordfinity-status').textContent='Bitte gib die Wörter zusammengeschrieben ein.';
               input.select();
               return;
@@ -5384,12 +5384,12 @@
       },
       isValidManifest(data){
         const entries=Array.isArray(data)?data:data?.entries;
-        return !!(Array.isArray(entries)&&entries.length===1960&&new Set(entries.map(item=>Number(item?.id))).size===1960&&entries.every(item=>Number.isInteger(Number(item?.id))&&Number(item.id)>0&&typeof item.zielwort==='string'&&item.zielwort.trim()&&typeof item.kategorie==='string'&&item.kategorie.trim()&&typeof item.datei==='string'&&item.datei.startsWith('raetsel/')));
+        return !!(Array.isArray(entries)&&entries.length>=1000&&new Set(entries.map(item=>Number(item?.id))).size===entries.length&&entries.every(item=>Number.isInteger(Number(item?.id))&&Number(item.id)>0&&typeof item.zielwort==='string'&&item.zielwort.trim()&&(item.zielwort_entfernt===true||/^\p{L}+$/u.test(item.zielwort))&&typeof item.kategorie==='string'&&item.kategorie.trim()&&typeof item.datei==='string'&&item.datei.startsWith('raetsel/')));
       },
       isValidPuzzle(data,id){
         const entry=this.puzzleManifest?.entries?.find(item=>Number(item.id)===Number(id));
         const expectedTarget=entry?.zielwort||data?.zielwort||'';
-        return !!(data&&Number(data.id)===Number(id)&&Array.isArray(data.woerter)&&data.woerter.length>=10000&&typeof data.kategorie==='string'&&data.kategorie.trim()&&typeof data.woerter[0]==='string'&&data.woerter[0].trim()&&this.normalize(data.woerter[0])===this.normalize(expectedTarget)&&(!entry||data.kategorie===entry.kategorie));
+        return !!(data&&Number(data.id)===Number(id)&&Array.isArray(data.woerter)&&data.woerter.length>=10000&&typeof data.kategorie==='string'&&data.kategorie.trim()&&typeof data.woerter[0]==='string'&&data.woerter[0].trim()&&data.woerter.every(word=>typeof word==='string'&&/^\p{L}+$/u.test(word))&&this.normalize(data.woerter[0])===this.normalize(expectedTarget)&&(!entry||data.kategorie===entry.kategorie));
       },
       loadUsedTargets(){
         if(this.usedTargetsLoaded)return;
@@ -5409,7 +5409,7 @@
         const data=await response.json();
         if(!this.isValidManifest(data))throw new Error('Der Rätsel-Index ist ungültig.');
         const manifest={count:data.length,puzzleIds:data.filter(item=>!item.zielwort_entfernt).map(item=>Number(item.id)),entries:data};
-        const record={key:'manifest',version:5,savedAt:Date.now(),data:manifest};
+        const record={key:'manifest',version:6,savedAt:Date.now(),data:manifest};
         await this.writeLocal('meta',record);
         this.puzzleManifest=manifest;
         return manifest;
@@ -5425,7 +5425,7 @@
       async loadPuzzleManifest(){
         if(this.puzzleManifest)return this.puzzleManifest;
         const cached=await this.readLocal('meta','manifest');
-        if(cached&&cached.version===5&&this.isValidManifest(cached.data)){
+        if(cached&&cached.version===6&&this.isValidManifest(cached.data)){
           this.puzzleManifest=cached.data;
           this.refreshManifestInBackground(cached.savedAt);
           return this.puzzleManifest;
