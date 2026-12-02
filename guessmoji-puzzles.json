@@ -3943,7 +3943,8 @@
       "category": "Redewendungen",
       "difficulty": "normal",
       "aliases": [
-        "Glück gehabt"
+        "Glück gehabt",
+        "Da hast du Schwein gehabt"
       ]
     },
     {
@@ -3961,7 +3962,8 @@
       "category": "Redewendungen",
       "difficulty": "schwer",
       "aliases": [
-        "Mücke zum Elefanten machen"
+        "Mücke zum Elefanten machen",
+        "Aus Mücken Elefanten machen"
       ]
     },
     {
@@ -3971,7 +3973,8 @@
       "difficulty": "extrem",
       "aliases": [
         "Fuchs und Hase sagen sich gute Nacht",
-        "Wo Fuchs und Hase sich gute Nacht sagen"
+        "Wo Fuchs und Hase sich gute Nacht sagen",
+        "Am Ende der Welt"
       ]
     },
     {
@@ -3981,7 +3984,8 @@
       "difficulty": "extrem",
       "aliases": [
         "Es regnet Hunde",
-        "Junge Hunde regnen"
+        "Junge Hunde regnen",
+        "Hunde regnen"
       ]
     },
     {
@@ -3991,7 +3995,8 @@
       "difficulty": "extrem",
       "aliases": [
         "Wie ein Fisch im Wasser fühlen",
-        "Fisch im Wasser"
+        "Fisch im Wasser",
+        "Sich fühlen wie ein Fisch im Wasser"
       ]
     },
     {
@@ -4010,7 +4015,10 @@
       "category": "Redewendungen",
       "difficulty": "extrem",
       "aliases": [
-        "Falsches Pferd setzen"
+        "Falsches Pferd setzen",
+        "Aufs falsche Pferd setzen",
+        "Das falsche Pferd wählen",
+        "Auf das falsche Pferd gesetzt"
       ]
     },
     {
@@ -4019,7 +4027,10 @@
       "category": "Redewendungen",
       "difficulty": "extrem",
       "aliases": [
-        "Spatz in der Hand"
+        "Spatz in der Hand",
+        "Besser den Spatz in der Hand als die Taube auf dem Dach",
+        "Spatz in der Hand, Taube auf dem Dach",
+        "Lieber Spatz in der Hand"
       ]
     },
     {
@@ -4028,7 +4039,8 @@
       "category": "Redewendungen",
       "difficulty": "extrem",
       "aliases": [
-        "Apfel fällt nicht weit vom Stamm"
+        "Apfel fällt nicht weit vom Stamm",
+        "Wie der Vater, so der Sohn"
       ]
     },
     {
@@ -4037,7 +4049,9 @@
       "category": "Redewendungen",
       "difficulty": "extrem",
       "aliases": [
-        "Nagel auf den Kopf treffen"
+        "Nagel auf den Kopf treffen",
+        "Voll ins Schwarze treffen",
+        "Genau das Richtige sagen"
       ]
     },
     {
@@ -4045,7 +4059,9 @@
       "answer": "Öl ins Feuer gießen",
       "category": "Redewendungen",
       "difficulty": "extrem",
-      "aliases": []
+      "aliases": [
+        "Noch Öl ins Feuer gießen"
+      ]
     },
     {
       "emojis": "💧 + 🔥 + 🪨",
@@ -4053,7 +4069,8 @@
       "category": "Redewendungen",
       "difficulty": "extrem",
       "aliases": [
-        "Tropfen auf den heißen Stein"
+        "Tropfen auf den heißen Stein",
+        "Ein Tropfen auf dem heißen Stein"
       ]
     },
     {
@@ -4062,7 +4079,8 @@
       "category": "Redewendungen",
       "difficulty": "schwer",
       "aliases": [
-        "Eis brechen"
+        "Eis brechen",
+        "Das Eis ist gebrochen"
       ]
     },
     {
@@ -4081,7 +4099,8 @@
       "difficulty": "extrem",
       "aliases": [
         "Auf Wolke 7 schweben",
-        "Wolke sieben"
+        "Wolke sieben",
+        "Im siebten Himmel sein"
       ]
     },
     {
@@ -4090,7 +4109,8 @@
       "category": "Redewendungen",
       "difficulty": "extrem",
       "aliases": [
-        "Früher Vogel fängt den Wurm"
+        "Früher Vogel fängt den Wurm",
+        "Morgenstund hat Gold im Mund"
       ]
     },
     {
@@ -4127,7 +4147,8 @@
       "category": "Redewendungen",
       "difficulty": "extrem",
       "aliases": [
-        "Zug ist abgefahren"
+        "Zug ist abgefahren",
+        "Der Zug ist schon abgefahren"
       ]
     },
     {
@@ -4137,7 +4158,9 @@
       "difficulty": "extrem",
       "aliases": [
         "Ein Licht geht mir auf",
-        "Licht aufgegangen"
+        "Licht aufgegangen",
+        "Jetzt geht mir ein Licht auf",
+        "Mir ist ein Licht aufgegangen"
       ]
     },
     {
