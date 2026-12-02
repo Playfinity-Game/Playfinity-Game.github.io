@@ -4067,7 +4067,7 @@
          }
         const modePicker=$('lcs-mode-picker');
         const gameScreen=document.getElementById('screen-lastchat');
-        if(modePicker)modePicker.hidden=this.phase!=='idle'||!gameScreen?.classList.contains('active');
+        if(modePicker)modePicker.hidden=this.phase!=='idle';
         document.querySelectorAll('[data-lcs-mode]').forEach(button=>button.classList.toggle('active',button.dataset.lcsMode===this.gameMode));
         $('lcs-mode-note').textContent=this.gameMode==='solo'?'Solo ausgewählt · Du beantwortest die Fragen direkt hier im Spiel.':'Live ausgewählt · Zuschauer steigen mit !join ein.';
         $('lcs-status').textContent=({idle:'Bereit',lobby:this.chatEnabled?'LOBBY OFFEN · Zuschauer schreiben !join.':'LOBBY OFFEN · Live-Teilnahme deaktiviert.',question:'ANTWORTEN! · A, B, C oder D in den Chat schreiben.',revealed:'Antwortmöglichkeiten werden angezeigt.',timeup:'ZEIT ABGELAUFEN · Jetzt auflösen.',resolved:'Runde ausgewertet · Wer bleibt im Spiel?',finished:'SPIEL BEENDET'})[this.phase]||'Bereit';
