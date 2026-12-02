@@ -801,6 +801,7 @@ server.on("upgrade", (request, socket, head) => {
   const session = sessions.get(token);
 
   if (!originAllowed(request) || !session || session.stopped) {
+    console.warn("[TikTokChat] WebSocket abgelehnt; Origin:", origin || "(missing)", "Session:", session ? "found" : "missing");
     socket.write("HTTP/1.1 403 Forbidden\r\n\r\n");
     socket.destroy();
     return;
@@ -922,6 +923,7 @@ websocketServer.on("stream-control-connection", (websocket, encodedKey) => {
 websocketServer.on("connection", (websocket, _request, session) => {
   clearTimeout(session.idleTimer);
   session.clients.add(websocket);
+  console.log(`[TikTokChat] @${session.username}: Chat-Client verbunden (Clients: ${session.clients.size}).`);
   websocket.send(JSON.stringify({
     type: "connected",
     streamer: session.username,
@@ -934,6 +936,7 @@ websocketServer.on("connection", (websocket, _request, session) => {
 
   websocket.on("close", () => {
     session.clients.delete(websocket);
+    console.log(`[TikTokChat] @${session.username}: Chat-Client getrennt (Clients: ${session.clients.size}).`);
     if (session.clients.size === 0) {
       // Kurze Browser-/Netzwerkunterbrechungen überbrücken; der Client verbindet sich automatisch erneut.
       session.idleTimer = setTimeout(() => stopSession(session), 120_000);
