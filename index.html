@@ -4596,7 +4596,7 @@
         this.reconnectTimer = setTimeout(() => {
           const input = document.getElementById('tiktok-username');
           if (input) input.value = savedUsername;
-          if (!this.connected && !this.connecting) this.connect();
+          if (!this.connected && !this.connecting) this.connect(document.body.classList.contains('stream-mode'));
         }, delay);
       },
 
