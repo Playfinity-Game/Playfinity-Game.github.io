@@ -4565,7 +4565,7 @@
           if (event.key === 'Enter') this.connect();
         });
         // Eine zuvor verbundene TikTok-Quelle nach einem Seiten-Reload automatisch wiederherstellen.
-        if (savedUsername) this.connect();
+        if (savedUsername) this.connect(document.body.classList.contains('stream-mode'));
       },
 
       setStatus(message, state = 'idle') {
