@@ -3724,7 +3724,7 @@
       handleChat(user,text){
         if(!this.chatEnabled||this.gameMode!=='live'||this.phase!=='question'||!user?.id)return;
         const msg=String(text||'').trim();if(!msg)return;
-        const match=msg.match(/^!?\\s*(?:antwort\\s*)?([ABCD])\\s*[.!?]?$/i);
+        const match=msg.match(/^!?\s*(?:antwort\s*)?([ABCD])\s*[.!?]?$/i);
         const id=String(user.id),name=String(user.name||'Zuschauer');
         this.chatComments.push({id,name,text:msg,answer:match?match[1].toUpperCase():null});
         if(this.chatComments.length>30)this.chatComments.splice(0,this.chatComments.length-30);
@@ -3741,7 +3741,7 @@
         const level=this.stage<5?'easy':this.stage<10?'medium':'hard';
         const selected=this.chooseQuestion(level);
         if(!selected){this.phase='finished';this.render();this.broadcast({type:'notice',text:'Keine Fragen für '+level+' vorhanden. Bitte den passenden ZIP-Fragenpool laden.'});return;}
-        this.stage++;this.question=selected;this.seconds=this.timerDuration;this.phase='question';this.joker5050Hidden=[];
+        this.stage++;this.question=selected;this.seconds=this.timerDuration;this.phase='question';this.chatComments=[];this.joker5050Hidden=[];
         this.players.forEach(p=>{p.answer=null;p.locked=false;p.result='waiting';});
         this.render();this.broadcast({type:'round',state:this.snapshot()});
         if(this.timerEnabled){
