@@ -1835,6 +1835,17 @@
     .lcs-question{font:850 clamp(1.15rem,3vw,1.75rem)/1.35 var(--font-main);padding:22px 12px;min-height:105px;display:grid;place-items:center;border:1px solid #67e8f9aa;border-radius:16px;background:rgba(13,18,43,.86);box-shadow:0 0 18px #22d3ee33}
     .lcs-question:empty{display:none}
     .lcs-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+    .lcs-live-comments{margin:12px auto 0;padding:12px 14px;width:min(100%,680px);text-align:left;border:1px solid rgba(34,211,238,.42);border-radius:14px;background:linear-gradient(135deg,rgba(8,24,43,.96),rgba(27,15,51,.96));box-shadow:0 0 18px rgba(34,211,238,.12)}
+    .lcs-live-comments[hidden]{display:none}
+    .lcs-live-comments-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;color:#a5f3fc;font-size:.72rem;letter-spacing:.12em}
+    .lcs-live-comments-head span{color:#c4b5fd;letter-spacing:0;font-weight:700}
+    .lcs-live-comments-list{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow:auto}
+    .lcs-live-comment{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);font-size:.78rem}
+    .lcs-live-comment-body{min-width:0;overflow-wrap:anywhere}
+    .lcs-live-comment-name{color:#f1f5f9;font-weight:800;margin-right:7px}
+    .lcs-live-comment-text{color:#dbeafe}
+    .lcs-live-comment-answer{flex:none;padding:3px 8px;border-radius:7px;background:rgba(168,85,247,.22);color:#e9d5ff;font-weight:1000}
+    .lcs-live-comments-empty{color:#94a3b8;font-size:.78rem;padding:5px 2px}
     .lcs-option{padding:13px 12px;text-align:left;border:1px solid #22d3eeaa;border-radius:28px;background:rgba(5,18,42,.9);color:#fff;font-weight:850;min-height:54px;box-shadow:0 0 12px #22d3ee33}
     .lcs-option:nth-child(even){border-color:#c084fc;box-shadow:0 0 12px #c084fc33}
     .lcs-option b{color:#67e8f9;margin-right:8px}
@@ -2326,6 +2337,10 @@
         <div class="lcs-status" id="lcs-status">Bereit</div>
         <div class="lcs-question" id="lcs-question"></div>
         <div class="lcs-options" id="lcs-options" hidden></div>
+        <div class="lcs-live-comments" id="lcs-live-comments" hidden>
+          <div class="lcs-live-comments-head">LIVE-CHAT <span id="lcs-live-comments-count">0 Kommentare</span></div>
+          <div class="lcs-live-comments-list" id="lcs-live-comments-list"><div class="lcs-live-comments-empty">Noch keine Kommentare</div></div>
+        </div>
         <div class="lcs-result" id="lcs-result" hidden></div>
         <button type="button" class="lcs-next-question" id="lcs-next-question">NÄCHSTE RUNDE ›</button>
       </div>
@@ -3030,7 +3045,7 @@
 
     /* LAST CHAT STANDING – round engine */
     const LastChatStanding = {
-      initialized:false, channel:null, players:new Map(), eliminated:[], stage:0, question:null, timer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerAudienceTimer:null, jokerPhoneUsed:false, phoneCallTimer:null, phoneTimerPaused:false,
+      initialized:false, channel:null, players:new Map(), chatComments:[], eliminated:[], stage:0, question:null, timer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerAudienceTimer:null, jokerPhoneUsed:false, phoneCallTimer:null, phoneTimerPaused:false,
       seconds:30, timerDuration:30, timerEnabled:true, chatEnabled:true, phase:'idle', optionsVisible:false,
       levelPools:{easy:[],medium:[],hard:[]}, pool:[], usedKey:'playfinity_lcs_used_question_ids_v1', usedIds:[],
       init(){
@@ -3530,7 +3545,7 @@
         setTimeout(()=>this.broadcast({type:'snapshot',state:this.snapshot()}),350);
       },
       broadcast(message){try{this.channel?.postMessage(message);}catch(e){}},
-      snapshot(){return {players:[...this.players.values()],eliminated:this.eliminated,stage:this.stage,question:this.question,seconds:this.seconds,phase:this.phase,correct:this.question?.a??null,gameMode:this.gameMode,timerEnabled:this.timerEnabled,timerDuration:this.timerDuration,chatEnabled:this.chatEnabled,optionsVisible:this.optionsVisible,joker5050Used:this.joker5050Used,joker5050Hidden:this.joker5050Hidden,jokerAudienceUsed:this.jokerAudienceUsed,jokerPhoneUsed:this.jokerPhoneUsed};},
+      snapshot(){return {players:[...this.players.values()],chatComments:this.chatComments,eliminated:this.eliminated,stage:this.stage,question:this.question,seconds:this.seconds,phase:this.phase,correct:this.question?.a??null,gameMode:this.gameMode,timerEnabled:this.timerEnabled,timerDuration:this.timerDuration,chatEnabled:this.chatEnabled,optionsVisible:this.optionsVisible,joker5050Used:this.joker5050Used,joker5050Hidden:this.joker5050Hidden,jokerAudienceUsed:this.jokerAudienceUsed,jokerPhoneUsed:this.jokerPhoneUsed};},
       receive(message){
         if(!message||!message.type)return;
         if(message.type==='command'){
@@ -3697,7 +3712,7 @@
         window.scrollTo(0,0);
       },
       reset(announce=true){
-        clearInterval(this.timer);this.closePhoneJoker();this.closeAudienceJoker();this.players.clear();this.eliminated=[];this.stage=0;this.question=null;this.seconds=this.timerDuration;this.phase='idle';this.optionsVisible=false;
+        clearInterval(this.timer);this.closePhoneJoker();this.closeAudienceJoker();this.players.clear();this.chatComments=[];this.eliminated=[];this.stage=0;this.question=null;this.seconds=this.timerDuration;this.phase='idle';this.optionsVisible=false;
         this.joker5050Used=false;this.joker5050Hidden=[];this.jokerAudienceUsed=false;this.jokerPhoneUsed=false;this.usedIds=this.getUsed();this.render();if(announce)this.broadcast({type:'reset'});
       },
       join(user){
@@ -3707,13 +3722,17 @@
         this.render();this.broadcast({type:'players',state:this.snapshot()});return true;
       },
       handleChat(user,text){
-        if(!this.chatEnabled||this.gameMode!=='live')return;
-        const msg=String(text||'').trim();if(!msg||this.phase!=='question')return;
-        const match=msg.match(/^(?:!?([ABCD]))$/i);if(!match||!user?.id)return;
-        const id=String(user.id);let player=this.players.get(id);
-        if(!player){player={id,name:String(user.name||'Zuschauer'),answer:null,locked:false,result:'waiting'};this.players.set(id,player);}
-        if(player.locked)return;
-        player.answer=match[1].toUpperCase();player.locked=true;player.result='submitted';
+        if(!this.chatEnabled||this.gameMode!=='live'||this.phase!=='question'||!user?.id)return;
+        const msg=String(text||'').trim();if(!msg)return;
+        const match=msg.match(/^!?\\s*(?:antwort\\s*)?([ABCD])\\s*[.!?]?$/i);
+        const id=String(user.id),name=String(user.name||'Zuschauer');
+        this.chatComments.push({id,name,text:msg,answer:match?match[1].toUpperCase():null});
+        if(this.chatComments.length>30)this.chatComments.splice(0,this.chatComments.length-30);
+        let player=this.players.get(id);
+        if(match){
+          if(!player){player={id,name,answer:null,locked:false,result:'waiting'};this.players.set(id,player);}
+          if(!player.locked){player.name=name;player.answer=match[1].toUpperCase();player.locked=true;player.result='submitted';}
+        }
         this.render();this.broadcast({type:'players',state:this.snapshot()});
       },
       startRound(){
@@ -3769,6 +3788,22 @@
         const audienceJoker=$('lcs-joker-audience');if(audienceJoker){audienceJoker.disabled=this.phase!=='question'||!this.question||this.jokerAudienceUsed;audienceJoker.title=this.jokerAudienceUsed?'Publikumsjoker bereits benutzt':'Publikumsjoker – das Publikum stimmt ab; einmal pro Spiel';audienceJoker.setAttribute('aria-label',audienceJoker.title);}
         const opts=$('lcs-options');opts.hidden=showAnswer||!this.question||(!this.optionsVisible&&!(this.gameMode==='solo'&&this.phase==='question'));opts.innerHTML='';
         if(this.question&&!opts.hidden)this.question.o.forEach((v,i)=>{if(this.joker5050Hidden.includes(i))return;const d=document.createElement(this.gameMode==='solo'&&this.phase==='question'?'button':'div');const soloPlayer=this.gameMode==='solo'?this.players.get('solo-host'):null;const chosen=soloPlayer&&soloPlayer.answer===String.fromCharCode(65+i);d.className='lcs-option '+(chosen?'selected ':'')+(i===this.question.a&&(this.phase==='resolved'||this.phase==='finished')?'correct':'');d.innerHTML='<b>'+String.fromCharCode(65+i)+'</b>'+this.escape(v);if(this.gameMode==='solo'&&this.phase==='question'){d.type='button';d.disabled=!!(soloPlayer&&soloPlayer.locked);d.style.cursor=d.disabled?'default':'pointer';d.addEventListener('click',()=>this.command('solo-answer',{answer:String.fromCharCode(65+i)}));}opts.appendChild(d);});
+        const liveComments=$('lcs-live-comments'),liveCommentsList=$('lcs-live-comments-list'),liveCommentsCount=$('lcs-live-comments-count');
+        if(liveComments&&liveCommentsList&&liveCommentsCount){
+          liveComments.hidden=this.gameMode!=='live'||this.phase!=='question';
+          liveCommentsCount.textContent=this.chatComments.length+' '+(this.chatComments.length===1?'Kommentar':'Kommentare');
+          liveCommentsList.innerHTML='';
+          if(!this.chatComments.length){const empty=document.createElement('div');empty.className='lcs-live-comments-empty';empty.textContent='Noch keine Kommentare';liveCommentsList.appendChild(empty);}
+          this.chatComments.slice().reverse().forEach(comment=>{
+            const row=document.createElement('div');row.className='lcs-live-comment';
+            const body=document.createElement('div');body.className='lcs-live-comment-body';
+            const name=document.createElement('span');name.className='lcs-live-comment-name';name.textContent=comment.name;
+            const message=document.createElement('span');message.className='lcs-live-comment-text';message.textContent=comment.text;
+            body.append(name,message);row.appendChild(body);
+            if(comment.answer){const answer=document.createElement('span');answer.className='lcs-live-comment-answer';answer.textContent=comment.answer;row.appendChild(answer);}
+            liveCommentsList.appendChild(row);
+          });
+        }
         $('lcs-result').hidden=this.phase!=='resolved'&&this.phase!=='finished';
          const nextQuestion=$('lcs-next-question');
          if(nextQuestion){nextQuestion.classList.toggle('visible',this.phase==='resolved'||this.phase==='finished');nextQuestion.disabled=this.phase!=='resolved'&&this.phase!=='finished';nextQuestion.textContent=this.phase==='finished'?'NEUES SPIEL ↻':'NÄCHSTE RUNDE ›';}
