@@ -3981,7 +3981,11 @@
       getUsed(){try{const value=JSON.parse(localStorage.getItem(this.usedKey)||'[]');return Array.isArray(value)?value:[];}catch(_){return [];}},
       saveUsed(){try{localStorage.setItem(this.usedKey,JSON.stringify(this.usedIds));}catch(_){}},
       chooseQuestion(level){
-        const list=this.levelPools[level]||[];
+        let list=this.levelPools[level]||[];
+        if(level==='hard'&&list.some(q=>q.q==='Wie viel ist 15 × 10?')){
+          list=list.filter(q=>q.q!=='Wie viel ist 15 × 10?');
+          if(!list.some(q=>q.id==='hard-extra-051'))list.push({id:'hard-extra-051',category:'Mathematik',q:'Wie viele verschiedene fünfstellige Zahlen lassen sich aus den Ziffern 1, 2, 3, 4 und 5 ohne Wiederholung bilden, wenn die Zahl gerade sein muss?',o:['24','48','60','120'],a:1});
+        }
         if(!list.length)return null;
         let available=list.filter(q=>!this.usedIds.includes(String(q.id||q.uid||q.q)));
         if(!available.length){this.usedIds=this.usedIds.filter(id=>!list.some(q=>String(q.id||q.uid||q.q)===id));available=list;}
