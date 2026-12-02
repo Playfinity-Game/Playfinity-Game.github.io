@@ -2145,6 +2145,28 @@
     #lcs-mode-picker { display:none !important; }
     #screen-lastchat.active #lcs-mode-picker:not([hidden]) { display:block !important; }
     #screen-lastchat #lcs-mode-picker[hidden] { display:none !important; }
+
+    /* Mobile only: Playfinity Millionär mode selection anchored to the bottom of the visible screen. */
+    @media (max-width:600px) {
+      #screen-lastchat.active .lcs-shell.intro #lcs-mode-picker:not([hidden]) {
+        position:fixed;
+        inset:auto 8px max(8px, env(safe-area-inset-bottom));
+        width:auto;
+        max-height:calc(100dvh - 76px);
+        overflow-x:hidden;
+        overflow-y:auto;
+        overscroll-behavior:contain;
+        padding:0;
+        z-index:10002;
+        -webkit-overflow-scrolling:touch;
+      }
+      #screen-lastchat.active .lcs-shell.intro #lcs-mode-picker .lcs-mode-card {
+        box-sizing:border-box;
+        width:100%;
+        max-width:430px;
+        margin:0 auto;
+      }
+    }
   </style>
 </head>
 
