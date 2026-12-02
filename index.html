@@ -2167,6 +2167,61 @@
         margin:0 auto;
       }
     }
+  
+    /* Desktop: Millionär-Startansicht über die verfügbare Fläche legen,
+       Auswahl gut erreichbar am unteren Bildschirmrand halten und das Motiv vollständig zeigen. */
+    @media (min-width:601px) {
+      #screen-lastchat.active {
+        width:100%;
+        max-width:none;
+        min-height:calc(100dvh - 62px);
+        padding:0;
+        overflow:hidden;
+      }
+      #screen-lastchat.active .lcs-shell.intro {
+        width:100%;
+        max-width:none;
+        min-height:calc(100dvh - 62px);
+        height:calc(100dvh - 62px);
+        margin:0;
+        padding:0 24px 24px;
+        overflow:hidden;
+        background:radial-gradient(ellipse at 50% 45%,rgba(19,31,66,.18),rgba(3,6,20,.42) 72%);
+      }
+      #screen-lastchat.active .lcs-shell.intro .lcs-chair-intro {
+        position:absolute;
+        inset:0;
+        background:radial-gradient(ellipse at center,rgba(13,20,48,.08),rgba(3,6,20,.42));
+      }
+      #screen-lastchat.active .lcs-shell.intro .lcs-chair-intro img {
+        width:100%;
+        height:100%;
+        object-fit:contain;
+        object-position:center center;
+      }
+      #screen-lastchat.active .lcs-shell.intro #lcs-mode-picker:not([hidden]) {
+        position:fixed;
+        inset:auto auto max(28px,env(safe-area-inset-bottom)) 50%;
+        transform:translateX(-50%);
+        width:min(470px,calc(100vw - 48px));
+        max-height:calc(100dvh - 100px);
+        overflow-x:hidden;
+        overflow-y:auto;
+        padding:0;
+        z-index:10002;
+        overscroll-behavior:contain;
+      }
+      #screen-lastchat.active .lcs-shell.intro #lcs-mode-picker .lcs-mode-card {
+        box-sizing:border-box;
+        width:100%;
+        max-width:none;
+        margin:0 auto;
+        padding:18px 20px;
+        background:rgba(5,9,29,.94);
+        backdrop-filter:blur(12px);
+      }
+    }
+
   </style>
 </head>
 
