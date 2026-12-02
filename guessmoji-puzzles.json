@@ -3949,11 +3949,11 @@
     },
     {
       "emojis": "🍅 + 👀",
-      "answer": "Tomaten auf den Augen haben",
+      "answer": "Tomaten auf den Augen",
       "category": "Redewendungen",
       "difficulty": "normal",
       "aliases": [
-        "Tomaten auf den Augen"
+        "Tomaten auf den Augen haben"
       ]
     },
     {
@@ -3977,7 +3977,7 @@
       ]
     },
     {
-      "emojis": "🐶 + 🌧️",
+      "emojis": "🌧️ + 👶 + 🐶",
       "answer": "Es regnet junge Hunde",
       "category": "Redewendungen",
       "difficulty": "extrem",
@@ -3999,16 +3999,16 @@
     },
     {
       "emojis": "🐻 + 🍽️",
-      "answer": "Einen Bärenhunger haben",
+      "answer": "Bärenhunger",
       "category": "Redewendungen",
       "difficulty": "schwer",
       "aliases": [
         "Bärenhunger haben",
-        "Bärenhunger"
+        "Einen Bärenhunger haben"
       ]
     },
     {
-      "emojis": "🐴 + ❌ + 💰",
+      "emojis": "❌️ + 🐴 + 🪑",
       "answer": "Auf das falsche Pferd setzen",
       "category": "Redewendungen",
       "difficulty": "extrem",
@@ -4027,7 +4027,8 @@
         "Spatz in der Hand",
         "Besser den Spatz in der Hand als die Taube auf dem Dach",
         "Spatz in der Hand, Taube auf dem Dach",
-        "Lieber Spatz in der Hand"
+        "Lieber Spatz in der Hand",
+        "Ein Spatz in der Hand ist besser als eine Taube auf dem Dach"
       ]
     },
     {
@@ -4090,13 +4091,14 @@
     },
     {
       "emojis": "☁️ + 7️⃣ + 😍",
-      "answer": "Auf Wolke sieben schweben",
+      "answer": "Auf Wolke sieben",
       "category": "Redewendungen",
       "difficulty": "extrem",
       "aliases": [
         "Auf Wolke 7 schweben",
         "Wolke sieben",
-        "Im siebten Himmel sein"
+        "Im siebten Himmel sein",
+        "Auf Wolke sieben schweben"
       ]
     },
     {
