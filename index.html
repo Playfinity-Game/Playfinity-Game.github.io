@@ -6557,6 +6557,7 @@
       if (streamTest) {
         initStreamIsolationTest();
       } else {
+        if (document.body.classList.contains('stream-mode')) TikFinity.pausedForTikTok = true;
         TikFinity.init();
         // In der Stream-Hülle verwaltet die äußere Stream-Seite den TikTok-Chat-Socket
         // und leitet Kommentare gezielt an diesen Spiel-Frame weiter.
