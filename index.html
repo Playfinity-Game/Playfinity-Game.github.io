@@ -1747,6 +1747,9 @@
     .lcs-lobby-player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid rgba(167,139,250,.24);border-radius:10px;background:rgba(255,255,255,.045);color:#fff;font-size:.88rem;font-weight:800;overflow-wrap:anywhere}
     .lcs-lobby-player small{flex:none;color:#86efac;font-size:.63rem;font-weight:950;letter-spacing:.1em}
     .lcs-lobby-empty{padding:18px 10px;border:1px dashed rgba(148,163,184,.35);border-radius:10px;color:#94a3b8;font-size:.8rem;line-height:1.5}
+    .lcs-lobby-time{margin:14px 0 4px;padding:12px;border:1px solid rgba(34,211,238,.25);border-radius:11px;background:rgba(34,211,238,.05);text-align:left}
+    .lcs-lobby-time label{display:block;margin-bottom:7px;color:#cbd5e1;font-size:.8rem;font-weight:850}
+    .lcs-lobby-time select{width:100%;padding:10px;border:1px solid rgba(34,211,238,.4);border-radius:8px;background:#0f172a;color:#fff;font:700 .9rem var(--font-main)}
     #lcs-lobby-start{width:100%;margin-top:16px;padding:13px 15px;border:1px solid #22d3ee;border-radius:11px;background:linear-gradient(100deg,#07516a,#34205f);color:#fff;font:950 .95rem var(--font-main);letter-spacing:.07em;cursor:pointer}
     #lcs-lobby-start:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.4)}
     @media(max-width:520px){.lcs-lobby-card{padding:20px 15px}.lcs-lobby-players{max-height:30vh}}
@@ -2616,11 +2619,6 @@
               <label for="lcs-solo-time">Zeitlimit für Solo</label>
               <select id="lcs-solo-time"><option value="30">30 Sekunden</option><option value="60">60 Sekunden</option><option value="90">90 Sekunden</option><option value="0">Ohne Zeitlimit</option></select>
             </div>
-            <div class="lcs-solo-settings lcs-live-settings">
-              <label for="lcs-live-time">Zeitlimit für Last Chat Standing</label>
-              <select id="lcs-live-time"><option value="30">30 Sekunden</option><option value="60">60 Sekunden</option><option value="90">90 Sekunden</option><option value="0">Ohne Zeitlimit (manuell auflösen)</option></select>
-              <label class="lcs-setting-check"><input type="checkbox" id="lcs-live-options" checked> Antwortmöglichkeiten im Stream anzeigen</label>
-            </div>
             <div class="lcs-mode-note" id="lcs-mode-note">Wähle einen Spielmodus.</div>
           </div>
         </div>
@@ -2655,6 +2653,10 @@
       <div class="lcs-lobby-brand">PLAYFINITY · LAST CHAT STANDING</div>
       <h2 id="lcs-lobby-heading">WER IST DABEI?</h2>
       <p class="lcs-lobby-instruction">Schreibe <strong>!join</strong> in den Live-Chat, um mitzumachen.</p>
+      <div class="lcs-lobby-time">
+        <label for="lcs-live-time">Zeitlimit pro Runde</label>
+        <select id="lcs-live-time"><option value="30">30 Sekunden</option><option value="60">60 Sekunden</option><option value="90">90 Sekunden</option><option value="0">Ohne Zeitlimit (manuell auflösen)</option></select>
+      </div>
       <div class="lcs-lobby-count" id="lcs-lobby-count">0 Teilnehmer</div>
       <div class="lcs-lobby-players" id="lcs-lobby-players"></div>
       <button type="button" id="lcs-lobby-start" disabled>SPIEL STARTEN</button>
@@ -3361,7 +3363,7 @@
     /* LAST CHAT STANDING – round engine */
     const LastChatStanding = {
       initialized:false, finalResultsShown:false, millionWon:false, channel:null, players:new Map(), chatComments:[], eliminated:[], roundEliminated:[], roundResultsTimer:null, roundCountdown:6, stage:0, question:null, timer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerAudienceTimer:null, jokerPhoneUsed:false, phoneCallTimer:null, phoneTimerPaused:false, allWrongTimer:null,
-      seconds:30, timerDuration:30, timerEnabled:true, chatEnabled:true, phase:'idle', optionsVisible:false,
+      seconds:30, timerDuration:30, timerEnabled:true, chatEnabled:true, phase:'idle', optionsVisible:true,
       levelPools:{easy:[],medium:[],hard:[]}, pool:[], usedKey:'playfinity_lcs_used_question_ids_v1', usedIds:[],
       init(){
         if(this.initialized){this.render();return;}
@@ -3828,7 +3830,7 @@
         this.pool=[...this.levelPools.easy,...this.levelPools.medium,...this.levelPools.hard];
         const modeModal=document.getElementById('lcs-mode-picker');
         document.getElementById('lcs-open-mode')?.addEventListener('click',()=>{modeModal.hidden=false;});
-        document.getElementById('lcs-lobby-start')?.addEventListener('click',()=>this.command('start'));
+        document.getElementById('lcs-lobby-start')?.addEventListener('click',()=>{const chosen=Number(document.getElementById('lcs-live-time')?.value||30);this.timerEnabled=chosen>0;this.timerDuration=chosen>0?chosen:30;this.seconds=this.timerDuration;this.optionsVisible=true;this.command('start');});
         document.getElementById('lcs-next-question')?.addEventListener('click',()=>this.command(this.phase==='finished'?'new-game':'next'));
         document.getElementById('lcs-joker-5050')?.addEventListener('click',()=>this.command('joker-5050'));
         document.getElementById('lcs-joker-phone')?.addEventListener('click',()=>this.openPhoneJoker());
@@ -3842,10 +3844,8 @@
           const solo=button.dataset.lcsMode==='solo';
           if(solo){const chosen=Number(document.getElementById('lcs-solo-time')?.value||30);this.timerEnabled=chosen>0;this.timerDuration=chosen>0?chosen:30;this.seconds=this.timerDuration;}
           else {
-            const chosen=Number(document.getElementById('lcs-live-time')?.value||30);
-            this.timerEnabled=chosen>0;this.timerDuration=chosen>0?chosen:30;this.seconds=this.timerDuration;
             this.chatEnabled=true;
-            this.optionsVisible=!!document.getElementById('lcs-live-options')?.checked;
+            this.optionsVisible=true;
           }
           modeModal.hidden=true;this.command(solo?'mode-solo':'mode-live');
         }));
@@ -3889,7 +3889,7 @@
       },
       command(action,payload={}){
         if(action==='mode-solo'){this.gameMode='solo';this.updateGameTitle();this.chatEnabled=false;this.reset(false);if(!this.levelPools.easy.length&&!this.levelPools.medium.length&&!this.levelPools.hard.length)this.loadDemoQuestions();this.players.set('solo-host',{id:'solo-host',name:'Du',answer:null,locked:false,result:'waiting'});this.startRound();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:'Solo-Test gestartet.'});}
-        if(action==='mode-live'){const showOptions=this.optionsVisible;this.gameMode='live';this.updateGameTitle();this.reset(false);this.optionsVisible=showOptions;this.chatEnabled=true;this.phase='lobby';this.render();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:'Lobby geöffnet – schreibe !join, um teilzunehmen.'});}
+        if(action==='mode-live'){this.gameMode='live';this.updateGameTitle();this.reset(false);this.optionsVisible=true;this.chatEnabled=true;this.phase='lobby';this.render();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:'Lobby geöffnet – schreibe !join, um teilzunehmen.'});}
         if(action==='lobby'){this.gameMode='live';this.updateGameTitle();this.reset(false);this.chatEnabled=true;this.phase='lobby';this.render();this.broadcast({type:'notice',text:'Lobby geöffnet – schreibe !join, um teilzunehmen.'});}
         if(action==='start'){if(this.gameMode==='solo'&&this.phase==='idle'){this.players.clear();this.players.set('solo-host',{id:'solo-host',name:'Du',answer:null,locked:false,result:'waiting'});this.startRound();}else if(this.gameMode==='live'&&this.phase==='lobby'&&this.players.size>0){this.startRound();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:'Runde gestartet! Antworte mit A, B, C oder D.'});}}
         if(action==='joker-phone')this.openPhoneJoker();
