@@ -4182,6 +4182,13 @@
          const nextQuestion=$('lcs-next-question');
          if(nextQuestion){nextQuestion.classList.toggle('visible',this.phase==='resolved'||this.phase==='finished');nextQuestion.disabled=this.phase!=='resolved'&&this.phase!=='finished';nextQuestion.textContent=this.phase==='finished'?'NEUES SPIEL ↻':'NÄCHSTE RUNDE ›';}
         $('lcs-result').textContent=this.phase==='resolved'?(this.gameMode==='live'&&[...this.players.values()].every(p=>p.result==='wrong-retry')?'Niemand hatte die richtige Antwort · Neue Runde startet gleich!':'Richtig: '+String.fromCharCode(65+this.question.a)+' · '+(this.gameMode==='solo'?'Du bist weiter!':'Verblieben: '+this.players.size)):this.phase==='finished'?(this.gameMode==='solo'?(this.players.size?'🏆 DU HAST GEWONNEN!':'❌ GAME OVER'):(this.players.size?'🏆 Gewinner: '+[...this.players.values()].map(p=>p.name).join(', '):'Keine Überlebenden')):'';
+        if(this.gameMode==='solo'&&this.question&&['resolved','finished'].includes(this.phase)){
+          const soloAnswer=this.players.get('solo-host')?.answer||this.eliminated.find(player=>player.eliminatedAtStage===this.stage)?.answer;
+          if(soloAnswer&&'ABCD'.includes(soloAnswer)){
+            const answerIndex='ABCD'.indexOf(soloAnswer);
+            $('lcs-result').textContent+=' · Deine Auswahl: '+soloAnswer+' · '+this.question.o[answerIndex];
+          }else if(this.phase==='finished')$('lcs-result').textContent+=' · Keine Antwort ausgewählt.';
+        }
         if(this.phase==='finished'&&this.gameMode==='live'&&!this.finalResultsShown)this.showFinalResults();
 
       },
