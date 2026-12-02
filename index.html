@@ -783,6 +783,60 @@
       #screen-wordfinity .wordfinity-entry .btn-action{height:46px;min-width:105px;padding:0 10px;font-size:.72rem}
     }
 
+    /* Wordfinity mobil: Nur die Liste der bisherigen Wörter scrollt. */
+    @media(max-width:600px){
+      body.game-active #screen-wordfinity .kontexto-wrap{
+        flex:1 1 auto;
+        min-height:0;
+        overflow:hidden;
+      }
+      body.game-active #screen-wordfinity .kontexto-hint-controls,
+      body.game-active #screen-wordfinity .wordfinity-entry,
+      body.game-active #screen-wordfinity .wordfinity-status,
+      body.game-active #screen-wordfinity .wordfinity-last-chat,
+      body.game-active #screen-wordfinity .round-result{
+        flex:0 0 auto;
+      }
+      body.game-active #screen-wordfinity #wordfinity-guesses{
+        flex:1 1 auto;
+        min-height:76px;
+        max-height:none;
+        margin:0;
+        padding:8px;
+        overflow-x:hidden;
+        overflow-y:auto;
+        overscroll-behavior:contain;
+        -webkit-overflow-scrolling:touch;
+        touch-action:pan-y;
+        scrollbar-gutter:stable;
+        border:1px solid rgba(32,201,183,.28);
+        border-radius:12px;
+        background:linear-gradient(145deg,rgba(8,20,38,.78),rgba(17,17,43,.72));
+      }
+      body.game-active #screen-wordfinity #wordfinity-guesses::before{
+        content:"BISHERIGE WÖRTER";
+        display:block;
+        flex:0 0 auto;
+        margin:0 0 7px;
+        color:#9fb6d9;
+        font-size:.65rem;
+        font-weight:900;
+        letter-spacing:.12em;
+      }
+      body.game-active #screen-wordfinity #wordfinity-guesses:empty::after{
+        content:"Deine eingegebenen Wörter erscheinen hier.";
+        display:block;
+        padding:8px 2px;
+        color:var(--text-muted);
+        font-size:.76rem;
+        text-align:center;
+      }
+      body.game-active #screen-wordfinity #wordfinity-guesses .guess-row{
+        flex:0 0 auto;
+        padding:9px 10px;
+      }
+    }
+
     .guess-hint-tag{margin-left:8px;color:var(--neon-gold);font-size:.65rem;font-weight:800;letter-spacing:.06em}
     .guess-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 4px;color:var(--text-muted);font-size:.72rem}
     .guess-legend span{display:inline-flex;align-items:center;gap:6px}
@@ -5566,7 +5620,7 @@
       renderGuesses(){
         const container=document.getElementById('wordfinity-guesses');
         container.innerHTML='';
-        this.guesses.slice(0,40).forEach(item=>{
+        this.guesses.forEach(item=>{
           const row=document.createElement('div');
           row.className='guess-row';
           const style=this.rankStyle(item.rank);
