@@ -2851,7 +2851,7 @@
 
     /* LAST CHAT STANDING – round engine */
     const LastChatStanding = {
-      initialized:false, channel:null, players:new Map(), eliminated:[], stage:0, question:null, timer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerAudienceTimer:null, jokerPhoneUsed:false, phoneCallTimer:null, phoneTimerPaused:false,
+      initialized:false, channel:null, players:new Map(), eliminated:[], stage:0, question:null, timer:null, allWrongTimer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerAudienceTimer:null, jokerPhoneUsed:false, phoneCallTimer:null, phoneTimerPaused:false,
       seconds:30, timerDuration:30, timerEnabled:true, chatEnabled:true, phase:'idle', optionsVisible:false,
       levelPools:{easy:[],medium:[],hard:[]}, pool:[], usedKey:'playfinity_lcs_used_question_ids_v1', usedIds:[],
       init(){
@@ -3518,7 +3518,7 @@
         window.scrollTo(0,0);
       },
       reset(announce=true){
-        clearInterval(this.timer);this.closePhoneJoker();this.closeAudienceJoker();this.players.clear();this.eliminated=[];this.stage=0;this.question=null;this.seconds=this.timerDuration;this.phase='idle';this.optionsVisible=false;
+        clearInterval(this.timer);clearTimeout(this.allWrongTimer);this.allWrongTimer=null;this.closePhoneJoker();this.closeAudienceJoker();this.players.clear();this.eliminated=[];this.stage=0;this.question=null;this.seconds=this.timerDuration;this.phase='idle';this.optionsVisible=false;
         this.joker5050Used=false;this.joker5050Hidden=[];this.jokerAudienceUsed=false;this.jokerPhoneUsed=false;this.usedIds=this.getUsed();this.render();if(announce)this.broadcast({type:'reset'});
       },
       join(user){
@@ -3538,7 +3538,7 @@
         this.render();this.broadcast({type:'players',state:this.snapshot()});
       },
       startRound(){
-        clearInterval(this.timer);
+        clearInterval(this.timer);clearTimeout(this.allWrongTimer);this.allWrongTimer=null;
         if(this.stage>=15){this.phase='finished';this.render();this.broadcast({type:'finished',state:this.snapshot()});return;}
         const level=this.stage<5?'easy':this.stage<10?'medium':'hard';
         const selected=this.chooseQuestion(level);
@@ -3558,7 +3558,19 @@
           else {p.result='correct';this.phase=this.stage>=15?'finished':'resolved';}
           this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});return;
         }
-        for(const [id,p] of this.players){
+        const roundPlayers=[...this.players.entries()];
+        const correctPlayers=roundPlayers.filter(([,p])=>p.answer&&'ABCD'.indexOf(p.answer)===this.question.a);
+        if(correctPlayers.length===0){
+          // Wenn niemand richtig liegt, dürfen alle bisherigen Teilnehmer in einer neuen Runde erneut mitspielen.
+          for(const [id,p] of roundPlayers){p.result='wrong-retry';p.locked=true;this.players.set(id,p);}
+          this.phase=this.stage>=15?'finished':'resolved';
+          this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});
+          if(this.phase==='resolved'){
+            this.allWrongTimer=setTimeout(()=>{this.allWrongTimer=null;if(this.phase==='resolved'&&this.gameMode==='live'&&this.players.size>0)this.startRound();},4500);
+          }
+          return;
+        }
+        for(const [id,p] of roundPlayers){
           const correct=p.answer&&'ABCD'.indexOf(p.answer)===this.question.a;
           p.result=correct?'correct':'eliminated';
           if(!correct){this.eliminated.unshift({...p,reason:p.answer?'Falsch':'Keine Antwort'});this.players.delete(id);}
@@ -3593,7 +3605,7 @@
         $('lcs-result').hidden=this.phase!=='resolved'&&this.phase!=='finished';
          const nextQuestion=$('lcs-next-question');
          if(nextQuestion){nextQuestion.classList.toggle('visible',this.phase==='resolved'||this.phase==='finished');nextQuestion.disabled=this.phase!=='resolved'&&this.phase!=='finished';nextQuestion.textContent=this.phase==='finished'?'NEUES SPIEL ↻':'NÄCHSTE RUNDE ›';}
-        $('lcs-result').textContent=this.phase==='resolved'?'Richtig: '+String.fromCharCode(65+this.question.a)+' · '+(this.gameMode==='solo'?'Du bist weiter!':'Verblieben: '+this.players.size):this.phase==='finished'?(this.gameMode==='solo'?(this.players.size?'🏆 DU HAST GEWONNEN!':'❌ GAME OVER'):(this.players.size?'🏆 Gewinner: '+[...this.players.values()].map(p=>p.name).join(', '):'Keine Überlebenden')):'';
+        $('lcs-result').textContent=this.phase==='resolved'?(this.gameMode==='live'&&[...this.players.values()].every(p=>p.result==='wrong-retry')?'Niemand hatte die richtige Antwort · Neue Runde startet gleich!':'Richtig: '+String.fromCharCode(65+this.question.a)+' · '+(this.gameMode==='solo'?'Du bist weiter!':'Verblieben: '+this.players.size)):this.phase==='finished'?(this.gameMode==='solo'?(this.players.size?'🏆 DU HAST GEWONNEN!':'❌ GAME OVER'):(this.players.size?'🏆 Gewinner: '+[...this.players.values()].map(p=>p.name).join(', '):'Keine Überlebenden')):'';
 
       },
       escape(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
