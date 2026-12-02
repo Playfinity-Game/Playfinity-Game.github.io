@@ -1290,6 +1290,17 @@
     #pf-winner-brand{font-size:.76rem;font-weight:950;letter-spacing:.13em;background:linear-gradient(100deg,#38bdf8,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
     #pf-winner-crown{font-size:3rem;line-height:1.25;margin:8px 0 2px;color:#fbbf24;filter:drop-shadow(0 0 10px #fbbf2488)}
     #pf-winner-name{font-size:clamp(1.65rem,7vw,2.25rem);font-weight:1000;color:#fff;overflow-wrap:anywhere;line-height:1.1;margin:4px 0 12px}
+    #pf-winner-prize{display:none;margin:0 auto 12px;color:#ffe58a;font-size:clamp(1.8rem,8vw,2.8rem);font-weight:1000;letter-spacing:.025em;text-shadow:0 0 10px #fbbf24,0 0 28px #f59e0b99}
+    #pf-winner-overlay.million-winner{overflow:hidden;background:radial-gradient(ellipse at center,rgba(120,74,8,.35),rgba(4,7,16,.91) 68%)}
+    #pf-million-fireworks{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    #pf-winner-overlay.million-winner #pf-million-fireworks{display:block}
+    #pf-million-fireworks span{position:absolute;left:20%;top:24%;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 -38px 0 #fbbf24,27px -27px 0 #fff,38px 0 0 #f59e0b,27px 27px 0 #fff,0 38px 0 #fbbf24,-27px 27px 0 #fff,-38px 0 0 #f59e0b,-27px -27px 0 #fff,18px -34px 0 #c084fc,34px 18px 0 #38bdf8,-18px 34px 0 #c084fc,-34px -18px 0 #38bdf8;opacity:0;animation:pfFirework 2.8s ease-out infinite}
+    #pf-million-fireworks span:nth-child(2){left:78%;top:20%;animation-delay:.9s;animation-duration:3.1s;transform-origin:center}
+    #pf-million-fireworks span:nth-child(3){left:50%;top:66%;animation-delay:1.6s;animation-duration:3s}
+    @keyframes pfFirework{0%{opacity:0;transform:scale(.15)}12%{opacity:1}72%{opacity:.85;transform:scale(1.2)}100%{opacity:0;transform:scale(1.65)}}
+    #pf-winner-overlay.million-winner #pf-winner-card{border-color:#fbbf24;box-shadow:0 0 38px #fbbf2455,0 18px 60px #000b}
+    #pf-winner-overlay.million-winner #pf-winner-brand{background:linear-gradient(90deg,#fff1a8,#fbbf24,#fff);-webkit-background-clip:text;background-clip:text}
+    #pf-winner-overlay.million-winner #pf-winner-card{z-index:1}
     #pf-winner-answer{display:none;margin:0 auto 10px;padding:8px 12px;max-width:100%;border-radius:999px;background:#102b32;border:1px solid rgba(45,212,191,.35);color:#5eead4;font-size:.85rem;font-weight:900;overflow-wrap:anywhere}
     #pf-winner-meta{color:#d1d5db;font-size:.85rem;margin:8px 0 12px}
     #pf-winner-helpers{display:none;text-align:left;margin:12px 0;padding:10px 12px;background:#0d111b;border:1px solid #303746;border-radius:12px;color:#d1d5db;font-size:.78rem;line-height:1.65}
@@ -1302,7 +1313,9 @@
     .lcs-final-row:last-child{border-bottom:0}.lcs-final-row.is-winner{color:#fff}
     .lcs-final-rank{width:24px;flex:none;color:#fbbf24;font-weight:950}
     .lcs-final-name{min-width:0;flex:1;overflow-wrap:anywhere;font-weight:750}
-    .lcs-final-count{flex:none;color:#5eead4;font-size:.75rem;white-space:nowrap}
+    .lcs-final-detail{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;text-align:right}
+    .lcs-final-count{color:#5eead4;font-size:.75rem;white-space:nowrap}
+    .lcs-final-status{color:#fbbf24;font-size:.62rem;line-height:1.25;white-space:normal}
     .lcs-final-empty{color:#9ca3af;text-align:center;padding:8px;font-size:.8rem}
     @keyframes pfWinnerFade{from{opacity:0}to{opacity:1}} @keyframes pfWinnerPop{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
     @media(prefers-reduced-motion:reduce){#pf-winner-overlay.active,#pf-winner-card{animation:none}}
@@ -2595,10 +2608,12 @@
 
   
   <div id="pf-winner-overlay" role="dialog" aria-modal="true" aria-labelledby="pf-winner-brand">
+    <div id="pf-million-fireworks" aria-hidden="true"><span></span><span></span><span></span></div>
     <div id="pf-winner-card">
       <div id="pf-winner-brand">PLAYFINITY • WORDFINITY</div>
       <div id="pf-winner-crown" aria-hidden="true">♛</div>
       <div id="pf-winner-name">Gewinner</div>
+      <div id="pf-winner-prize"></div>
       <div id="pf-winner-answer"></div>
       <div id="pf-winner-meta"></div>
       <div id="pf-winner-helpers"></div>
@@ -3253,7 +3268,7 @@
 
     /* LAST CHAT STANDING – round engine */
     const LastChatStanding = {
-      initialized:false, finalResultsShown:false, channel:null, players:new Map(), chatComments:[], eliminated:[], roundEliminated:[], roundResultsTimer:null, roundCountdown:6, stage:0, question:null, timer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerAudienceTimer:null, jokerPhoneUsed:false, phoneCallTimer:null, phoneTimerPaused:false, allWrongTimer:null,
+      initialized:false, finalResultsShown:false, millionWon:false, channel:null, players:new Map(), chatComments:[], eliminated:[], roundEliminated:[], roundResultsTimer:null, roundCountdown:6, stage:0, question:null, timer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerAudienceTimer:null, jokerPhoneUsed:false, phoneCallTimer:null, phoneTimerPaused:false, allWrongTimer:null,
       seconds:30, timerDuration:30, timerEnabled:true, chatEnabled:true, phase:'idle', optionsVisible:false,
       levelPools:{easy:[],medium:[],hard:[]}, pool:[], usedKey:'playfinity_lcs_used_question_ids_v1', usedIds:[],
       init(){
@@ -3922,7 +3937,7 @@
       },
       reset(announce=true){
         this.closeRoundResults();clearInterval(this.timer);clearTimeout(this.allWrongTimer);this.allWrongTimer=null;this.closePhoneJoker();this.closeAudienceJoker();this.players.clear();this.chatComments=[];this.eliminated=[];this.stage=0;this.question=null;this.seconds=this.timerDuration;this.phase='idle';this.optionsVisible=false;
-        this.joker5050Used=false;this.joker5050Hidden=[];this.jokerAudienceUsed=false;this.jokerPhoneUsed=false;this.finalResultsShown=false;document.getElementById('pf-winner-overlay')?.classList.remove('active');document.getElementById('pf-winner-helpers')?.classList.remove('lcs-final-board');this.usedIds=this.getUsed();this.render();if(announce)this.broadcast({type:'reset'});
+        this.joker5050Used=false;this.joker5050Hidden=[];this.jokerAudienceUsed=false;this.jokerPhoneUsed=false;this.finalResultsShown=false;this.millionWon=false;document.getElementById('pf-winner-overlay')?.classList.remove('active','million-winner');document.getElementById('pf-winner-prize')?.replaceChildren();document.getElementById('pf-winner-helpers')?.classList.remove('lcs-final-board');this.usedIds=this.getUsed();this.render();if(announce)this.broadcast({type:'reset'});
       },
       join(user){
         if(this.gameMode!=='live'||this.phase!=='lobby'||!this.chatEnabled||!user?.id)return false;
@@ -4010,6 +4025,7 @@
         const correctPlayers=roundPlayers.filter(([,p])=>p.answer&&'ABCD'.indexOf(p.answer)===this.question.a);
         this.roundEliminated=[];
         if(correctPlayers.length===0){
+          this.millionWon=false;
           roundPlayers.forEach(([,p])=>{p.result='wrong-retry';p.locked=true;});
           this.phase=this.stage>=15?'finished':'resolved';
           this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});
@@ -4020,8 +4036,9 @@
           const correct=p.answer&&'ABCD'.indexOf(p.answer)===this.question.a;
           if(correct)p.correctAnswers=(Number(p.correctAnswers)||0)+1;
           p.result=correct?'correct':'eliminated';
-          if(!correct){const eliminated={...p,reason:p.answer?'Falsch':'Keine Antwort'};this.roundEliminated.push(eliminated);this.eliminated.unshift(eliminated);this.players.delete(id);}
+          if(!correct){const prizes=['500 €','1.000 €','2.000 €','3.000 €','5.000 €','7.000 €','10.000 €','20.000 €','30.000 €','50.000 €','100.000 €','250.000 €','500.000 €','750.000 €','1.000.000 €'];const eliminated={...p,reason:p.answer?'Falsch':'Keine Antwort',eliminatedAtStage:this.stage,eliminatedAtPrize:prizes[this.stage-1]||'—'};this.roundEliminated.push(eliminated);this.eliminated.unshift(eliminated);this.players.delete(id);}
         }
+        this.millionWon=this.stage>=15&&this.players.size>0;
         this.phase=this.players.size===0?'finished':(this.stage>=15?'finished':'resolved');this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});
         if(this.phase==='resolved'){
           this.showRoundResults(false);
@@ -4086,6 +4103,7 @@
         const crown=document.getElementById('pf-winner-crown');
         const name=document.getElementById('pf-winner-name');
         const answer=document.getElementById('pf-winner-answer');
+        const prize=document.getElementById('pf-winner-prize');
         const meta=document.getElementById('pf-winner-meta');
         const board=document.getElementById('pf-winner-helpers');
         const next=document.getElementById('pf-winner-next');
@@ -4094,18 +4112,21 @@
         [...this.eliminated,...this.players.values()].forEach(player=>{
           const key=String(player.id||player.name||'unknown');
           const previous=participants.get(key);
-          if(!previous||(Number(player.correctAnswers)||0)>=(Number(previous.correctAnswers)||0))participants.set(key,player);
+          if(!previous||(Number(player.correctAnswers)||0)>(Number(previous.correctAnswers)||0)||this.players.has(key))participants.set(key,player);
         });
         const ranking=[...participants.values()].sort((a,b)=>(Number(b.correctAnswers)||0)-(Number(a.correctAnswers)||0)||String(a.name||'').localeCompare(String(b.name||''),'de'));
         const best=Number(ranking[0]?.correctAnswers)||0;
         const winners=best>0?ranking.filter(player=>(Number(player.correctAnswers)||0)===best):[];
-        brand.textContent='PLAYFINITY • LAST CHAT STANDING';
-        if(crown)crown.textContent='🏆';
-        name.textContent=winners.length?winners.map(player=>player.name||'Zuschauer').join(' · '):'KEIN GEWINNER';
+        const million=this.millionWon===true;
+        overlay.classList.toggle('million-winner',million);
+        brand.textContent=million?'PLAYFINITY • MILLIONÄR':'PLAYFINITY • LAST CHAT STANDING';
+        if(crown)crown.textContent=million?'🎉':'🏆';
+        name.textContent=million?'HERZLICHEN GLÜCKWUNSCH!':(winners.length?winners.map(player=>player.name||'Zuschauer').join(' · '):'KEIN MILLIONÄR-GEWINNER');
+        if(prize){prize.textContent=million?'1.000.000 € GEWONNEN':'';prize.style.display=million?'block':'none';}
         if(answer)answer.style.display='none';
-        meta.textContent=winners.length?(best+' richtige '+(best===1?'Antwort':'Antworten')+' · '+(winners.length>1?'geteilter 1. Platz':'Platz 1')):'Es wurde keine richtige Antwort abgegeben.';
+        meta.textContent=million?'Ihr habt alle 15 Fragen gemeistert!':(winners.length?(best+' richtige '+(best===1?'Antwort':'Antworten')+' · Höchster Punktestand'):'Es wurde keine richtige Antwort abgegeben.');
         board.innerHTML='';board.classList.add('lcs-final-board');
-        const heading=document.createElement('strong');heading.textContent='GESAMTWERTUNG';board.appendChild(heading);
+        const heading=document.createElement('strong');heading.textContent='ZUSCHAUER-ERGEBNISSE';board.appendChild(heading);
         if(!ranking.length){const empty=document.createElement('div');empty.className='lcs-final-empty';empty.textContent='Keine Teilnehmer im Spiel';board.appendChild(empty);}
         let lastScore=null,place=0;
         ranking.forEach((player,index)=>{
@@ -4113,14 +4134,17 @@
           const row=document.createElement('div');row.className='lcs-final-row'+(score===best&&best>0?' is-winner':'');
           const rank=document.createElement('span');rank.className='lcs-final-rank';rank.textContent=place+'.';
           const playerName=document.createElement('span');playerName.className='lcs-final-name';playerName.textContent=player.name||'Zuschauer';
-          const count=document.createElement('strong');count.className='lcs-final-count';count.textContent=score+' '+(score===1?'richtig':'richtig');
-          row.append(rank,playerName,count);board.appendChild(row);
+          const detail=document.createElement('span');detail.className='lcs-final-detail';
+          const count=document.createElement('strong');count.className='lcs-final-count';count.textContent=score+' richtig';
+          const status=document.createElement('small');status.className='lcs-final-status';
+          status.textContent=player.eliminatedAtStage?'Ausgeschieden · Frage '+player.eliminatedAtStage+' · '+(player.eliminatedAtPrize||'Gewinnstufe unbekannt'):(million&&this.players.has(String(player.id))?'1.000.000 € gewonnen':'Bis zum Spielende dabei');
+          detail.append(count,status);row.append(rank,playerName,detail);board.appendChild(row);
         });
         board.style.display='block';
         next.textContent='NÄCHSTE RUNDE ›';
         next.onclick=()=>{overlay.classList.remove('active');this.command('new-game');};
         overlay.classList.add('active');
-        try{if(typeof window.confetti==='function')window.confetti({particleCount:130,spread:82,origin:{y:.62},colors:['#fbbf24','#38bdf8','#c084fc','#ffffff']});}catch(_){}
+        try{if(million&&typeof window.confetti==='function'){window.confetti({particleCount:180,spread:100,startVelocity:48,origin:{y:.62},colors:['#fbbf24','#38bdf8','#c084fc','#ffffff']});setTimeout(()=>window.confetti?.({particleCount:120,spread:120,startVelocity:38,origin:{x:.08,y:.55},colors:['#fbbf24','#38bdf8','#c084fc','#ffffff']}),650);setTimeout(()=>window.confetti?.({particleCount:120,spread:120,startVelocity:38,origin:{x:.92,y:.55},colors:['#fbbf24','#38bdf8','#c084fc','#ffffff']}),1200);}}catch(_){}
       },
       escape(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
     };
