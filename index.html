@@ -1706,6 +1706,21 @@
 .app-menu button:hover,.app-menu button:focus-visible{border-color:rgba(32,201,183,.52);background:linear-gradient(110deg,rgba(32,201,183,.16),rgba(112,71,235,.16));box-shadow:0 0 12px rgba(32,201,183,.12);color:#b8fff6;outline:none}
 
 
+    /* Playfinity-Auswertungsfenster nach jeder Last-Chat-Runde */
+    #lcs-round-overlay{position:fixed;inset:0;z-index:1110;display:grid;place-items:center;padding:16px;background:rgba(3,6,20,.9);backdrop-filter:blur(10px)}
+    #lcs-round-overlay[hidden]{display:none}
+    .lcs-round-card{width:min(460px,100%);max-height:min(84vh,680px);overflow:auto;padding:23px 20px 19px;border:1px solid rgba(34,211,238,.58);border-radius:19px;background:linear-gradient(155deg,#101a35,#17112b 62%,#21112c);box-shadow:0 0 34px rgba(34,211,238,.16),0 0 42px rgba(176,38,255,.12),0 20px 65px #000b;text-align:center}
+    .lcs-round-brand{color:#67e8f9;font-size:.68rem;font-weight:950;letter-spacing:.16em}
+    .lcs-round-heading{margin:9px 0 5px;color:#fff;font-size:clamp(1.35rem,5vw,1.8rem);font-weight:1000;letter-spacing:.04em}
+    .lcs-round-survivors{margin:8px 0 15px;color:#5eead4;font-size:1.55rem;font-weight:1000;text-shadow:0 0 16px #2dd4bf55}
+    .lcs-round-section{margin:12px 0 7px;color:#c4b5fd;font-size:.68rem;font-weight:950;letter-spacing:.14em;text-align:left}
+    .lcs-round-list{display:flex;flex-direction:column;gap:7px;max-height:30vh;overflow:auto;text-align:left}
+    .lcs-round-player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid rgba(244,63,94,.25);border-radius:10px;background:rgba(244,63,94,.07);color:#fff;font-size:.86rem;font-weight:800;overflow-wrap:anywhere}
+    .lcs-round-player small{flex:none;color:#fda4af;font-size:.65rem;font-weight:900;letter-spacing:.04em}
+    .lcs-round-empty{padding:15px 10px;border:1px dashed rgba(45,212,191,.28);border-radius:10px;color:#99f6e4;font-size:.82rem}
+    .lcs-round-countdown{margin:15px 0 0;color:#a5b4fc;font-size:.78rem;font-weight:800}
+    #lcs-round-continue{width:100%;margin-top:14px;padding:12px 15px;border:1px solid #22d3ee;border-radius:11px;background:linear-gradient(100deg,#07516a,#34205f);color:#fff;font:950 .9rem var(--font-main);letter-spacing:.06em;cursor:pointer}
+    @media(max-width:520px){.lcs-round-card{padding:20px 15px}.lcs-round-list{max-height:27vh}}
     /* Last Chat Standing – Zuschauer-Lobby */
     #lcs-lobby-overlay{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:16px;background:rgba(3,6,20,.88);backdrop-filter:blur(9px)}
     #lcs-lobby-overlay[hidden]{display:none}
@@ -2482,6 +2497,18 @@
   
   </main>
 
+  <div id="lcs-round-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="lcs-round-heading">
+    <div class="lcs-round-card">
+      <div class="lcs-round-brand">PLAYFINITY · LAST CHAT STANDING</div>
+      <h2 class="lcs-round-heading" id="lcs-round-heading">RUNDE AUSGEWERTET</h2>
+      <div class="lcs-round-survivors" id="lcs-round-survivors">0 SPIELER ÜBRIG</div>
+      <div class="lcs-round-section" id="lcs-round-section">AUSGESCHIEDEN</div>
+      <div class="lcs-round-list" id="lcs-round-list"></div>
+      <div class="lcs-round-countdown" id="lcs-round-countdown"></div>
+      <button type="button" id="lcs-round-continue" hidden>WEITER ›</button>
+    </div>
+  </div>
+
   <div id="lcs-lobby-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="lcs-lobby-heading">
     <div class="lcs-lobby-card">
       <div class="lcs-lobby-brand">PLAYFINITY · LAST CHAT STANDING</div>
@@ -3190,7 +3217,7 @@
 
     /* LAST CHAT STANDING – round engine */
     const LastChatStanding = {
-      initialized:false, finalResultsShown:false, channel:null, players:new Map(), chatComments:[], eliminated:[], stage:0, question:null, timer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerAudienceTimer:null, jokerPhoneUsed:false, phoneCallTimer:null, phoneTimerPaused:false, allWrongTimer:null,
+      initialized:false, finalResultsShown:false, channel:null, players:new Map(), chatComments:[], eliminated:[], roundEliminated:[], roundResultsTimer:null, roundCountdown:6, stage:0, question:null, timer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerAudienceTimer:null, jokerPhoneUsed:false, phoneCallTimer:null, phoneTimerPaused:false, allWrongTimer:null,
       seconds:30, timerDuration:30, timerEnabled:true, chatEnabled:true, phase:'idle', optionsVisible:false,
       levelPools:{easy:[],medium:[],hard:[]}, pool:[], usedKey:'playfinity_lcs_used_question_ids_v1', usedIds:[],
       init(){
@@ -3858,7 +3885,7 @@
         window.scrollTo(0,0);
       },
       reset(announce=true){
-        clearInterval(this.timer);clearTimeout(this.allWrongTimer);this.allWrongTimer=null;this.closePhoneJoker();this.closeAudienceJoker();this.players.clear();this.chatComments=[];this.eliminated=[];this.stage=0;this.question=null;this.seconds=this.timerDuration;this.phase='idle';this.optionsVisible=false;
+        this.closeRoundResults();clearInterval(this.timer);clearTimeout(this.allWrongTimer);this.allWrongTimer=null;this.closePhoneJoker();this.closeAudienceJoker();this.players.clear();this.chatComments=[];this.eliminated=[];this.stage=0;this.question=null;this.seconds=this.timerDuration;this.phase='idle';this.optionsVisible=false;
         this.joker5050Used=false;this.joker5050Hidden=[];this.jokerAudienceUsed=false;this.jokerPhoneUsed=false;this.finalResultsShown=false;document.getElementById('pf-winner-overlay')?.classList.remove('active');document.getElementById('pf-winner-helpers')?.classList.remove('lcs-final-board');this.usedIds=this.getUsed();this.render();if(announce)this.broadcast({type:'reset'});
       },
       join(user){
@@ -3884,8 +3911,46 @@
         this.render();this.broadcast({type:'players',state:this.snapshot()});
         // Antworten sammeln, aber die 30-Sekunden-Runde immer vollständig laufen lassen.
       },
+      closeRoundResults(){
+        if(this.roundResultsTimer){clearInterval(this.roundResultsTimer);this.roundResultsTimer=null;}
+        const overlay=document.getElementById('lcs-round-overlay');if(overlay)overlay.hidden=true;
+      },
+      showRoundResults(manual=false){
+        this.closeRoundResults();
+        const overlay=document.getElementById('lcs-round-overlay');
+        const survivors=document.getElementById('lcs-round-survivors');
+        const section=document.getElementById('lcs-round-section');
+        const list=document.getElementById('lcs-round-list');
+        const countdown=document.getElementById('lcs-round-countdown');
+        const next=document.getElementById('lcs-round-continue');
+        if(!overlay||!survivors||!section||!list||!countdown||!next)return;
+        survivors.textContent=this.players.size+' SPIELER ÜBRIG';
+        section.textContent=this.roundEliminated.length?'AUSGESCHIEDEN':'DIESE RUNDE BLEIBEN ALLE DABEI';
+        list.innerHTML='';
+        if(!this.roundEliminated.length){
+          const empty=document.createElement('div');empty.className='lcs-round-empty';
+          empty.textContent=manual?'Niemand hatte die richtige Antwort. Alle bleiben im Spiel.':'Niemand ist ausgeschieden.';
+          list.appendChild(empty);
+        }else this.roundEliminated.forEach(player=>{
+          const row=document.createElement('div');row.className='lcs-round-player';
+          const name=document.createElement('span');name.textContent=player.name||'Zuschauer';
+          const reason=document.createElement('small');reason.textContent=player.reason==='Falsch'?'FALSCHE ANTWORT':'KEINE ANTWORT';
+          row.append(name,reason);list.appendChild(row);
+        });
+        next.hidden=!manual;next.onclick=()=>{this.closeRoundResults();this.command('next');};
+        countdown.textContent=manual?'Der Streamer kann die nächste Frage manuell starten.':'Nächste Frage in 6 Sekunden …';
+        overlay.hidden=false;
+        if(!manual){
+          this.roundCountdown=6;
+          this.roundResultsTimer=setInterval(()=>{
+            this.roundCountdown--;
+            if(countdown)countdown.textContent=this.roundCountdown>0?'Nächste Frage in '+this.roundCountdown+' Sekunden …':'Weiter geht’s …';
+            if(this.roundCountdown<=0)this.closeRoundResults();
+          },1000);
+        }
+      },
       startRound(){
-        clearInterval(this.timer);clearTimeout(this.allWrongTimer);this.allWrongTimer=null;
+        this.closeRoundResults();clearInterval(this.timer);clearTimeout(this.allWrongTimer);this.allWrongTimer=null;
         if(this.stage>=15){this.phase='finished';this.render();this.broadcast({type:'finished',state:this.snapshot()});return;}
         const level=this.stage<5?'easy':this.stage<10?'medium':'hard';
         const selected=this.chooseQuestion(level);
@@ -3907,19 +3972,25 @@
         }
         const roundPlayers=[...this.players.entries()];
         const correctPlayers=roundPlayers.filter(([,p])=>p.answer&&'ABCD'.indexOf(p.answer)===this.question.a);
+        this.roundEliminated=[];
         if(correctPlayers.length===0){
           roundPlayers.forEach(([,p])=>{p.result='wrong-retry';p.locked=true;});
           this.phase=this.stage>=15?'finished':'resolved';
           this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});
+          if(this.phase==='resolved')this.showRoundResults(true);
           return;
         }
         for(const [id,p] of roundPlayers){
           const correct=p.answer&&'ABCD'.indexOf(p.answer)===this.question.a;
           if(correct)p.correctAnswers=(Number(p.correctAnswers)||0)+1;
           p.result=correct?'correct':'eliminated';
-          if(!correct){this.eliminated.unshift({...p,reason:p.answer?'Falsch':'Keine Antwort'});this.players.delete(id);}
+          if(!correct){const eliminated={...p,reason:p.answer?'Falsch':'Keine Antwort'};this.roundEliminated.push(eliminated);this.eliminated.unshift(eliminated);this.players.delete(id);}
         }
-        this.phase=this.players.size===0?'finished':'resolved';this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});if(this.phase==='resolved')this.allWrongTimer=setTimeout(()=>{if(this.phase==='resolved')this.startRound();},6000);
+        this.phase=this.players.size===0?'finished':(this.stage>=15?'finished':'resolved');this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});
+        if(this.phase==='resolved'){
+          this.showRoundResults(false);
+          this.allWrongTimer=setTimeout(()=>{if(this.phase==='resolved')this.startRound();},6000);
+        }
       },
       render(){
         const $=id=>document.getElementById(id);
