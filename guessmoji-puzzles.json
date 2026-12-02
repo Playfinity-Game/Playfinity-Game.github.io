@@ -436,7 +436,7 @@
     {
       "emojis": "🍎 + 🌳",
       "answer": "Apfelbaum",
-      "category": "Essen & Trinken",
+      "category": "Tiere & Natur",
       "difficulty": "normal",
       "aliases": []
     },
@@ -926,13 +926,6 @@
     {
       "emojis": "🍑 + 🍦",
       "answer": "Pfirsicheis",
-      "category": "Essen & Trinken",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🥭 + 🥤",
-      "answer": "Mangolassi",
       "category": "Essen & Trinken",
       "difficulty": "normal",
       "aliases": []
