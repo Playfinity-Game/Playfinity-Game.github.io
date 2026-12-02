@@ -1971,6 +1971,82 @@
     body.stream-mode .screen { max-width: 100%; }
 
   
+
+    /* Mobile-Fix: Erstes Modus-Menü von Playfinity Millionär vollständig sichtbar halten */
+    @media (max-width: 600px) {
+      #screen-lastchat { min-height:0; overflow:visible; }
+      #screen-lastchat .lcs-shell.intro {
+        min-height:calc(100dvh - 64px);
+        min-height:calc(100vh - 64px);
+        padding:0 8px 12px;
+        justify-content:flex-end;
+      }
+      #screen-lastchat .lcs-shell.intro .lcs-chair-intro {
+        position:fixed;
+        inset:58px 0 0;
+        height:auto;
+        z-index:0;
+      }
+      #screen-lastchat .lcs-shell.intro .lcs-chair-intro img {
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        object-position:center;
+      }
+      #screen-lastchat .lcs-shell.intro .lcs-mode-picker {
+        position:absolute;
+        inset:auto 8px 10px;
+        width:auto;
+        max-height:calc(100dvh - 78px);
+        overflow-y:auto;
+        overscroll-behavior:contain;
+        padding:0;
+        display:block;
+        background:transparent;
+        -webkit-overflow-scrolling:touch;
+      }
+      #screen-lastchat .lcs-shell.intro .lcs-mode-card {
+        width:100%;
+        max-width:430px;
+        max-height:none;
+        margin:0 auto;
+        padding:12px 12px calc(12px + env(safe-area-inset-bottom));
+        border-radius:15px;
+        background:rgba(5,9,29,.94);
+        box-shadow:0 8px 28px #000d;
+      }
+      #screen-lastchat .lcs-shell.intro .lcs-mode-heading {
+        margin-bottom:8px;
+        font-size:.76rem;
+      }
+      #screen-lastchat .lcs-shell.intro .lcs-mode-buttons { gap:8px; }
+      #screen-lastchat .lcs-shell.intro .lcs-mode-buttons button {
+        min-height:54px;
+        padding:10px 8px;
+      }
+      #screen-lastchat .lcs-shell.intro .lcs-mode-buttons button strong {
+        font-size:clamp(.84rem,4vw,1rem);
+      }
+      #screen-lastchat .lcs-shell.intro .lcs-solo-settings {
+        margin-top:8px;
+        padding-top:7px;
+      }
+      #screen-lastchat .lcs-shell.intro .lcs-solo-settings label {
+        font-size:.72rem;
+      }
+      #screen-lastchat .lcs-shell.intro .lcs-solo-settings select {
+        margin-top:4px;
+        padding:9px;
+        font-size:.84rem;
+      }
+      #screen-lastchat .lcs-shell.intro .lcs-live-settings {
+        gap:6px;
+      }
+      #screen-lastchat .lcs-shell.intro .lcs-setting-check {
+        font-size:.72rem;
+        line-height:1.3;
+      }
+    }
 </style>
 </head>
 
