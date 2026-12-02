@@ -3079,7 +3079,7 @@
 
     /* LAST CHAT STANDING – round engine */
     const LastChatStanding = {
-      initialized:false, channel:null, players:new Map(), chatComments:[], eliminated:[], stage:0, question:null, timer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerAudienceTimer:null, jokerPhoneUsed:false, phoneCallTimer:null, phoneTimerPaused:false,
+      initialized:false, channel:null, players:new Map(), chatComments:[], eliminated:[], stage:0, question:null, timer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerAudienceTimer:null, jokerPhoneUsed:false, phoneCallTimer:null, phoneTimerPaused:false, allWrongTimer:null,
       seconds:30, timerDuration:30, timerEnabled:true, chatEnabled:true, phase:'idle', optionsVisible:false,
       levelPools:{easy:[],medium:[],hard:[]}, pool:[], usedKey:'playfinity_lcs_used_question_ids_v1', usedIds:[],
       init(){
@@ -3746,7 +3746,7 @@
         window.scrollTo(0,0);
       },
       reset(announce=true){
-        clearInterval(this.timer);this.closePhoneJoker();this.closeAudienceJoker();this.players.clear();this.chatComments=[];this.eliminated=[];this.stage=0;this.question=null;this.seconds=this.timerDuration;this.phase='idle';this.optionsVisible=false;
+        clearInterval(this.timer);clearTimeout(this.allWrongTimer);this.allWrongTimer=null;this.closePhoneJoker();this.closeAudienceJoker();this.players.clear();this.chatComments=[];this.eliminated=[];this.stage=0;this.question=null;this.seconds=this.timerDuration;this.phase='idle';this.optionsVisible=false;
         this.joker5050Used=false;this.joker5050Hidden=[];this.jokerAudienceUsed=false;this.jokerPhoneUsed=false;this.usedIds=this.getUsed();this.render();if(announce)this.broadcast({type:'reset'});
       },
       join(user){
@@ -3770,7 +3770,7 @@
         this.render();this.broadcast({type:'players',state:this.snapshot()});
       },
       startRound(){
-        clearInterval(this.timer);
+        clearInterval(this.timer);clearTimeout(this.allWrongTimer);this.allWrongTimer=null;
         if(this.stage>=15){this.phase='finished';this.render();this.broadcast({type:'finished',state:this.snapshot()});return;}
         const level=this.stage<5?'easy':this.stage<10?'medium':'hard';
         const selected=this.chooseQuestion(level);
@@ -3790,7 +3790,16 @@
           else {p.result='correct';this.phase=this.stage>=15?'finished':'resolved';}
           this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});return;
         }
-        for(const [id,p] of this.players){
+        const roundPlayers=[...this.players.entries()];
+        const correctPlayers=roundPlayers.filter(([,p])=>p.answer&&'ABCD'.indexOf(p.answer)===this.question.a);
+        if(correctPlayers.length===0){
+          roundPlayers.forEach(([,p])=>{p.result='wrong-retry';p.locked=true;});
+          this.phase=this.stage>=15?'finished':'resolved';
+          this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});
+          if(this.phase==='resolved')this.allWrongTimer=setTimeout(()=>{if(this.phase==='resolved')this.startRound();},4500);
+          return;
+        }
+        for(const [id,p] of roundPlayers){
           const correct=p.answer&&'ABCD'.indexOf(p.answer)===this.question.a;
           p.result=correct?'correct':'eliminated';
           if(!correct){this.eliminated.unshift({...p,reason:p.answer?'Falsch':'Keine Antwort'});this.players.delete(id);}
