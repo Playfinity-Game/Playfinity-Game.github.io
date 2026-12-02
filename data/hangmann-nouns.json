@@ -26538,6 +26538,10 @@
       "category": "Filme & Serien"
     },
     {
+      "word": "AlarmFuerCobra",
+      "category": "Filme & Serien"
+    },
+    {
       "word": "GuteZeitenSchlechteZeiten",
       "category": "Filme & Serien"
     },
@@ -27202,6 +27206,10 @@
       "category": "Gaming"
     },
     {
+      "word": "TeamFortress",
+      "category": "Gaming"
+    },
+    {
       "word": "RainbowSixSiege",
       "category": "Gaming"
     },
@@ -27282,11 +27290,23 @@
       "category": "Gaming"
     },
     {
+      "word": "TheWitcher",
+      "category": "Gaming"
+    },
+    {
+      "word": "Cyberpunk",
+      "category": "Gaming"
+    },
+    {
       "word": "RedDeadRedemption",
       "category": "Gaming"
     },
     {
       "word": "GrandTheftAuto",
+      "category": "Gaming"
+    },
+    {
+      "word": "GTA",
       "category": "Gaming"
     },
     {
@@ -27354,6 +27374,14 @@
       "category": "Gaming"
     },
     {
+      "word": "NBAK",
+      "category": "Gaming"
+    },
+    {
+      "word": "WWEK",
+      "category": "Gaming"
+    },
+    {
       "word": "PES",
       "category": "Gaming"
     },
@@ -27378,6 +27406,10 @@
       "category": "Gaming"
     },
     {
+      "word": "Dota",
+      "category": "Gaming"
+    },
+    {
       "word": "Smite",
       "category": "Gaming"
     },
@@ -27391,6 +27423,10 @@
     },
     {
       "word": "StarCraft",
+      "category": "Gaming"
+    },
+    {
+      "word": "Warcraft",
       "category": "Gaming"
     },
     {
@@ -27410,6 +27446,10 @@
       "category": "Gaming"
     },
     {
+      "word": "GuildWars",
+      "category": "Gaming"
+    },
+    {
       "word": "FinalFantasy",
       "category": "Gaming"
     },
@@ -27419,6 +27459,10 @@
     },
     {
       "word": "KingdomHearts",
+      "category": "Gaming"
+    },
+    {
+      "word": "Persona",
       "category": "Gaming"
     },
     {
@@ -27514,6 +27558,10 @@
       "category": "Gaming"
     },
     {
+      "word": "RiskOfRain",
+      "category": "Gaming"
+    },
+    {
       "word": "DontStarve",
       "category": "Gaming"
     },
@@ -27583,6 +27631,14 @@
     },
     {
       "word": "DragonAgeInquisition",
+      "category": "Gaming"
+    },
+    {
+      "word": "BaldursGate",
+      "category": "Gaming"
+    },
+    {
+      "word": "DivinityOriginalSin",
       "category": "Gaming"
     },
     {
@@ -27682,6 +27738,10 @@
       "category": "Gaming"
     },
     {
+      "word": "TheLastOfUsPart",
+      "category": "Gaming"
+    },
+    {
       "word": "Uncharted",
       "category": "Gaming"
     },
@@ -27719,6 +27779,10 @@
     },
     {
       "word": "MilesMorales",
+      "category": "Gaming"
+    },
+    {
+      "word": "SpiderMan",
       "category": "Gaming"
     },
     {
@@ -27786,6 +27850,10 @@
       "category": "Gaming"
     },
     {
+      "word": "F",
+      "category": "Gaming"
+    },
+    {
       "word": "DirtRally",
       "category": "Gaming"
     },
@@ -27834,6 +27902,10 @@
       "category": "Gaming"
     },
     {
+      "word": "Skate",
+      "category": "Gaming"
+    },
+    {
       "word": "SSX",
       "category": "Gaming"
     },
@@ -27870,6 +27942,10 @@
       "category": "Gaming"
     },
     {
+      "word": "LeftDead",
+      "category": "Gaming"
+    },
+    {
       "word": "GarrysMod",
       "category": "Gaming"
     },
@@ -27879,6 +27955,10 @@
     },
     {
       "word": "Civilization",
+      "category": "Gaming"
+    },
+    {
+      "word": "XCOM",
       "category": "Gaming"
     },
     {
