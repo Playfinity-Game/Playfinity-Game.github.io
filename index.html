@@ -1706,6 +1706,22 @@
 .app-menu button:hover,.app-menu button:focus-visible{border-color:rgba(32,201,183,.52);background:linear-gradient(110deg,rgba(32,201,183,.16),rgba(112,71,235,.16));box-shadow:0 0 12px rgba(32,201,183,.12);color:#b8fff6;outline:none}
 
 
+    /* Last Chat Standing – Zuschauer-Lobby */
+    #lcs-lobby-overlay{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:16px;background:rgba(3,6,20,.88);backdrop-filter:blur(9px)}
+    #lcs-lobby-overlay[hidden]{display:none}
+    .lcs-lobby-card{width:min(440px,100%);max-height:min(82vh,650px);overflow:auto;padding:23px 20px 19px;border:1px solid rgba(34,211,238,.55);border-radius:19px;background:linear-gradient(155deg,#101a35,#17112b);box-shadow:0 0 34px rgba(34,211,238,.14),0 20px 65px #000b;text-align:center}
+    .lcs-lobby-brand{color:#67e8f9;font-size:.68rem;font-weight:950;letter-spacing:.16em}
+    #lcs-lobby-heading{margin:9px 0 6px;color:#fff;font-size:1.55rem;font-weight:1000;letter-spacing:.04em}
+    .lcs-lobby-instruction{color:#cbd5e1;font-size:.86rem;line-height:1.5}
+    .lcs-lobby-instruction strong{color:#facc15;font-size:1rem}
+    .lcs-lobby-count{margin:17px 0 9px;color:#67e8f9;font-size:.82rem;font-weight:950;letter-spacing:.1em}
+    .lcs-lobby-players{display:flex;flex-direction:column;gap:7px;max-height:34vh;overflow:auto;text-align:left}
+    .lcs-lobby-player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid rgba(167,139,250,.24);border-radius:10px;background:rgba(255,255,255,.045);color:#fff;font-size:.88rem;font-weight:800;overflow-wrap:anywhere}
+    .lcs-lobby-player small{flex:none;color:#86efac;font-size:.63rem;font-weight:950;letter-spacing:.1em}
+    .lcs-lobby-empty{padding:18px 10px;border:1px dashed rgba(148,163,184,.35);border-radius:10px;color:#94a3b8;font-size:.8rem;line-height:1.5}
+    #lcs-lobby-start{width:100%;margin-top:16px;padding:13px 15px;border:1px solid #22d3ee;border-radius:11px;background:linear-gradient(100deg,#07516a,#34205f);color:#fff;font:950 .95rem var(--font-main);letter-spacing:.07em;cursor:pointer}
+    #lcs-lobby-start:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.4)}
+    @media(max-width:520px){.lcs-lobby-card{padding:20px 15px}.lcs-lobby-players{max-height:30vh}}
     /* Last Chat Standing: mobile layout uses its own vertical scroll area */
     @media(max-width:600px){
       body.game-active main > .screen#screen-lastchat{
@@ -2465,6 +2481,17 @@
     </section>
   
   </main>
+
+  <div id="lcs-lobby-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="lcs-lobby-heading">
+    <div class="lcs-lobby-card">
+      <div class="lcs-lobby-brand">PLAYFINITY · LAST CHAT STANDING</div>
+      <h2 id="lcs-lobby-heading">WER IST DABEI?</h2>
+      <p class="lcs-lobby-instruction">Schreibe <strong>!join</strong> in den Live-Chat, um mitzumachen.</p>
+      <div class="lcs-lobby-count" id="lcs-lobby-count">0 Teilnehmer</div>
+      <div class="lcs-lobby-players" id="lcs-lobby-players"></div>
+      <button type="button" id="lcs-lobby-start" disabled>SPIEL STARTEN</button>
+    </div>
+  </div>
 
   <div id="pause-overlay" class="pause-overlay" hidden><div class="pause-overlay-card"><div class="pause-overlay-title">SPIEL PAUSIERT</div><p>Chat-Eingaben und Rundentimer sind angehalten.</p><button type="button" id="pause-resume" class="btn-action">Fortsetzen</button></div></div>
 
@@ -3631,7 +3658,8 @@
         this.pool=[...this.levelPools.easy,...this.levelPools.medium,...this.levelPools.hard];
         const modeModal=document.getElementById('lcs-mode-picker');
         document.getElementById('lcs-open-mode')?.addEventListener('click',()=>{modeModal.hidden=false;});
-         document.getElementById('lcs-next-question')?.addEventListener('click',()=>this.command(this.phase==='finished'?'new-game':'next'));
+        document.getElementById('lcs-lobby-start')?.addEventListener('click',()=>this.command('start'));
+        document.getElementById('lcs-next-question')?.addEventListener('click',()=>this.command(this.phase==='finished'?'new-game':'next'));
         document.getElementById('lcs-joker-5050')?.addEventListener('click',()=>this.command('joker-5050'));
         document.getElementById('lcs-joker-phone')?.addEventListener('click',()=>this.openPhoneJoker());
         document.getElementById('lcs-joker-audience')?.addEventListener('click',()=>this.openAudienceJoker());
@@ -3691,9 +3719,9 @@
       },
       command(action,payload={}){
         if(action==='mode-solo'){this.gameMode='solo';this.updateGameTitle();this.chatEnabled=false;this.reset(false);if(!this.levelPools.easy.length&&!this.levelPools.medium.length&&!this.levelPools.hard.length)this.loadDemoQuestions();this.players.set('solo-host',{id:'solo-host',name:'Du',answer:null,locked:false,result:'waiting'});this.startRound();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:'Solo-Test gestartet.'});}
-        if(action==='mode-live'){const showOptions=this.optionsVisible;this.gameMode='live';this.updateGameTitle();this.reset(false);this.optionsVisible=showOptions;this.phase='idle';this.render();this.startRound();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:'Spiel gestartet – jeder kann sofort mit A, B, C oder D im Chat mitspielen.'});}
-        if(action==='lobby'){this.gameMode='live';this.updateGameTitle();this.reset(false);this.phase='lobby';this.render();this.broadcast({type:'notice',text:'Lobby geöffnet – erste A–D-Antwort genügt.'});}
-        if(action==='start'){if(this.gameMode==='solo'&&this.phase==='idle'){this.players.clear();this.players.set('solo-host',{id:'solo-host',name:'Du',answer:null,locked:false,result:'waiting'});this.startRound();}else if(this.phase==='lobby'||this.phase==='idle')this.startRound();}
+        if(action==='mode-live'){const showOptions=this.optionsVisible;this.gameMode='live';this.updateGameTitle();this.reset(false);this.optionsVisible=showOptions;this.chatEnabled=true;this.phase='lobby';this.render();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:'Lobby geöffnet – schreibe !join, um teilzunehmen.'});}
+        if(action==='lobby'){this.gameMode='live';this.updateGameTitle();this.reset(false);this.chatEnabled=true;this.phase='lobby';this.render();this.broadcast({type:'notice',text:'Lobby geöffnet – schreibe !join, um teilzunehmen.'});}
+        if(action==='start'){if(this.gameMode==='solo'&&this.phase==='idle'){this.players.clear();this.players.set('solo-host',{id:'solo-host',name:'Du',answer:null,locked:false,result:'waiting'});this.startRound();}else if(this.gameMode==='live'&&this.phase==='lobby'&&this.players.size>0){this.startRound();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:'Runde gestartet! Antworte mit A, B, C oder D.'});}}
         if(action==='joker-phone')this.openPhoneJoker();
         if(action==='joker-audience')this.openAudienceJoker();
         if(action==='joker-5050'&&this.phase==='question'&&this.question&&!this.joker5050Used){const wrong=[0,1,2,3].filter(i=>i!==this.question.a);for(let i=wrong.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[wrong[i],wrong[j]]=[wrong[j],wrong[i]];}this.joker5050Hidden=wrong.slice(0,2);this.joker5050Used=true;this.render();this.broadcast({type:'settings',state:this.snapshot()});}
@@ -3704,7 +3732,7 @@
         if(action==='timer-settings'){this.timerEnabled=!!payload.enabled;const seconds=Number(payload.seconds);if(Number.isFinite(seconds)&&seconds>=1&&seconds<=3600){this.timerDuration=seconds;this.seconds=seconds;}this.render();this.broadcast({type:'settings',state:this.snapshot()});}
         if(action==='resolve'&&(this.phase==='question'||this.phase==='revealed'||this.phase==='timeup'))this.resolve();
         if(action==='next'&&this.phase==='resolved'){if(this.stage>=15||this.players.size===0){this.phase='finished';this.render();this.broadcast({type:'finished',state:this.snapshot()});}else this.startRound();}
-         if(action==='new-game'&&this.phase==='finished'){this.reset(false);this.usedIds=[];this.saveUsed();if(this.gameMode==='solo'){this.players.set('solo-host',{id:'solo-host',name:'Du',answer:null,locked:false,result:'waiting'});this.startRound();}else{this.phase='lobby';this.render();this.broadcast({type:'reset'});this.broadcast({type:'notice',text:'Neues Spiel bereit – Lobby ist offen.'});}}
+         if(action==='new-game'&&this.phase==='finished'){this.reset(false);this.usedIds=[];this.saveUsed();if(this.gameMode==='solo'){this.players.set('solo-host',{id:'solo-host',name:'Du',answer:null,locked:false,result:'waiting'});this.startRound();}else{this.chatEnabled=true;this.phase='lobby';this.render();this.broadcast({type:'reset'});this.broadcast({type:'notice',text:'Nächste Runde bereit – schreibe !join, um wieder teilzunehmen.'});}}
         if(action==='reset')this.reset(true);
       },
       loadDemoQuestions(){
@@ -3834,22 +3862,23 @@
         this.joker5050Used=false;this.joker5050Hidden=[];this.jokerAudienceUsed=false;this.jokerPhoneUsed=false;this.finalResultsShown=false;document.getElementById('pf-winner-overlay')?.classList.remove('active');document.getElementById('pf-winner-helpers')?.classList.remove('lcs-final-board');this.usedIds=this.getUsed();this.render();if(announce)this.broadcast({type:'reset'});
       },
       join(user){
-        if(this.gameMode!=='live'||!['lobby','question'].includes(this.phase)||!this.chatEnabled||!user?.id)return false;
+        if(this.gameMode!=='live'||this.phase!=='lobby'||!this.chatEnabled||!user?.id)return false;
         const id=String(user.id);if(this.players.has(id))return false;
         const previous=this.eliminated.find(player=>String(player.id)===id);
         this.players.set(id,{id,name:String(user.name||'Zuschauer'),answer:null,locked:false,result:'waiting',correctAnswers:Number(previous?.correctAnswers)||0});
         this.render();this.broadcast({type:'players',state:this.snapshot()});return true;
       },
       handleChat(user,text){
-        if(!this.chatEnabled||this.gameMode!=='live'||this.phase!=='question'||!user?.id)return;
+        if(!this.chatEnabled||this.gameMode!=='live'||!user?.id)return;
         const msg=String(text||'').trim();if(!msg)return;
+        if(this.phase==='lobby'){if(/^!join$/i.test(msg))this.join(user);return;}
+        if(this.phase!=='question')return;
         const match=msg.match(/^!?\s*(?:antwort\s*)?([ABCD])\s*[.!?]?$/i);
         const id=String(user.id),name=String(user.name||'Zuschauer');
         this.chatComments.push({id,name,text:msg,answer:match?match[1].toUpperCase():null});
         if(this.chatComments.length>30)this.chatComments.splice(0,this.chatComments.length-30);
         let player=this.players.get(id);
-        if(match){
-          if(!player){const previous=this.eliminated.find(item=>String(item.id)===id);player={id,name,answer:null,locked:false,result:'waiting',correctAnswers:Number(previous?.correctAnswers)||0};this.players.set(id,player);}
+        if(match&&player){
           if(!player.locked){player.name=name;player.answer=match[1].toUpperCase();player.locked=true;player.result='submitted';}
         }
         this.render();this.broadcast({type:'players',state:this.snapshot()});
@@ -3909,7 +3938,9 @@
         const modePicker=$('lcs-mode-picker');
         document.querySelectorAll('[data-lcs-mode]').forEach(button=>button.classList.toggle('active',button.dataset.lcsMode===this.gameMode));
         $('lcs-mode-note').textContent=this.gameMode==='solo'?'Solo ausgewählt · Du beantwortest die Fragen direkt hier im Spiel.':'Live ausgewählt · Zuschauer steigen mit ihrer ersten A–D-Antwort ein.';
-        $('lcs-status').textContent=({idle:'Bereit',lobby:this.chatEnabled?'LOBBY OFFEN · Erste A–D-Antwort genügt.':'LOBBY OFFEN · Live-Teilnahme deaktiviert.',question:'ANTWORTEN! · A, B, C oder D in den Chat schreiben.',revealed:'Antwortmöglichkeiten werden angezeigt.',timeup:'ZEIT ABGELAUFEN · Jetzt auflösen.',resolved:'Runde ausgewertet · Wer bleibt im Spiel?',finished:'SPIEL BEENDET'})[this.phase]||'Bereit';
+        $('lcs-status').textContent=({idle:'Bereit',lobby:this.chatEnabled?'LOBBY OFFEN · Zuschauer schreiben !join.':'LOBBY OFFEN · Live-Teilnahme deaktiviert.',question:'ANTWORTEN! · A, B, C oder D in den Chat schreiben.',revealed:'Antwortmöglichkeiten werden angezeigt.',timeup:'ZEIT ABGELAUFEN · Jetzt auflösen.',resolved:'Runde ausgewertet · Wer bleibt im Spiel?',finished:'SPIEL BEENDET'})[this.phase]||'Bereit';
+        const lobby=$('lcs-lobby-overlay'),lobbyList=$('lcs-lobby-players'),lobbyCount=$('lcs-lobby-count'),lobbyStart=$('lcs-lobby-start');
+        if(lobby&&lobbyList&&lobbyCount&&lobbyStart){lobby.hidden=!(this.gameMode==='live'&&this.phase==='lobby');lobbyCount.textContent=this.players.size+' Teilnehmer';lobbyList.innerHTML='';if(!this.players.size){const empty=document.createElement('div');empty.className='lcs-lobby-empty';empty.textContent='Noch niemand dabei – Zuschauer schreiben !join im Live-Chat.';lobbyList.appendChild(empty);}this.players.forEach(player=>{const row=document.createElement('div');row.className='lcs-lobby-player';const name=document.createElement('span');name.textContent=player.name||'Zuschauer';const joined=document.createElement('small');joined.textContent='DABEI';row.append(name,joined);lobbyList.appendChild(row);});lobbyStart.disabled=this.players.size===0;lobbyStart.textContent='SPIEL STARTEN · '+this.players.size;}
         const showAnswer=['timeup','resolved','finished'].includes(this.phase);
         $('lcs-question').textContent=this.question?(showAnswer?'RICHTIGE ANTWORT: '+String.fromCharCode(65+this.question.a)+' · '+this.question.o[this.question.a]:this.question.q):'';
         const joker5050=$('lcs-joker-5050');if(joker5050){joker5050.disabled=this.phase!=='question'||!this.question||this.joker5050Used;joker5050.title=this.joker5050Used?'50:50 bereits benutzt':'50:50 Joker – entfernt zwei falsche Antworten; einmal pro Spiel';joker5050.setAttribute('aria-label',joker5050.title);}
@@ -3978,7 +4009,7 @@
           row.append(rank,playerName,count);board.appendChild(row);
         });
         board.style.display='block';
-        next.textContent='NEUES SPIEL ↻';
+        next.textContent='NÄCHSTE RUNDE ›';
         next.onclick=()=>{overlay.classList.remove('active');this.command('new-game');};
         overlay.classList.add('active');
         try{if(typeof window.confetti==='function')window.confetti({particleCount:130,spread:82,origin:{y:.62},colors:['#fbbf24','#38bdf8','#c084fc','#ffffff']});}catch(_){}
