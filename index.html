@@ -3865,7 +3865,7 @@
           const p=this.players.get('solo-host');const correct=!!p?.answer&&'ABCD'.indexOf(p.answer)===this.question.a;
           if(!correct){if(p)this.eliminated.unshift({...p,reason:p.answer?'Falsch':'Keine Antwort'});this.players.clear();this.phase='finished';}
           else {p.result='correct';this.phase=this.stage>=15?'finished':'resolved';}
-          this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});if(this.phase==='resolved')this.allWrongTimer=setTimeout(()=>{if(this.phase==='resolved')this.startRound();},4500);return;
+          this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});return;
         }
         const roundPlayers=[...this.players.entries()];
         const correctPlayers=roundPlayers.filter(([,p])=>p.answer&&'ABCD'.indexOf(p.answer)===this.question.a);
@@ -3881,7 +3881,7 @@
           p.result=correct?'correct':'eliminated';
           if(!correct){this.eliminated.unshift({...p,reason:p.answer?'Falsch':'Keine Antwort'});this.players.delete(id);}
         }
-        this.phase=this.players.size===0?'finished':'resolved';this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});if(this.phase==='resolved')this.allWrongTimer=setTimeout(()=>{if(this.phase==='resolved')this.startRound();},4500);
+        this.phase=this.players.size===0?'finished':'resolved';this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});if(this.phase==='resolved')this.allWrongTimer=setTimeout(()=>{if(this.phase==='resolved')this.startRound();},6000);
       },
       render(){
         const $=id=>document.getElementById(id);
