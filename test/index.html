@@ -1417,6 +1417,23 @@
     .lcs-phone-call-answer{margin:12px auto;padding:16px;border:1px solid rgba(250,204,21,.5);border-radius:16px;background:rgba(250,204,21,.08);font-size:1.12rem;font-weight:950;line-height:1.45}
     .lcs-phone-call-answer strong{display:block;color:#fde68a;font-size:1.28rem;margin-top:7px}
     @keyframes lcsPhonePulse{50%{transform:scale(1.035);box-shadow:0 0 36px rgba(34,211,238,.28)}}
+
+    #lcs-audience-overlay{position:fixed;inset:0;z-index:10051;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,5,18,.86);backdrop-filter:blur(10px)}
+    #lcs-audience-overlay[hidden]{display:none}
+    .lcs-audience-card{width:min(520px,100%);max-height:min(90vh,850px);overflow:auto;padding:22px 18px 18px;border:1px solid rgba(168,85,247,.7);border-radius:24px;background:radial-gradient(ellipse at 50% 0%,rgba(91,33,182,.3),transparent 58%),linear-gradient(160deg,#11152d,#080d20 72%);box-shadow:0 0 42px rgba(139,92,246,.2),0 24px 80px #000b;color:#fff;text-align:center}
+    .lcs-audience-kicker{font-size:.68rem;font-weight:950;letter-spacing:.2em;color:#67e8f9}
+    .lcs-audience-heading{margin:7px 0 5px;font-size:clamp(1.45rem,6vw,2rem);font-weight:1000}
+    .lcs-audience-subtitle{margin:0 auto 18px;max-width:360px;color:#b9c3dc;font-size:.86rem;line-height:1.45}
+    .lcs-audience-bars{display:grid;gap:13px;margin:20px 0 8px;text-align:left}
+    .lcs-audience-row{display:grid;grid-template-columns:34px 1fr 48px;align-items:center;gap:10px}
+    .lcs-audience-letter{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(103,232,249,.55);border-radius:9px;background:rgba(34,211,238,.1);color:#a5f3fc;font-weight:1000}
+    .lcs-audience-track{height:17px;overflow:hidden;border:1px solid rgba(139,92,246,.45);border-radius:99px;background:rgba(3,7,24,.9);box-shadow:inset 0 2px 6px #0008}
+    .lcs-audience-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7c3aed,#22d3ee);box-shadow:0 0 12px rgba(34,211,238,.35);transition:width 1.15s cubic-bezier(.2,.8,.2,1)}
+    .lcs-audience-percent{color:#f8eaff;font-size:.95rem;font-weight:950;text-align:right;font-variant-numeric:tabular-nums}
+    .lcs-audience-note{margin-top:15px;color:#8f9bb9;font-size:.72rem;line-height:1.4}
+    .lcs-audience-close{width:100%;margin-top:15px;padding:11px 14px;border:1px solid rgba(148,163,184,.35);border-radius:12px;background:rgba(148,163,184,.08);color:#cbd5e1;font-weight:850;cursor:pointer}
+    @media(max-width:420px){.lcs-audience-card{padding:18px 12px 14px}.lcs-audience-row{grid-template-columns:32px 1fr 43px;gap:7px}}
+
     @media(max-width:420px){.lcs-phone-card{padding:18px 12px 14px}.lcs-phone-contact{grid-template-columns:86px 1fr;gap:11px}.lcs-phone-contact img{width:86px;height:86px}}
     @media(prefers-reduced-motion:reduce){.lcs-phone-contact,.lcs-phone-call-avatar{animation:none;transition:none}}
     .lcs-shell.result-view #lcs-question{margin-top:4px;border-color:#facc15;background:rgba(30,24,12,.94);color:#fff7b2;box-shadow:0 0 18px #facc1544}
@@ -1934,7 +1951,7 @@
           <div class="lcs-timer" id="lcs-time">20</div>
           <div class="lcs-jokers-preview" aria-label="Joker">
             <button type="button" class="lcs-joker-preview" id="lcs-joker-5050" title="50:50 Joker" aria-label="50:50 Joker" disabled><small>½</small></button>
-            <div class="lcs-joker-preview" title="Publikumsjoker" aria-label="Publikumsjoker">👥</div>
+            <button type="button" class="lcs-joker-preview" id="lcs-joker-audience" title="Publikumsjoker" aria-label="Publikumsjoker">👥</button>
             <button type="button" class="lcs-joker-preview" id="lcs-joker-phone" title="Telefonjoker" aria-label="Telefonjoker">☎</button>
           </div>
         </div>
@@ -1988,6 +2005,17 @@
       </div>
       <div id="lcs-phone-call-view" class="lcs-phone-call-view" hidden aria-live="polite"></div>
       <button type="button" class="lcs-phone-close" id="lcs-phone-close">Schließen</button>
+    </div>
+  </div>
+
+  <div id="lcs-audience-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="lcs-audience-heading">
+    <div class="lcs-audience-card">
+      <div class="lcs-audience-kicker">PLAYFINITY · PUBLIKUMSJOKER</div>
+      <h2 class="lcs-audience-heading" id="lcs-audience-heading">Das Publikum stimmt ab</h2>
+      <p class="lcs-audience-subtitle" id="lcs-audience-subtitle">Einen Moment bitte – die Stimmen werden ausgezählt …</p>
+      <div class="lcs-audience-bars" id="lcs-audience-bars" aria-live="polite"></div>
+      <div class="lcs-audience-note">Die Balken zeigen die simulierte Abstimmung. Auch das Publikum kann sich irren!</div>
+      <button type="button" class="lcs-audience-close" id="lcs-audience-close">Zurück zum Spiel</button>
     </div>
   </div>
 
@@ -2814,7 +2842,7 @@
 
     /* LAST CHAT STANDING – round engine */
     const LastChatStanding = {
-      initialized:false, channel:null, players:new Map(), eliminated:[], stage:0, question:null, timer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerPhoneUsed:false, phoneCallTimer:null, phoneTimerPaused:false,
+      initialized:false, channel:null, players:new Map(), eliminated:[], stage:0, question:null, timer:null, gameMode:'live', joker5050Used:false, joker5050Hidden:[], jokerAudienceUsed:false, jokerAudienceTimer:null, jokerPhoneUsed:false, phoneCallTimer:null, phoneTimerPaused:false,
       seconds:30, timerDuration:30, timerEnabled:true, chatEnabled:true, phase:'idle', optionsVisible:false,
       levelPools:{easy:[],medium:[],hard:[]}, pool:[], usedKey:'playfinity_lcs_used_question_ids_v1', usedIds:[],
       init(){
@@ -3285,6 +3313,9 @@
          document.getElementById('lcs-next-question')?.addEventListener('click',()=>this.command(this.phase==='finished'?'new-game':'next'));
         document.getElementById('lcs-joker-5050')?.addEventListener('click',()=>this.command('joker-5050'));
         document.getElementById('lcs-joker-phone')?.addEventListener('click',()=>this.openPhoneJoker());
+        document.getElementById('lcs-joker-audience')?.addEventListener('click',()=>this.openAudienceJoker());
+        document.getElementById('lcs-audience-close')?.addEventListener('click',()=>this.closeAudienceJoker());
+        document.getElementById('lcs-audience-overlay')?.addEventListener('click',event=>{if(event.target.id==='lcs-audience-overlay')this.closeAudienceJoker();});
         document.getElementById('lcs-phone-close')?.addEventListener('click',()=>this.closePhoneJoker());
         document.querySelectorAll('[data-phone-person]').forEach(button=>button.addEventListener('click',()=>this.callPhoneJoker(button.dataset.phonePerson)));
         document.getElementById('lcs-phone-overlay')?.addEventListener('click',event=>{if(event.target.id==='lcs-phone-overlay')this.closePhoneJoker();});
@@ -3368,6 +3399,40 @@
         this.usedIds.push(String(picked.id||picked.uid||picked.q));this.saveUsed();
         return picked;
       },
+      openAudienceJoker(){
+        if(this.phase!=='question'||!this.question||this.jokerAudienceUsed)return;
+        this.jokerAudienceUsed=true;
+        this.phoneTimerPaused=true;
+        const overlay=document.getElementById('lcs-audience-overlay');
+        const bars=document.getElementById('lcs-audience-bars');
+        const subtitle=document.getElementById('lcs-audience-subtitle');
+        const button=document.getElementById('lcs-joker-audience');
+        if(button){button.disabled=true;button.title='Publikumsjoker bereits benutzt';}
+        subtitle.textContent='Einen Moment bitte – die Stimmen werden ausgezählt …';
+        bars.innerHTML='<div class="lcs-audience-note">📊 Das Publikum stimmt ab …</div>';
+        overlay.hidden=false;
+        this.jokerAudienceTimer=setTimeout(()=>{
+          if(!this.question||this.phase!=='question'){this.closeAudienceJoker();return;}
+          const correct=this.question.a;
+          const confidence=this.stage<=5?2.9:this.stage<=10?1.9:1.25;
+          const weights=[0,1,2,3].map(index=>(index===correct?confidence:1)*(0.55+Math.random()*0.9));
+          const total=weights.reduce((sum,value)=>sum+value,0);
+          const exact=weights.map(value=>value/total*100);
+          const values=exact.map(Math.floor);
+          let remainder=100-values.reduce((sum,value)=>sum+value,0);
+          exact.map((value,index)=>({index,fraction:value-values[index]})).sort((a,b)=>b.fraction-a.fraction).slice(0,remainder).forEach(item=>values[item.index]++);
+          bars.innerHTML=values.map((value,index)=>'<div class="lcs-audience-row"><div class="lcs-audience-letter">'+String.fromCharCode(65+index)+'</div><div class="lcs-audience-track"><div class="lcs-audience-fill" data-audience-fill="'+index+'"></div></div><div class="lcs-audience-percent">'+value+' %</div></div>').join('');
+          subtitle.textContent='So hat das Publikum in Runde '+this.stage+' abgestimmt:';
+          requestAnimationFrame(()=>bars.querySelectorAll('[data-audience-fill]').forEach((bar,index)=>{bar.style.width=values[index]+'%';}));
+          this.jokerAudienceTimer=null;
+        },3500);
+      },
+      closeAudienceJoker(){
+        if(this.jokerAudienceTimer){clearTimeout(this.jokerAudienceTimer);this.jokerAudienceTimer=null;}
+        this.phoneTimerPaused=false;
+        const overlay=document.getElementById('lcs-audience-overlay');
+        if(overlay)overlay.hidden=true;
+      },
       openPhoneJoker(){
         if(this.phase!=='question'||!this.question||this.jokerPhoneUsed)return;
         this.phoneTimerPaused=true;
@@ -3430,7 +3495,7 @@
         window.scrollTo(0,0);
       },
       reset(announce=true){
-        clearInterval(this.timer);this.closePhoneJoker();this.players.clear();this.eliminated=[];this.stage=0;this.question=null;this.seconds=this.timerDuration;this.phase='idle';this.optionsVisible=false;
+        clearInterval(this.timer);this.closePhoneJoker();this.closeAudienceJoker();this.players.clear();this.eliminated=[];this.stage=0;this.question=null;this.seconds=this.timerDuration;this.phase='idle';this.optionsVisible=false;
         this.joker5050Used=false;this.joker5050Hidden=[];this.jokerAudienceUsed=false;this.jokerPhoneUsed=false;this.usedIds=this.getUsed();this.render();if(announce)this.broadcast({type:'reset'});
       },
       join(user){
@@ -3499,6 +3564,7 @@
         $('lcs-question').textContent=this.question?(showAnswer?'RICHTIGE ANTWORT: '+String.fromCharCode(65+this.question.a)+' · '+this.question.o[this.question.a]:this.question.q):'';
         const joker5050=$('lcs-joker-5050');if(joker5050){joker5050.disabled=this.phase!=='question'||!this.question||this.joker5050Used;joker5050.title=this.joker5050Used?'50:50 bereits benutzt':'50:50 Joker – zwei falsche Antworten entfernen';joker5050.setAttribute('aria-label',joker5050.title);}
         const phoneJoker=$('lcs-joker-phone');if(phoneJoker){phoneJoker.disabled=this.phase!=='question'||!this.question||this.jokerPhoneUsed;phoneJoker.title=this.jokerPhoneUsed?'Telefonjoker bereits benutzt':'Telefonjoker – eine Person anrufen';phoneJoker.setAttribute('aria-label',phoneJoker.title);}
+        const audienceJoker=$('lcs-joker-audience');if(audienceJoker){audienceJoker.disabled=this.phase!=='question'||!this.question||this.jokerAudienceUsed;audienceJoker.title=this.jokerAudienceUsed?'Publikumsjoker bereits benutzt':'Publikumsjoker – das Publikum stimmt ab';audienceJoker.setAttribute('aria-label',audienceJoker.title);}
         const opts=$('lcs-options');opts.hidden=showAnswer||!this.question||(!this.optionsVisible&&!(this.gameMode==='solo'&&this.phase==='question'));opts.innerHTML='';
         if(this.question&&!opts.hidden)this.question.o.forEach((v,i)=>{if(this.joker5050Hidden.includes(i))return;const d=document.createElement(this.gameMode==='solo'&&this.phase==='question'?'button':'div');const soloPlayer=this.gameMode==='solo'?this.players.get('solo-host'):null;const chosen=soloPlayer&&soloPlayer.answer===String.fromCharCode(65+i);d.className='lcs-option '+(chosen?'selected ':'')+(i===this.question.a&&(this.phase==='resolved'||this.phase==='finished')?'correct':'');d.innerHTML='<b>'+String.fromCharCode(65+i)+'</b>'+this.escape(v);if(this.gameMode==='solo'&&this.phase==='question'){d.type='button';d.disabled=!!(soloPlayer&&soloPlayer.locked);d.style.cursor=d.disabled?'default':'pointer';d.addEventListener('click',()=>this.command('solo-answer',{answer:String.fromCharCode(65+i)}));}opts.appendChild(d);});
         $('lcs-result').hidden=this.phase!=='resolved'&&this.phase!=='finished';
