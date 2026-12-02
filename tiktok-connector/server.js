@@ -800,7 +800,7 @@ server.on("upgrade", (request, socket, head) => {
   const token = pathname.startsWith("/ws/") ? pathname.slice(4) : "";
   const session = sessions.get(token);
 
-  if (!origin || !allowedOrigins.has(origin) || !session || session.stopped) {
+  if (!originAllowed(request) || !session || session.stopped) {
     socket.write("HTTP/1.1 403 Forbidden\r\n\r\n");
     socket.destroy();
     return;
