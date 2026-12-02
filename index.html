@@ -4489,7 +4489,7 @@
         } else if (screen === 'fivex' && /^[A-Za-zÄÖÜäöüß]{5}$/u.test(text)) {
           // ß bleibt beim Großschreiben ein einzelner Buchstabe (ẞ), statt zu "SS" zu expandieren.
           WordleGame.submitGuess(text.replace(/ß/g, 'ẞ').toLocaleUpperCase('de-DE'), user);
-        } else if (screen === 'wordfinity' && /^[\p{L}\p{N}]+(?:[-'][\p{L}\p{N}]+)*$/u.test(text) && !text.startsWith('!')) {
+        } else if (screen === 'wordfinity' && /^\p{L}+$/u.test(text) && !text.startsWith('!')) {
           WordfinityGame.submitGuess(text, user, {source:'chat'});
         } else if (screen === 'guesswhat' && /^-?\d+(?:[.,]\d+)?$/.test(text)) {
           // GUESSWHAT verwendet den internen Spielcode "guesswhat" und nimmt Zahlenschätzungen an.
@@ -5537,10 +5537,10 @@
         const displayName=typeof playerName==='string'?playerName:String(playerName?.name||playerName?.nickname||playerName?.uniqueId||playerName?.unique_id||playerName?.username||'Zuschauer');
         const word=this.normalize(value);
         // Einzelne Schlüsselwörter lösen beim lokalen Testen und im TikTok-Chat Effekte aus.
-        if((options.source==='chat'||options.source==='manual')&&/^[\p{L}\p{N}]+$/u.test(word))this.triggerChatWordEffect(word);
+        if((options.source==='chat'||options.source==='manual')&&/^\p{L}+$/u.test(word))this.triggerChatWordEffect(word);
         if(!this.puzzle||this.won)return false;
         if(!word||/\s/u.test(word))return false;
-        if(!/^[\p{L}\p{N}]+(?:[-'][\p{L}\p{N}]+)*$/u.test(word)){
+        if(!/^\p{L}+$/u.test(word)){
           if(options.source==='chat'||options.source==='manual')document.getElementById('wordfinity-status').textContent='Bitte die Wörter zusammengeschrieben eingeben.';
           return false;
         }
