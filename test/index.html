@@ -3363,6 +3363,8 @@
         if(action==='mode-live'){this.gameMode='live';this.updateGameTitle();this.chatEnabled=true;this.reset(false);this.phase='lobby';this.render();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:'Live-Lobby gestartet. Die Streamer-Steuerung findest du unter Einstellungen → Last Chat Standing.'});}
         if(action==='lobby'){this.gameMode='live';this.updateGameTitle();this.reset(false);this.phase='lobby';this.render();this.broadcast({type:'notice',text:'Lobby geöffnet – erste A–D-Antwort genügt.'});}
         if(action==='start'){if(this.gameMode==='solo'&&this.phase==='idle'){this.players.clear();this.players.set('solo-host',{id:'solo-host',name:'Du',answer:null,locked:false,result:'waiting'});this.startRound();}else if(this.phase==='lobby'||this.phase==='idle')this.startRound();}
+        if(action==='joker-phone')this.openPhoneJoker();
+        if(action==='joker-audience')this.openAudienceJoker();
         if(action==='joker-5050'&&this.phase==='question'&&this.question&&!this.joker5050Used){const wrong=[0,1,2,3].filter(i=>i!==this.question.a);for(let i=wrong.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[wrong[i],wrong[j]]=[wrong[j],wrong[i]];}this.joker5050Hidden=wrong.slice(0,2);this.joker5050Used=true;this.render();this.broadcast({type:'settings',state:this.snapshot()});}
         if(action==='solo-answer'&&this.gameMode==='solo'&&this.phase==='question'){const answer=String(payload.answer||'').toUpperCase();const p=this.players.get('solo-host');if(p&&!p.locked&&'ABCD'.includes(answer)){p.answer=answer;p.locked=true;p.result='submitted';this.resolve();}}
         if(action==='reveal'&&(this.phase==='question'||this.phase==='timeup')){this.optionsVisible=!this.optionsVisible;this.render();this.broadcast({type:'reveal',state:this.snapshot()});}
@@ -3402,6 +3404,7 @@
       openAudienceJoker(){
         if(this.phase!=='question'||!this.question||this.jokerAudienceUsed)return;
         this.jokerAudienceUsed=true;
+        this.broadcast({type:'settings',state:this.snapshot()});
         this.phoneTimerPaused=true;
         const overlay=document.getElementById('lcs-audience-overlay');
         const bars=document.getElementById('lcs-audience-bars');
@@ -3460,6 +3463,7 @@
         };
         const person=people[personKey];if(!person)return;
         this.jokerPhoneUsed=true;
+        this.broadcast({type:'settings',state:this.snapshot()});
         const probability=person.rates[Math.max(0,Math.min(14,this.stage-1))];
         const gotIt=Math.random()*100<probability;
         const answerIndex=gotIt?this.question.a:[0,1,2,3].filter(index=>index!==this.question.a)[Math.floor(Math.random()*3)];
