@@ -2140,7 +2140,12 @@
         touch-action:manipulation;
       }
     }
-</style>
+
+    /* HARTER SCOPE: Der Moduswähler darf nur im aktiven Last-Chat-Screen erscheinen. */
+    #lcs-mode-picker { display:none !important; }
+    #screen-lastchat.active #lcs-mode-picker:not([hidden]) { display:block !important; }
+    #screen-lastchat #lcs-mode-picker[hidden] { display:none !important; }
+  </style>
 </head>
 
 <body>
