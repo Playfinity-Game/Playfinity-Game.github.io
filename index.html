@@ -1368,7 +1368,7 @@
       }
       body.game-active main > .screen.active { display: flex; }
       body.game-active main > .screen.active > * { min-height: 0; }
-      body.game-active .screen#screen-fivex { min-height: 0; height: 100%; }
+      body.game-active .screen#screen-fivex { min-height: 0; height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
       body.game-active .hangmann-wrap,
       body.game-active .kontexto-wrap,
       body.game-active .wordle-container,
@@ -1404,10 +1404,12 @@
       body.game-active .kontexto-wrap { gap: 7px; }
       /* FIVE-X: Spielbrett, Tastatur und Eingabe bleiben gemeinsam sichtbar. */
       body.game-active .wordle-container {
+        flex: 0 0 auto;
+        min-height: 100%;
         justify-content: flex-start;
-        gap: clamp(3px, .7vh, 6px);
-        padding-top: 0;
-        overflow: hidden;
+        gap: clamp(5px, 1vh, 9px);
+        padding: 0 0 max(10px, env(safe-area-inset-bottom));
+        overflow: visible;
       }
       body.game-active .wordle-grid {
         flex: 0 0 auto;
@@ -1415,7 +1417,7 @@
         max-width: 250px;
         max-height: none;
         gap: 3px;
-        margin: 1px auto;
+        margin: 1px auto 4px;
         padding: 0;
       }
       body.game-active .wordle-row { gap: 3px; }
@@ -1438,9 +1440,11 @@
         padding-right: 0;
         font-size: clamp(.72rem, 2.5vh, .9rem);
       }
-      body.game-active .wordle-streamer-entry { flex: 0 0 auto; margin-top: 1px; }
+      body.game-active .wordle-streamer-entry { flex: 0 0 auto; margin: 4px auto 8px; position: relative; z-index: 1; }
       body.game-active .wordle-streamer-entry input,
-      body.game-active .wordle-streamer-entry button { height: 34px; }
+      body.game-active .wordle-streamer-entry button { height: 38px; }
+      body.game-active .wordle-streamer-entry input { font-size: 16px; }
+      body.game-active .wordle-streamer-entry button { flex: 0 0 auto; min-width: 76px; touch-action: manipulation; }
       body.game-active .pir-card { padding: 12px; gap: 10px; overflow: hidden; }
       body.game-active .size-stage-card { padding: 10px; gap: 8px; }
     }
@@ -2422,8 +2426,8 @@
         <div class="wordle-grid" id="wordle-board"></div>
         <div class="keyboard" id="wordle-keyboard"></div>
         <form class="wordle-streamer-entry" id="wordle-streamer-entry" autocomplete="off">
-          <input id="wordle-streamer-input" type="text" maxlength="5" minlength="5" pattern="[A-Za-zÄÖÜäöüß]{5}" placeholder="Dein Wort (5)" aria-label="Eigenes FIVE-X-Wort" autocomplete="off" spellcheck="false">
-          <button id="wordle-streamer-submit" type="button">Raten</button>
+          <input id="wordle-streamer-input" type="text" maxlength="5" minlength="5" pattern="[A-Za-zÄÖÜäöüßẞ]{5}" enterkeyhint="done" placeholder="Dein Wort (5)" aria-label="Eigenes FIVE-X-Wort" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button id="wordle-streamer-submit" type="submit">Raten</button>
         </form>
         <div class="round-result" id="wordle-round-result"></div>
       </div>
@@ -4965,12 +4969,9 @@
           e.preventDefault();
           this.submitStreamerGuess();
         });
-        document.getElementById('wordle-streamer-submit')?.addEventListener('click', () => {
-          this.submitStreamerGuess();
-        });
         streamerInput?.addEventListener('input', () => {
           streamerInput.setCustomValidity('');
-          streamerInput.value = streamerInput.value.replace(/[^A-Za-zÄÖÜäöüß]/g, '').toLocaleUpperCase('de-DE').slice(0, 5);
+          streamerInput.value = streamerInput.value.replace(/[^A-Za-zÄÖÜäöüßẞ]/g, '').toLocaleUpperCase('de-DE').slice(0, 5);
         });
         window.addEventListener('resize', () => this.renderBoard());
         this.initialized = true;
@@ -5104,13 +5105,16 @@
           return;
         }
         if (input) input.setCustomValidity('');
-        this.submitGuess(word, { id: 'streamer', name: 'Streamer' });
-        if (input) input.value = '';
+        const accepted = this.submitGuess(word, { id: 'streamer', name: 'Streamer' });
+        if (accepted && input) {
+          input.value = '';
+          input.blur();
+        }
       },
 
       submitGuess(word, player = null) {
-        if (PauseController.paused || this.roundLocked || !/^[A-ZÄÖÜẞ]{5}$/.test(word)) return;
-        if (this.guesses.some(item => item.word === word)) return;
+        if (PauseController.paused || this.roundLocked || !/^[A-ZÄÖÜẞ]{5}$/.test(word)) return false;
+        if (this.guesses.some(item => item.word === word)) return false;
         // Exakte Auswertung mit Berücksichtigung doppelter Buchstaben
         const targetArr = this.targetWord.split('');
         const guessArr = word.split('');
@@ -5156,6 +5160,7 @@
           showCorrectAnswerOverlay(this.targetWord, () => this.startNewGame(), !autoNext, 'Versuche: '+this.guesses.length+' • +3 Punkte', player?.name||'');
           if(autoNext)PauseController.schedule('wordle','roundTimer',()=>{ hideCorrectAnswerOverlay(); this.startNewGame(); },Number(localStorage.getItem('playfinity_fivex_next_delay')||7000));
         }
+        return true;
       },
 
       buildKeyboard() {
