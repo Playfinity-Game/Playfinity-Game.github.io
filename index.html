@@ -1891,8 +1891,10 @@
     }
     .lcs-timer{width:min(270px,75%);margin:0 auto 16px;padding:8px 14px;border:2px solid #22d3ee;border-right-color:#c084fc;border-radius:13px;background:rgba(8,13,36,.88);color:#67e8f9;font-size:clamp(1.5rem,5vw,2.1rem);font-weight:1000;line-height:1;text-shadow:0 0 14px #22d3ee;box-shadow:0 0 12px #22d3ee88,inset 0 0 12px #a855f744}
     .lcs-status{padding:9px 11px;border-radius:10px;background:rgba(168,85,247,.12);color:#d8b4fe;font-weight:800;font-size:.8rem;margin-bottom:12px}
-    .lcs-mode-picker{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(2,4,16,.82);backdrop-filter:blur(8px)}
-    .lcs-mode-picker[hidden]{display:none}
+    /* Modusauswahl ist ausschließlich ein Element des Millionär/Last-Chat-Screens, niemals ein globales Overlay. */
+    #screen-lastchat .lcs-mode-picker{position:absolute;inset:auto 12px 22px;z-index:2;display:block;padding:0;background:transparent;backdrop-filter:none}
+    #screen-lastchat .lcs-mode-picker[hidden],
+    #screen-lastchat:not(.active) .lcs-mode-picker{display:none!important}
     .lcs-mode-card{width:min(390px,100%);padding:22px 18px;border:1px solid #475569;border-radius:16px;background:#111827;box-shadow:0 18px 55px #0009}
     .lcs-mode-heading{font-size:1rem;letter-spacing:.06em;font-weight:900;color:#f8fafc;margin-bottom:16px}
     .lcs-mode-buttons{display:grid;grid-template-columns:1fr;gap:10px}
@@ -2516,7 +2518,7 @@
         <div class="lcs-money-ladder" id="lcs-money-ladder" aria-label="Gewinnleiter"></div>
         <div class="lcs-chair-intro" aria-label="Playfinity Startanimation"><img src="assets/1795889735286.gif" alt="Animierter Stuhl von Playfinity" loading="eager" decoding="async"></div>
         <button type="button" class="lcs-start-button" id="lcs-open-mode">SPIEL STARTEN</button>
-        <div class="lcs-mode-picker" id="lcs-mode-picker">
+        <div class="lcs-mode-picker" id="lcs-mode-picker" hidden>
           <div class="lcs-mode-card">
             <div class="lcs-mode-heading">SPIELMODUS WÄHLEN</div>
             <div class="lcs-mode-buttons">
@@ -4064,7 +4066,8 @@
            ladder.innerHTML=prizes.slice().reverse().map((prize,reverseIndex)=>{const level=15-reverseIndex;return '<div class="lcs-money-step '+(level<this.stage?'passed':level===this.stage?'current':'')+([15,10,5].includes(level)?' milestone':'')+'"><span class="lcs-step-number">'+level+'</span><span>'+prize+'</span></div>';}).join('');
          }
         const modePicker=$('lcs-mode-picker');
-        if(modePicker)modePicker.hidden=this.phase!=='idle';
+        const gameScreen=document.getElementById('screen-lastchat');
+        if(modePicker)modePicker.hidden=this.phase!=='idle'||!gameScreen?.classList.contains('active');
         document.querySelectorAll('[data-lcs-mode]').forEach(button=>button.classList.toggle('active',button.dataset.lcsMode===this.gameMode));
         $('lcs-mode-note').textContent=this.gameMode==='solo'?'Solo ausgewählt · Du beantwortest die Fragen direkt hier im Spiel.':'Live ausgewählt · Zuschauer steigen mit !join ein.';
         $('lcs-status').textContent=({idle:'Bereit',lobby:this.chatEnabled?'LOBBY OFFEN · Zuschauer schreiben !join.':'LOBBY OFFEN · Live-Teilnahme deaktiviert.',question:'ANTWORTEN! · A, B, C oder D in den Chat schreiben.',revealed:'Antwortmöglichkeiten werden angezeigt.',timeup:'ZEIT ABGELAUFEN · Jetzt auflösen.',resolved:'Runde ausgewertet · Wer bleibt im Spiel?',finished:'SPIEL BEENDET'})[this.phase]||'Bereit';
