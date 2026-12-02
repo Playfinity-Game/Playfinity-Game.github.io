@@ -5215,7 +5215,7 @@
       usedTargets:new Set(), puzzleDeck:[],
       // Wordfinity führt mehrteilige Einträge für die Eingabe als ein zusammenhängendes Wort.
       // So werden z. B. „botanischer Garten“ und „botanischerGarten“ identisch gewertet.
-      normalize(value){return String(value||'').normalize('NFC').replace(/[\\s\\u00a0]+/gu,'').toLocaleLowerCase('de-DE');},
+      normalize(value){return String(value||'').normalize('NFC').replace(/[\s\u00a0]+/gu,'').toLocaleLowerCase('de-DE');},
       escape(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));},
       async init(){
         if(!this.initialized){
