@@ -3314,7 +3314,7 @@
         marker.style.color=level==='extrem'?'#ff4d8d':level==='schwer'?'#ff9cbd':'#9aa4c7';
         marker.hidden=false;
         const emojiNode=document.getElementById('guessmoji-emojis');
-        if(this.current.emojis.includes('[ESEL]')){const safe=this.current.emojis.split('[ESEL]').map(part=>part.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])));emojiNode.innerHTML=safe.join('<img class="guessmoji-custom-emoji" src="./assets/guessmoji-esel.svg" alt="Esel">');}else{emojiNode.textContent=this.current.emojis;}
+        if(this.current.emojis.includes('[ESEL]')||this.current.emojis.includes('[TISCH]')){const safe=this.current.emojis.split(/(\\[ESEL\\]|\\[TISCH\\])/g).map(part=>part.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])));emojiNode.innerHTML=safe.map(part=>part==='[ESEL]'?'<img class="guessmoji-custom-emoji" src="./assets/guessmoji-esel.svg" alt="Esel">':part==='[TISCH]'?'<img class="guessmoji-custom-emoji" src="./assets/guessmoji-tisch.svg" alt="Tisch">':part).join('');}else{emojiNode.textContent=this.current.emojis;}
         this.updateTimer();
         document.getElementById('guessmoji-input').disabled=false;
         document.getElementById('guessmoji-guesses').innerHTML='';
