@@ -22284,10 +22284,6 @@
       "category": "Musikinstrumente"
     },
     {
-      "word": "Jing'erhu",
-      "category": "Musikinstrumente"
-    },
-    {
       "word": "Banhu",
       "category": "Musikinstrumente"
     },
@@ -23412,11 +23408,6 @@
       "category": "Länder"
     },
     {
-      "word": "Antigua und Barbuda",
-      "category": "Länder",
-      "hard": true
-    },
-    {
       "word": "Äquatorialguinea",
       "category": "Länder",
       "hard": true
@@ -23479,11 +23470,6 @@
       "category": "Länder"
     },
     {
-      "word": "Bosnien und Herzegowina",
-      "category": "Länder",
-      "hard": true
-    },
-    {
       "word": "Botswana",
       "category": "Länder"
     },
@@ -23500,10 +23486,6 @@
       "category": "Länder"
     },
     {
-      "word": "Burkina Faso",
-      "category": "Länder"
-    },
-    {
       "word": "Burundi",
       "category": "Länder"
     },
@@ -23516,17 +23498,8 @@
       "category": "Länder"
     },
     {
-      "word": "Costa Rica",
-      "category": "Länder"
-    },
-    {
       "word": "Dänemark",
       "category": "Länder"
-    },
-    {
-      "word": "Demokratische Republik Kongo",
-      "category": "Länder",
-      "hard": true
     },
     {
       "word": "Deutschland",
@@ -23537,21 +23510,12 @@
       "category": "Länder"
     },
     {
-      "word": "Dominikanische Republik",
-      "category": "Länder",
-      "hard": true
-    },
-    {
       "word": "Dschibuti",
       "category": "Länder",
       "hard": true
     },
     {
       "word": "Ecuador",
-      "category": "Länder"
-    },
-    {
-      "word": "El Salvador",
       "category": "Länder"
     },
     {
@@ -23615,11 +23579,6 @@
     {
       "word": "Guinea",
       "category": "Länder"
-    },
-    {
-      "word": "Guinea Bissau",
-      "category": "Länder",
-      "hard": true
     },
     {
       "word": "Guyana",
@@ -23691,10 +23650,6 @@
     },
     {
       "word": "Kanada",
-      "category": "Länder"
-    },
-    {
-      "word": "Kap Verde",
       "category": "Länder"
     },
     {
@@ -23926,11 +23881,6 @@
       "category": "Länder"
     },
     {
-      "word": "Papua Neuguinea",
-      "category": "Länder",
-      "hard": true
-    },
-    {
       "word": "Paraguay",
       "category": "Länder"
     },
@@ -23976,20 +23926,6 @@
       "category": "Länder"
     },
     {
-      "word": "San Marino",
-      "category": "Länder"
-    },
-    {
-      "word": "Sao Tome und Principe",
-      "category": "Länder",
-      "hard": true
-    },
-    {
-      "word": "Saudi Arabien",
-      "category": "Länder",
-      "hard": true
-    },
-    {
       "word": "Schweden",
       "category": "Länder"
     },
@@ -24007,11 +23943,6 @@
     },
     {
       "word": "Seychellen",
-      "category": "Länder",
-      "hard": true
-    },
-    {
-      "word": "Sierra Leone",
       "category": "Länder",
       "hard": true
     },
@@ -24038,24 +23969,6 @@
     {
       "word": "Spanien",
       "category": "Länder"
-    },
-    {
-      "word": "Sri Lanka",
-      "category": "Länder"
-    },
-    {
-      "word": "St Kitts und Nevis",
-      "category": "Länder",
-      "hard": true
-    },
-    {
-      "word": "St Lucia",
-      "category": "Länder"
-    },
-    {
-      "word": "St Vincent und die Grenadinen",
-      "category": "Länder",
-      "hard": true
     },
     {
       "word": "Südafrika",
@@ -24095,22 +24008,12 @@
       "category": "Länder"
     },
     {
-      "word": "Timor Leste",
-      "category": "Länder",
-      "hard": true
-    },
-    {
       "word": "Togo",
       "category": "Länder"
     },
     {
       "word": "Tonga",
       "category": "Länder"
-    },
-    {
-      "word": "Trinidad und Tobago",
-      "category": "Länder",
-      "hard": true
     },
     {
       "word": "Tschad",
@@ -24168,27 +24071,8 @@
       "category": "Länder"
     },
     {
-      "word": "Vereinigte Arabische Emirate",
-      "category": "Länder",
-      "hard": true
-    },
-    {
-      "word": "Vereinigte Staaten",
-      "category": "Länder"
-    },
-    {
-      "word": "Vereinigtes Königreich",
-      "category": "Länder",
-      "hard": true
-    },
-    {
       "word": "Vietnam",
       "category": "Länder"
-    },
-    {
-      "word": "Zentralafrikanische Republik",
-      "category": "Länder",
-      "hard": true
     },
     {
       "word": "Zypern",
@@ -24480,11 +24364,6 @@
       "category": "Städte"
     },
     {
-      "word": "Bergisch Gladbach",
-      "category": "Städte",
-      "hard": true
-    },
-    {
       "word": "Jena",
       "category": "Städte"
     },
@@ -24555,11 +24434,6 @@
     {
       "word": "Flensburg",
       "category": "Städte"
-    },
-    {
-      "word": "Villingen Schwenningen",
-      "category": "Städte",
-      "hard": true
     },
     {
       "word": "Marl",
@@ -24638,10 +24512,6 @@
       "category": "Städte"
     },
     {
-      "word": "Baden Baden",
-      "category": "Städte"
-    },
-    {
       "word": "Paris",
       "category": "Städte"
     },
@@ -24675,10 +24545,6 @@
     },
     {
       "word": "Rotterdam",
-      "category": "Städte"
-    },
-    {
-      "word": "Den Haag",
       "category": "Städte"
     },
     {
@@ -24910,22 +24776,12 @@
       "category": "Städte"
     },
     {
-      "word": "Sankt Petersburg",
-      "category": "Städte",
-      "hard": true
-    },
-    {
       "word": "Kasan",
       "category": "Städte"
     },
     {
       "word": "Sotschi",
       "category": "Städte"
-    },
-    {
-      "word": "Nischni Nowgorod",
-      "category": "Städte",
-      "hard": true
     },
     {
       "word": "Wladiwostok",
@@ -24960,19 +24816,6 @@
       "category": "Städte"
     },
     {
-      "word": "Andorra la Vella",
-      "category": "Städte",
-      "hard": true
-    },
-    {
-      "word": "New York",
-      "category": "Städte"
-    },
-    {
-      "word": "Los Angeles",
-      "category": "Städte"
-    },
-    {
       "word": "Chicago",
       "category": "Städte"
     },
@@ -24989,19 +24832,7 @@
       "category": "Städte"
     },
     {
-      "word": "San Antonio",
-      "category": "Städte"
-    },
-    {
-      "word": "San Diego",
-      "category": "Städte"
-    },
-    {
       "word": "Dallas",
-      "category": "Städte"
-    },
-    {
-      "word": "San Jose",
       "category": "Städte"
     },
     {
@@ -25010,10 +24841,6 @@
     },
     {
       "word": "Jacksonville",
-      "category": "Städte"
-    },
-    {
-      "word": "Fort Worth",
       "category": "Städte"
     },
     {
@@ -25026,10 +24853,6 @@
     },
     {
       "word": "Indianapolis",
-      "category": "Städte"
-    },
-    {
-      "word": "San Francisco",
       "category": "Städte"
     },
     {
@@ -25058,10 +24881,6 @@
     },
     {
       "word": "Portland",
-      "category": "Städte"
-    },
-    {
-      "word": "Las Vegas",
       "category": "Städte"
     },
     {
@@ -25102,14 +24921,6 @@
     },
     {
       "word": "Milwaukee",
-      "category": "Städte"
-    },
-    {
-      "word": "Kansas City",
-      "category": "Städte"
-    },
-    {
-      "word": "New Orleans",
       "category": "Städte"
     },
     {
@@ -25165,10 +24976,6 @@
       "category": "Städte"
     },
     {
-      "word": "Mexiko Stadt",
-      "category": "Städte"
-    },
-    {
       "word": "Guadalajara",
       "category": "Städte"
     },
@@ -25185,27 +24992,6 @@
       "category": "Städte"
     },
     {
-      "word": "Santo Domingo",
-      "category": "Städte"
-    },
-    {
-      "word": "San Juan",
-      "category": "Städte",
-      "hard": true
-    },
-    {
-      "word": "Panama Stadt",
-      "category": "Städte"
-    },
-    {
-      "word": "San José",
-      "category": "Städte"
-    },
-    {
-      "word": "Guatemala Stadt",
-      "category": "Städte"
-    },
-    {
       "word": "Tegucigalpa",
       "category": "Städte",
       "hard": true
@@ -25215,17 +25001,8 @@
       "category": "Städte"
     },
     {
-      "word": "San Salvador",
-      "category": "Städte"
-    },
-    {
       "word": "Kingston",
       "category": "Städte"
-    },
-    {
-      "word": "Port of Spain",
-      "category": "Städte",
-      "hard": true
     },
     {
       "word": "Bogota",
@@ -25260,24 +25037,11 @@
       "category": "Städte"
     },
     {
-      "word": "La Paz",
-      "category": "Städte"
-    },
-    {
-      "word": "Santa Cruz",
-      "category": "Städte",
-      "hard": true
-    },
-    {
       "word": "Santiago",
       "category": "Städte"
     },
     {
       "word": "Valparaiso",
-      "category": "Städte"
-    },
-    {
-      "word": "Buenos Aires",
       "category": "Städte"
     },
     {
@@ -25297,25 +25061,12 @@
       "category": "Städte"
     },
     {
-      "word": "Rio de Janeiro",
-      "category": "Städte"
-    },
-    {
-      "word": "Sao Paulo",
-      "category": "Städte"
-    },
-    {
       "word": "Brasilia",
       "category": "Städte"
     },
     {
       "word": "Salvador",
       "category": "Städte"
-    },
-    {
-      "word": "Belo Horizonte",
-      "category": "Städte",
-      "hard": true
     },
     {
       "word": "Recife",
@@ -25332,11 +25083,6 @@
     {
       "word": "Curitiba",
       "category": "Städte"
-    },
-    {
-      "word": "Porto Alegre",
-      "category": "Städte",
-      "hard": true
     },
     {
       "word": "Belem",
@@ -25467,10 +25213,6 @@
       "category": "Städte"
     },
     {
-      "word": "Xi An",
-      "category": "Städte"
-    },
-    {
       "word": "Nanjing",
       "category": "Städte"
     },
@@ -25512,24 +25254,7 @@
       "category": "Städte"
     },
     {
-      "word": "Ho Chi Minh Stadt",
-      "category": "Städte",
-      "hard": true
-    },
-    {
-      "word": "Da Nang",
-      "category": "Städte"
-    },
-    {
       "word": "Hue",
-      "category": "Städte"
-    },
-    {
-      "word": "Phnom Penh",
-      "category": "Städte"
-    },
-    {
-      "word": "Siem Reap",
       "category": "Städte"
     },
     {
@@ -25538,10 +25263,6 @@
     },
     {
       "word": "Bangkok",
-      "category": "Städte"
-    },
-    {
-      "word": "Chiang Mai",
       "category": "Städte"
     },
     {
@@ -25554,19 +25275,6 @@
     },
     {
       "word": "Mandalay",
-      "category": "Städte"
-    },
-    {
-      "word": "Kuala Lumpur",
-      "category": "Städte",
-      "hard": true
-    },
-    {
-      "word": "George Town",
-      "category": "Städte"
-    },
-    {
-      "word": "Johor Bahru",
       "category": "Städte"
     },
     {
@@ -25598,21 +25306,12 @@
       "category": "Städte"
     },
     {
-      "word": "Quezon City",
-      "category": "Städte"
-    },
-    {
       "word": "Cebu",
       "category": "Städte"
     },
     {
       "word": "Davao",
       "category": "Städte"
-    },
-    {
-      "word": "Bandar Seri Begawan",
-      "category": "Städte",
-      "hard": true
     },
     {
       "word": "Dhaka",
@@ -25633,10 +25332,6 @@
     },
     {
       "word": "Thimphu",
-      "category": "Städte"
-    },
-    {
-      "word": "Neu Delhi",
       "category": "Städte"
     },
     {
@@ -25811,10 +25506,6 @@
     },
     {
       "word": "Dubai",
-      "category": "Städte"
-    },
-    {
-      "word": "Abu Dhabi",
       "category": "Städte"
     },
     {
