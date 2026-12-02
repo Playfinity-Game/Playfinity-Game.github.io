@@ -3689,7 +3689,7 @@
         if(action==='joker-phone')this.openPhoneJoker();
         if(action==='joker-audience')this.openAudienceJoker();
         if(action==='joker-5050'&&this.phase==='question'&&this.question&&!this.joker5050Used){const wrong=[0,1,2,3].filter(i=>i!==this.question.a);for(let i=wrong.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[wrong[i],wrong[j]]=[wrong[j],wrong[i]];}this.joker5050Hidden=wrong.slice(0,2);this.joker5050Used=true;this.render();this.broadcast({type:'settings',state:this.snapshot()});}
-        if(action==='solo-answer'&&this.gameMode==='solo'&&this.phase==='question'){const answer=String(payload.answer||'').toUpperCase();const p=this.players.get('solo-host');if(p&&!p.locked&&'ABCD'.includes(answer)){p.answer=answer;p.locked=true;p.result='submitted';this.resolve();}}
+        if(action==='solo-answer'&&this.gameMode==='solo'&&this.phase==='question'){const answer=String(payload.answer||'').toUpperCase();const p=this.players.get('solo-host');if(p&&!p.locked&&'ABCD'.includes(answer)){p.answer=answer;p.locked=true;p.result='submitted';this.render();this.broadcast({type:'players',state:this.snapshot()});}}
         if(action==='reveal'&&(this.phase==='question'||this.phase==='timeup')){this.optionsVisible=!this.optionsVisible;this.render();this.broadcast({type:'reveal',state:this.snapshot()});}
         if(action==='show-options'){this.optionsVisible=!!payload.visible;this.render();this.broadcast({type:'reveal',state:this.snapshot()});}
         if(action==='chat-toggle'){this.chatEnabled=!!payload.enabled;this.render();this.broadcast({type:'settings',state:this.snapshot()});}
@@ -3844,7 +3844,7 @@
           if(!player.locked){player.name=name;player.answer=match[1].toUpperCase();player.locked=true;player.result='submitted';}
         }
         this.render();this.broadcast({type:'players',state:this.snapshot()});
-        if(match&&this.players.size>0&&[...this.players.values()].every(p=>p.locked))this.resolve();
+        // Antworten sammeln, aber die 30-Sekunden-Runde immer vollständig laufen lassen.
       },
       startRound(){
         clearInterval(this.timer);clearTimeout(this.allWrongTimer);this.allWrongTimer=null;
