@@ -892,6 +892,21 @@ websocketServer.on("stream-control-connection", (websocket, encodedKey) => {
       websocket.send(JSON.stringify({ type: "sources", sources: sourcesFor(key) }));
       return;
     }
+    if (msg.type === "test-chat") {
+      const source = streamSources.get(room.sourceId);
+      if (!source || source.ownerUsername !== key || source.socket?.readyState !== WebSocket.OPEN) {
+        websocket.send(JSON.stringify({ type: "test-chat-result", ok: false, message: "Keine passende Streamquelle verbunden." }));
+        return;
+      }
+      const text = typeof msg.text === "string" ? msg.text.trim().slice(0, 120) : "";
+      if (!text) {
+        websocket.send(JSON.stringify({ type: "test-chat-result", ok: false, message: "Testnachricht ist leer." }));
+        return;
+      }
+      source.socket.send(JSON.stringify({ type: "test-chat", text, username: key }));
+      websocket.send(JSON.stringify({ type: "test-chat-result", ok: true, message: "Testnachricht an die Streamquelle gesendet." }));
+      return;
+    }
     if (msg.type === "preview-start" || msg.type === "preview-stop") {
       const source = streamSources.get(room.sourceId);
       if (source?.socket?.readyState === WebSocket.OPEN) source.socket.send(JSON.stringify({ type: msg.type }));
