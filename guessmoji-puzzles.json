@@ -4401,7 +4401,7 @@
       "aliases": []
     },
     {
-      "emojis": "❄️ + 🧊",
+      "emojis": "🧊 + 🧊 + 👶",
       "answer": "Ice Ice Baby",
       "category": "Bekannte Songs",
       "difficulty": "schwer",
@@ -4477,7 +4477,7 @@
       ]
     },
     {
-      "emojis": "☀️ + 🏖️",
+      "emojis": "☀️ + 🏖️ + 6️⃣9️⃣",
       "answer": "Summer of ’69",
       "category": "Bekannte Songs",
       "difficulty": "extrem",
@@ -4536,10 +4536,12 @@
     },
     {
       "emojis": "🍭 + 🍬",
-      "answer": "Sugar, Sugar",
+      "answer": "Sugar Sugar",
       "category": "Bekannte Songs",
       "difficulty": "schwer",
-      "aliases": []
+      "aliases": [
+        "Sugar, Sugar"
+      ]
     }
   ]
 }
