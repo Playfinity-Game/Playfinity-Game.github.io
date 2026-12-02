@@ -1494,6 +1494,10 @@
     .lcs-mode-buttons button+button{border-color:#7c3aed;background:#2b1b45}
     .lcs-mode-buttons button small{font-size:.72rem;font-weight:700;opacity:.8}
     .lcs-mode-buttons button.active{outline:2px solid #67e8f9;outline-offset:2px}
+    .lcs-live-settings{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+    .lcs-live-settings select{width:100%;padding:10px;border-radius:8px;background:#151329;color:#fff;border:1px solid rgba(176,38,255,.4)}
+    .lcs-setting-check{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--text-muted)}
+    .lcs-setting-check input{accent-color:var(--neon-purple)}
     .lcs-mode-note{font-size:.72rem;color:#cbd5e1;margin-top:10px;text-align:center}
     .lcs-solo-settings{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff20}
     .lcs-solo-settings label{display:block;text-align:left;color:#cbd5e1;font-weight:800;font-size:.75rem}
@@ -1971,6 +1975,12 @@
             <div class="lcs-solo-settings">
               <label for="lcs-solo-time">Zeitlimit für Solo</label>
               <select id="lcs-solo-time"><option value="30">30 Sekunden</option><option value="60">60 Sekunden</option><option value="90">90 Sekunden</option><option value="0">Ohne Zeitlimit</option></select>
+            </div>
+            <div class="lcs-solo-settings lcs-live-settings">
+              <label for="lcs-live-time">Zeitlimit für Last Chat Standing</label>
+              <select id="lcs-live-time"><option value="30">30 Sekunden</option><option value="60">60 Sekunden</option><option value="90">90 Sekunden</option><option value="0">Ohne Zeitlimit (manuell auflösen)</option></select>
+              <label class="lcs-setting-check"><input type="checkbox" id="lcs-live-chat" checked> Chat darf direkt mit A, B, C oder D antworten</label>
+              <label class="lcs-setting-check"><input type="checkbox" id="lcs-live-options" checked> Antwortmöglichkeiten im Stream anzeigen</label>
             </div>
             <div class="lcs-mode-note" id="lcs-mode-note">Wähle einen Spielmodus.</div>
           </div>
@@ -3319,7 +3329,17 @@
         document.getElementById('lcs-phone-close')?.addEventListener('click',()=>this.closePhoneJoker());
         document.querySelectorAll('[data-phone-person]').forEach(button=>button.addEventListener('click',()=>this.callPhoneJoker(button.dataset.phonePerson)));
         document.getElementById('lcs-phone-overlay')?.addEventListener('click',event=>{if(event.target.id==='lcs-phone-overlay')this.closePhoneJoker();});
-        document.querySelectorAll('[data-lcs-mode]').forEach(button=>button.addEventListener('click',()=>{const solo=button.dataset.lcsMode==='solo';if(solo){const chosen=Number(document.getElementById('lcs-solo-time')?.value||30);this.timerEnabled=chosen>0;this.timerDuration=chosen>0?chosen:30;this.seconds=this.timerDuration;}modeModal.hidden=true;this.command(solo?'mode-solo':'mode-live');}));
+        document.querySelectorAll('[data-lcs-mode]').forEach(button=>button.addEventListener('click',()=>{
+          const solo=button.dataset.lcsMode==='solo';
+          if(solo){const chosen=Number(document.getElementById('lcs-solo-time')?.value||30);this.timerEnabled=chosen>0;this.timerDuration=chosen>0?chosen:30;this.seconds=this.timerDuration;}
+          else {
+            const chosen=Number(document.getElementById('lcs-live-time')?.value||30);
+            this.timerEnabled=chosen>0;this.timerDuration=chosen>0?chosen:30;this.seconds=this.timerDuration;
+            this.chatEnabled=!!document.getElementById('lcs-live-chat')?.checked;
+            this.optionsVisible=!!document.getElementById('lcs-live-options')?.checked;
+          }
+          modeModal.hidden=true;this.command(solo?'mode-solo':'mode-live');
+        }));
         this.render();
       },
       updateGameTitle(){
@@ -3360,7 +3380,7 @@
       },
       command(action,payload={}){
         if(action==='mode-solo'){this.gameMode='solo';this.updateGameTitle();this.chatEnabled=false;this.reset(false);if(!this.levelPools.easy.length&&!this.levelPools.medium.length&&!this.levelPools.hard.length)this.loadDemoQuestions();this.players.set('solo-host',{id:'solo-host',name:'Du',answer:null,locked:false,result:'waiting'});this.startRound();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:'Solo-Test gestartet.'});}
-        if(action==='mode-live'){this.gameMode='live';this.updateGameTitle();this.chatEnabled=true;this.reset(false);this.phase='lobby';this.render();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:'Live-Lobby gestartet. Die Streamer-Steuerung findest du unter Einstellungen → Last Chat Standing.'});}
+        if(action==='mode-live'){this.gameMode='live';this.updateGameTitle();this.reset(false);this.phase='idle';this.render();this.startRound();this.broadcast({type:'settings',state:this.snapshot()});this.broadcast({type:'notice',text:this.chatEnabled?'Spiel gestartet – Chat kann sofort mit A, B, C oder D antworten.':'Spiel gestartet – Chat-Teilnahme ist deaktiviert.');}
         if(action==='lobby'){this.gameMode='live';this.updateGameTitle();this.reset(false);this.phase='lobby';this.render();this.broadcast({type:'notice',text:'Lobby geöffnet – erste A–D-Antwort genügt.'});}
         if(action==='start'){if(this.gameMode==='solo'&&this.phase==='idle'){this.players.clear();this.players.set('solo-host',{id:'solo-host',name:'Du',answer:null,locked:false,result:'waiting'});this.startRound();}else if(this.phase==='lobby'||this.phase==='idle')this.startRound();}
         if(action==='joker-phone')this.openPhoneJoker();
@@ -3503,7 +3523,7 @@
         this.joker5050Used=false;this.joker5050Hidden=[];this.jokerAudienceUsed=false;this.jokerPhoneUsed=false;this.usedIds=this.getUsed();this.render();if(announce)this.broadcast({type:'reset'});
       },
       join(user){
-        if(this.gameMode!=='live'||this.phase!=='lobby'||!this.chatEnabled||!user?.id)return false;
+        if(this.gameMode!=='live'||!['lobby','question'].includes(this.phase)||!this.chatEnabled||!user?.id)return false;
         const id=String(user.id);if(this.players.has(id))return false;
         this.players.set(id,{id,name:String(user.name||'Zuschauer'),answer:null,locked:false,result:'waiting'});
         this.render();this.broadcast({type:'players',state:this.snapshot()});return true;
