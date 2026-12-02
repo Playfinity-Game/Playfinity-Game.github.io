@@ -1867,6 +1867,9 @@
     .lcs-money-step>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
     .lcs-money-step.milestone{color:#fcd34d;background:linear-gradient(90deg,rgba(124,83,18,.24),rgba(124,83,18,.06))}
     .lcs-money-step.milestone .lcs-step-number{color:#fbbf24}
+    /* Solo: Sicherheitsstufen 5 und 10 im PLAYFINITY-Cyan/Violett-Verlauf */
+    .lcs-money-ladder.solo-mode .lcs-money-step.milestone:not(:first-child):not(:last-child){color:#fff;background:linear-gradient(100deg,rgba(0,240,255,.22),rgba(176,38,255,.24),rgba(255,0,127,.13));box-shadow:inset 3px 0 #00f0ff,0 0 12px rgba(0,240,255,.13)}
+    .lcs-money-ladder.solo-mode .lcs-money-step.milestone:not(:first-child):not(:last-child) .lcs-step-number{color:#67e8f9}
     .lcs-money-step.passed{color:#86efac;background:rgba(16,185,129,.07)}
     .lcs-money-step.passed .lcs-step-number{color:#6ee7b7}
     .lcs-money-step.current{z-index:1;color:#fff7c2;background:linear-gradient(90deg,rgba(37,99,235,.35),rgba(124,58,237,.24));outline:1px solid #22d3ee;outline-offset:-1px;box-shadow:inset 3px 0 #22d3ee,0 0 12px #22d3ee33}
@@ -4056,6 +4059,7 @@
          const ladder=$('lcs-money-ladder');
          if(ladder){
            ladder.classList.toggle('visible',['timeup','resolved','finished'].includes(this.phase));
+           ladder.classList.toggle('solo-mode',this.gameMode==='solo');
            const prizes=['500 €','1.000 €','2.000 €','3.000 €','5.000 €','7.000 €','10.000 €','20.000 €','30.000 €','50.000 €','100.000 €','250.000 €','500.000 €','750.000 €','1.000.000 €'];
            ladder.innerHTML=prizes.slice().reverse().map((prize,reverseIndex)=>{const level=15-reverseIndex;return '<div class="lcs-money-step '+(level<this.stage?'passed':level===this.stage?'current':'')+([15,10,5].includes(level)?' milestone':'')+'"><span class="lcs-step-number">'+level+'</span><span>'+prize+'</span></div>';}).join('');
          }
