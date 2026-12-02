@@ -4017,9 +4017,9 @@
         clearInterval(this.timer);if(!this.question)return;
         if(this.gameMode==='solo'){
           const p=this.players.get('solo-host');const correct=!!p?.answer&&'ABCD'.indexOf(p.answer)===this.question.a;
-          if(!correct){if(p)this.eliminated.unshift({...p,reason:p.answer?'Falsch':'Keine Antwort'});this.players.clear();this.phase='finished';}
-          else {p.result='correct';this.phase=this.stage>=15?'finished':'resolved';}
-          this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});if(this.phase==='resolved')this.allWrongTimer=setTimeout(()=>{if(this.phase==='resolved')this.startRound();},6000);return;
+          if(!correct){if(p)this.eliminated.unshift({...p,reason:p.answer?'Falsch':'Keine Antwort',eliminatedAtStage:this.stage,eliminatedAtPrize:(['500 €','1.000 €','2.000 €','3.000 €','5.000 €','7.000 €','10.000 €','20.000 €','30.000 €','50.000 €','100.000 €','250.000 €','500.000 €','750.000 €','1.000.000 €'][this.stage-1]||'—')});this.players.clear();this.millionWon=false;this.phase='finished';}
+          else {p.result='correct';p.correctAnswers=(Number(p.correctAnswers)||0)+1;this.millionWon=this.stage>=15;this.phase=this.stage>=15?'finished':'resolved';}
+          this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});if(this.phase==='finished'&&this.millionWon)this.showFinalResults();if(this.phase==='resolved')this.allWrongTimer=setTimeout(()=>{if(this.phase==='resolved')this.startRound();},6000);return;
         }
         const roundPlayers=[...this.players.entries()];
         const correctPlayers=roundPlayers.filter(([,p])=>p.answer&&'ABCD'.indexOf(p.answer)===this.question.a);
