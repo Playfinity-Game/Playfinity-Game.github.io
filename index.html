@@ -3768,6 +3768,7 @@
           if(!player.locked){player.name=name;player.answer=match[1].toUpperCase();player.locked=true;player.result='submitted';}
         }
         this.render();this.broadcast({type:'players',state:this.snapshot()});
+        if(match&&this.players.size>0&&[...this.players.values()].every(p=>p.locked))this.resolve();
       },
       startRound(){
         clearInterval(this.timer);clearTimeout(this.allWrongTimer);this.allWrongTimer=null;
@@ -3779,7 +3780,7 @@
         this.players.forEach(p=>{p.answer=null;p.locked=false;p.result='waiting';});
         this.render();this.broadcast({type:'round',state:this.snapshot()});
         if(this.timerEnabled){
-          this.timer=setInterval(()=>{if(this.phase!=='question'||this.phoneTimerPaused)return;this.seconds--;this.render();this.broadcast({type:'tick',seconds:this.seconds});if(this.seconds<=0){clearInterval(this.timer);if(this.gameMode==='solo'){this.resolve();}else{this.phase='timeup';this.render();this.broadcast({type:'time-up'});}}},1000);
+          this.timer=setInterval(()=>{if(this.phase!=='question'||this.phoneTimerPaused)return;this.seconds--;this.render();this.broadcast({type:'tick',seconds:this.seconds});if(this.seconds<=0){clearInterval(this.timer);if(this.gameMode==='solo'||this.players.size>0){this.resolve();}else{this.phase='timeup';this.render();this.broadcast({type:'time-up'});}}},1000);
         }
       },
       resolve(){
