@@ -26298,10 +26298,6 @@
       "category": "Filme & Serien"
     },
     {
-      "word": "Paddington2",
-      "category": "Filme & Serien"
-    },
-    {
       "word": "SpiderManNoWayHome",
       "category": "Filme & Serien"
     },
@@ -26539,10 +26535,6 @@
     },
     {
       "word": "DerTatortreiniger",
-      "category": "Filme & Serien"
-    },
-    {
-      "word": "AlarmFuerCobra11",
       "category": "Filme & Serien"
     },
     {
@@ -27194,19 +27186,11 @@
       "category": "Gaming"
     },
     {
-      "word": "Battlefield2042",
-      "category": "Gaming"
-    },
-    {
       "word": "ApexLegends",
       "category": "Gaming"
     },
     {
       "word": "Overwatch",
-      "category": "Gaming"
-    },
-    {
-      "word": "Overwatch2",
       "category": "Gaming"
     },
     {
@@ -27218,23 +27202,11 @@
       "category": "Gaming"
     },
     {
-      "word": "CounterStrike2",
-      "category": "Gaming"
-    },
-    {
-      "word": "TeamFortress2",
-      "category": "Gaming"
-    },
-    {
       "word": "RainbowSixSiege",
       "category": "Gaming"
     },
     {
       "word": "Destiny",
-      "category": "Gaming"
-    },
-    {
-      "word": "Destiny2",
       "category": "Gaming"
     },
     {
@@ -27251,10 +27223,6 @@
     },
     {
       "word": "Titanfall",
-      "category": "Gaming"
-    },
-    {
-      "word": "Titanfall2",
       "category": "Gaming"
     },
     {
@@ -27278,27 +27246,11 @@
       "category": "Gaming"
     },
     {
-      "word": "FarCry3",
-      "category": "Gaming"
-    },
-    {
-      "word": "FarCry5",
-      "category": "Gaming"
-    },
-    {
       "word": "Crysis",
       "category": "Gaming"
     },
     {
       "word": "Borderlands",
-      "category": "Gaming"
-    },
-    {
-      "word": "Borderlands2",
-      "category": "Gaming"
-    },
-    {
-      "word": "Borderlands3",
       "category": "Gaming"
     },
     {
@@ -27311,18 +27263,6 @@
     },
     {
       "word": "Fallout",
-      "category": "Gaming"
-    },
-    {
-      "word": "Fallout3",
-      "category": "Gaming"
-    },
-    {
-      "word": "Fallout4",
-      "category": "Gaming"
-    },
-    {
-      "word": "Fallout76",
       "category": "Gaming"
     },
     {
@@ -27342,31 +27282,11 @@
       "category": "Gaming"
     },
     {
-      "word": "TheWitcher2",
-      "category": "Gaming"
-    },
-    {
-      "word": "TheWitcher3",
-      "category": "Gaming"
-    },
-    {
-      "word": "Cyberpunk2077",
-      "category": "Gaming"
-    },
-    {
       "word": "RedDeadRedemption",
       "category": "Gaming"
     },
     {
-      "word": "RedDeadRedemption2",
-      "category": "Gaming"
-    },
-    {
       "word": "GrandTheftAuto",
-      "category": "Gaming"
-    },
-    {
-      "word": "GTA3",
       "category": "Gaming"
     },
     {
@@ -27375,14 +27295,6 @@
     },
     {
       "word": "GTASanAndreas",
-      "category": "Gaming"
-    },
-    {
-      "word": "GTA4",
-      "category": "Gaming"
-    },
-    {
-      "word": "GTA5",
       "category": "Gaming"
     },
     {
@@ -27403,10 +27315,6 @@
     },
     {
       "word": "AssassinsCreed",
-      "category": "Gaming"
-    },
-    {
-      "word": "AssassinsCreed2",
       "category": "Gaming"
     },
     {
@@ -27434,10 +27342,6 @@
       "category": "Gaming"
     },
     {
-      "word": "WatchDogs2",
-      "category": "Gaming"
-    },
-    {
       "word": "FIFA",
       "category": "Gaming"
     },
@@ -27447,14 +27351,6 @@
     },
     {
       "word": "MaddenNFL",
-      "category": "Gaming"
-    },
-    {
-      "word": "NBA2K",
-      "category": "Gaming"
-    },
-    {
-      "word": "WWE2K",
       "category": "Gaming"
     },
     {
@@ -27482,10 +27378,6 @@
       "category": "Gaming"
     },
     {
-      "word": "Dota2",
-      "category": "Gaming"
-    },
-    {
       "word": "Smite",
       "category": "Gaming"
     },
@@ -27502,27 +27394,7 @@
       "category": "Gaming"
     },
     {
-      "word": "StarCraft2",
-      "category": "Gaming"
-    },
-    {
-      "word": "Warcraft3",
-      "category": "Gaming"
-    },
-    {
       "word": "Diablo",
-      "category": "Gaming"
-    },
-    {
-      "word": "Diablo2",
-      "category": "Gaming"
-    },
-    {
-      "word": "Diablo3",
-      "category": "Gaming"
-    },
-    {
-      "word": "Diablo4",
       "category": "Gaming"
     },
     {
@@ -27538,15 +27410,7 @@
       "category": "Gaming"
     },
     {
-      "word": "GuildWars2",
-      "category": "Gaming"
-    },
-    {
       "word": "FinalFantasy",
-      "category": "Gaming"
-    },
-    {
-      "word": "FinalFantasy7",
       "category": "Gaming"
     },
     {
@@ -27554,19 +27418,7 @@
       "category": "Gaming"
     },
     {
-      "word": "FinalFantasy14",
-      "category": "Gaming"
-    },
-    {
       "word": "KingdomHearts",
-      "category": "Gaming"
-    },
-    {
-      "word": "Persona5",
-      "category": "Gaming"
-    },
-    {
-      "word": "Persona4",
       "category": "Gaming"
     },
     {
@@ -27587,14 +27439,6 @@
     },
     {
       "word": "DarkSouls",
-      "category": "Gaming"
-    },
-    {
-      "word": "DarkSouls2",
-      "category": "Gaming"
-    },
-    {
-      "word": "DarkSouls3",
       "category": "Gaming"
     },
     {
@@ -27670,10 +27514,6 @@
       "category": "Gaming"
     },
     {
-      "word": "RiskOfRain2",
-      "category": "Gaming"
-    },
-    {
       "word": "DontStarve",
       "category": "Gaming"
     },
@@ -27738,27 +27578,11 @@
       "category": "Gaming"
     },
     {
-      "word": "MassEffect2",
-      "category": "Gaming"
-    },
-    {
-      "word": "MassEffect3",
-      "category": "Gaming"
-    },
-    {
       "word": "DragonAge",
       "category": "Gaming"
     },
     {
       "word": "DragonAgeInquisition",
-      "category": "Gaming"
-    },
-    {
-      "word": "BaldursGate3",
-      "category": "Gaming"
-    },
-    {
-      "word": "DivinityOriginalSin2",
       "category": "Gaming"
     },
     {
@@ -27782,23 +27606,7 @@
       "category": "Gaming"
     },
     {
-      "word": "AlanWake2",
-      "category": "Gaming"
-    },
-    {
       "word": "ResidentEvil",
-      "category": "Gaming"
-    },
-    {
-      "word": "ResidentEvil2",
-      "category": "Gaming"
-    },
-    {
-      "word": "ResidentEvil4",
-      "category": "Gaming"
-    },
-    {
-      "word": "ResidentEvil7",
       "category": "Gaming"
     },
     {
@@ -27807,10 +27615,6 @@
     },
     {
       "word": "SilentHill",
-      "category": "Gaming"
-    },
-    {
-      "word": "SilentHill2",
       "category": "Gaming"
     },
     {
@@ -27831,10 +27635,6 @@
     },
     {
       "word": "LittleNightmares",
-      "category": "Gaming"
-    },
-    {
-      "word": "LittleNightmares2",
       "category": "Gaming"
     },
     {
@@ -27882,19 +27682,7 @@
       "category": "Gaming"
     },
     {
-      "word": "TheLastOfUsPart2",
-      "category": "Gaming"
-    },
-    {
       "word": "Uncharted",
-      "category": "Gaming"
-    },
-    {
-      "word": "Uncharted2",
-      "category": "Gaming"
-    },
-    {
-      "word": "Uncharted4",
       "category": "Gaming"
     },
     {
@@ -27934,10 +27722,6 @@
       "category": "Gaming"
     },
     {
-      "word": "SpiderMan2",
-      "category": "Gaming"
-    },
-    {
       "word": "BatmanArkham",
       "category": "Gaming"
     },
@@ -27958,23 +27742,11 @@
       "category": "Gaming"
     },
     {
-      "word": "MortalKombat11",
-      "category": "Gaming"
-    },
-    {
       "word": "StreetFighter",
       "category": "Gaming"
     },
     {
-      "word": "StreetFighter6",
-      "category": "Gaming"
-    },
-    {
       "word": "Tekken",
-      "category": "Gaming"
-    },
-    {
-      "word": "Tekken8",
       "category": "Gaming"
     },
     {
@@ -27991,10 +27763,6 @@
     },
     {
       "word": "ForzaHorizon",
-      "category": "Gaming"
-    },
-    {
-      "word": "ForzaHorizon5",
       "category": "Gaming"
     },
     {
@@ -28015,10 +27783,6 @@
     },
     {
       "word": "Trackmania",
-      "category": "Gaming"
-    },
-    {
-      "word": "F1",
       "category": "Gaming"
     },
     {
@@ -28070,10 +27834,6 @@
       "category": "Gaming"
     },
     {
-      "word": "Skate3",
-      "category": "Gaming"
-    },
-    {
       "word": "SSX",
       "category": "Gaming"
     },
@@ -28106,23 +27866,7 @@
       "category": "Gaming"
     },
     {
-      "word": "Portal2",
-      "category": "Gaming"
-    },
-    {
       "word": "HalfLife",
-      "category": "Gaming"
-    },
-    {
-      "word": "HalfLife2",
-      "category": "Gaming"
-    },
-    {
-      "word": "Left4Dead",
-      "category": "Gaming"
-    },
-    {
-      "word": "Left4Dead2",
       "category": "Gaming"
     },
     {
@@ -28134,23 +27878,7 @@
       "category": "Gaming"
     },
     {
-      "word": "AgeOfEmpires2",
-      "category": "Gaming"
-    },
-    {
-      "word": "AgeOfEmpires4",
-      "category": "Gaming"
-    },
-    {
       "word": "Civilization",
-      "category": "Gaming"
-    },
-    {
-      "word": "Civilization6",
-      "category": "Gaming"
-    },
-    {
-      "word": "XCOM2",
       "category": "Gaming"
     },
     {
@@ -28159,10 +27887,6 @@
     },
     {
       "word": "TheSims",
-      "category": "Gaming"
-    },
-    {
-      "word": "TheSims4",
       "category": "Gaming"
     },
     {
@@ -28219,10 +27943,6 @@
     },
     {
       "word": "Frostpunk",
-      "category": "Gaming"
-    },
-    {
-      "word": "Frostpunk2",
       "category": "Gaming"
     },
     {
