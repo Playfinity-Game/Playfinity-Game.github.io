@@ -6493,6 +6493,13 @@
       window.addEventListener('message', async event => {
         const data = event.data;
         if (event.origin !== 'https://playfinity-game-github-io.onrender.com' && event.origin !== location.origin) return;
+        if (data?.type === 'pf-stream-tiktok-chat' && document.body.classList.contains('stream-mode')) {
+          activeLiveSource = 'tiktok';
+          TikFinity.pausedForTikTok = true;
+          clearTimeout(TikFinity.reconnectTimer);
+          TikFinity.routeLiveChat(data.user || {}, String(data.text || ''), 'tiktok');
+          return;
+        }
         if (!data || data.type !== 'pf-stream-command' || !data.view) return;
         let ok = false;
         try {
@@ -6551,7 +6558,9 @@
         initStreamIsolationTest();
       } else {
         TikFinity.init();
-        TikTokConnector.init();
+        // In der Stream-Hülle verwaltet die äußere Stream-Seite den TikTok-Chat-Socket
+        // und leitet Kommentare gezielt an diesen Spiel-Frame weiter.
+        if (!document.body.classList.contains('stream-mode')) TikTokConnector.init();
         PlayfinityUsageMetrics.init();
         PlayfinityPlayerPresence.init();
       }
