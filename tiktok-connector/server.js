@@ -260,6 +260,24 @@ function attachTikTokListeners(session, connection) {
   });
 }
 
+function scheduleIdleStop(session) {
+  clearTimeout(session.idleTimer);
+  session.idleTimer = setTimeout(() => {
+    if (session.clients.size > 0) return;
+    const hasStreamSource = [...streamSources.values()].some(source =>
+      source.ownerUsername === session.username && source.socket?.readyState === WebSocket.OPEN
+    );
+    if (hasStreamSource) {
+      // Eine aktive Streamquelle benötigt den TikTok-Upstream auch dann,
+      // wenn der separate Browser-Chat-WebSocket kurzzeitig getrennt ist.
+      scheduleIdleStop(session);
+      return;
+    }
+    stopSession(session);
+  }, 120_000);
+  session.idleTimer.unref?.();
+}
+
 function stopSession(session) {
   if (!session || session.stopped) return;
   session.stopped = true;
@@ -973,9 +991,8 @@ websocketServer.on("connection", (websocket, _request, session) => {
     session.clients.delete(websocket);
     console.log(`[TikTokChat] @${session.username}: Chat-Client getrennt (Clients: ${session.clients.size}).`);
     if (session.clients.size === 0) {
-      // Kurze Browser-/Netzwerkunterbrechungen überbrücken; der Client verbindet sich automatisch erneut.
-      session.idleTimer = setTimeout(() => stopSession(session), 120_000);
-      session.idleTimer.unref?.();
+      // Eine verbundene Streamquelle hält den TikTok-Upstream auch ohne Chat-WebSocket offen.
+      scheduleIdleStop(session);
     }
   });
 });
