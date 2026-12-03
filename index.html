@@ -3990,6 +3990,61 @@
         ];
         mergeVariety('hard',expertHardQuestions);
 
+        // Weitere 50 anspruchsvolle Fragen für die schwere Stufe.
+        const expertHardQuestions2=[
+          {id:'hard-expert2-001',category:'Geschichte',q:'Welcher Vertrag von 1699 besiegelte den Verlust großer Teile der europäischen Besitzungen des Osmanischen Reiches?',o:['Vertrag von Karlowitz','Vertrag von Küçük Kaynarca','Friede von Passarowitz','Vertrag von Lausanne'],a:0},
+          {id:'hard-expert2-002',category:'Geschichte',q:'Welche Seeschlacht fand 1571 zwischen der Heiligen Liga und dem Osmanischen Reich statt?',o:['Schlacht bei Trafalgar','Schlacht von Lepanto','Schlacht bei Actium','Schlacht bei Salamis'],a:1},
+          {id:'hard-expert2-003',category:'Geschichte',q:'Welcher englische König besiegelte 1215 die Magna Carta?',o:['Richard Löwenherz','Heinrich VIII.','Johann Ohneland','Eduard I.'],a:2},
+          {id:'hard-expert2-004',category:'Geschichte',q:'Welche europäische Konferenz ordnete nach den Napoleonischen Kriegen die politische Landkarte neu?',o:['Berliner Kongress','Wiener Kongress','Aachener Kongress','Erster Haager Kongress'],a:1},
+          {id:'hard-expert2-005',category:'Geschichte',q:'Zwischen welchen Mächten wurde der Erste Punische Krieg hauptsächlich geführt?',o:['Rom und Karthago','Athen und Sparta','Makedonien und Persien','Ägypten und Assyrien'],a:0},
+          {id:'hard-expert2-006',category:'Geografie',q:'Wie heißt die Hauptstadt Kirgisistans?',o:['Duschanbe','Bischkek','Taschkent','Almaty'],a:1},
+          {id:'hard-expert2-007',category:'Geografie',q:'Welcher See gilt als der tiefste Süßwassersee der Erde?',o:['Tanganjikasee','Oberer See','Baikalsee','Victoriasee'],a:2},
+          {id:'hard-expert2-008',category:'Geografie',q:'Welche Meerenge trennt die Insel Tasmanien vom australischen Festland?',o:['Bass-Straße','Torres-Straße','Cookstraße','Lombokstraße'],a:0},
+          {id:'hard-expert2-009',category:'Geografie',q:'Welcher Vulkan an der Grenze zwischen Chile und Argentinien gilt als höchster aktiver Vulkan der Erde?',o:['Cotopaxi','Ojos del Salado','Popocatépetl','Llullaillaco'],a:1},
+          {id:'hard-expert2-010',category:'Geografie',q:'Welcher große Fluss fließt durch die ukrainische Hauptstadt Kyjiw?',o:['Donau','Dnestr','Dnepr','Bug'],a:2},
+          {id:'hard-expert2-011',category:'Kunst & Architektur',q:'Welcher Bildhauer schuf die berühmte Skulptur „Der Denker“?',o:['Auguste Rodin','Gian Lorenzo Bernini','Donatello','Constantin Brâncuși'],a:0},
+          {id:'hard-expert2-012',category:'Kunst & Architektur',q:'Welcher Architekt entwarf die Basilika Sagrada Família in Barcelona?',o:['Ludwig Mies van der Rohe','Antoni Gaudí','Frank Lloyd Wright','Oscar Niemeyer'],a:1},
+          {id:'hard-expert2-013',category:'Kunst & Architektur',q:'Welchem Maler wird das Gemälde „Arnolfini-Hochzeit“ zugeschrieben?',o:['Hieronymus Bosch','Jan van Eyck','Albrecht Dürer','Pieter Bruegel dem Älteren'],a:1},
+          {id:'hard-expert2-014',category:'Kunst & Architektur',q:'Welche beiden Künstler gelten als zentrale Gründer der Künstlergruppe „Der Blaue Reiter“?',o:['Wassily Kandinsky und Franz Marc','Ernst Ludwig Kirchner und Erich Heckel','Pablo Picasso und Georges Braque','Emil Nolde und Max Pechstein'],a:0},
+          {id:'hard-expert2-015',category:'Kunst & Architektur',q:'Welcher Bildhauer schuf die barocke Marmorskulptur „Apollo und Daphne“?',o:['Michelangelo','Donatello','Gian Lorenzo Bernini','Antonio Canova'],a:2},
+          {id:'hard-expert2-016',category:'Musik',q:'Wer komponierte das Orchesterstück „Boléro“?',o:['Claude Debussy','Maurice Ravel','Erik Satie','Camille Saint-Saëns'],a:1},
+          {id:'hard-expert2-017',category:'Musik',q:'Welcher Komponist schrieb die „Goldberg-Variationen“?',o:['Georg Friedrich Händel','Johann Sebastian Bach','Domenico Scarlatti','Carl Philipp Emanuel Bach'],a:1},
+          {id:'hard-expert2-018',category:'Musik',q:'Welcher Komponist wird mit seiner monumentalen „Sinfonie der Tausend“ verbunden?',o:['Anton Bruckner','Gustav Mahler','Richard Strauss','Hector Berlioz'],a:1},
+          {id:'hard-expert2-019',category:'Musik',q:'Wer komponierte die Oper „Die Zauberflöte“?',o:['Wolfgang Amadeus Mozart','Christoph Willibald Gluck','Joseph Haydn','Ludwig van Beethoven'],a:0},
+          {id:'hard-expert2-020',category:'Musik',q:'Welcher Komponist schrieb die Oper „Pelléas et Mélisande“?',o:['Giuseppe Verdi','Claude Debussy','Giacomo Puccini','Georges Bizet'],a:1},
+          {id:'hard-expert2-021',category:'Wissenschaft',q:'Wer entdeckte gemeinsam mit Robert Wilson 1965 die kosmische Mikrowellenhintergrundstrahlung?',o:['Arno Penzias','Edwin Hubble','Subrahmanyan Chandrasekhar','Cecilia Payne-Gaposchkin'],a:0},
+          {id:'hard-expert2-022',category:'Wissenschaft',q:'Welcher Wissenschaftler formulierte die Theorie der Kontinentalverschiebung?',o:['Charles Lyell','Alfred Wegener','James Hutton','Alexander von Humboldt'],a:1},
+          {id:'hard-expert2-023',category:'Wissenschaft',q:'Welches chemische Element hat die Ordnungszahl 79?',o:['Silber','Platin','Gold','Quecksilber'],a:2},
+          {id:'hard-expert2-024',category:'Wissenschaft',q:'Welche Zellorganellen besitzen neben dem Zellkern eigene DNA?',o:['Ribosomen','Mitochondrien','Lysosomen','Golgi-Apparate'],a:1},
+          {id:'hard-expert2-025',category:'Wissenschaft',q:'Mit welchem Physiker ist die nach ihm benannte Unschärferelation verbunden?',o:['Niels Bohr','Werner Heisenberg','Max Planck','Erwin Schrödinger'],a:1},
+          {id:'hard-expert2-026',category:'Sport',q:'Welches Land war 1930 Gastgeber der ersten Fußball-Weltmeisterschaft der Männer?',o:['Italien','Brasilien','Uruguay','Argentinien'],a:2},
+          {id:'hard-expert2-027',category:'Sport',q:'Wie hoch ist die maximal mögliche Punktzahl eines regulären Breaks im Snooker ohne Free Ball?',o:['147','155','140','150'],a:0},
+          {id:'hard-expert2-028',category:'Sport',q:'Wie viele Spieler pro Mannschaft stehen beim Rugby Union regulär gleichzeitig auf dem Feld?',o:['13','15','11','7'],a:1},
+          {id:'hard-expert2-029',category:'Sport',q:'Welche Distanz ist für einen offiziellen Marathon festgelegt?',o:['40 Kilometer','41,5 Kilometer','42,195 Kilometer','45 Kilometer'],a:2},
+          {id:'hard-expert2-030',category:'Sport',q:'Was kennzeichnet das Gelbe Trikot bei der Tour de France?',o:['Es trägt der Führende der Gesamtwertung','Es trägt der beste Bergfahrer','Es trägt der beste Nachwuchsfahrer','Es trägt der Sieger der letzten Etappe'],a:0},
+          {id:'hard-expert2-031',category:'Film & Fernsehen',q:'Wer führte Regie beim expressionistischen Filmklassiker „Metropolis“ aus dem Jahr 1927?',o:['F. W. Murnau','Fritz Lang','G. W. Pabst','Robert Wiene'],a:1},
+          {id:'hard-expert2-032',category:'Film & Fernsehen',q:'Wer führte Regie bei „Citizen Kane“ aus dem Jahr 1941?',o:['Orson Welles','John Huston','William Wyler','Frank Capra'],a:0},
+          {id:'hard-expert2-033',category:'Film & Fernsehen',q:'Wer führte Regie beim Animationsfilm „Chihiros Reise ins Zauberland“?',o:['Isao Takahata','Makoto Shinkai','Hayao Miyazaki','Mamoru Hosoda'],a:2},
+          {id:'hard-expert2-034',category:'Film & Fernsehen',q:'Welcher italienische Regisseur drehte den neorealistischen Film „Fahrraddiebe“?',o:['Federico Fellini','Vittorio De Sica','Luchino Visconti','Roberto Rossellini'],a:1},
+          {id:'hard-expert2-035',category:'Film & Fernsehen',q:'Welche Schauspielerin erhielt bei der ersten Oscarverleihung 1929 den Preis als beste Hauptdarstellerin?',o:['Mary Pickford','Janet Gaynor','Gloria Swanson','Lillian Gish'],a:1},
+          {id:'hard-expert2-036',category:'Literatur & Sprache',q:'Wer schrieb den Roman „Der Prozess“?',o:['Thomas Mann','Franz Kafka','Hermann Hesse','Robert Musil'],a:1},
+          {id:'hard-expert2-037',category:'Literatur & Sprache',q:'Welche Schriftstellerin veröffentlichte den Roman „Mrs Dalloway“?',o:['Virginia Woolf','Doris Lessing','George Eliot','Mary Shelley'],a:0},
+          {id:'hard-expert2-038',category:'Literatur & Sprache',q:'Wer verfasste den Roman „Moby-Dick“?',o:['Nathaniel Hawthorne','Herman Melville','Mark Twain','Edgar Allan Poe'],a:1},
+          {id:'hard-expert2-039',category:'Literatur & Sprache',q:'Wer schrieb den Roman „Don Quijote“?',o:['Lope de Vega','Miguel de Cervantes','Federico García Lorca','Pedro Calderón de la Barca'],a:1},
+          {id:'hard-expert2-040',category:'Literatur & Sprache',q:'Wer ist der Autor des Romans „Der Fremde“ („L’Étranger“)?',o:['Jean-Paul Sartre','Albert Camus','Marcel Proust','André Gide'],a:1},
+          {id:'hard-expert2-041',category:'Technik & Erfindungen',q:'Welche Mathematikerin veröffentlichte im 19. Jahrhundert einen bekannten Algorithmus für Charles Babbages Analytical Engine?',o:['Grace Hopper','Ada Lovelace','Katherine Johnson','Emmy Noether'],a:1},
+          {id:'hard-expert2-042',category:'Technik & Erfindungen',q:'In welchem Forschungslabor wurde 1947 der erste funktionsfähige Transistor entwickelt?',o:['Bell Laboratories','Los Alamos National Laboratory','CERN','Fraunhofer-Institut'],a:0},
+          {id:'hard-expert2-043',category:'Technik & Erfindungen',q:'Wofür steht die Abkürzung SQL?',o:['Structured Query Language','Sequential Question Logic','System Quality Layer','Standard Queue Link'],a:0},
+          {id:'hard-expert2-044',category:'Technik & Erfindungen',q:'Welches Netzwerk gilt als wichtiger direkter Vorläufer des heutigen Internets?',o:['BITNET','ARPANET','Usenet','CompuServe'],a:1},
+          {id:'hard-expert2-045',category:'Technik & Erfindungen',q:'Welches Land entwickelte das ursprüngliche GPS-System vor allem für militärische Zwecke?',o:['Sowjetunion','USA','Frankreich','Japan'],a:1},
+          {id:'hard-expert2-046',category:'Natur & Tierwelt',q:'Zu welcher Säugetiergruppe gehört das Schnabeltier?',o:['Beuteltiere','Kloakentiere','Nagetiere','Insektenfresser'],a:1},
+          {id:'hard-expert2-047',category:'Natur & Tierwelt',q:'Was ist der auffällige Stoßzahn des Narwals anatomisch gesehen?',o:['Ein verlängerter Eckzahn','Ein umgebildeter Schneidezahn des Unterkiefers','Ein Horn aus Keratin','Ein Knochenfortsatz des Schädels'],a:0},
+          {id:'hard-expert2-048',category:'Natur & Tierwelt',q:'Was bezeichnet der Begriff Mykorrhiza?',o:['Eine Symbiose zwischen Pilzen und Pflanzenwurzeln','Eine Krankheit bei Korallen','Eine Form der Bestäubung durch Käfer','Eine Algenblüte im Süßwasser'],a:0},
+          {id:'hard-expert2-049',category:'Natur & Tierwelt',q:'Aus welchem Stoff stammt der bei der oxygenen Photosynthese freigesetzte Sauerstoff?',o:['Aus dem Kohlenstoffdioxid','Aus dem Wasser','Aus dem Traubenzucker','Aus den Mineralstoffen des Bodens'],a:1},
+          {id:'hard-expert2-050',category:'Natur & Tierwelt',q:'Welches Tier ist das größte heute lebende Amphibium?',o:['Europäischer Feuersalamander','Chinesischer Riesensalamander','Afrikanischer Ochsenfrosch','Axolotl'],a:1}
+        ];
+        mergeVariety('hard',expertHardQuestions2);
+
         // Fallback für den ersten Solo-Level: Ohne gespeicherten Easy-Pool
         // endete das Spiel bislang sofort, obwohl Medium/Hard bereits geladen waren.
         if(!Array.isArray(this.levelPools.easy)||!this.levelPools.easy.length){
