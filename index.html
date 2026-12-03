@@ -4032,7 +4032,14 @@
         if(!available.length){this.usedIds=this.usedIds.filter(id=>!list.some(q=>String(q.id||q.uid||q.q)===id));available=list;}
         const picked=available[Math.floor(Math.random()*available.length)];
         this.usedIds.push(String(picked.id||picked.uid||picked.q));this.saveUsed();
-        return picked;
+        // Antwortpositionen für jede gezogene Frage unabhängig neu mischen.
+        // Die richtige Lösung wird über ihren ursprünglichen Index mitverschoben.
+        const answerOrder=[0,1,2,3];
+        for(let i=answerOrder.length-1;i>0;i--){
+          const j=Math.floor(Math.random()*(i+1));
+          [answerOrder[i],answerOrder[j]]=[answerOrder[j],answerOrder[i]];
+        }
+        return {...picked,o:answerOrder.map(index=>picked.o[index]),a:answerOrder.indexOf(picked.a)};
       },
       openAudienceJoker(){
         if(this.phase!=='question'||!this.question||this.jokerAudienceUsed)return;
