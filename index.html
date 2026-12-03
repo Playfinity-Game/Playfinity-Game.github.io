@@ -4220,14 +4220,8 @@
         const roundPlayers=[...this.players.entries()];
         const correctPlayers=roundPlayers.filter(([,p])=>p.answer&&'ABCD'.indexOf(p.answer)===this.question.a);
         this.roundEliminated=[];
-        if(correctPlayers.length===0){
-          this.millionWon=false;
-          roundPlayers.forEach(([,p])=>{p.result='wrong-retry';p.locked=true;});
-          this.phase=this.stage>=15?'finished':'resolved';
-          this.optionsVisible=true;this.render();this.broadcast({type:this.phase==='finished'?'finished':'resolved',state:this.snapshot()});
-          if(this.phase==='resolved')this.showRoundResults(true);
-          return;
-        }
+        // Jede falsche oder fehlende Antwort bedeutet das Ausscheiden.
+        // Gibt es danach niemanden mehr, endet das Spiel sofort.
         for(const [id,p] of roundPlayers){
           const correct=p.answer&&'ABCD'.indexOf(p.answer)===this.question.a;
           if(correct)p.correctAnswers=(Number(p.correctAnswers)||0)+1;
@@ -4330,7 +4324,7 @@
         name.textContent=million?'HERZLICHEN GLÜCKWUNSCH!':(winners.length?winners.map(player=>player.name||'Zuschauer').join(' · '):'KEIN MILLIONÄR-GEWINNER');
         if(prize){prize.textContent=million?'1.000.000 € GEWONNEN':'';prize.style.display=million?'block':'none';}
         if(answer)answer.style.display='none';
-        meta.textContent=million?'Ihr habt alle 15 Fragen gemeistert!':(winners.length?(best+' richtige '+(best===1?'Antwort':'Antworten')+' · Höchster Punktestand'):'Es wurde keine richtige Antwort abgegeben.');
+        meta.textContent=million?'Ihr habt alle 15 Fragen gemeistert!':(winners.length?(best+' richtige '+(best===1?'Antwort':'Antworten')+' · Höchster Punktestand'):'Es wurde keine richtige Antwort abgegeben.')+' · Erreichte Stufe: '+this.stage+' / 15';
         board.innerHTML='';board.classList.add('lcs-final-board');
         const heading=document.createElement('strong');heading.textContent='ZUSCHAUER-ERGEBNISSE';board.appendChild(heading);
         if(!ranking.length){const empty=document.createElement('div');empty.className='lcs-final-empty';empty.textContent='Keine Teilnehmer im Spiel';board.appendChild(empty);}
