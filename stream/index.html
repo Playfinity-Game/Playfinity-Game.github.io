@@ -142,7 +142,8 @@ body {
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" referrerpolicy="no-referrer"></script>
 <script>
 const API='https://playfinity-game-github-io.onrender.com',body=document.body,game=document.getElementById('game'),gameName=document.getElementById('gameName'),sourceStatus=document.getElementById('sourceStatus');let sourceSocket=null,latestView=null,latestRequestId=null,sourceRetry=null;const streamParams=new URLSearchParams(location.search),isTestMode=streamParams.get('test')==='1'||!streamParams.get('streamer');const streamUsername=(streamParams.get('streamer')||'').trim().replace(/^@/,'').toLowerCase();game.src=isTestMode?'/test/?stream=1#menu':'/?stream=1'+(streamUsername?'&streamer='+encodeURIComponent(streamUsername):'')+'#menu';function setSourceStatus(message,ok=false){if(!sourceStatus)return;sourceStatus.textContent=String(message||'');sourceStatus.className='source-status'+(ok? ' ok':(/FEHLER|ABGELEHNT|GETRENNT/i.test(String(message))?' error':''));}
-let chatConnectPromise=null,chatConnectedUsername='';
+let chatConnectPromise=null,chatConnectedUsername='',streamChatClientId='';
+function getStreamChatClientId(){if(streamChatClientId)return streamChatClientId;try{streamChatClientId=sessionStorage.getItem('pf_stream_chat_client_id')||'';if(!/^[a-f0-9]{32}$/i.test(streamChatClientId)){const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);streamChatClientId=Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('');sessionStorage.setItem('pf_stream_chat_client_id',streamChatClientId)}}catch(_){streamChatClientId=Array.from({length:32},()=>Math.floor(Math.random()*16).toString(16)).join('')}return streamChatClientId}
 function publishChatStatus(connected=!!chatConnectedUsername){
   if(!sourceSocket||sourceSocket.readyState!==WebSocket.OPEN)return;
   sourceSocket.send(JSON.stringify({type:'chat-status',connected}));
@@ -157,7 +158,7 @@ async function connectTikTokForStream(username){
       setSourceStatus('STREAMQUELLE VERBUNDEN · TIKTOK-CHAT VERBINDET …',true);
       const response=await fetch(API+'/api/connect',{
         method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({username:normalized,clientId:'stream-source-'+normalized})
+        body:JSON.stringify({username:normalized,clientId:getStreamChatClientId()})
       });
       const data=await response.json().catch(()=>({}));
       if(!response.ok||!data.ok)throw new Error(data.error||data.detail||'TikTok-LIVE-Verbindung konnte nicht gestartet werden.');
