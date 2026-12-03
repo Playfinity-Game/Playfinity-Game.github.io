@@ -3476,7 +3476,7 @@
         const expandedEasyQuestions=[
           {id:'easy-expansion-001',q:"Wie nennt man die Mahlzeit am Abend?",o:["Frühstück","Abendessen","Mittagessen","Vesper"],a:1,},
           {id:'easy-expansion-002',q:"Welches Obst ist außen oft gelb und innen weiß?",o:["Banane","Kirsche","Blaubeere","Pflaume"],a:0,},
-          {id:'easy-expansion-003',q:"Von welchem Tier stammt die Milch, die in Deutschland am häufigsten getrunken wird?", die häufig getrunken wird?",o:["Kuh","Fuchs","Adler","Frosch"],a:0,},
+          {id:'easy-expansion-003',q:"Von welchem Tier stammt die Milch, die in Deutschland am häufigsten getrunken wird?",o:["Kuh","Fuchs","Adler","Frosch"],a:0,},
           {id:'easy-expansion-004',q:"Womit öffnet man eine verschlossene Tür?",o:["Schlüssel","Löffel","Lineal","Kamm"],a:0,},
           {id:'easy-expansion-005',q:"Welches Kleidungsstück trägt man an den Händen, wenn es kalt ist?",o:["Handschuhe","Sandalen","Socken","Gürtel"],a:0,},
           {id:'easy-expansion-006',q:"Wie nennt man ein junges Schaf?",o:["Lamm","Fohlen","Kalb","Küken"],a:0,},
@@ -3926,7 +3926,7 @@
         const seenQuestionTexts=new Set();
         for(const level of ['easy','medium','hard']){
           this.levelPools[level]=this.levelPools[level].filter(q=>{
-            const key=String(q.q||'').toLocaleLowerCase('de').replace(/[„“\"'’?!.,:;]/g,'').replace(/\\s+/g,' ').trim();
+            const key=String(q.q||'').toLocaleLowerCase('de').replace(/[„“\"'’?!.,:;]/g,'').replace(/\s+/g,' ').trim();
             if(!key||seenQuestionTexts.has(key))return false;
             seenQuestionTexts.add(key);return true;
           });
