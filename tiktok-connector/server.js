@@ -184,6 +184,25 @@ function broadcast(session, payload) {
   return delivered;
 }
 
+function broadcastToStreamSources(username, payload) {
+  const message = JSON.stringify({
+    ...payload,
+    streamer: username,
+    receivedAt: new Date().toISOString()
+  });
+  let delivered = 0;
+  for (const source of streamSources.values()) {
+    if (source.ownerUsername !== username || source.socket?.readyState !== WebSocket.OPEN) continue;
+    try {
+      source.socket.send(message);
+      delivered += 1;
+    } catch (error) {
+      console.warn("[StreamSource] Chat konnte nicht an @" + username + " zugestellt werden:", error?.message || error);
+    }
+  }
+  return delivered;
+}
+
 function attachTikTokListeners(session, connection) {
   const eventNames = [
     ["chat", WebcastEvent.CHAT],
@@ -211,16 +230,17 @@ function attachTikTokListeners(session, connection) {
       try {
         const payload = eventPayload(name, data);
         const delivered = broadcast(session, payload);
+        const streamDelivered = name === "chat" ? broadcastToStreamSources(session.username, payload) : 0;
         if (name === "chat") {
-          if (delivered > 0) {
+          if (delivered > 0 || streamDelivered > 0) {
             session.chatEventsForwarded += 1;
             session.chatClientDeliveries += delivered;
             session.lastChatForwardedAt = eventAt;
           }
           const commentLength = payload.comment.length;
-          const logLine = `[TikTokChat] @${session.username}: Chat-Nachricht empfangen (Textlänge: ${commentLength}, verbundene Clients: ${session.clients.size}, zugestellt an: ${delivered}).`;
+          const logLine = `[TikTokChat] @${session.username}: Chat-Nachricht empfangen (Textlänge: ${commentLength}, Chat-Clients: ${session.clients.size}, Streamquellen: ${streamDelivered}, Chat-Clients beliefert: ${delivered}).`;
           if (!commentLength) console.warn(logLine + " WARNUNG: Nachrichtentext leer oder unbekanntes TikTok-Payload-Format.");
-          else if (!delivered) console.warn(logLine + " FEHLER: Kein verbundener Chat-Client zum Weiterleiten.");
+          else if (!delivered && !streamDelivered) console.warn(logLine + " FEHLER: Kein verbundener Chat-Client und keine Streamquelle zum Weiterleiten.");
           else console.log(logLine);
         }
       } catch (error) {
