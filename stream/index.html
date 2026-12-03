@@ -30,14 +30,20 @@
   box-shadow: 0 3px 18px rgba(0,240,255,.09);
 }
 .brand {
+  background: none !important;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  filter: drop-shadow(0 0 12px rgba(0,240,255,.22));
+}
+.brand span {
+  display: inline-block;
   background: linear-gradient(90deg, #00f5d4, #9b5de5, #f15bb5, #00f5d4);
   background-size: 250% 100%;
   background-clip: text;
   -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
   animation: pfStreamLogo 7s ease-in-out infinite alternate;
-  filter: drop-shadow(0 0 12px rgba(0,240,255,.22));
 }
 .scorebar {
   background: linear-gradient(110deg, rgba(9,19,42,.98), rgba(31,13,48,.98), rgba(42,12,39,.98));
@@ -142,7 +148,7 @@ body {
 .score-value{text-shadow:0 0 10px rgba(32,201,183,.48)}
 
 </style></head>
-<body class="portrait"><div class="orb-bg" aria-hidden="true"><div class="orb orb--cyan"></div><div class="orb orb--purple"></div><div class="orb orb--pink"></div></div><main class="stage"><section class="frame"><header class="brandbar"><div class="brand">PLAYFINITY</div><div class="game-name" id="gameName">SPIEL WIRD GELADEN</div><div class="status-dots" aria-label="Verbindungsstatus"><span class="status-item"><i class="status-dot" id="sourceDot" title="Streamquelle getrennt" aria-label="Streamquelle getrennt"></i>QUELLE</span><span class="status-item"><i class="status-dot" id="chatDot" title="Chat getrennt" aria-label="Chat getrennt"></i>CHAT</span></div></header><iframe id="game" title="PLAYFINITY Spiel" src="about:blank" allow="autoplay" scrolling="no"></iframe><footer class="scorebar"><div><div class="score-label">PUNKTE DER AKTUELLEN RUNDE</div><div class="score-value" id="scoreValue">IM SPIEL</div></div></footer></section></main>
+<body class="portrait"><div class="orb-bg" aria-hidden="true"><div class="orb orb--cyan"></div><div class="orb orb--purple"></div><div class="orb orb--pink"></div></div><main class="stage"><section class="frame"><header class="brandbar"><div class="brand"><span>PLAYFINITY</span></div><div class="game-name" id="gameName">SPIEL WIRD GELADEN</div><div class="status-dots" aria-label="Verbindungsstatus"><span class="status-item"><i class="status-dot" id="sourceDot" title="Streamquelle getrennt" aria-label="Streamquelle getrennt"></i>QUELLE</span><span class="status-item"><i class="status-dot" id="chatDot" title="Chat getrennt" aria-label="Chat getrennt"></i>CHAT</span></div></header><iframe id="game" title="PLAYFINITY Spiel" src="about:blank" allow="autoplay" scrolling="no"></iframe><footer class="scorebar"><div><div class="score-label">PUNKTE DER AKTUELLEN RUNDE</div><div class="score-value" id="scoreValue">IM SPIEL</div></div></footer></section></main>
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" referrerpolicy="no-referrer"></script>
 <script>
 const API='https://playfinity-game-github-io.onrender.com',body=document.body,game=document.getElementById('game'),gameName=document.getElementById('gameName'),sourceDot=document.getElementById('sourceDot'),chatDot=document.getElementById('chatDot');let sourceSocket=null,latestView=null,latestRequestId=null,sourceRetry=null,chatStatusTimer=null;const streamParams=new URLSearchParams(location.search),isTestMode=streamParams.get('test')==='1'||!streamParams.get('streamer');const streamUsername=(streamParams.get('streamer')||'').trim().replace(/^@/,'').toLowerCase();game.src=isTestMode?'/test/?stream=1#menu':'/?stream=1'+(streamUsername?'&streamer='+encodeURIComponent(streamUsername):'')+'#menu';function setDot(dot,ok,label){if(!dot)return;dot.className='status-dot'+(ok?' ok':' error');dot.title=label;dot.setAttribute('aria-label',label)}function setSourceStatus(message,ok=false){const value=String(message||'');const connected=ok||/^STREAMQUELLE VERBUNDEN|^TEST-STREAM VERBUNDEN/.test(value);setDot(sourceDot,connected,connected?'Streamquelle verbunden':'Streamquelle getrennt')}function setChatStatus(connected){setDot(chatDot,!!connected,connected?'TikTok-Chat verbunden':'TikTok-Chat getrennt')}
