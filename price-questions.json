@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-11",
+  "updated": "2026-12-03",
   "description": "PLAYFINITY Price Is Right question pool. Each question includes a source URL.",
   "questions": [
     {
@@ -384,10 +384,10 @@
     {
       "id": "pf-043",
       "cat": "Tiere",
-      "q": "Wie viele Mägen hat eine Kuh?",
+      "q": "Wie viele Magenabschnitte hat eine Kuh?",
       "a": 4,
       "u": "Magenabschnitte",
-      "exp": "Wiederkäuer wie Kühe haben vier Magenabschnitte.",
+      "exp": "Eine Kuh besitzt einen Magen, der in vier Abschnitte unterteilt ist.",
       "source": "https://www.britannica.com/animal/cow"
     },
     {
@@ -996,10 +996,10 @@
     {
       "id": "pf-111",
       "cat": "Natur",
-      "q": "Wie viele Meter kann ein Blitzkanal lang sein?",
+      "q": "Wie viele Kilometer kann ein Blitzkanal lang sein?",
       "a": 5,
       "u": "Kilometer",
-      "exp": "Blitze können mehrere Kilometer lang sein; einzelne Entladungen reichen noch weiter.",
+      "exp": "Ein Blitzkanal kann sich über mehrere Kilometer erstrecken.",
       "source": "https://www.noaa.gov/jetstream/lightning"
     },
     {
@@ -1806,10 +1806,10 @@
     {
       "id": "pf-202",
       "cat": "Essen",
-      "q": "Wie viele Gramm hat ein Pfund im deutschen metrischen Sprachgebrauch?",
+      "q": "Wie viel Gramm sind ein Pfund?",
       "a": 500,
       "u": "Gramm",
-      "exp": "Ein Pfund entspricht im Alltag 500 Gramm.",
+      "exp": "Ein Pfund entspricht im deutschen Alltagsgebrauch 500 Gramm.",
       "source": "https://www.duden.de/rechtschreibung/Pfund"
     },
     {
@@ -1842,19 +1842,19 @@
     {
       "id": "pf-206",
       "cat": "Essen",
-      "q": "Wie viele Gramm Kohlenhydrate liefern ungefähr vier Kilokalorien?",
-      "a": 1,
-      "u": "Gramm",
+      "q": "Wie viele Kilokalorien liefert ein Gramm Kohlenhydrate ungefähr?",
+      "a": 4,
+      "u": "Kilokalorien",
       "exp": "Ein Gramm Kohlenhydrate liefert ungefähr vier Kilokalorien.",
       "source": "https://www.nutrition.gov/topics/whats-food"
     },
     {
       "id": "pf-207",
       "cat": "Essen",
-      "q": "Wie viele Liter Milch gibt eine Milchkuh in einer modernen Milchviehhaltung pro Tag ungefähr?",
+      "q": "Wie viel Milch produziert eine Milchkuh in moderner Haltung durchschnittlich pro Tag?",
       "a": 30,
       "u": "Liter",
-      "exp": "Die tägliche Milchleistung variiert stark; moderne Milchkühe können im Mittel um 30 Liter täglich geben.",
+      "exp": "Die tägliche Milchleistung variiert; als grober Durchschnitt werden hier etwa 30 Liter angesetzt.",
       "source": "https://www.fao.org/dairy-production-products/production/en/"
     },
     {
@@ -1869,10 +1869,10 @@
     {
       "id": "pf-209",
       "cat": "Rekorde",
-      "q": "Wie viele Meter hoch ist der höchste bekannte Berg vom Fuß bis zum Gipfel, Mauna Kea, ungefähr?",
+      "q": "Wie hoch ist Mauna Kea vom Meeresboden bis zum Gipfel ungefähr?",
       "a": 10200,
       "u": "Meter",
-      "exp": "Vom Meeresboden gemessen ist Mauna Kea mehr als 10.000 Meter hoch.",
+      "exp": "Vom Meeresboden bis zum Gipfel misst Mauna Kea ungefähr 10.200 Meter.",
       "source": "https://www.britannica.com/place/Mauna-Kea"
     },
     {
@@ -1887,7 +1887,7 @@
     {
       "id": "pf-211",
       "cat": "Rekorde",
-      "q": "Wie viele Meter beträgt die Spannweite der Golden Gate Bridge ungefähr?",
+      "q": "Wie lang ist die Hauptspannweite der Golden Gate Bridge ungefähr?",
       "a": 1280,
       "u": "Meter",
       "exp": "Die Hauptspannweite beträgt rund 1.280 Meter.",
@@ -1950,7 +1950,7 @@
     {
       "id": "pf-219",
       "cat": "Tiere",
-      "q": "Wie viele Jahre kann ein Elefant ungefähr alt werden?",
+      "q": "Wie alt kann ein Elefant ungefähr werden?",
       "a": 70,
       "u": "Jahre",
       "exp": "Elefanten können etwa 60 bis 70 Jahre alt werden.",
