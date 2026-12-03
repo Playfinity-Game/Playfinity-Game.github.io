@@ -3948,7 +3948,7 @@
         }
         // Reine Rechen- und Mathematikaufgaben gehören nicht in diesen Quizpool.
         // Der Filter greift auch bei bereits lokal gespeicherten älteren Fragenpools.
-        const mathQuestionPattern=/(?:\bmathematik\b|\bgleichung\b|\bwahrscheinlichkeit\b|\bintegral\b|\bdeterminante\b|\bableitung\b|\bkoeffizient\b|\bungerade[nr]? zahlen\b|\berwartungswert\b|\blog₂?\b|\bkleinstes gemeinsames vielfaches\b|\bsumme der innenwinkel\b|\bdreiergruppen\b|\bkomitee aus genau\b|\bprozent von\b|\bx²\b|\bx³\b)/i;
+        const mathQuestionPattern=/(?:\bmathematik\b|\bgleichung\b|\bwahrscheinlichkeit\b|\bintegral\b|\bdeterminante\b|\bableitung\b|\bkoeffizient\b|\bungerade[nr]? zahlen\b|\berwartungswert\b|\blog₂?\b|\bkleinstes gemeinsames vielfaches\b|\bsumme der innenwinkel\b|\bdreiergruppen\b|\bkomitee aus genau\b|\bprozent von\b|\bprimzahl\b|\bx²\b|\bx³\b)/i;
         for(const level of ['easy','medium','hard']){
           this.levelPools[level]=this.levelPools[level].filter(q=>{
             const category=String(q.category||q.cat||'');
