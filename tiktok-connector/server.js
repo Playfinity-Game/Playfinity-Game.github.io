@@ -253,10 +253,12 @@ function attachTikTokListeners(session, connection) {
     session.lastConnectorError = String(error?.message || "TikTok-Verbindung fehlgeschlagen").slice(0, 300);
     session.lastConnectorErrorAt = new Date().toISOString();
     console.error(`[TikTok] @${session.username}: Fehler im TikTok-Connector:`, error?.stack || error?.message || error);
-    broadcast(session, {
+    const errorPayload = {
       type: "connector_error",
       message: session.lastConnectorError
-    });
+    };
+    broadcast(session, errorPayload);
+    broadcastToStreamSources(session.username, errorPayload);
   });
 }
 
