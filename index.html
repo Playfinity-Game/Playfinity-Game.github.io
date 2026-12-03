@@ -6787,7 +6787,7 @@
             }
             ok = hintApplied;
           }
-          if (data.view.adminAction === 'skipRound' && target === PlayfinityRouter.currentScreen) {
+          if (['skipRound','nextRound'].includes(data.view.adminAction) && target === PlayfinityRouter.currentScreen) {
             const skipHandlers = {
               hangmann: () => { HangmannGame.newRound(); return true; },
               guessmoji: () => { GuessmojiGame.nextRound(); return true; },
