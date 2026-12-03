@@ -3935,6 +3935,61 @@
         mergeVariety('medium',modernMediumQuestions);
         mergeVariety('hard',varietyHard);
 
+        // 50 zusätzliche, anspruchsvolle Fragen aus zwölf Wissensgebieten.
+        const expertHardQuestions=[
+          {id:'hard-expert-001',category:'Geschichte',q:'Welcher Vertrag teilte 1494 die außereuropäischen Einflussgebiete Spaniens und Portugals?',o:['Vertrag von Tordesillas','Westfälischer Frieden','Vertrag von Utrecht','Wiener Kongress'],a:0},
+          {id:'hard-expert-002',category:'Geschichte',q:'Welcher Friedensschluss beendete 1713 einen wesentlichen Teil des Spanischen Erbfolgekriegs?',o:['Friede von Nimwegen','Friede von Utrecht','Friede von Brest-Litowsk','Friede von Hubertusburg'],a:1},
+          {id:'hard-expert-003',category:'Geschichte',q:'In welchem Jahr fand die Schlacht bei Hastings statt?',o:['1066','1215','1415','1492'],a:0},
+          {id:'hard-expert-004',category:'Geschichte',q:'Welcher französische König erließ 1598 das Edikt von Nantes?',o:['Ludwig XIV.','Franz I.','Heinrich IV.','Karl IX.'],a:2},
+          {id:'hard-expert-005',category:'Geschichte',q:'Welches Ereignis markiert den Beginn der Meiji-Restauration in Japan?',o:['Die Öffnung des Suezkanals','Die Wiederherstellung der kaiserlichen Herrschaft 1868','Der Beginn des Koreakriegs','Die Gründung der Republik China'],a:1},
+          {id:'hard-expert-006',category:'Geografie',q:'Welcher Staat ist vollständig von Südafrika umschlossen?',o:['Botswana','Eswatini','Lesotho','Namibia'],a:2},
+          {id:'hard-expert-007',category:'Geografie',q:'An welche zwei Staaten grenzt der Titicacasee?',o:['Chile und Argentinien','Peru und Bolivien','Ecuador und Kolumbien','Brasilien und Paraguay'],a:1},
+          {id:'hard-expert-008',category:'Geografie',q:'Welche Meerenge trennt Alaska von Sibirien?',o:['Dardanellen','Beringstraße','Straße von Hormus','Straße von Malakka'],a:1},
+          {id:'hard-expert-009',category:'Geografie',q:'Wie heißt die Hauptstadt des Königreichs Bhutan?',o:['Thimphu','Kathmandu','Dharamsala','Lhasa'],a:0},
+          {id:'hard-expert-010',category:'Geografie',q:'Welcher Fluss fließt durch die irakische Hauptstadt Bagdad?',o:['Euphrat','Jordan','Tigris','Orontes'],a:2},
+          {id:'hard-expert-011',category:'Kunst & Architektur',q:'Wer malte das Gemälde „Las Meninas“?',o:['Francisco de Goya','Diego Velázquez','El Greco','Bartolomé Esteban Murillo'],a:1},
+          {id:'hard-expert-012',category:'Kunst & Architektur',q:'Welcher Künstler schuf das Gemälde „Guernica“?',o:['Joan Miró','Salvador Dalí','Pablo Picasso','Francis Bacon'],a:2},
+          {id:'hard-expert-013',category:'Kunst & Architektur',q:'Von welchem Künstler stammt das Gemälde „Die Beständigkeit der Erinnerung“ mit den zerfließenden Uhren?',o:['René Magritte','Salvador Dalí','Max Ernst','Paul Klee'],a:1},
+          {id:'hard-expert-014',category:'Kunst & Architektur',q:'Wer gründete 1919 das Bauhaus in Weimar?',o:['Ludwig Mies van der Rohe','Walter Gropius','Le Corbusier','Oskar Schlemmer'],a:1},
+          {id:'hard-expert-015',category:'Kunst & Architektur',q:'In welcher Stadt steht die berühmte Hagia Sophia?',o:['Athen','Damaskus','Istanbul','Alexandria'],a:2},
+          {id:'hard-expert-016',category:'Musik',q:'Welcher Komponist schrieb den Zyklus „Die vier Jahreszeiten“?',o:['Georg Friedrich Händel','Antonio Vivaldi','Johann Sebastian Bach','Joseph Haydn'],a:1},
+          {id:'hard-expert-017',category:'Musik',q:'Wer komponierte das Ballett „Le Sacre du printemps“?',o:['Claude Debussy','Igor Strawinsky','Sergei Rachmaninow','Maurice Ravel'],a:1},
+          {id:'hard-expert-018',category:'Musik',q:'Welcher Jazzmusiker veröffentlichte 1959 das Album „Kind of Blue“?',o:['John Coltrane','Louis Armstrong','Miles Davis','Thelonious Monk'],a:2},
+          {id:'hard-expert-019',category:'Musik',q:'Auf welchem Album der Band Queen erschien „Bohemian Rhapsody“ erstmals?',o:['News of the World','A Night at the Opera','Sheer Heart Attack','Jazz'],a:1},
+          {id:'hard-expert-020',category:'Wissenschaft',q:'Wer entdeckte 1928 die antibakterielle Wirkung des Penicillins?',o:['Alexander Fleming','Louis Pasteur','Robert Koch','Joseph Lister'],a:0},
+          {id:'hard-expert-021',category:'Wissenschaft',q:'Wofür wird die Genschere CRISPR-Cas9 hauptsächlich eingesetzt?',o:['Zur gezielten Veränderung von DNA','Zur Messung von Erdbeben','Zur Herstellung von Röntgenbildern','Zur Bestimmung des Blutdrucks'],a:0},
+          {id:'hard-expert-022',category:'Wissenschaft',q:'Welche Eigenschaft unterscheidet Neutrinos besonders von vielen anderen Elementarteilchen?',o:['Sie tragen eine starke elektrische Ladung','Sie wechselwirken nur äußerst schwach mit Materie','Sie sind schwerer als Protonen','Sie kommen ausschließlich in Atomkernen vor'],a:1},
+          {id:'hard-expert-023',category:'Wissenschaft',q:'Welcher Astronom ist besonders mit der Beobachtung der Expansion des Universums verbunden?',o:['Tycho Brahe','Edwin Hubble','Johannes Kepler','William Herschel'],a:1},
+          {id:'hard-expert-024',category:'Wissenschaft',q:'Wer entwickelte im 19. Jahrhundert eine frühe systematische Form des Periodensystems der Elemente?',o:['Niels Bohr','Dmitri Mendelejew','Ernest Rutherford','Michael Faraday'],a:1},
+          {id:'hard-expert-025',category:'Sport',q:'Welches Land gewann die Fußball-Weltmeisterschaft der Männer 1966?',o:['Brasilien','Deutschland','England','Italien'],a:2},
+          {id:'hard-expert-026',category:'Sport',q:'In welcher Stadt fanden 1896 die ersten Olympischen Spiele der Neuzeit statt?',o:['Paris','Athen','Rom','London'],a:1},
+          {id:'hard-expert-027',category:'Sport',q:'In welchem Jahr wurde die erste Tour de France ausgetragen?',o:['1896','1903','1912','1920'],a:1},
+          {id:'hard-expert-028',category:'Sport',q:'Wer stiftete den nach ihm benannten Pokal des internationalen Tennis-Mannschaftswettbewerbs Davis Cup?',o:['Bill Tilden','Dwight F. Davis','Rod Laver','Arthur Ashe'],a:1},
+          {id:'hard-expert-029',category:'Film & Fernsehen',q:'Wer führte Regie beim japanischen Filmklassiker „Die sieben Samurai“?',o:['Yasujirō Ozu','Akira Kurosawa','Kenji Mizoguchi','Hayao Miyazaki'],a:1},
+          {id:'hard-expert-030',category:'Film & Fernsehen',q:'Wer führte Regie bei dem Film „Casablanca“ aus dem Jahr 1942?',o:['Billy Wilder','Michael Curtiz','Alfred Hitchcock','John Ford'],a:1},
+          {id:'hard-expert-031',category:'Film & Fernsehen',q:'Welcher Film gewann als erster nicht überwiegend englischsprachiger Film den Oscar als bester Film?',o:['Roma','Tiger and Dragon','Parasite','Das Leben der Anderen'],a:2},
+          {id:'hard-expert-032',category:'Film & Fernsehen',q:'Welche Regisseurin schuf den Film „Das Piano“ aus dem Jahr 1993?',o:['Jane Campion','Sofia Coppola','Greta Gerwig','Agnès Varda'],a:0},
+          {id:'hard-expert-033',category:'Literatur & Sprache',q:'Wer schrieb den Roman „Hundert Jahre Einsamkeit“?',o:['Mario Vargas Llosa','Gabriel García Márquez','Jorge Luis Borges','Isabel Allende'],a:1},
+          {id:'hard-expert-034',category:'Literatur & Sprache',q:'Wer ist der Autor der Tragödie „Faust“?',o:['Friedrich Schiller','Gotthold Ephraim Lessing','Johann Wolfgang von Goethe','Heinrich von Kleist'],a:2},
+          {id:'hard-expert-035',category:'Literatur & Sprache',q:'Wer verfasste den Roman „Alles zerfällt“ („Things Fall Apart“)?',o:['Chinua Achebe','Wole Soyinka','Ngũgĩ wa Thiong’o','Ben Okri'],a:0},
+          {id:'hard-expert-036',category:'Literatur & Sprache',q:'Wer schrieb die „Göttliche Komödie“?',o:['Francesco Petrarca','Giovanni Boccaccio','Dante Alighieri','Niccolò Machiavelli'],a:2},
+          {id:'hard-expert-037',category:'Technik & Erfindungen',q:'Wer gilt als Erfinder des World Wide Web?',o:['Steve Wozniak','Tim Berners-Lee','Vint Cerf','Bill Gates'],a:1},
+          {id:'hard-expert-038',category:'Technik & Erfindungen',q:'Wer entwickelte den ursprünglichen Linux-Kernel?',o:['Linus Torvalds','Richard Stallman','Dennis Ritchie','Ken Thompson'],a:0},
+          {id:'hard-expert-039',category:'Technik & Erfindungen',q:'In welchem Jahr wurde das erste iPhone vorgestellt?',o:['2005','2007','2009','2010'],a:1},
+          {id:'hard-expert-040',category:'Technik & Erfindungen',q:'Wofür steht die Abkürzung ENIAC, der Name eines frühen elektronischen Digitalrechners?',o:['Electronic Numerical Integrator and Computer','Electronic Network Interface and Control','Engineered Numerical Information Access Circuit','Extended Numeric Input and Calculation'],a:0},
+          {id:'hard-expert-041',category:'Natur & Tierwelt',q:'Welches besondere Entwicklungsmerkmal zeigt der Axolotl häufig?',o:['Er verbringt sein gesamtes Leben im Salzwasser','Er behält oft larvale Merkmale bis ins Erwachsenenalter','Er kann ohne Sauerstoff leben','Er wechselt regelmäßig sein Geschlecht'],a:1},
+          {id:'hard-expert-042',category:'Natur & Tierwelt',q:'Auf welcher Inselgruppe ist der Komodowaran in freier Wildbahn heimisch?',o:['Galápagosinseln','Kanarische Inseln','Kleine Sundainseln','Seychellen'],a:2},
+          {id:'hard-expert-043',category:'Natur & Tierwelt',q:'Welche außergewöhnliche Fähigkeit ist bei Bärtierchen gut dokumentiert?',o:['Sie können extreme Austrocknung überstehen','Sie können aktiv fliegen','Sie erzeugen ihr eigenes Licht','Sie leben ausschließlich in heißen Quellen'],a:0},
+          {id:'hard-expert-044',category:'Natur & Tierwelt',q:'Zu welcher Pflanzenfamilie gehören die Affenbrotbäume, auch Baobabs genannt?',o:['Rosengewächse','Malvengewächse','Lippenblütler','Orchideengewächse'],a:1},
+          {id:'hard-expert-045',category:'Politik & Gesellschaft',q:'In welchem Jahr wurde die Charta der Vereinten Nationen unterzeichnet?',o:['1919','1945','1949','1955'],a:1},
+          {id:'hard-expert-046',category:'Politik & Gesellschaft',q:'Welcher Vertrag legte 1992 einen wichtigen Grundstein für die Europäische Union?',o:['Vertrag von Lissabon','Vertrag von Maastricht','Vertrag von Nizza','Vertrag von Amsterdam'],a:1},
+          {id:'hard-expert-047',category:'Politik & Gesellschaft',q:'In welchem Jahr wurde der Nordatlantikvertrag unterzeichnet und damit die NATO gegründet?',o:['1945','1947','1949','1952'],a:2},
+          {id:'hard-expert-048',category:'Mythologie & Religionen',q:'Welche griechische Göttin soll der Mythologie nach aus dem Kopf des Zeus geboren worden sein?',o:['Artemis','Aphrodite','Athena','Hera'],a:2},
+          {id:'hard-expert-049',category:'Mythologie & Religionen',q:'Wie heißt in der nordischen Mythologie der angekündigte Weltuntergang?',o:['Walhall','Ragnarök','Midgardsomr','Fimbulwinter'],a:1},
+          {id:'hard-expert-050',category:'Mythologie & Religionen',q:'Aus welcher Kultur stammt das Epos um den König Gilgamesch?',o:['Altägyptische Kultur','Mesopotamische Kultur','Antikes Griechenland','Römische Kultur'],a:1}
+        ];
+        mergeVariety('hard',expertHardQuestions);
+
         // Fallback für den ersten Solo-Level: Ohne gespeicherten Easy-Pool
         // endete das Spiel bislang sofort, obwohl Medium/Hard bereits geladen waren.
         if(!Array.isArray(this.levelPools.easy)||!this.levelPools.easy.length){
