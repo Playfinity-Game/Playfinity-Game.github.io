@@ -3909,6 +3909,30 @@
         mergeVariety('easy',varietyEasy);
         const tooEasyMediumIds=new Set(["medium-variety-009","medium-variety-012","medium-variety-014","medium-variety-016","medium-variety-021","medium-variety-022","medium-variety-023","medium-variety-030","medium-variety-042","medium-variety-048","medium-variety-049","medium-variety-052","medium-variety-054","medium-variety-055","medium-variety-059","medium-variety-061","medium-variety-066","medium-variety-068","medium-variety-069","medium-variety-071","medium-variety-072","medium-variety-075","medium-variety-076","medium-variety-078","medium-variety-080","medium-variety-083","medium-variety-089","medium-variety-090","medium-variety-091","medium-variety-094","medium-variety-097","medium-variety-098","medium-variety-103","medium-variety-107","medium-variety-108","medium-variety-110","medium-variety-111"]);
         mergeVariety('medium',varietyMedium.filter(q=>!tooEasyMediumIds.has(q.id)));
+        // Neue, zeitgemäße Fragen für die mittlere Stufe: Sport, Kunst, Medien und Allgemeinwissen.
+        const modernMediumQuestions=[
+          {id:'medium-modern-001',category:'Sport',q:'Welche Nation gewann die Fußball-Weltmeisterschaft der Männer 2022?',o:['Frankreich','Argentinien','Kroatien','Brasilien'],a:1},
+          {id:'medium-modern-002',category:'Sport',q:'Auf welchem Belag wird das Tennisturnier in Wimbledon traditionell gespielt?',o:['Sand','Hartplatz','Rasen','Teppich'],a:2},
+          {id:'medium-modern-003',category:'Sport',q:'Wie viele Punkte zählt ein erfolgreicher Wurf von außerhalb der Dreierlinie im Basketball?',o:['2','3','4','5'],a:1},
+          {id:'medium-modern-004',category:'Sport',q:'In welcher Sportart wird um den Ryder Cup gespielt?',o:['Golf','Tennis','Rugby','Segeln'],a:0},
+          {id:'medium-modern-005',category:'Sport',q:'Wie heißt die berühmte Mehrtages-Rundfahrt im Radsport, die jährlich durch Frankreich führt?',o:['Giro d’Italia','Vuelta a España','Tour de France','Paris-Roubaix'],a:2},
+          {id:'medium-modern-006',category:'Kunst',q:'Welche Künstlerin ist für Selbstporträts und Werke wie „Die zwei Fridas“ bekannt?',o:['Georgia O’Keeffe','Frida Kahlo','Tamara de Lempicka','Mary Cassatt'],a:1},
+          {id:'medium-modern-007',category:'Kunst',q:'Welcher Künstler gilt als einer der bekanntesten Vertreter des Kubismus?',o:['Pablo Picasso','Claude Monet','Caspar David Friedrich','Edvard Munch'],a:0},
+          {id:'medium-modern-008',category:'Kunst',q:'In welcher deutschen Stadt befindet sich die Kunst- und Designschule Bauhaus, die 1919 gegründet wurde?',o:['Weimar','Hamburg','Bonn','Düsseldorf'],a:0},
+          {id:'medium-modern-009',category:'Kunst',q:'Welche Kunstrichtung ist eng mit Salvador Dalí und traumartigen Bildwelten verbunden?',o:['Impressionismus','Surrealismus','Expressionismus','Kubismus'],a:1},
+          {id:'medium-modern-010',category:'Musik',q:'Welche Sängerin veröffentlichte das Album „1989“?',o:['Adele','Taylor Swift','Rihanna','Billie Eilish'],a:1},
+          {id:'medium-modern-011',category:'Musik',q:'Aus welcher Stadt stammt die Band The Beatles?',o:['Manchester','London','Liverpool','Birmingham'],a:2},
+          {id:'medium-modern-012',category:'Film & Serien',q:'Wie heißt die fiktive Schule, die Harry Potter besucht?',o:['Beauxbatons','Hogwarts','Durmstrang','Ilvermorny'],a:1},
+          {id:'medium-modern-013',category:'Film & Serien',q:'Welche Schauspielerin spielt die Hauptfigur Wednesday in der gleichnamigen Netflix-Serie?',o:['Jenna Ortega','Millie Bobby Brown','Emma Myers','Sadie Sink'],a:0},
+          {id:'medium-modern-014',category:'Gaming',q:'Wie heißt die Spielwelt, in der sich das Spiel Minecraft hauptsächlich entfaltet?',o:['Azeroth','Hyrule','Eine prozedural erzeugte Blockwelt','San Andreas'],a:2},
+          {id:'medium-modern-015',category:'Technik',q:'Wofür steht die Abkürzung „KI“ im Zusammenhang mit modernen digitalen Anwendungen?',o:['Künstliche Intelligenz','Kabelintegration','Komprimierte Information','Kontrollierte Installation'],a:0},
+          {id:'medium-modern-016',category:'Technik',q:'Welche Technologie ermöglicht kontaktloses Bezahlen, wenn Karte oder Smartphone nah an ein Lesegerät gehalten werden?',o:['Bluetooth','NFC','HDMI','GPS'],a:1},
+          {id:'medium-modern-017',category:'Allgemeinwissen',q:'Welches Land führte 2016 als erstes weltweit ein bedingungsloses Grundeinkommen in einem staatlichen Pilotprojekt ein?',o:['Finnland','Kanada','Japan','Portugal'],a:0},
+          {id:'medium-modern-018',category:'Allgemeinwissen',q:'Wie heißt das Abkommen von 2015, mit dem sich Staaten auf gemeinsame Klimaziele verständigten?',o:['Kyoto-Protokoll','Pariser Klimaabkommen','Genfer Konvention','Maastrichter Vertrag'],a:1},
+          {id:'medium-modern-019',category:'Umwelt',q:'Welches Gas entsteht bei der Verbrennung fossiler Energieträger und trägt wesentlich zum menschengemachten Klimawandel bei?',o:['Sauerstoff','Kohlenstoffdioxid','Helium','Neon'],a:1},
+          {id:'medium-modern-020',category:'Medien',q:'Was bezeichnet der Begriff „Podcast“ am treffendsten?',o:['Eine digitale Audio- oder Videosendung, die meist in Folgen erscheint','Ein gedrucktes Nachrichtenmagazin','Ein spezielles Computer-Betriebssystem','Eine verschlüsselte Zahlungsart'],a:0}
+        ];
+        mergeVariety('medium',modernMediumQuestions);
         mergeVariety('hard',varietyHard);
 
         // Fallback für den ersten Solo-Level: Ohne gespeicherten Easy-Pool
@@ -3921,6 +3945,16 @@
             {id:'easy-fallback-004',q:'Welches Tier bellt?',o:['Katze','Hund','Pferd','Schaf'],a:1},
             {id:'easy-fallback-005',q:'Wie viele Tage hat eine Woche?',o:['5','6','7','8'],a:2}
           ];
+        }
+        // Reine Rechen- und Mathematikaufgaben gehören nicht in diesen Quizpool.
+        // Der Filter greift auch bei bereits lokal gespeicherten älteren Fragenpools.
+        const mathQuestionPattern=/(?:\\bmathematik\\b|\\bgleichung\\b|\\bwahrscheinlichkeit\\b|\\bintegral\\b|\\bdeterminante\\b|\\bableitung\\b|\\bkoeffizient\\b|\\bungerade[nr]? zahlen\\b|\\berwartungswert\\b|\\blog₂?\\b|\\bkleinstes gemeinsames vielfaches\\b|\\bsumme der innenwinkel\\b|\\bdreiergruppen\\b|\\bkomitee aus genau\\b|\\bprozent von\\b|\\bx²\\b|\\bx³\\b)/i;
+        for(const level of ['easy','medium','hard']){
+          this.levelPools[level]=this.levelPools[level].filter(q=>{
+            const category=String(q.category||q.cat||'');
+            const question=String(q.q||'');
+            return !/^mathematik$/i.test(category.trim())&&!mathQuestionPattern.test(question);
+          });
         }
         // Identische Fragen werden über alle Schwierigkeitsstufen hinweg nur einmal behalten.
         const seenQuestionTexts=new Set();
