@@ -3907,6 +3907,41 @@
         ];
         const mergeVariety=(level,questions)=>{const known=new Set(this.levelPools[level].map(q=>q.id));this.levelPools[level]=[...this.levelPools[level],...questions.filter(q=>!known.has(q.id))];};
         mergeVariety('easy',varietyEasy);
+
+        // 30 zusätzliche, klar formulierte Fragen für die leichte Stufe.
+        const freshEasyQuestions=[
+          {id:'easy-new-001',category:'Geografie',q:'Wie heißt die Hauptstadt von Österreich?',o:['Salzburg','Wien','Graz','Innsbruck'],a:1},
+          {id:'easy-new-002',category:'Geografie',q:'Welcher Ozean liegt zwischen Europa und Nordamerika?',o:['Indischer Ozean','Pazifischer Ozean','Atlantischer Ozean','Arktischer Ozean'],a:2},
+          {id:'easy-new-003',category:'Geografie',q:'Auf welchem Kontinent liegt Kenia?',o:['Asien','Afrika','Südamerika','Europa'],a:1},
+          {id:'easy-new-004',category:'Geografie',q:'Wie heißt der höchste Berg Deutschlands?',o:['Zugspitze','Brocken','Feldberg','Watzmann'],a:0},
+          {id:'easy-new-005',category:'Geografie',q:'Welche Stadt ist die Hauptstadt von Japan?',o:['Kyoto','Osaka','Tokio','Hiroshima'],a:2},
+          {id:'easy-new-006',category:'Natur & Tierwelt',q:'Welches Tier ist das größte Säugetier der Erde?',o:['Afrikanischer Elefant','Blauwal','Giraffe','Walhai'],a:1},
+          {id:'easy-new-007',category:'Natur & Tierwelt',q:'Welcher Baum trägt im Herbst Eicheln?',o:['Eiche','Kastanie','Birke','Tanne'],a:0},
+          {id:'easy-new-008',category:'Natur & Tierwelt',q:'Wie nennt man ein Tier, das sich hauptsächlich von Pflanzen ernährt?',o:['Fleischfresser','Pflanzenfresser','Allesfresser','Aasfresser'],a:1},
+          {id:'easy-new-009',category:'Natur & Tierwelt',q:'Welches Insekt produziert Honig?',o:['Ameise','Biene','Libelle','Marienkäfer'],a:1},
+          {id:'easy-new-010',category:'Natur & Tierwelt',q:'Welche Jahreszeit folgt auf den Sommer?',o:['Frühling','Winter','Herbst','Regenzeit'],a:2},
+          {id:'easy-new-011',category:'Wissenschaft',q:'Welcher Planet ist der Sonne am nächsten?',o:['Venus','Merkur','Erde','Mars'],a:1},
+          {id:'easy-new-012',category:'Wissenschaft',q:'In welchem Zustand ist Wasser bei normalem Luftdruck und etwa null Grad Celsius am Gefrierpunkt?',o:['Fest','Gasförmig','Plasma','Immer flüssig'],a:0},
+          {id:'easy-new-013',category:'Wissenschaft',q:'Welches Organ pumpt Blut durch den menschlichen Körper?',o:['Lunge','Leber','Herz','Magen'],a:2},
+          {id:'easy-new-014',category:'Wissenschaft',q:'Wie nennt man die Kraft, die Gegenstände zur Erde zieht?',o:['Magnetismus','Schwerkraft','Reibung','Auftrieb'],a:1},
+          {id:'easy-new-015',category:'Wissenschaft',q:'Welche Farbe hat Chlorophyll, der wichtige Farbstoff in vielen Pflanzen?',o:['Rot','Blau','Grün','Gelb'],a:2},
+          {id:'easy-new-016',category:'Geschichte',q:'In welchem Land entstanden die Olympischen Spiele der Antike?',o:['Italien','Griechenland','Ägypten','Türkei'],a:1},
+          {id:'easy-new-017',category:'Geschichte',q:'Wie hieß das berühmte Passagierschiff, das 1912 auf seiner Jungfernfahrt sank?',o:['Lusitania','Titanic','Queen Mary','Bismarck'],a:1},
+          {id:'easy-new-018',category:'Geschichte',q:'Welche Mauer teilte Berlin während des Kalten Krieges?',o:['Berliner Mauer','Chinesische Mauer','Hadrianswall','Klagemauer'],a:0},
+          {id:'easy-new-019',category:'Kunst & Kultur',q:'Welche Farbe entsteht, wenn man rote und weiße Farbe mischt?',o:['Orange','Rosa','Violett','Braun'],a:1},
+          {id:'easy-new-020',category:'Kunst & Kultur',q:'Welches Instrument hat üblicherweise 88 Tasten?',o:['Klavier','Gitarre','Trompete','Schlagzeug'],a:0},
+          {id:'easy-new-021',category:'Kunst & Kultur',q:'In welcher Stadt steht das Brandenburger Tor?',o:['München','Hamburg','Berlin','Dresden'],a:2},
+          {id:'easy-new-022',category:'Musik',q:'Wie viele Saiten hat eine gewöhnliche sechssaitige Gitarre?',o:['Vier','Fünf','Sechs','Sieben'],a:2},
+          {id:'easy-new-023',category:'Musik',q:'Welches dieser Instrumente gehört zur Familie der Blasinstrumente?',o:['Trompete','Cello','Harfe','Xylophon'],a:0},
+          {id:'easy-new-024',category:'Sport',q:'Wie heißt das große Radrennen, das jedes Jahr durch Frankreich führt?',o:['Giro d’Italia','Tour de France','Vuelta a España','Paris-Roubaix'],a:1},
+          {id:'easy-new-025',category:'Sport',q:'In welcher Sportart erzielt man einen Touchdown?',o:['Basketball','American Football','Handball','Eishockey'],a:1},
+          {id:'easy-new-026',category:'Sport',q:'Welche Karte zeigt ein Fußballschiedsrichter bei einem Platzverweis?',o:['Gelbe Karte','Blaue Karte','Rote Karte','Weiße Karte'],a:2},
+          {id:'easy-new-027',category:'Technik & Alltag',q:'Welches Gerät misst die Temperatur?',o:['Barometer','Thermometer','Lineal','Kompass'],a:1},
+          {id:'easy-new-028',category:'Technik & Alltag',q:'Wofür steht die Abkürzung WLAN im Alltag?',o:['Drahtloses lokales Netzwerk','Weltweites Leitungssystem','Digitales Fernsehformat','Elektronisches Zahlungssystem'],a:0},
+          {id:'easy-new-029',category:'Literatur & Sprache',q:'Wie nennt man eine Geschichte, in der Tiere sprechen und oft eine Lehre vermittelt wird?',o:['Fabel','Krimi','Reiseführer','Lexikon'],a:0},
+          {id:'easy-new-030',category:'Literatur & Sprache',q:'Welches Satzzeichen steht normalerweise am Ende einer Frage?',o:['Punkt','Komma','Fragezeichen','Doppelpunkt'],a:2}
+        ];
+        mergeVariety('easy',freshEasyQuestions);
         const tooEasyMediumIds=new Set(["medium-variety-009","medium-variety-012","medium-variety-014","medium-variety-016","medium-variety-021","medium-variety-022","medium-variety-023","medium-variety-030","medium-variety-042","medium-variety-048","medium-variety-049","medium-variety-052","medium-variety-054","medium-variety-055","medium-variety-059","medium-variety-061","medium-variety-066","medium-variety-068","medium-variety-069","medium-variety-071","medium-variety-072","medium-variety-075","medium-variety-076","medium-variety-078","medium-variety-080","medium-variety-083","medium-variety-089","medium-variety-090","medium-variety-091","medium-variety-094","medium-variety-097","medium-variety-098","medium-variety-103","medium-variety-107","medium-variety-108","medium-variety-110","medium-variety-111"]);
         mergeVariety('medium',varietyMedium.filter(q=>!tooEasyMediumIds.has(q.id)));
         // Neue, zeitgemäße Fragen für die mittlere Stufe: Sport, Kunst, Medien und Allgemeinwissen.
