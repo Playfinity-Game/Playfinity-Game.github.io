@@ -4736,5 +4736,52 @@
     });
 
 </script>
+
+<style id="wordchaos-test-style">
+body > *:not(#wordchaos-test-root){display:none!important}
+#wordchaos-test-root{position:fixed;inset:0;z-index:999999;overflow:auto;background:radial-gradient(circle at 12% 10%,#102b1c 0,transparent 34%),radial-gradient(circle at 90% 85%,#081d39 0,transparent 38%),#050811;color:#f4f7ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:18px}
+#wordchaos-test-root *{box-sizing:border-box}
+.wc-wrap{max-width:980px;margin:auto}.wc-head{text-align:center;padding:12px 0 20px}
+.wc-logo{font-size:clamp(2.4rem,8vw,4.7rem);font-weight:1000;letter-spacing:.04em;line-height:1;text-shadow:0 0 18px #00ff4c66}
+.wc-logo .word{color:#39ff14}.wc-logo .chaos{color:#00cfff;text-shadow:0 0 18px #00cfff99}
+.wc-sub{color:#9ba9bd;margin-top:10px}.wc-panel{background:#0d1424eF;border:1px solid #263650;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 0 26px #00bfff0d}
+.wc-top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.wc-select,.wc-btn,.wc-chat-input{border:1px solid #31506a;background:#111e31;color:#effaff;border-radius:10px;padding:10px 13px;font:inherit}
+.wc-btn{cursor:pointer;font-weight:800}.wc-btn.primary{border-color:#39ff14;color:#39ff14;box-shadow:0 0 12px #39ff1422}.wc-btn.blue{border-color:#00cfff;color:#00cfff}
+.wc-grid{display:grid;grid-template-columns:1fr minmax(230px,.8fr);gap:18px}.wc-clues{display:grid;gap:9px}.wc-clue{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:9px;padding:10px;border:1px solid #263650;border-radius:10px;background:#0a1020}.wc-num{color:#00cfff;font-weight:900}.wc-answer{display:flex;gap:3px;flex-wrap:wrap}.wc-cell{width:24px;height:30px;border:1px solid #40516a;border-radius:5px;display:grid;place-items:center;font-weight:900;color:#39ff14;background:#101b2b}.wc-cell.filled{border-color:#39ff14;box-shadow:0 0 8px #39ff1433}
+.wc-ring{position:relative;width:min(270px,75vw);aspect-ratio:1;margin:10px auto 0;border:1px dashed #00cfff77;border-radius:50%;display:grid;place-items:center}
+.wc-letter{position:absolute;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#102b3c;border:1px solid #00cfff;color:#fff;font-size:1.15rem;font-weight:950;box-shadow:0 0 13px #00cfff33;cursor:pointer;touch-action:none}
+.wc-letter.selected{background:#39ff14;color:#061009;border-color:#39ff14;box-shadow:0 0 16px #39ff14}
+.wc-center{font-size:.72rem;color:#9eb4c9;text-align:center;max-width:90px}
+.wc-current{min-height:42px;text-align:center;color:#39ff14;font-size:1.35rem;font-weight:950;letter-spacing:.12em;margin:8px}
+.wc-note{font-size:.82rem;color:#9ba9bd;text-align:center;line-height:1.5}.wc-chat{display:flex;gap:8px;flex-wrap:wrap}.wc-chat input{flex:1;min-width:180px}.wc-status{color:#39ff14;min-height:22px;font-size:.9rem;margin-top:8px}
+@media(max-width:720px){.wc-grid{grid-template-columns:1fr}.wc-panel{padding:14px}.wc-clue{grid-template-columns:28px 1fr}.wc-answer{grid-column:2}.wc-top{align-items:flex-start}}
+</style>
+<div id="wordchaos-test-root">
+ <div class="wc-wrap">
+  <header class="wc-head"><div class="wc-logo"><span class="word">WORD</span><span class="chaos">CHAOS</span></div><div class="wc-sub">PLAYFINITY · RÄTSEL-TESTVERSION</div></header>
+  <section class="wc-panel wc-top"><div><b style="color:#00cfff">TEST-RÄTSEL</b><div class="wc-note" style="text-align:left">Wähle ein Rätsel und knacke die Wörter.</div></div><select class="wc-select" id="wc-puzzle"></select></section>
+  <section class="wc-panel"><div class="wc-grid"><div><h3 style="color:#00cfff;margin-bottom:12px">WORTFELD</h3><div class="wc-clues" id="wc-clues"></div></div><div><h3 style="color:#39ff14;text-align:center">BUCHSTABENKREIS</h3><div class="wc-ring" id="wc-ring"><div class="wc-center">Buchstaben<br>verbinden</div></div><div class="wc-current" id="wc-current">—</div><div class="wc-note">Buchstaben antippen oder mit Maus/Finger verbinden. Danach wird das Wort geprüft.</div><div style="text-align:center;margin-top:12px"><button class="wc-btn primary" id="wc-clear">Zurücksetzen</button></div></div></div></section>
+  <section class="wc-panel"><h3 style="color:#00cfff;margin-bottom:8px">💬 CHAT-ANTWORT TESTEN</h3><div class="wc-note" style="text-align:left;margin-bottom:10px">So können Zuschauer antworten: <b>1 BAHNHOF</b> oder <b>6 BAHN</b></div><div class="wc-chat"><input class="wc-chat-input" id="wc-chat-input" placeholder="z. B. 1 BAHNHOF"><button class="wc-btn blue" id="wc-chat-send">Antwort senden</button></div><div class="wc-status" id="wc-status" aria-live="polite"></div></section>
+ </div>
+</div>
+<script id="wordchaos-test-script">
+(()=>{
+ const puzzles=[
+ {name:"1 · Bahnhof & Reise",clues:[["1","Ort, an dem Züge halten","BAHNHOF"],["2","Fährt auf Schienen","ZUG"],["3","Gegenteil von Ankunft","ABFAHRT"]]},
+ {name:"2 · Zuhause",clues:[["1","Dort schläft man nachts","BETT"],["2","Öffnet und schließt einen Raum","TUER"],["3","Steht oft im Wohnzimmer","SOFA"]]},
+ {name:"3 · Natur",clues:[["1","Leuchtet am Tag am Himmel","SONNE"],["2","Fällt aus Wolken","REGEN"],["3","Hat Blätter und einen Stamm","BAUM"]]}
+ ];
+ const $=id=>document.getElementById(id);let pi=0,selected=[],solved=new Set();
+ const pool=p=>[...new Set(p.clues.flatMap(c=>c[2].split('')))].sort(()=>Math.random()-.5);
+ let letters=[];
+ function render(){const p=puzzles[pi];$('wc-puzzle').value=pi;$('wc-clues').innerHTML='';p.clues.forEach(([n,h,w])=>{const row=document.createElement('div');row.className='wc-clue';const num=document.createElement('span');num.className='wc-num';num.textContent=n;const hint=document.createElement('span');hint.textContent=h;const cells=document.createElement('span');cells.className='wc-answer';for(let i=0;i<w.length;i++){const c=document.createElement('span');c.className='wc-cell'+(solved.has(n)?' filled':'');c.textContent=solved.has(n)?w[i]:' ';cells.append(c)}row.append(num,hint,cells);$('wc-clues').append(row)});
+ letters=pool(p);$('wc-ring').querySelectorAll('.wc-letter').forEach(x=>x.remove());letters.forEach((l,i)=>{const a=i*2*Math.PI/letters.length-Math.PI/2;const b=document.createElement('button');b.type='button';b.className='wc-letter';b.textContent=l;b.style.left='calc(50% + '+Math.cos(a)*39+'% - 21px)';b.style.top='calc(50% + '+Math.sin(a)*39+'% - 21px)';b.addEventListener('pointerdown',e=>{e.preventDefault();choose(i)});$('wc-ring').append(b)});selected=[];update();$('wc-status').textContent='';}
+ function update(){$('wc-current').textContent=selected.map(i=>letters[i]).join('')||'—';$('wc-ring').querySelectorAll('.wc-letter').forEach((b,i)=>b.classList.toggle('selected',selected.includes(i)))}
+ function choose(i){if(selected.includes(i))return;selected.push(i);update();const word=selected.map(x=>letters[x]).join('');const p=puzzles[pi];const match=p.clues.find(c=>c[2]===word&&!solved.has(c[0]));if(match){solved.add(match[0]);$('wc-status').textContent='✓ Richtig! '+match[0]+' · '+word;render();if(solved.size===p.clues.length)$('wc-status').textContent='🎉 Rätsel komplett gelöst!';return}if(!p.clues.some(c=>c[2].startsWith(word))){$('wc-status').textContent='Noch nicht richtig – versuch es erneut.';selected=[];update()}}
+ function submitChat(){const raw=$('wc-chat-input').value.trim().toUpperCase().replace(/\s+/g,' ');const m=raw.match(/^(\d+)\s+([A-ZÄÖÜ]+)$/);if(!m){$('wc-status').textContent='Format: Nummer WORT (z. B. 1 BAHNHOF)';return}const clue=puzzles[pi].clues.find(c=>c[0]===m[1]);if(clue&&clue[2]===m[2]){solved.add(m[1]);$('wc-status').textContent='💬 Chat: richtig! '+m[1]+' · '+m[2];render();if(solved.size===puzzles[pi].clues.length)$('wc-status').textContent='🎉 Rätsel komplett gelöst!'}else $('wc-status').textContent='Chat-Antwort leider falsch.';$('wc-chat-input').value=''}
+ puzzles.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.name;$('wc-puzzle').append(o)});$('wc-puzzle').addEventListener('change',()=>{pi=Number($('wc-puzzle').value);solved=new Set();render()});$('wc-clear').addEventListener('click',()=>{selected=[];update()});$('wc-chat-send').addEventListener('click',submitChat);$('wc-chat-input').addEventListener('keydown',e=>{if(e.key==='Enter')submitChat()});render();
+})();
+</script>
+
 </body>
 </html>
