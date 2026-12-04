@@ -1350,7 +1350,7 @@
     #pf-winner-footer{margin-top:11px;color:#778092;font-size:.66rem;letter-spacing:.05em}
     #pf-winner-helpers.lcs-final-board{max-height:38vh;overflow:auto;text-align:left;padding:10px 12px;background:#0d111b;border:1px solid #303746;border-radius:12px}
     #pf-winner-helpers.lcs-final-board>strong{display:block;color:#fbbf24;text-align:center;font-size:.72rem;letter-spacing:.1em;margin-bottom:8px}
-    .lcs-final-row{display:flex;align-items:center;gap:9px;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.08);color:#e5e7eb;font-size:.8rem}
+    .lcs-final-row{display:flex;align-items:center;gap:9px;padding:7px 2px;border-bottom:1px solid rgba(255,255,255,.08);color:#e5e7eb;font-size:.68rem;line-height:1.25}
     .lcs-final-row:last-child{border-bottom:0}.lcs-final-row.is-winner{color:#fff}
     .lcs-final-rank{width:24px;flex:none;color:#fbbf24;font-weight:950}
     .lcs-final-name{min-width:0;flex:1;overflow-wrap:anywhere;font-weight:750}
@@ -4436,7 +4436,7 @@
         list.innerHTML='';
         if(!this.roundEliminated.length){
           const empty=document.createElement('div');empty.className='lcs-round-empty';
-          empty.textContent=manual?'Niemand hatte die richtige Antwort. Alle bleiben im Spiel.':'Niemand ist ausgeschieden.';
+          empty.textContent='ALLE HABEN RICHTIG GEANTWORTET! Alle Teilnehmer bleiben im Spiel.';
           list.appendChild(empty);
         }else this.roundEliminated.forEach(player=>{
           const row=document.createElement('div');row.className='lcs-round-player';
