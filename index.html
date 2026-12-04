@@ -4434,7 +4434,7 @@
         if(this.phase!=='question')return;
         const match=msg.match(/^!?\s*(?:antwort\s*)?([ABCD])\s*[.!?]?$/i);
         const id=String(user.id),name=String(user.name||'Zuschauer');
-        this.chatComments.push({id,name,text:msg,answer:match?match[1].toUpperCase():null});
+        if(match)this.chatComments.push({id,name,text:match[1].toUpperCase(),answer:match[1].toUpperCase()});
         if(this.chatComments.length>30)this.chatComments.splice(0,this.chatComments.length-30);
         let player=this.players.get(id);
         if(match&&player){
@@ -4564,9 +4564,8 @@
             const row=document.createElement('div');row.className='lcs-live-comment';
             const body=document.createElement('div');body.className='lcs-live-comment-body';
             const name=document.createElement('span');name.className='lcs-live-comment-name';name.textContent=comment.name;
-            const message=document.createElement('span');message.className='lcs-live-comment-text';message.textContent=comment.text;
+            const message=document.createElement('span');message.className='lcs-live-comment-text';message.textContent=comment.answer||comment.text;
             body.append(name,message);row.appendChild(body);
-            if(comment.answer){const answer=document.createElement('span');answer.className='lcs-live-comment-answer';answer.textContent=comment.answer;row.appendChild(answer);}
             liveCommentsList.appendChild(row);
           });
         }
