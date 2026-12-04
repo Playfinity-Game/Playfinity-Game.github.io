@@ -1635,7 +1635,7 @@
 #screen-wordchaos .wc-wheel{position:relative;width:min(245px,64vw);aspect-ratio:1;margin:0 auto;border-radius:50%;border:1px solid rgba(0,240,255,.55);background:radial-gradient(circle,#17243b 0 24%,#0b1428 25% 100%);box-shadow:inset 0 0 35px #00f0ff18,0 0 25px #00f0ff18;touch-action:none;user-select:none;-webkit-user-select:none;display:block;overflow:visible}
 #screen-wordchaos .wc-wheel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
 #screen-wordchaos .wc-wheel polyline{fill:none;stroke:var(--neon-green);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #00ff9d)}
-#screen-wordchaos .wc-letter{position:absolute!important;z-index:3!important;transform:translate(-50%,-50%);width:38px;height:38px;min-width:38px;padding:0!important;margin:0!important;border:1px solid rgba(0,240,255,.35)!important;border-radius:50%;display:grid!important;place-items:center;background:#101d35!important;color:#fff!important;font-size:1.25rem!important;line-height:1;font-weight:950;opacity:1!important;visibility:visible!important;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:none}
+#screen-wordchaos .wc-letter{position:absolute!important;z-index:3!important;transform:translate(-50%,-50%);width:38px;height:38px;min-width:38px;padding:0!important;margin:0!important;border:1px solid rgba(0,240,255,.55)!important;border-radius:50%;display:grid!important;place-items:center;background:#101d35!important;color:#fff!important;font-size:1.25rem!important;line-height:1;font-weight:950;opacity:1!important;visibility:visible!important;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:none}
 #screen-wordchaos .wc-letter.selected{background:var(--neon-green);color:#06130e;box-shadow:0 0 0 4px #00ff9d22,0 0 22px #00ff9d88}
 #screen-wordchaos .wc-wheel-tools{display:flex;justify-content:center;margin-top:8px}
 #screen-wordchaos .wc-wheel-tools button,#screen-wordchaos .wc-actions button{border:1px solid var(--border-glow);border-radius:10px;padding:9px 14px;background:#10182b;color:var(--text-main);font-weight:800}
@@ -1924,6 +1924,14 @@
           <h2 class="wc-label">BUCHSTABEN VERBINDEN</h2>
           <div class="wc-wheel" id="wc-wheel">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="wc-line" points=""></polyline></svg>
+            <button type="button" class="wc-letter" data-index="0" style="left:50%;top:15%">S</button>
+            <button type="button" class="wc-letter" data-index="1" style="left:74.75%;top:25.75%">T</button>
+            <button type="button" class="wc-letter" data-index="2" style="left:85%;top:50%">R</button>
+            <button type="button" class="wc-letter" data-index="3" style="left:74.75%;top:74.25%">A</button>
+            <button type="button" class="wc-letter" data-index="4" style="left:50%;top:85%">N</button>
+            <button type="button" class="wc-letter" data-index="5" style="left:25.25%;top:74.25%">D</button>
+            <button type="button" class="wc-letter" data-index="6" style="left:15%;top:50%">E</button>
+            <button type="button" class="wc-letter" data-index="7" style="left:25.25%;top:25.75%">N</button>
           </div>
           <div class="wc-wheel-tools"><button type="button" id="wc-shuffle">⤨ Mischen</button></div>
         </section>
