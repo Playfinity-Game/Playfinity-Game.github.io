@@ -26,8 +26,8 @@
       -webkit-user-select: none;
     }
 
-    html.embed-mode, html.embed-mode body { min-height: 100%; }
-    html.embed-mode body { padding-top: 10px; }
+    html.embed-mode, html.embed-mode body { min-height: 100%; height: 100%; }
+    html.embed-mode body { padding-top: 4px; padding-bottom: 6px; }
     html.embed-mode .topbar { display: none; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -434,7 +434,7 @@
 
     /* Mobile layout: kompakter, besser bedienbar und ohne horizontales Scrollen */
     @media (max-width: 600px) {
-      body { min-height: 100svh; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+      body { min-height: 100svh; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
       .status-bar {
         width: calc(100% - 20px);
         max-width: 450px;
@@ -487,23 +487,34 @@
       .pf-btn { min-height: 32px; font-size: 0.64rem; }
     }
 
-    @media (max-height: 680px) and (max-width: 600px) {
-      .crossword { width: min(100%, 270px); }
-      .cell { border-radius: 5px; }
-      .wheel { width: 150px; height: 150px; margin-bottom: 5px; }
-      .node { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
-      .center-hub { width: 38px; height: 38px; }
-      .panel { padding-top: 6px; padding-bottom: 6px; }
-      .panel-title { margin-bottom: 4px; }
-      .preview-slot { height: 24px; margin: 1px 0; }
-      .pf-btn { min-height: 30px; padding: 4px; }
+    /* Höhenabhängiges Layout: gut lesbar bleiben und trotzdem in den Viewport passen. */
+    @media (max-height: 700px) and (max-width: 600px) {
+      .status-bar { margin-top: 4px; margin-bottom: 4px; }
+      .panel { padding-top: 7px; padding-bottom: 7px; }
+      .panel-title { margin-bottom: 5px; }
+      .crossword { width: min(100%, 310px); }
+      .preview-slot { height: 26px; margin: 2px 0; }
+      .wheel {
+        width: clamp(170px, 30dvh, 205px);
+        height: clamp(170px, 30dvh, 205px);
+        margin-bottom: 5px;
+      }
+      .node { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
+      .center-hub { width: 44px; height: 44px; }
+      .pf-btn { min-height: 32px; padding: 4px 6px; }
     }
 
-    @media (max-height: 720px) and (max-width: 600px) {
-      .status-bar { margin-top: 5px; margin-bottom: 5px; }
-      .panel { padding-top: 9px; padding-bottom: 9px; }
-      .preview-slot { height: 30px; margin: 3px 0; }
-      .wheel { margin-bottom: 8px; }
+    @media (max-height: 580px) and (max-width: 600px) {
+      .crossword { width: min(100%, 270px); }
+      .wheel {
+        width: 164px;
+        height: 164px;
+      }
+      .node { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+      .center-hub { width: 40px; height: 40px; }
+      .panel { padding-top: 5px; padding-bottom: 5px; }
+      .preview-slot { height: 22px; margin: 1px 0; }
+      .pf-btn { min-height: 29px; font-size: 0.66rem; }
     }
   </style>
 </head>
