@@ -1622,11 +1622,15 @@
 #screen-wordchaos { padding: 0 !important; }
 #screen-wordchaos .wc-embed-wrap { width: 100%; max-width: 760px; margin: 0 auto; }
 #screen-wordchaos .wc-embed-frame {
-  display: block; width: 100%; height: calc(100dvh - 88px); min-height: 620px;
+  display: block; width: 100%; height: calc(100dvh - 104px); min-height: 0;
+  max-height: calc(100dvh - 104px);
   border: 0; border-radius: 16px; background: #080d1a; overflow: hidden;
 }
 @media (max-width: 600px) {
-  #screen-wordchaos .wc-embed-frame { height: calc(100dvh - 72px); min-height: 590px; border-radius: 0; }
+  #screen-wordchaos .wc-embed-frame {
+    height: calc(100dvh - 78px); min-height: 0;
+    max-height: calc(100dvh - 78px); border-radius: 0;
+  }
 }
 
 /* WORDCHAOS – styles scoped to its own game screen */
