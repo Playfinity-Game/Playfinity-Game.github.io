@@ -6547,8 +6547,10 @@
           root.appendChild(sprite);
         }
         else return;
-        root.querySelector('.pf-effect-label').textContent = labels[action];
-        root.classList.add('active');
+        if (action !== 'washer') {
+          root.querySelector('.pf-effect-label').textContent = labels[action];
+          root.classList.add('active');
+        }
         clearTimeout(this.effectTimer);
         this.effectTimer = setTimeout(() => {
           document.body.classList.remove('pf-admin-shake','pf-admin-glitch','pf-admin-invert','pf-admin-spin','pf-admin-pixel','pf-admin-ice');
