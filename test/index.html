@@ -5226,6 +5226,16 @@
     document.getElementById('wc-btn-reset').addEventListener('click', resetLevel);
     document.getElementById('wc-btn-replay').addEventListener('click', resetLevel);
 
+    // Das Rad wird erst positioniert, sobald Playfinity den Spielbildschirm sichtbar macht.
+    const wordChaosScreen = document.getElementById('screen-wordchaos');
+    const wordChaosScreenObserver = new MutationObserver(() => {
+      if (wordChaosScreen.classList.contains('active')) requestAnimationFrame(renderWheel);
+    });
+    wordChaosScreenObserver.observe(wordChaosScreen, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', () => {
+      if (wordChaosScreen.classList.contains('active')) renderWheel();
+    });
+
     buildGrid();
     renderWheel();
   
