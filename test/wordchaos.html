@@ -444,10 +444,10 @@
       .stat-chip { padding: 6px 10px; font-size: clamp(0.7rem, 3.2vw, 0.82rem); gap: 5px; }
       .panel {
         width: calc(100% - 20px);
-        padding: 12px 8px;
+        padding: 9px 7px;
         border-radius: 15px;
       }
-      .panel-title { margin-bottom: 9px; font-size: 0.7rem; letter-spacing: 1.8px; }
+      .panel-title { margin-bottom: 6px; font-size: 0.68rem; letter-spacing: 1.5px; }
       .crossword {
         grid-template-columns: repeat(8, minmax(0, 1fr));
         grid-template-rows: repeat(5, auto);
@@ -456,20 +456,21 @@
         aspect-ratio: 8 / 5;
       }
       .cell { aspect-ratio: 1; min-width: 0; border-radius: 6px; font-size: clamp(0.82rem, 4vw, 1.08rem); }
-      .preview-slot { height: 38px; margin: 5px 0; }
+      .preview-slot { height: 30px; margin: 2px 0; }
       .preview-pill { padding: 5px 15px; font-size: 1rem; letter-spacing: 2px; }
       .wheel {
-        width: clamp(210px, 68vw, 244px);
-        height: clamp(210px, 68vw, 244px);
-        margin-bottom: 12px;
+        width: clamp(164px, 48vw, 196px);
+        height: clamp(164px, 48vw, 196px);
+        margin-bottom: 7px;
+        flex: 0 0 auto;
       }
-      .node { width: 42px; height: 42px; margin: -21px 0 0 -21px; font-size: 1.12rem; }
-      .center-hub { width: 52px; height: 52px; font-size: 1.15rem; }
-      .btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .node { width: 36px; height: 36px; margin: -18px 0 0 -18px; font-size: 1rem; }
+      .center-hub { width: 44px; height: 44px; font-size: 1rem; }
+      .btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
       .pf-btn {
-        min-height: 42px;
+        min-height: 34px;
         justify-content: center;
-        padding: 8px 6px;
+        padding: 5px 5px;
         font-size: clamp(0.68rem, 2.9vw, 0.78rem);
         white-space: normal;
         line-height: 1.2;
@@ -477,12 +478,25 @@
     }
 
     @media (max-width: 360px) {
-      .status-bar { width: calc(100% - 16px); }
-      .stat-chip { padding: 5px 7px; font-size: 0.68rem; }
-      .panel { width: calc(100% - 16px); padding: 10px 6px; }
-      .wheel { width: 208px; height: 208px; }
-      .node { width: 39px; height: 39px; margin: -19.5px 0 0 -19.5px; }
-      .pf-btn { font-size: 0.66rem; }
+      .status-bar { width: calc(100% - 16px); margin-top: 4px; margin-bottom: 4px; }
+      .stat-chip { padding: 4px 6px; font-size: 0.66rem; }
+      .panel { width: calc(100% - 16px); padding: 7px 5px; }
+      .wheel { width: 158px; height: 158px; }
+      .node { width: 34px; height: 34px; margin: -17px 0 0 -17px; font-size: 0.94rem; }
+      .center-hub { width: 40px; height: 40px; }
+      .pf-btn { min-height: 32px; font-size: 0.64rem; }
+    }
+
+    @media (max-height: 680px) and (max-width: 600px) {
+      .crossword { width: min(100%, 270px); }
+      .cell { border-radius: 5px; }
+      .wheel { width: 150px; height: 150px; margin-bottom: 5px; }
+      .node { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+      .center-hub { width: 38px; height: 38px; }
+      .panel { padding-top: 6px; padding-bottom: 6px; }
+      .panel-title { margin-bottom: 4px; }
+      .preview-slot { height: 24px; margin: 1px 0; }
+      .pf-btn { min-height: 30px; padding: 4px; }
     }
 
     @media (max-height: 720px) and (max-width: 600px) {
@@ -660,8 +674,9 @@
     function renderWheel() {
       nodes.forEach(n => n.remove());
       nodes = [];
-      const center = 128;
-      const radius = 94;
+      const size = wheelEl.clientWidth;
+      const center = size / 2;
+      const radius = size * 0.365;
 
       order.forEach((char, idx) => {
         const angle = (idx / order.length) * Math.PI * 2 - Math.PI / 2;
@@ -712,7 +727,8 @@
       const x = clientX - rect.left;
       const y = clientY - rect.top;
       pointer = { x, y };
-      return nodes.findIndex(n => Math.hypot(x - n.dataset.x, y - n.dataset.y) <= 26);
+      const nodeRadius = nodes[0] ? nodes[0].offsetWidth / 2 : 18;
+      return nodes.findIndex(n => Math.hypot(x - n.dataset.x, y - n.dataset.y) <= nodeRadius + 7);
     }
 
     // Fly-in Hop Animation from Preview Pill into Grid Cell
