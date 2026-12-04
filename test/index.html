@@ -1618,6 +1618,17 @@
     body.stream-mode .screen { max-width: 100%; }
 
   
+/* WORDCHAOS – eingebettete Originaldatei aus /test/wordchaos.html */
+#screen-wordchaos { padding: 0 !important; }
+#screen-wordchaos .wc-embed-wrap { width: 100%; max-width: 760px; margin: 0 auto; }
+#screen-wordchaos .wc-embed-frame {
+  display: block; width: 100%; height: calc(100dvh - 88px); min-height: 620px;
+  border: 0; border-radius: 16px; background: #080d1a; overflow: hidden;
+}
+@media (max-width: 600px) {
+  #screen-wordchaos .wc-embed-frame { height: calc(100dvh - 72px); min-height: 590px; border-radius: 0; }
+}
+
 /* WORDCHAOS – styles scoped to its own game screen */
 #screen-wordchaos .wc-wrap{width:min(100%,560px);margin:0 auto;display:flex;flex-direction:column;gap:12px}
 #screen-wordchaos .wc-panel{background:rgba(12,18,38,.78);border:1px solid rgba(0,240,255,.22);border-radius:16px;padding:12px;box-shadow:0 10px 28px #0003}
@@ -1912,31 +1923,16 @@
     </section>
 
 
-    <!-- SCREEN: WORDCHAOS -->
+    <!-- SCREEN: WORDCHAOS – eigenständige GitHub-Version -->
     <section class="screen" id="screen-wordchaos">
-      <div class="wc-wrap">
-        <section class="wc-panel">
-          <h2 class="wc-label">WORTFELD</h2>
-          <div class="wc-grid" id="wc-grid" aria-label="Kreuzworträtsel"></div>
-        </section>
-        <div class="wc-preview" id="wc-preview" hidden aria-live="polite"></div>
-        <section class="wc-panel wc-wheel-panel">
-          <h2 class="wc-label">BUCHSTABEN VERBINDEN</h2>
-          <div class="wc-wheel" id="wc-wheel">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="wc-line" points=""></polyline></svg>
-            <button type="button" class="wc-letter" data-index="0" style="left:50%;top:15%">S</button>
-            <button type="button" class="wc-letter" data-index="1" style="left:74.75%;top:25.75%">T</button>
-            <button type="button" class="wc-letter" data-index="2" style="left:85%;top:50%">R</button>
-            <button type="button" class="wc-letter" data-index="3" style="left:74.75%;top:74.25%">A</button>
-            <button type="button" class="wc-letter" data-index="4" style="left:50%;top:85%">N</button>
-            <button type="button" class="wc-letter" data-index="5" style="left:25.25%;top:74.25%">D</button>
-            <button type="button" class="wc-letter" data-index="6" style="left:15%;top:50%">E</button>
-            <button type="button" class="wc-letter" data-index="7" style="left:25.25%;top:25.75%">N</button>
-          </div>
-          <div class="wc-wheel-tools"><button type="button" id="wc-shuffle">⤨ Mischen</button></div>
-        </section>
-        <div class="wc-actions"><button type="button" id="wc-clear">Auswahl löschen</button><button type="button" id="wc-reset">Level zurücksetzen</button></div>
-        <div class="wc-status" id="wc-status" aria-live="polite"></div>
+      <div class="wc-embed-wrap">
+        <iframe
+          class="wc-embed-frame"
+          src="/test/wordchaos.html?embed=1"
+          title="WORDCHAOS"
+          loading="eager"
+          allow="fullscreen"
+        ></iframe>
       </div>
     </section>
 
@@ -2254,7 +2250,6 @@
         if (screenId === 'fivex') WordleGame.startNewGame();
         if (screenId === 'hangmann') HangmannGame.init();
         if (screenId === 'wordfinity') WordfinityGame.init();
-        if (screenId === 'wordchaos') WordChaosGame.init();
         if (screenId === 'megasize' && !SizeItUpGame.initialized) SizeItUpGame.init();
         if (screenId === 'guesswhat' && !PriceIsRightGame.initialized) PriceIsRightGame.init();
       }
