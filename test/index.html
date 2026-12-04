@@ -2323,6 +2323,7 @@
         else if(already){const pill=el('wc-preview');pill.hidden=false;pill.textContent=formed;pill.classList.remove('shake');void pill.offsetWidth;pill.classList.add('shake');el('wc-status').textContent='Dieses Wort wurde schon gefunden.';}
         else{el('wc-status').textContent='';}
         selected=[];paint();
+        if(already){const pill=el('wc-preview');pill.hidden=false;pill.textContent=formed;pill.classList.remove('shake');void pill.offsetWidth;pill.classList.add('shake');}
       }
       function reset(){solved=new Set();selected=[];dragging=false;lastPoint=null;makeGrid();drawWheel();el('wc-status').textContent='';el('wc-preview').hidden=true;}
       function shuffle(){for(let i=letters.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[letters[i],letters[j]]=[letters[j],letters[i]];}selected=[];lastPoint=null;drawWheel();}
