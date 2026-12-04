@@ -3438,13 +3438,13 @@
         // Ersatzfragen: anspruchsvoll, aber noch klar im mittleren Allgemeinwissensbereich.
         const mediumReplacements=[
           {id:'medium-replacement-001',q:'Welcher Fluss bildet einen großen Teil der Grenze zwischen Deutschland und Polen?',o:['Oder','Elbe','Weser','Main'],a:0},
-          {id:'medium-replacement-002',q:'Welches chemische Element trägt das Symbol K?',o:['Kalium','Krypton','Kupfer','Kobalt'],a:0},
-          {id:'medium-replacement-003',q:'Wie nennt man die Umwandlung eines festen Stoffes direkt in einen gasförmigen Zustand?',o:['Sublimation','Kondensation','Destillation','Kristallisation'],a:0},
-          {id:'medium-replacement-004',q:'Welche Stadt war vor Ankara die Hauptstadt der Türkei?',o:['Istanbul','Izmir','Bursa','Antalya'],a:0},
-          {id:'medium-replacement-005',q:'Welcher Schriftsteller erfand die Detektivfigur Sherlock Holmes?',o:['Arthur Conan Doyle','Agatha Christie','Edgar Allan Poe','Charles Dickens'],a:0},
-          {id:'medium-replacement-006',q:'Wie heißt die längste Seite in einem rechtwinkligen Dreieck?',o:['Hypotenuse','Kathete','Tangente','Sehne'],a:0},
+          {id:'medium-replacement-002',q:'Welches chemische Element trägt das Symbol K?',o:['Krypton','Kalium','Kupfer','Kobalt'],a:1},
+          {id:'medium-replacement-003',q:'Wie nennt man die Umwandlung eines festen Stoffes direkt in einen gasförmigen Zustand?',o:['Kondensation','Destillation','Sublimation','Kristallisation'],a:2},
+          {id:'medium-replacement-004',q:'Welche Stadt war vor Ankara die Hauptstadt der Türkei?',o:['Istanbul','Izmir','Bursa','Ankara'],a:3},
+          {id:'medium-replacement-005',q:'Welcher Schriftsteller erfand die Detektivfigur Sherlock Holmes?',o:['Agatha Christie','Arthur Conan Doyle','Edgar Allan Poe','Charles Dickens'],a:1},
+          {id:'medium-replacement-006',q:'Wie heißt die längste Seite in einem rechtwinkligen Dreieck?',o:['Kathete','Hypotenuse','Tangente','Sehne'],a:1},
           {id:'medium-replacement-007',q:'Welches Organ filtert das Blut und bildet Urin?',o:['Niere','Milz','Bauchspeicheldrüse','Gallenblase'],a:0},
-          {id:'medium-replacement-008',q:'In welchem Jahr wurde der Euro als Bargeld in den meisten EU-Ländern eingeführt?',o:['2002','1999','2004','2007'],a:0}
+          {id:'medium-replacement-008',q:'In welchem Jahr wurde der Euro als Bargeld in den meisten EU-Ländern eingeführt?',o:['1999','2004','2007','2002'],a:3}
         ];
         const mediumIdsAfterMove=new Set(this.levelPools.medium.map(q=>q.id));
         this.levelPools.medium.push(...mediumReplacements.filter(q=>!mediumIdsAfterMove.has(q.id)));
