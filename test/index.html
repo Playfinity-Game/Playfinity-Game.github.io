@@ -1617,7 +1617,33 @@
     body.stream-mode main { min-height: calc(100vh - 48px); }
     body.stream-mode .screen { max-width: 100%; }
 
-  </style>
+  
+/* WORDCHAOS – styles scoped to its own game screen */
+#screen-wordchaos .wc-wrap{width:min(100%,560px);margin:0 auto;display:flex;flex-direction:column;gap:12px}
+#screen-wordchaos .wc-panel{background:rgba(12,18,38,.78);border:1px solid rgba(0,240,255,.22);border-radius:16px;padding:12px;box-shadow:0 10px 28px #0003}
+#screen-wordchaos .wc-label{font-size:.76rem;font-weight:900;letter-spacing:.13em;color:var(--neon-cyan);text-align:center;margin:0 0 10px}
+#screen-wordchaos .wc-grid{display:grid;grid-template-columns:repeat(8,34px);grid-template-rows:repeat(7,34px);gap:3px;justify-content:center;max-width:100%;overflow:visible}
+#screen-wordchaos .wc-cell{width:34px;height:34px;border:1px solid rgba(0,240,255,.35);border-radius:7px;background:#101a2b;display:grid;place-items:center;color:#fff;font-size:1.02rem;font-weight:900}
+#screen-wordchaos .wc-cell.empty{visibility:hidden;border:0;background:transparent}
+#screen-wordchaos .wc-cell.revealed{background:linear-gradient(145deg,#0d8068,#0c493e);border-color:var(--neon-green);color:#eafff6;box-shadow:0 0 10px #00ff9d35;animation:wc-pop .22s ease-out both}
+@keyframes wc-pop{0%{transform:scale(.55);opacity:.3}75%{transform:scale(1.13)}100%{transform:scale(1);opacity:1}}
+#screen-wordchaos .wc-preview{align-self:center;min-width:84px;min-height:32px;padding:5px 16px;border:1px solid var(--neon-green);border-radius:999px;background:#073b31;color:#cffff0;text-align:center;font-weight:950;letter-spacing:.18em;box-shadow:0 0 16px #00ff9d40}
+#screen-wordchaos .wc-preview[hidden]{display:none}
+#screen-wordchaos .wc-preview.shake{animation:wc-shake .28s ease}
+@keyframes wc-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+#screen-wordchaos .wc-wheel-panel{position:relative}
+#screen-wordchaos .wc-wheel{position:relative;width:min(310px,76vw);aspect-ratio:1;margin:0 auto;border-radius:50%;border:1px solid rgba(0,240,255,.55);background:radial-gradient(circle,#17243b 0 24%,#0b1428 25% 100%);box-shadow:inset 0 0 35px #00f0ff18,0 0 25px #00f0ff18;touch-action:none;user-select:none;-webkit-user-select:none}
+#screen-wordchaos .wc-wheel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+#screen-wordchaos .wc-wheel polyline{fill:none;stroke:var(--neon-green);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #00ff9d)}
+#screen-wordchaos .wc-letter{position:absolute;z-index:2;transform:translate(-50%,-50%);width:48px;height:48px;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:#fff;font-size:1.55rem;font-weight:950;cursor:pointer;touch-action:none}
+#screen-wordchaos .wc-letter.selected{background:var(--neon-green);color:#06130e;box-shadow:0 0 0 4px #00ff9d22,0 0 22px #00ff9d88}
+#screen-wordchaos .wc-wheel-tools{display:flex;justify-content:center;margin-top:8px}
+#screen-wordchaos .wc-wheel-tools button,#screen-wordchaos .wc-actions button{border:1px solid var(--border-glow);border-radius:10px;padding:9px 14px;background:#10182b;color:var(--text-main);font-weight:800}
+#screen-wordchaos .wc-wheel-tools button{color:var(--neon-cyan)}
+#screen-wordchaos .wc-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+#screen-wordchaos .wc-status{min-height:22px;text-align:center;color:var(--neon-green);font-size:.85rem;font-weight:800}
+@media(max-width:390px){#screen-wordchaos .wc-grid{grid-template-columns:repeat(8,29px);grid-template-rows:repeat(7,29px);gap:2px}#screen-wordchaos .wc-cell{width:29px;height:29px;font-size:.9rem}#screen-wordchaos .wc-letter{width:43px;height:43px}}
+</style>
 </head>
 
 <body>
@@ -1714,7 +1740,11 @@
                     <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-purple)">Jetzt raten ›</span></div>
                   </div>
         </div>
-        <div class="dots" aria-label="Kartenposition"></div>
+                  <div class="game-card card-purple" onclick="PlayfinityRouter.go('wordchaos')">
+            <div><div class="card-badge" style="color:var(--neon-green)">Neues Worträtsel</div><div class="card-title"><span style="color:var(--neon-cyan)">WORD</span><span style="color:var(--neon-green)">CHAOS</span></div><div class="card-desc">Verbinde Buchstaben und löse das Kreuzworträtsel.</div></div>
+            <div class="card-footer"><span class="btn-play-card">Starten ›</span></div>
+          </div>
+<div class="dots" aria-label="Kartenposition"></div>
       </section>
       <section class="category-section" data-category="quiz-show">
         <div class="category-header">
@@ -1881,6 +1911,26 @@
       </div>
     </section>
 
+
+    <!-- SCREEN: WORDCHAOS -->
+    <section class="screen" id="screen-wordchaos">
+      <div class="wc-wrap">
+        <section class="wc-panel">
+          <h2 class="wc-label">WORTFELD</h2>
+          <div class="wc-grid" id="wc-grid" aria-label="Kreuzworträtsel"></div>
+        </section>
+        <div class="wc-preview" id="wc-preview" hidden aria-live="polite"></div>
+        <section class="wc-panel wc-wheel-panel">
+          <h2 class="wc-label">BUCHSTABEN VERBINDEN</h2>
+          <div class="wc-wheel" id="wc-wheel">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline id="wc-line" points=""></polyline></svg>
+          </div>
+          <div class="wc-wheel-tools"><button type="button" id="wc-shuffle">⤨ Mischen</button></div>
+        </section>
+        <div class="wc-actions"><button type="button" id="wc-clear">Auswahl löschen</button><button type="button" id="wc-reset">Level zurücksetzen</button></div>
+        <div class="wc-status" id="wc-status" aria-live="polite"></div>
+      </div>
+    </section>
 
     <!-- SCREEN: WORDFINITY -->
     <section class="screen" id="screen-wordfinity">
@@ -2193,11 +2243,103 @@
         if (screenId === 'fivex') WordleGame.startNewGame();
         if (screenId === 'hangmann') HangmannGame.init();
         if (screenId === 'wordfinity') WordfinityGame.init();
+        if (screenId === 'wordchaos') WordChaosGame.init();
         if (screenId === 'megasize' && !SizeItUpGame.initialized) SizeItUpGame.init();
         if (screenId === 'guesswhat' && !PriceIsRightGame.initialized) PriceIsRightGame.init();
       }
     };
 
+
+    /* WORDCHAOS – one German crossword test level */
+    const WordChaosGame = (() => {
+      const rows=7,cols=8;
+      const words=[
+        {word:'STRANDEN',row:0,col:0,dir:'across'},
+        {word:'SAND',row:0,col:0,dir:'down'},
+        {word:'TANNE',row:0,col:1,dir:'down'},
+        {word:'RAND',row:0,col:2,dir:'down'},
+        {word:'NASE',row:0,col:4,dir:'down'},
+        {word:'ERDE',row:0,col:6,dir:'down'},
+        // Row 5 / col 1 would collide with TANNE's final E (S vs E).
+        // Put STERN on the next row so every crossing remains valid.
+        {word:'STERN',row:6,col:1,dir:'across'}
+      ];
+      const baseLetters=['S','T','R','A','N','D','E','N'];
+      let solved=new Set(),letters=[],selected=[],dragging=false,initialized=false,lastPoint=null;
+      const el=id=>document.getElementById(id);
+      function positions(w){return Array.from(w.word,(ch,i)=>({r:w.row+(w.dir==='down'?i:0),c:w.col+(w.dir==='across'?i:0),ch}));}
+      function makeGrid(){
+        const cells=new Map();
+        words.forEach((w,wi)=>positions(w).forEach(p=>{const key=p.r+','+p.c;if(!cells.has(key))cells.set(key,{r:p.r,c:p.c,letters:[],words:[]});cells.get(key).letters.push(p.ch);cells.get(key).words.push(wi)}));
+        const grid=el('wc-grid');grid.innerHTML='';
+        for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+          const cell=cells.get(r+','+c),node=document.createElement('div');
+          if(!cell){node.className='wc-cell empty';node.setAttribute('aria-hidden','true')}
+          else{
+            const visible=cell.words.some(wi=>solved.has(wi));
+            node.className='wc-cell'+(visible?' revealed':'');
+            node.textContent=visible?cell.letters[0]:'';
+            node.dataset.key=r+','+c;
+          }
+          grid.append(node);
+        }
+      }
+      function paint(){
+        const wheel=el('wc-wheel');
+        wheel.querySelectorAll('.wc-letter').forEach((node,i)=>node.classList.toggle('selected',selected.includes(i)));
+        const pts=selected.map(i=>{const n=wheel.querySelector('[data-index="'+i+'"]');return {x:parseFloat(n.style.left),y:parseFloat(n.style.top)}});
+        if(lastPoint)pts.push(lastPoint);
+        el('wc-line').setAttribute('points',pts.map(p=>p.x+','+p.y).join(' '));
+        const preview=el('wc-preview');
+        const text=selected.map(i=>letters[i]).join('');
+        preview.textContent=text;preview.hidden=!dragging||!text;
+      }
+      function drawWheel(){
+        const wheel=el('wc-wheel');wheel.querySelectorAll('.wc-letter').forEach(n=>n.remove());
+        letters.forEach((letter,i)=>{
+          const a=i*2*Math.PI/letters.length-Math.PI/2,r=35;
+          const node=document.createElement('button');node.type='button';node.className='wc-letter';node.dataset.index=i;node.textContent=letter;
+          node.setAttribute('aria-label','Buchstabe '+letter);
+          node.style.left=(50+Math.cos(a)*r)+'%';node.style.top=(50+Math.sin(a)*r)+'%';
+          wheel.append(node);
+        });
+        paint();
+      }
+      function hit(x,y){
+        const node=document.elementFromPoint(x,y)?.closest?.('.wc-letter');
+        if(!node||!el('wc-wheel').contains(node))return;
+        const i=Number(node.dataset.index),last=selected[selected.length-1];
+        if(last===i){if(selected.length>1){selected.pop();paint()}return}
+        if(selected.includes(i))return;
+        selected.push(i);paint();
+      }
+      function finish(){
+        if(!selected.length){dragging=false;lastPoint=null;paint();return}
+        const formed=selected.map(i=>letters[i]).join('');
+        const match=words.findIndex((w,i)=>w.word===formed&&!solved.has(i));
+        const already=words.some(w=>w.word===formed)&&words.findIndex(w=>w.word===formed)>=0&&solved.has(words.findIndex(w=>w.word===formed));
+        dragging=false;lastPoint=null;
+        if(match>=0){solved.add(match);makeGrid();el('wc-status').textContent='✓ '+formed+' gefunden!';}
+        else if(already){const pill=el('wc-preview');pill.hidden=false;pill.textContent=formed;pill.classList.remove('shake');void pill.offsetWidth;pill.classList.add('shake');el('wc-status').textContent='Dieses Wort wurde schon gefunden.';}
+        else{el('wc-status').textContent='';}
+        selected=[];paint();
+      }
+      function reset(){solved=new Set();selected=[];dragging=false;lastPoint=null;makeGrid();drawWheel();el('wc-status').textContent='';el('wc-preview').hidden=true;}
+      function shuffle(){for(let i=letters.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[letters[i],letters[j]]=[letters[j],letters[i]];}selected=[];lastPoint=null;drawWheel();}
+      function init(){
+        if(!initialized){initialized=true;const wheel=el('wc-wheel');
+          wheel.addEventListener('pointerdown',e=>{const node=e.target.closest('.wc-letter');if(!node)return;e.preventDefault();dragging=true;selected=[];lastPoint=null;hit(e.clientX,e.clientY);try{wheel.setPointerCapture(e.pointerId)}catch(_){};});
+          wheel.addEventListener('pointermove',e=>{if(!dragging)return;e.preventDefault();const rect=wheel.getBoundingClientRect();lastPoint={x:(e.clientX-rect.left)/rect.width*100,y:(e.clientY-rect.top)/rect.height*100};hit(e.clientX,e.clientY);paint();});
+          const end=e=>{if(!dragging)return;try{wheel.releasePointerCapture(e.pointerId)}catch(_){}finish();};
+          wheel.addEventListener('pointerup',end);wheel.addEventListener('pointercancel',end);
+          el('wc-shuffle').addEventListener('click',shuffle);
+          el('wc-clear').addEventListener('click',()=>{selected=[];dragging=false;lastPoint=null;paint();el('wc-status').textContent='Auswahl gelöscht.'});
+          el('wc-reset').addEventListener('click',reset);
+        }
+        reset();
+      }
+      return {init};
+    })();
 
     /* ==========================================================================
        WORDFINITY – vorberechnete semantische Ranglisten aus GitHub Pages
