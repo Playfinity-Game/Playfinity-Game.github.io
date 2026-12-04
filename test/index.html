@@ -2213,7 +2213,10 @@
           }
           if (action === 'help') showModal('Hilfe & Chat-Befehle', 'FIVEX: ein Wort mit genau fünf Buchstaben.<br>GUESSWHAT: Schätze den Zahlenwert. Die erste Schätzung startet das 15-Sekunden-Antwortfenster.');
         });
-        history.replaceState({ screen: 'menu' }, '', '#menu');
+        const requestedScreen = window.location.hash.slice(1);
+        const initialScreen = document.getElementById('screen-' + requestedScreen) ? requestedScreen : 'menu';
+        history.replaceState({ screen: initialScreen }, '', '#' + initialScreen);
+        this.renderScreen(initialScreen, false);
       },
 
       go(screenId) {
