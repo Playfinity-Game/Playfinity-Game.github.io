@@ -2276,23 +2276,7 @@
     }
 
   </style>
-<style id="wordchaos-game-style">
-.wc-game{width:min(100%,560px);margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.wc-game-top{display:flex;justify-content:space-between;align-items:center;color:var(--neon-cyan);font-size:.76rem;font-weight:900;letter-spacing:.13em;background:rgba(12,18,38,.78);border:1px solid var(--border-glow);border-radius:13px;padding:10px 12px}
-.wc-game-top select{max-width:65%;background:#10182b;color:#fff;border:1px solid #31506a;border-radius:8px;padding:8px;font:inherit;letter-spacing:normal}
-.wc-game-board{min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:14px 8px;background:rgba(12,18,38,.7);border:1px solid rgba(0,240,255,.2);border-radius:16px}
-.wc-game-word-row{display:flex;flex-direction:column;align-items:center;gap:4px}.wc-game-hint{font-size:.68rem;color:var(--text-muted)}
-.wc-game-cells{display:flex;align-items:center;gap:4px}.wc-game-num{display:grid;place-items:center;width:20px;height:20px;margin-right:3px;border-radius:6px;background:var(--neon-cyan);color:#06101a;font-size:.68rem;font-weight:950}
-.wc-game-cell{width:clamp(24px,6vw,35px);height:clamp(29px,7vw,39px);display:grid;place-items:center;border:1px solid #52647e;border-radius:6px;background:#111b2b;color:#eaffef;font-size:1rem;font-weight:950}
-.wc-game-cell.done{border-color:var(--neon-green);background:#123020;color:#baffbd;box-shadow:0 0 10px #00ff9d44}
-.wc-game-word{min-height:30px;text-align:center;color:var(--neon-green);font-size:1.15rem;font-weight:950;letter-spacing:.18em;text-shadow:0 0 12px #00ff9d55}
-.wc-game-ring{position:relative;width:min(310px,76vw);aspect-ratio:1;margin:0 auto;border:1px solid #00f0ff88;border-radius:50%;background:radial-gradient(circle,#17243b 0 24%,#0b1428 25% 100%);box-shadow:inset 0 0 35px #00f0ff18,0 0 25px #00f0ff18;touch-action:none}
-.wc-game-ring svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.wc-game-ring polyline{fill:none;stroke:var(--neon-green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #00ff9d)}
-.wc-game-letter{position:absolute;z-index:2;transform:translate(-50%,-50%);width:clamp(42px,11vw,52px);height:clamp(42px,11vw,52px);display:grid;place-items:center;border:2px solid var(--neon-cyan);border-radius:50%;background:linear-gradient(145deg,#173b50,#0c2638);color:#fff;font-size:1.25rem;font-weight:950;box-shadow:0 0 14px #00f0ff44;pointer-events:auto}
-.wc-game-letter.selected{background:var(--neon-green);border-color:#d6ffc9;color:#06120a;box-shadow:0 0 22px var(--neon-green);transform:translate(-50%,-50%) scale(1.08)}
-.wc-game-help{text-align:center;color:var(--text-muted);font-size:.75rem;line-height:1.4}.wc-game-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.wc-game-actions button{border:1px solid var(--border-glow);border-radius:9px;padding:9px 12px;background:#10182b;color:var(--text-main);font-weight:750}.wc-game-status{min-height:22px;text-align:center;color:var(--neon-green);font-size:.85rem;font-weight:800}
-@media(max-width:520px){.wc-game{gap:9px}.wc-game-board{padding:10px 5px}.wc-game-cell{width:clamp(21px,5.8vw,28px);height:29px;font-size:.82rem}.wc-game-ring{width:min(290px,76vw)}}
-</style>
+
 </head>
 
 <body>
@@ -2381,11 +2365,7 @@
             <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-purple)">Spielen ›</span></div>
           </div>
         </div>
-          <div class="game-card card-gold" onclick="PlayfinityRouter.go('wordchaos')" role="button" tabindex="0" aria-label="WORDCHAOS starten" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();PlayfinityRouter.go('wordchaos')}">
-            <div><div class="card-badge" style="color:var(--neon-green)">Worträtsel · NEU</div><div class="card-title"><span style="color:#39ff14">WORD</span><span style="color:#00cfff">CHAOS</span></div><div class="card-desc">Verbinde Buchstaben, finde Wörter und fülle das Rätsel Feld für Feld.</div></div>
-            <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-green)">Starten ›</span></div>
-          </div>
-        <div class="dots" aria-label="Kartenposition"></div>
+
       </section>
 
       <section class="category-section" data-category="quiz-show">
@@ -2477,21 +2457,7 @@
       </div>
     </section>
 
-    <!-- SCREEN: WORDCHAOS -->
-    <section class="screen" id="screen-wordchaos">
-      <h1 class="screen-game-title"><span style="color:#39ff14">WORD</span><span style="color:#00cfff">CHAOS</span></h1>
-      <div class="wc-game">
-        <div class="wc-game-top"><span>WORTFELD</span><select id="wc-level" aria-label="WORDCHAOS Rätsel wählen"><option value="0">Level 1 · Bahnhof</option><option value="1">Level 2 · Zuhause</option><option value="2">Level 3 · Natur</option></select></div>
-        <div class="wc-game-board" id="wc-game-board" aria-live="polite"></div>
-        <div class="wc-game-word" id="wc-game-word">BUCHSTABEN VERBINDEN</div>
-        <div class="wc-game-ring" id="wc-game-ring"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="wc-game-line" points=""></polyline></svg></div>
-        <div class="wc-game-help">Finger oder Maus gedrückt halten und über die Buchstaben ziehen. Beim Loslassen wird das Wort geprüft.</div>
-        <div class="wc-game-actions"><button type="button" id="wc-game-clear">Auswahl löschen</button><button type="button" id="wc-game-reset">Level zurücksetzen</button></div>
-        <div class="wc-game-status" id="wc-game-status" aria-live="polite"></div>
-      </div>
-    </section>
 
-    <!-- SCREEN 2: WORDLE -->
     <section class="screen" id="screen-fivex">
       <h1 class="screen-game-title"><span>FIVE</span><span>X</span></h1>
       <div class="wordle-container">
@@ -2993,7 +2959,6 @@
         if (screenId === 'fivex' && !WordleGame.initialized) WordleGame.startNewGame();
         if (screenId === 'hangmann') HangmannGame.init();
         if (screenId === 'wordfinity') WordfinityGame.init();
-        if (screenId === 'wordchaos') WordChaosGame.init();
         if (screenId === 'megasize' && !SizeItUpGame.initialized) SizeItUpGame.init();
         if (screenId === 'guesswhat' && !PriceIsRightGame.initialized) PriceIsRightGame.init();
         if (screenId === 'playduko') PlayDukoGame.init();
@@ -3001,21 +2966,7 @@
     };
 
 
-    const WordChaosGame = (() => {
-      const puzzles=[
-        {name:'Bahnhof',clues:[['1','Hier halten Züge','BAHNHOF'],['2','Fährt auf Schienen','ZUG'],['3','Nicht Ankunft','ABFAHRT']]},
-        {name:'Zuhause',clues:[['1','Hier schläft man','BETT'],['2','Sitzmöbel für mehrere','SOFA'],['3','Macht einen Raum hell','LAMPE']]},
-        {name:'Natur',clues:[['1','Leuchtet am Tag','SONNE'],['2','Fällt aus Wolken','REGEN'],['3','Wächst im Wald','BAUM']]}
-      ];
-      let level=0,solved=new Set(),letters=[],selected=[],dragging=false,initialized=false;
-      const el=id=>document.getElementById(id);
-      function update(){el('wc-game-word').textContent=selected.map(i=>letters[i]).join('')||'BUCHSTABEN VERBINDEN';el('wc-game-ring').querySelectorAll('.wc-game-letter').forEach((node,i)=>node.classList.toggle('selected',selected.includes(i)));const pts=selected.map(i=>{const n=el('wc-game-ring').querySelector('[data-index="'+i+'"]');return parseFloat(n.style.left)+','+parseFloat(n.style.top)});el('wc-game-line').setAttribute('points',pts.join(' '));}
-      function render(){const p=puzzles[level];el('wc-game-board').innerHTML='';p.clues.forEach(([n,h,w])=>{const row=document.createElement('div');row.className='wc-game-word-row';const hint=document.createElement('div');hint.className='wc-game-hint';hint.textContent=h;const cells=document.createElement('div');cells.className='wc-game-cells';const num=document.createElement('span');num.className='wc-game-num';num.textContent=n;cells.append(num);for(let j=0;j<w.length;j++){const cell=document.createElement('span');cell.className='wc-game-cell'+(solved.has(n)?' done':'');cell.textContent=solved.has(n)?w[j]:'';cells.append(cell)}row.append(hint,cells);el('wc-game-board').append(row)});letters=p.clues.flatMap(c=>c[2].split('')).sort(()=>Math.random()-.5);selected=[];el('wc-game-ring').querySelectorAll('.wc-game-letter').forEach(n=>n.remove());letters.forEach((letter,i)=>{const a=i*2*Math.PI/letters.length-Math.PI/2,r=38,node=document.createElement('div');node.className='wc-game-letter';node.dataset.index=i;node.textContent=letter;node.style.left=(50+Math.cos(a)*r)+'%';node.style.top=(50+Math.sin(a)*r)+'%';el('wc-game-ring').append(node)});update();el('wc-game-status').textContent=''}
-      function hit(x,y){const node=document.elementFromPoint(x,y)?.closest?.('.wc-game-letter');if(node&&el('wc-game-ring').contains(node)){const i=Number(node.dataset.index);if(!selected.includes(i)){selected.push(i);update()}}}
-      function finish(){if(!selected.length)return;const word=selected.map(i=>letters[i]).join(''),found=puzzles[level].clues.find(c=>c[2]===word&&!solved.has(c[0]));if(found){solved.add(found[0]);render();el('wc-game-status').textContent='✓ RICHTIG · '+found[0]+' '+word;if(solved.size===puzzles[level].clues.length)el('wc-game-status').textContent='🏆 LEVEL GESCHAFFT!'}else{el('wc-game-status').textContent='„'+word+'“ ist leider nicht richtig.';selected=[];update()}}
-      function init(){if(initialized)return;initialized=true;const ring=el('wc-game-ring');ring.addEventListener('pointerdown',e=>{if(!e.target.closest('.wc-game-letter'))return;e.preventDefault();dragging=true;selected=[];hit(e.clientX,e.clientY);try{ring.setPointerCapture(e.pointerId)}catch(_){}});ring.addEventListener('pointermove',e=>{if(dragging){e.preventDefault();hit(e.clientX,e.clientY)}});const end=e=>{if(!dragging)return;dragging=false;try{ring.releasePointerCapture(e.pointerId)}catch(_){}finish()};ring.addEventListener('pointerup',end);ring.addEventListener('pointercancel',end);el('wc-game-clear').addEventListener('click',()=>{selected=[];update();el('wc-game-status').textContent='Auswahl gelöscht.'});el('wc-game-reset').addEventListener('click',()=>{solved=new Set();render()});el('wc-level').addEventListener('change',e=>{level=Number(e.target.value);solved=new Set();render()});}
-      return {init};
-    })();
+
 
     /* PLAYDUKO – eigenes Spielmodul, nutzt den bestehenden TikTok-Nachrichtenfluss */
     const PlayDukoGame = (() => {
@@ -6506,7 +6457,7 @@
         this.socket.send(JSON.stringify({type:'presence', game:this.game, active:document.visibilityState==='visible', streamerUsername:this.streamerUsername, solution: typeof solution === 'string' ? solution : ''}));
       },
       setGame(game) {
-        this.game = ['menu','fivex','wordfinity','wordchaos','playduko','megasize','hangmann','guessmoji','guesswhat'].includes(game) ? game : 'menu';
+        this.game = ['menu','fivex','wordfinity','playduko','megasize','hangmann','guessmoji','guesswhat'].includes(game) ? game : 'menu';
         this.sendPresence();
       },
       showEffect(action, prize = '') {
