@@ -2155,111 +2155,89 @@
     };
 
 
-    // PLAYFINITY MILLIONÄR – original suspense quiz-show sound design (Web Audio API).
+    // PLAYFINITY MILLIONÄR – CC0 audio samples; deliberately isolated from every other game.
     const PlayfinityAudio = (() => {
-      let ctx=null, enabled=true, scene='menu', mode='menu', musicTimer=null, beat=0, lastResult='';
+      let enabled=true, scene='menu', mode='none', lastResult='';
       const button=document.getElementById('sound-toggle');
-      const bpm=75, beatMs=60000/bpm;
-      function audio(){
-        if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();}
-        if(ctx.state==='suspended')ctx.resume();
-        return ctx;
+      const sources={
+        heartbeat:'https://sfxmint.com/dl/tension-drone-03.mp3',
+        ticking:'https://sfxmint.com/dl/mechanical-clock-tick-40.mp3',
+        click:'https://sfxmint.com/dl/ui-click-63.mp3',
+        lockin:'https://sfxmint.com/dl/transition-braam-40.mp3',
+        correct:'https://sfxmint.com/dl/game-show-win-04.mp3',
+        wrong:'https://sfxmint.com/dl/feedback-fail-69.mp3',
+        wrongBass:'https://sfxmint.com/dl/horror-drone-41.mp3'
+      };
+      const loops={
+        heartbeat:new Audio(sources.heartbeat),
+        ticking:new Audio(sources.ticking)
+      };
+      loops.heartbeat.loop=true; loops.heartbeat.volume=.24; loops.heartbeat.preload='auto';
+      loops.ticking.loop=true; loops.ticking.volume=.075; loops.ticking.preload='auto';
+      const oneShotVolumes={click:.52,lockin:.72,correct:.9,wrong:.9,wrongBass:.55};
+      function syncToggle(){
+        if(!button)return;
+        button.hidden=!(scene==='lastchat'&&mode==='quiz');
+        button.setAttribute('aria-pressed',String(enabled));
+        button.setAttribute('aria-label',enabled?'Sounds ausschalten':'Sounds einschalten');
+        button.title=enabled?'Sounds ausschalten':'Sounds einschalten';
+        button.textContent=enabled?'♫':'♪';
       }
-      function voice(freq,duration,opts={}){
-        const c=audio();if(!c||!enabled)return;
-        const t=c.currentTime+(opts.delay||0),o=c.createOscillator(),g=c.createGain();
-        const filter=c.createBiquadFilter();
-        o.type=opts.wave||'sine';o.frequency.setValueAtTime(freq,t);
-        if(opts.endFreq)o.frequency.exponentialRampToValueAtTime(Math.max(20,opts.endFreq),t+duration);
-        filter.type=opts.filter||'lowpass';filter.frequency.setValueAtTime(opts.cutoff||1800,t);
-        g.gain.setValueAtTime(.0001,t);
-        g.gain.exponentialRampToValueAtTime(opts.volume||.04,t+.012);
-        g.gain.exponentialRampToValueAtTime(.0001,t+duration);
-        o.connect(filter);filter.connect(g);g.connect(c.destination);
-        o.start(t);o.stop(t+duration+.025);
+      function play(name){
+        if(!enabled||scene!=='lastchat')return;
+        const a=new Audio(sources[name]);a.volume=oneShotVolumes[name]??.7;
+        a.play().catch(()=>{});
       }
-      function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
-      function heartbeat(){
-        if(!enabled||mode!=='quiz'||scene!=='lastchat')return;
-        const n=beat++;
-        // Zwei zurückhaltende, tiefe Herzschläge pro Takt – keine Melodie.
-        if(n%2===0){
-          voice(55,.24,{wave:'sine',endFreq:39,volume:.105,cutoff:125});
-          voice(82.4,.11,{wave:'triangle',endFreq:48,volume:.018,cutoff:180,delay:.035});
-        }else{
-          voice(49,.19,{wave:'sine',endFreq:35,volume:.075,cutoff:110});
-        }
-        // Leises, trockenes Studioticken auf den Unterteilungen.
-        voice(1850,.018,{wave:'triangle',volume:.0035,cutoff:2400,delay:beatMs/2000});
+      function stopMusic(){
+        Object.values(loops).forEach(a=>{a.pause();try{a.currentTime=0;}catch(_){}});
       }
       function startMusic(){
         stopMusic();
-        if(!enabled||mode!=='quiz'||scene!=='lastchat')return;
-        beat=0;heartbeat();musicTimer=setInterval(heartbeat,beatMs);
+        if(!enabled||scene!=='lastchat'||mode!=='quiz')return;
+        loops.heartbeat.play().catch(()=>{});
+        loops.ticking.play().catch(()=>{});
       }
       function stopForLockIn(){
         stopMusic();
-        if(!enabled)return;
-        // Kurzer, tiefer und kontrollierter Lock-in-Impuls.
-        voice(73.4,.42,{wave:'sine',endFreq:36,volume:.16,cutoff:145});
-        voice(110,.2,{wave:'triangle',endFreq:55,volume:.035,cutoff:220,delay:.025});
+        play('lockin');
       }
       function setScene(next){
         scene=next;
-        if(next==='menu'){mode='menu';stopMusic();}
-        else if(next==='lastchat'){if(mode==='quiz')startMusic();}
-        else{mode='none';stopMusic();}
+        if(next!=='lastchat'){mode='none';stopMusic();}
+        else if(mode==='quiz')startMusic();
+        syncToggle();
       }
       function setMode(solo){
-        mode=solo?'quiz':'none';beat=0;
+        mode=solo?'quiz':'none';lastResult='';
         if(solo)startMusic();else stopMusic();
+        syncToggle();
       }
       function effect(kind){
-        if(!enabled)return;
-        if(kind==='click'){
-          voice(1450,.035,{wave:'square',volume:.012,cutoff:3200});
-          voice(920,.025,{wave:'sine',volume:.008,delay:.018});return;
-        }
-        if(kind==='select'){
-          voice(1250,.045,{wave:'triangle',volume:.014,cutoff:2600});
-          voice(760,.055,{wave:'sine',volume:.01,delay:.025});return;
-        }
+        if(!enabled||scene!=='lastchat'||mode!=='quiz')return;
+        if(kind==='click'){play('click');return;}
         if(kind==='lockin'){stopForLockIn();return;}
         if(kind==='correct'){
-          stopMusic();
-          // Offener Dur-Dreiklang mit glockigem Obertonspektrum, ca. 2 Sekunden.
-          [523.25,659.25,783.99,1046.5].forEach((f,i)=>{
-            voice(f,1.72,{wave:i===3?'sine':'triangle',volume:i===3?.025:.035,cutoff:4200,delay:i*.018});
-            voice(f*2,1.15,{wave:'sine',volume:.007,cutoff:5200,delay:i*.018+.035});
-          });return;
+          stopMusic();play('correct');return;
         }
         if(kind==='wrong'){
-          stopMusic();
-          // Tiefer, absteigender, leicht brass-artiger Cluster mit hartem Cut.
-          voice(116.54,1.78,{wave:'sawtooth',endFreq:43.65,volume:.055,cutoff:390});
-          voice(87.31,1.55,{wave:'triangle',endFreq:32.7,volume:.065,cutoff:190,delay:.035});
-          voice(58.27,1.35,{wave:'sine',endFreq:29.14,volume:.075,cutoff:120,delay:.08});return;
+          stopMusic();play('wrongBass');setTimeout(()=>play('wrong'),120);return;
         }
       }
       function toggle(){
         enabled=!enabled;
-        if(button){button.setAttribute('aria-pressed',String(enabled));button.setAttribute('aria-label',enabled?'Sounds ausschalten':'Sounds einschalten');button.title=enabled?'Sounds ausschalten':'Sounds einschalten';button.textContent=enabled?'♫':'♪';}
-        if(enabled){audio();if(mode==='quiz')startMusic();}else stopMusic();
+        if(enabled){startMusic();}else stopMusic();
+        syncToggle();
       }
       button?.addEventListener('click',e=>{e.stopPropagation();toggle();});
-      document.addEventListener('pointerdown',()=>{if(enabled)audio();},{once:true});
+      document.addEventListener('pointerdown',()=>{if(enabled&&scene==='lastchat'&&mode==='quiz'){loops.heartbeat.load();loops.ticking.load();}},{once:true});
       document.addEventListener('click',e=>{
-        if(!enabled)return;
-        const b=e.target.closest('button,.game-card');if(!b||b.id==='sound-toggle')return;
-        if(b.matches('[data-lcs-mode="solo"]')){effect('select');return;}
-        if(b.matches('[data-lcs-mode="live"]')){mode='none';stopMusic();effect('click');return;}
-        if(b.closest('#lcs-options')){
-          if(mode==='quiz'){stopForLockIn();}else effect('select');
-          return;
-        }
-        if(b.id==='lcs-joker-5050'||b.id==='lcs-joker-phone'||b.id==='lcs-joker-audience'){effect('click');return;}
-        if(b.id==='lcs-next-question'){effect('click');return;}
-        if(b.id==='lcs-open-mode'||b.classList.contains('game-card')){effect('click');return;}
+        if(!enabled||scene!=='lastchat')return;
+        const b=e.target.closest('button');if(!b||b.id==='sound-toggle')return;
+        if(b.matches('[data-lcs-mode="solo"]')){play('click');return;}
+        if(b.matches('[data-lcs-mode="live"]'))return;
+        if(mode!=='quiz')return;
+        if(b.closest('#lcs-options')){stopForLockIn();return;}
+        if(b.id==='lcs-joker-5050'||b.id==='lcs-joker-phone'||b.id==='lcs-joker-audience'||b.id==='lcs-next-question'){effect('click');return;}
       });
       const result=document.getElementById('lcs-result');
       if(result)new MutationObserver(()=>{
@@ -2272,6 +2250,7 @@
       if(options)new MutationObserver(()=>{
         if(mode==='quiz'&&scene==='lastchat'&&!options.hidden&&options.children.length){lastResult='';startMusic();}
       }).observe(options,{attributes:true,childList:true});
+      syncToggle();
       return {setScene,setMode,effect};
     })();
 
