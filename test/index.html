@@ -2270,7 +2270,7 @@
       }).observe(result,{attributes:true,childList:true,characterData:true,subtree:true});
       const options=document.getElementById('lcs-options');
       if(options)new MutationObserver(()=>{
-        if(mode==='quiz'&&scene==='lastchat'&&!options.hidden&&options.children.length)startMusic();
+        if(mode==='quiz'&&scene==='lastchat'&&!options.hidden&&options.children.length){lastResult='';startMusic();}
       }).observe(options,{attributes:true,childList:true});
       return {setScene,setMode,effect};
     })();
