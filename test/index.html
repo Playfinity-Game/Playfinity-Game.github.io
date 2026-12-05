@@ -2155,37 +2155,46 @@
     };
 
 
-    // PLAYFINITY MILLIONÄR – eigens synthetisierte Quizshow-Sounds, keine kopierte TV-Musik.
+    // PLAYFINITY MILLIONÄR – upbeat original quiz-show audio.
     const PlayfinityAudio = (() => {
       let ctx=null, enabled=true, scene='menu', mode='menu', musicTimer=null, step=0;
       const button=document.getElementById('sound-toggle');
       function audio(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();}if(ctx.state==='suspended')ctx.resume();return ctx;}
-      function tone(freq,duration=.22,wave='sine',volume=.035,when=0){
+      function tone(freq,duration=.14,wave='sine',volume=.025,when=0){
         const c=audio();if(!c||!enabled)return;
         const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+when;
-        o.type=wave;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);
-        g.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
-        o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+duration+.03);
+        o.type=wave;o.frequency.setValueAtTime(freq,t);
+        g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),t+.008);
+        g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+        o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+duration+.02);
       }
-      function chord(notes,volume=.014){notes.forEach((n,i)=>tone(n,2.7,'triangle',volume,i*.025));}
       function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
       function startMusic(){
         stopMusic();if(!enabled||mode==='none')return;
-        const menuChords=[[130.81,164.81,196],[110,146.83,174.61],[123.47,155.56,185],[98,130.81,164.81]];
-        const quizChords=[[110,164.81,220],[98,146.83,196],[103.83,155.56,207.65],[92.5,138.59,185]];
-        const play=()=>{const seq=mode==='menu'?menuChords:quizChords;chord(seq[step%seq.length],mode==='menu'?.012:.016);if(mode==='quiz')tone([440,392,349,392][step%4],1.2,'sine',.006,.45);step++;};
-        play();musicTimer=setInterval(play,3200);
+        const menu=[659.25,783.99,987.77,783.99,587.33,698.46,880,698.46,523.25,659.25,783.99,659.25,587.33,698.46,880,987.77];
+        const quiz=[440,523.25,659.25,523.25,392,493.88,587.33,493.88,349.23,440,523.25,440,392,493.88,587.33,659.25];
+        const bassMenu=[130.81,130.81,146.83,146.83,174.61,174.61,196,196];
+        const bassQuiz=[110,110,98,98,87.31,87.31,98,98];
+        const play=()=>{
+          const notes=mode==='menu'?menu:quiz, bass=mode==='menu'?bassMenu:bassQuiz;
+          const n=step%notes.length;
+          tone(bass[Math.floor(n/2)%bass.length],.22,'triangle',mode==='menu'?.014:.018);
+          tone(notes[n],.16,'sine',mode==='menu'?.018:.014,.025);
+          if(n%4===0)tone(notes[n]*2,.075,'sine',.006,.09);
+          step++;
+        };
+        play();musicTimer=setInterval(play,285);
       }
       function setScene(next){scene=next;if(next==='menu'){mode='menu';startMusic();}else if(next!=='lastchat'){mode='none';stopMusic();}}
       function setMode(solo){mode=solo?'quiz':'none';step=0;startMusic();}
       function effect(kind){
         if(!enabled)return;
-        if(kind==='click'){tone(660,.075,'sine',.018);return;}
-        if(kind==='select'){tone(523,.12,'triangle',.025);tone(659,.16,'triangle',.02,.08);return;}
-        if(kind==='correct'){tone(523,.22,'triangle',.035);tone(659,.25,'triangle',.035,.13);tone(784,.38,'triangle',.04,.27);return;}
-        if(kind==='wrong'){tone(220,.45,'sawtooth',.025);tone(165,.6,'sine',.025,.16);return;}
-        if(kind==='joker'){tone(660,.12,'sine',.025);tone(880,.2,'sine',.025,.1);return;}
-        if(kind==='win'){[523,659,784,1046].forEach((n,i)=>tone(n,.65,'triangle',.045,i*.16));}
+        if(kind==='click'){tone(1046,.045,'square',.012);tone(1568,.055,'sine',.009,.025);return;}
+        if(kind==='select'){tone(784,.075,'triangle',.022);tone(1174.66,.095,'sine',.018,.055);return;}
+        if(kind==='correct'){tone(659.25,.13,'triangle',.035);tone(783.99,.15,'triangle',.035,.10);tone(1046.5,.24,'sine',.04,.21);return;}
+        if(kind==='wrong'){tone(311,.16,'triangle',.024);tone(233,.22,'sine',.022,.11);return;}
+        if(kind==='joker'){tone(880,.08,'sine',.025);tone(1174.66,.09,'triangle',.025,.07);tone(1568,.13,'sine',.022,.14);return;}
+        if(kind==='win'){[659.25,783.99,987.77,1318.51].forEach((n,i)=>tone(n,.42,'triangle',.04,i*.12));}
       }
       function toggle(){enabled=!enabled;if(button){button.setAttribute('aria-pressed',String(enabled));button.setAttribute('aria-label',enabled?'Sounds ausschalten':'Sounds einschalten');button.title=enabled?'Sounds ausschalten':'Sounds einschalten';button.textContent=enabled?'♫':'♪';}if(enabled){audio();startMusic();}else stopMusic();}
       button?.addEventListener('click',e=>{e.stopPropagation();toggle();});
