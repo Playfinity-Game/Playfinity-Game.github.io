@@ -2275,6 +2275,48 @@
       }
     }
 
+  
+    /* Einheitliche Spielkarten und durchgehend großgeschriebene Spielnamen im Startmenü */
+    #screen-menu .game-card {
+      height: 210px;
+      min-height: 210px;
+      max-height: 210px;
+    }
+    #screen-menu .card-title {
+      text-transform: uppercase;
+      min-height: 2.3em;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+    #screen-menu .card-desc {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+    }
+    #screen-menu .row-track > .game-card {
+      flex: 0 0 min(78%, 290px);
+      width: min(78%, 290px);
+    }
+    #screen-menu .row-track > .game-card.is-active {
+      transform: translateY(-2px);
+    }
+    #screen-menu .category-section.is-expanded .row-track > .game-card {
+      width: 100%;
+      height: 210px;
+      min-height: 210px;
+      max-height: 210px;
+    }
+    @media (max-width: 560px) {
+      #screen-menu .row-track > .game-card,
+      #screen-menu .category-section.is-expanded .row-track > .game-card {
+        width: 100%;
+        height: 190px;
+        min-height: 190px;
+        max-height: 190px;
+      }
+    }
+
   </style>
 
 </head>
