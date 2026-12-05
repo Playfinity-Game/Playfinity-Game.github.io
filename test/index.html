@@ -124,6 +124,7 @@
     }
 
     .menu-toggle{border:1px solid rgba(0,240,255,.28);background:rgba(0,240,255,.08);color:var(--neon-cyan);border-radius:9px;width:38px;height:36px;font-size:1.2rem;cursor:pointer}
+    .sound-toggle{flex-shrink:0;position:relative;z-index:2;margin-left:auto;margin-right:8px;width:38px;height:36px;border:1px solid rgba(255,208,0,.32);border-radius:9px;background:rgba(255,208,0,.08);color:#ffd000;font-size:1rem;cursor:pointer}.sound-toggle[aria-pressed="false"]{opacity:.55;color:#9aa0b8;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
     /* Burger bleibt ganz rechts; im Spiel sitzt Pause direkt links daneben. */
     #menu-toggle { margin-left: auto; flex-shrink: 0; }
     body.game-active #menu-toggle { margin-left: 0; }
@@ -1681,6 +1682,7 @@
       <span>‹ Zurück zum Hub</span>
     </button>
     <button class="pause-toggle" id="pause-toggle" type="button" aria-pressed="false" aria-label="Spiel pausieren">Ⅱ</button>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Sounds ausschalten" title="Sounds ein/aus">♫</button>
     <button class="menu-toggle" id="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
   </header>
   <nav class="app-menu" id="app-menu" aria-label="PLAYFINITY Menü">
@@ -2152,6 +2154,57 @@
       toggle(){this.setPaused(!this.paused);}
     };
 
+
+    // PLAYFINITY MILLIONÄR – eigens synthetisierte Quizshow-Sounds, keine kopierte TV-Musik.
+    const PlayfinityAudio = (() => {
+      let ctx=null, enabled=true, scene='menu', mode='menu', musicTimer=null, step=0;
+      const button=document.getElementById('sound-toggle');
+      function audio(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();}if(ctx.state==='suspended')ctx.resume();return ctx;}
+      function tone(freq,duration=.22,wave='sine',volume=.035,when=0){
+        const c=audio();if(!c||!enabled)return;
+        const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+when;
+        o.type=wave;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);
+        g.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+        o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+duration+.03);
+      }
+      function chord(notes,volume=.014){notes.forEach((n,i)=>tone(n,2.7,'triangle',volume,i*.025));}
+      function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
+      function startMusic(){
+        stopMusic();if(!enabled||mode==='none')return;
+        const menuChords=[[130.81,164.81,196],[110,146.83,174.61],[123.47,155.56,185],[98,130.81,164.81]];
+        const quizChords=[[110,164.81,220],[98,146.83,196],[103.83,155.56,207.65],[92.5,138.59,185]];
+        const play=()=>{const seq=mode==='menu'?menuChords:quizChords;chord(seq[step%seq.length],mode==='menu'?.012:.016);if(mode==='quiz')tone([440,392,349,392][step%4],1.2,'sine',.006,.45);step++;};
+        play();musicTimer=setInterval(play,3200);
+      }
+      function setScene(next){scene=next;if(next==='menu'){mode='menu';startMusic();}else if(next!=='lastchat'){mode='none';stopMusic();}}
+      function setMode(solo){mode=solo?'quiz':'none';step=0;startMusic();}
+      function effect(kind){
+        if(!enabled)return;
+        if(kind==='click'){tone(660,.075,'sine',.018);return;}
+        if(kind==='select'){tone(523,.12,'triangle',.025);tone(659,.16,'triangle',.02,.08);return;}
+        if(kind==='correct'){tone(523,.22,'triangle',.035);tone(659,.25,'triangle',.035,.13);tone(784,.38,'triangle',.04,.27);return;}
+        if(kind==='wrong'){tone(220,.45,'sawtooth',.025);tone(165,.6,'sine',.025,.16);return;}
+        if(kind==='joker'){tone(660,.12,'sine',.025);tone(880,.2,'sine',.025,.1);return;}
+        if(kind==='win'){[523,659,784,1046].forEach((n,i)=>tone(n,.65,'triangle',.045,i*.16));}
+      }
+      function toggle(){enabled=!enabled;if(button){button.setAttribute('aria-pressed',String(enabled));button.setAttribute('aria-label',enabled?'Sounds ausschalten':'Sounds einschalten');button.title=enabled?'Sounds ausschalten':'Sounds einschalten';button.textContent=enabled?'♫':'♪';}if(enabled){audio();startMusic();}else stopMusic();}
+      button?.addEventListener('click',e=>{e.stopPropagation();toggle();});
+      document.addEventListener('pointerdown',()=>{if(enabled){audio();if(scene==='menu'&&mode==='menu'&&!musicTimer)startMusic();}},{once:true});
+      document.addEventListener('click',e=>{
+        if(!enabled)return;const b=e.target.closest('button,.game-card');if(!b||b.id==='sound-toggle')return;
+        if(b.matches('[data-lcs-mode="solo"]')){effect('select');return;}
+        if(b.matches('[data-lcs-mode="live"]')){mode='none';stopMusic();effect('click');return;}
+        if(b.closest('#lcs-options')){effect('select');return;}
+        if(b.id==='lcs-joker-5050'||b.id==='lcs-joker-phone'||b.id==='lcs-joker-audience'){effect('joker');return;}
+        if(b.id==='lcs-next-question'){effect('click');return;}
+        if(b.id==='lcs-open-mode'||b.classList.contains('game-card')){effect('click');return;}
+        if(b.closest('#lcs-phone-overlay')||b.closest('#lcs-audience-overlay'))effect('joker');
+      });
+      const result=document.getElementById('lcs-result');
+      if(result)new MutationObserver(()=>{if(result.hidden||!result.textContent.trim())return;const t=result.textContent.toLowerCase();effect(t.includes('richtig:')?'correct':'wrong');}).observe(result,{attributes:true,childList:true,characterData:true,subtree:true});
+      return {setScene,setMode,effect};
+    })();
+
     const PlayfinityRouter = {
       currentScreen: 'menu',
 
@@ -2234,6 +2287,7 @@
       renderScreen(screenId, isForwardNav) {
         // Beim Zurückkehren ins Menü eine eventuell aktive Pause zuverlässig beenden.
         if (screenId === 'menu') PauseController.setPaused(false);
+        PlayfinityAudio.setScene(screenId);
         PlayfinityPlayerPresence.setGame(screenId);
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.body.classList.toggle('game-active', screenId !== 'menu');
@@ -3539,7 +3593,7 @@
             this.chatEnabled=true;
             this.optionsVisible=!!document.getElementById('lcs-live-options')?.checked;
           }
-          modeModal.hidden=true;this.command(solo?'mode-solo':'mode-live');
+          modeModal.hidden=true;PlayfinityAudio.setMode(solo);this.command(solo?'mode-solo':'mode-live');
         }));
         this.render();
       },
