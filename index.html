@@ -5512,6 +5512,7 @@
             const playerLabel = document.createElement('div');
             playerLabel.className = 'wordle-guess-player-label';
             playerLabel.textContent = 'Eingegeben von: ' + guess.player.name;
+            if(guess.player.platform==='twitch'||guess.player.platform==='tiktok'){const icon=document.createElement('img');icon.src=guess.player.platform==='twitch'?'https://cdn.simpleicons.org/twitch/9146FF':'https://cdn.simpleicons.org/tiktok/111111';icon.alt=guess.player.platform==='twitch'?'Twitch':'TikTok';icon.width=15;icon.height=15;icon.style.cssText='vertical-align:middle;margin-left:6px';playerLabel.appendChild(icon);}
             rowDiv.appendChild(playerLabel);
           }
 
@@ -5519,6 +5520,7 @@
             const winnerLabel = document.createElement('div');
             winnerLabel.className = 'wordle-winner-label';
             winnerLabel.textContent = '🏆 Erraten von: ' + (guess.player?.name || 'Lokaler Spieler') + (guess.player ? ' · ' + (CommunityBoard.winsForPlayer('wordle', guess.player) + 1) + '× richtig' : '');
+            if(guess.player?.platform==='twitch'||guess.player?.platform==='tiktok'){const icon=document.createElement('img');icon.src=guess.player.platform==='twitch'?'https://cdn.simpleicons.org/twitch/9146FF':'https://cdn.simpleicons.org/tiktok/111111';icon.alt=guess.player.platform==='twitch'?'Twitch':'TikTok';icon.width=15;icon.height=15;icon.style.cssText='vertical-align:middle;margin-left:6px';winnerLabel.appendChild(icon);}
             rowDiv.appendChild(winnerLabel);
           }
 
