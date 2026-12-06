@@ -2162,8 +2162,8 @@
       const result=document.getElementById('lcs-result');
       const options=document.getElementById('lcs-options');
       const tempo=112, beat=60/tempo;
-      const chords=[[130.81,164.81,196.00],[110.00,130.81,164.81],[146.83,174.61,220.00],[98.00,123.47,146.83]];
-      const motif=[392.00,493.88,587.33,659.25,587.33,783.99,659.25,587.33];
+      // Bewusst einstimmig: keine Akkorde, keine gedoppelten Oktaven, keine Bass-Überlagerung.
+      const motif=[392.00,493.88,587.33,659.25,587.33,783.99,659.25,587.33,493.88,587.33,659.25,587.33,493.88,440.00,493.88,392.00];
       function audio(){
         if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();}
         if(ctx.state==='suspended')ctx.resume().catch(()=>{});
@@ -2177,14 +2177,10 @@
         gain.gain.exponentialRampToValueAtTime(.0001,start+duration);osc.connect(lp);lp.connect(gain);gain.connect(c.destination);
         osc.start(start);osc.stop(start+duration+.03);
       }
-      function chord(notes,when=0,duration=1.5,volume=.012){notes.forEach((f,i)=>{tone(f,duration,volume,'triangle',when,1300);tone(f*2,duration*.72,volume*.22,'sine',when+.015,2600);});}
       function tickMusic(){
         if(!enabled||scene!=='lastchat'||mode!=='quiz'||!options||options.hidden||result&&!result.hidden)return;
-        const c=audio();if(!c)return;
-        const bar=Math.floor(step/8)%chords.length, pos=step%8, now=.025;
-        if(pos===0)chord(chords[bar],now,beat*3.6,.0105);
-        const note=motif[pos];tone(note, pos===3||pos===6?.34:.22, .012, 'triangle', now, 1900);
-        if(pos===0||pos===4)tone(chords[bar][0]/2, .42, .018, 'sine', now, 420);
+        const note=motif[step%motif.length];
+        tone(note,.19,.014,'triangle',.025,1650);
         step++;musicTimer=setTimeout(tickMusic,beat*500);
       }
       function stopMusic(){if(musicTimer){clearTimeout(musicTimer);musicTimer=null;}}
