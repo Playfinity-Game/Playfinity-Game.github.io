@@ -2916,7 +2916,7 @@
           if (action === 'home' && this.currentScreen !== 'menu') return;
           if (action === 'home') this.go('menu');
           if (action === 'leaderboard') PlayfinityScores.showCategories();
-          if (action === 'profile') showModal('Streamer-Profil', 'Verbindungsstatus: <b>' + (TikFinity.connected ? 'TikFinity verbunden' : 'TikFinity nicht verbunden') + '</b><br>Letzter Chat-Nutzer: ' + CommunityBoard.escape(TikFinity.lastUserName || 'Noch keiner'));
+          if (action === 'profile') showStreamerProfile();
           if (action === 'settings') {
             const gameSettings = {
               hangman:{title:'⚔️ Hangman',items:[['Kategorie anzeigen','playfinity_hangmann_auto_category',false],['Automatisch weiter','playfinity_hangmann_auto_next',true],['Weiter nach','playfinity_hangmann_next_delay',10000,'select',[['3000','3 Sekunden'],['5000','5 Sekunden'],['7000','7 Sekunden'],['10000','10 Sekunden']]]]},
@@ -5171,6 +5171,11 @@
             }
             throw new Error(data.error || 'Twitch-Chat konnte nicht verbunden werden.');
           }
+          try {
+            localStorage.setItem('playfinity_twitch_username_v1', normalized);
+            if (data.profileImageUrl) localStorage.setItem('playfinity_twitch_avatar_v1', data.profileImageUrl);
+            if (data.displayName) localStorage.setItem('playfinity_twitch_display_name_v1', data.displayName);
+          } catch (_) {}
           if (this.ws) this.ws.close();
           const socket = new WebSocket(this.baseUrl.replace(/^https:/, 'wss:') + data.websocketPath);
           this.ws = socket;
@@ -5212,7 +5217,7 @@
       },
       async disconnect() {
         const username = this.username;
-        try { localStorage.removeItem('playfinity_twitch_username_v1'); } catch (_) {}
+        try { localStorage.removeItem('playfinity_twitch_username_v1'); localStorage.removeItem('playfinity_twitch_avatar_v1'); localStorage.removeItem('playfinity_twitch_display_name_v1'); } catch (_) {}
         const socket = this.ws; this.ws = null; this.connected = false; this.username = '';
         if (socket) socket.close(1000, 'Vom Streamer getrennt');
         if (username) { try { await fetch(this.baseUrl + '/api/twitch/disconnect?username=' + encodeURIComponent(username), { method: 'POST' }); } catch (_) {} }
@@ -6511,6 +6516,27 @@
           };
         }, 7000);
       }
+    }
+
+    function showStreamerProfile() {
+      const escapeHtml = value => String(value || '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      let tiktokName = '', twitchName = '', twitchAvatar = '', twitchDisplayName = '';
+      try {
+        tiktokName = localStorage.getItem('playfinity_tiktok_username_v1') || '';
+        twitchName = localStorage.getItem('playfinity_twitch_username_v1') || '';
+        twitchAvatar = localStorage.getItem('playfinity_twitch_avatar_v1') || '';
+        twitchDisplayName = localStorage.getItem('playfinity_twitch_display_name_v1') || '';
+      } catch (_) {}
+      const primaryName = twitchDisplayName || (twitchName ? '@' + twitchName : '') || (tiktokName ? '@' + tiktokName : '') || 'Dein Streamer-Profil';
+      const avatar = /^https:\/\//i.test(twitchAvatar) ? '<img src="' + escapeHtml(twitchAvatar) + '" alt="" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid rgba(0,240,255,.65)">' : '<div style="width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#673ab7,#00bcd4);font-size:30px">🎮</div>';
+      const platform = (name, handle, color, detail) => '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.035);margin-top:9px"><div><div style="font-weight:800;color:' + color + '">' + name + '</div><div style="opacity:.8;font-size:13px;margin-top:3px">' + (handle ? '@' + escapeHtml(handle) : 'Noch nicht verbunden') + '</div></div><span style="font-size:12px;color:' + (handle ? '#5ee6a8' : '#aab0c5') + '">' + (handle ? detail : 'Nicht verknüpft') + '</span></div>';
+      showModal('👤 Streamer-Profil', '<div style="display:flex;align-items:center;gap:16px;margin:4px 0 18px">' + avatar + '<div><div style="font-size:19px;font-weight:850">' + escapeHtml(primaryName) + '</div><div style="opacity:.72;font-size:12px;margin-top:4px">Dein PLAYFINITY Creator-Profil</div></div></div>' +
+        platform('🟣 Twitch', twitchName, '#bf9bff', 'Konto verknüpft') +
+        platform('🎵 TikTok', tiktokName, '#ff78ad', 'LIVE-Name gespeichert') +
+        '<p style="font-size:12px;line-height:1.5;opacity:.72;margin:15px 2px 4px">Deine Plattformnamen werden automatisch übernommen. Twitch-Profilbild wird angezeigt, wenn Twitch es bereitstellt. TikTok und Twitch bleiben in einem PLAYFINITY-Profil zusammengeführt. Für den aktiven Spiel-Chat kann weiterhin nur eine LIVE-Quelle gleichzeitig verwendet werden.</p>' +
+        '<p style="font-size:12px;opacity:.7;margin:8px 2px 0">Letzter Chat-Nutzer: ' + escapeHtml(TikFinity.lastUserName || 'Noch keiner') + '</p>');
+      const action = document.getElementById('modal-btn-action');
+      if (action) action.textContent = 'Schließen';
     }
 
     function showModal(title, text, callback) {
