@@ -4480,7 +4480,7 @@
         if(this.gameMode!=='live'||this.phase!=='lobby'||!this.chatEnabled||!user?.id)return false;
         const id=String(user.id);if(this.players.has(id))return false;
         const previous=this.eliminated.find(player=>String(player.id)===id);
-        this.players.set(id,{id,name:String(user.name||'Zuschauer'),answer:null,locked:false,result:'waiting',correctAnswers:Number(previous?.correctAnswers)||0});
+        this.players.set(id,{id,name:String(user.name||'Zuschauer'),platform:user.platform||'unknown',answer:null,locked:false,result:'waiting',correctAnswers:Number(previous?.correctAnswers)||0});
         this.render();this.broadcast({type:'players',state:this.snapshot()});return true;
       },
       handleChat(user,text){
@@ -4782,9 +4782,11 @@
 
       routeLiveChat(user, text, source = 'tikfinity') {
         if (PauseController.paused || activeLiveSource !== source) return;
+        const platform = source === 'twitch' ? 'twitch' : source === 'tiktok' ? 'tiktok' : (user?.platform || 'unknown');
+        const chatUser = user && typeof user === 'object' ? { ...user, platform } : user;
         if(document.body.classList.contains('stream-mode')){try{window.parent.postMessage({type:'pf-stream-chat-activity'},'https://playfinity-game.github.io')}catch(_){}}
         const screen = PlayfinityRouter.currentScreen;
-        if (screen === 'lastchat') { LastChatStanding.handleChat(user, text); return; }
+        if (screen === 'lastchat') { LastChatStanding.handleChat(chatUser, text); return; }
         // Blacky-Bild-Trigger: Jeder Zuschauer darf im Live von @blackangel16051983 "blacky" schreiben.
         if (/^\s*!?blacky\s*$/i.test(String(text || ''))) {
           let streamUsername = '';
@@ -4815,26 +4817,26 @@
             }
             return;
           }
-          PlayDukoGame.handleChat(text,user);
+          PlayDukoGame.handleChat(text,chatUser);
           return;
         }
         // Eigene Nachrichten des Streamers sind keine Zuschauer-Tipps.
-        if (screen === 'guesswhat' && this.isStreamerChatMessage(user)) return;
+        if (screen === 'guesswhat' && this.isStreamerChatMessage(chatUser)) return;
         if (screen === 'guessmoji' && text.trim()) {
           // GUESSMOJI wertet den vollständigen Antworttext einschließlich Mehrwort-Antworten aus.
-          GuessmojiGame.submitGuess(text, user, {source:'chat'});
+          GuessmojiGame.submitGuess(text, chatUser, {source:'chat'});
         } else if (screen === 'fivex' && /^[A-Za-zÄÖÜäöüß]{5}$/u.test(text)) {
           // ß bleibt beim Großschreiben ein einzelner Buchstabe (ẞ), statt zu "SS" zu expandieren.
-          WordleGame.submitGuess(text.replace(/ß/g, 'ẞ').toLocaleUpperCase('de-DE'), user);
+          WordleGame.submitGuess(text.replace(/ß/g, 'ẞ').toLocaleUpperCase('de-DE'), chatUser);
         } else if (screen === 'wordfinity' && /^\p{L}+$/u.test(text) && !text.startsWith('!')) {
-          WordfinityGame.submitGuess(text, user, {source:'chat'});
+          WordfinityGame.submitGuess(text, chatUser, {source:'chat'});
         } else if (screen === 'guesswhat' && /^-?\d+(?:[.,]\d+)?$/.test(text)) {
           // GUESSWHAT verwendet den internen Spielcode "guesswhat" und nimmt Zahlenschätzungen an.
-          PriceIsRightGame.submitChatGuess(Number(text.replace(',', '.')), user);
+          PriceIsRightGame.submitChatGuess(Number(text.replace(',', '.')), chatUser);
         } else if (screen === 'hangmann' && String(text||'').trim()) {
           // HANGMAN: Unicode-Buchstaben (einschließlich ẞ) als Einzelbuchstaben,
           // vollständige Kommentare als Lösungsversuch behandeln.
-          HangmannGame.handleChatMessage(user,text);
+          HangmannGame.handleChatMessage(chatUser,text);
         }
       }
     };
@@ -5992,10 +5994,10 @@
           if(extraIndex===-1)this.extraWords.push(word);
           rank=this.puzzle.woerter.length+(extraIndex===-1?this.extraWords.length:extraIndex+1);
         }
-        this.guesses.push({word,rank,player:displayName,isHint:!!options.isHint});
+        this.guesses.push({word,rank,player:displayName,platform:typeof playerName==='object'?(playerName.platform||'unknown'):'local',isHint:!!options.isHint});
         this.guesses.sort((a,b)=>a.rank-b.rank);
         if(options.source==='chat'){
-          this.lastChatGuess={word,rank,player:displayName};
+          this.lastChatGuess={word,rank,player:displayName,platform:typeof playerName==='object'?(playerName.platform||'unknown'):'local'};
           this.renderLastChatGuess();
         }
         this.renderGuesses();
