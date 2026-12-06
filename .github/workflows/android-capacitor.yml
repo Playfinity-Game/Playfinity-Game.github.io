@@ -8,6 +8,8 @@ on:
       - 'android-app/package.json'
       - 'android-app/capacitor.config.ts'
       - 'android-app/scripts/**'
+      - 'android-app/android/app/src/main/java/**'
+      - 'index.html'
       - '.github/workflows/android-capacitor.yml'
   workflow_dispatch:
 
