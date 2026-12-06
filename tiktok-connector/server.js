@@ -82,6 +82,7 @@ function scheduleTwitchRefresh(account) {
       account.refreshToken = data.refresh_token || account.refreshToken;
       account.expiresAt = Date.now() + Number(data.expires_in || 14400) * 1000;
       account.subscribed = false;
+      try { account.eventSocket?.close(1000, "Twitch-Token wird erneuert"); } catch {}
       startTwitchEventSocket(account);
       scheduleTwitchRefresh(account);
     } catch (error) {
@@ -577,7 +578,6 @@ const server = http.createServer(async (request, response) => {
 
   if (url.pathname === "/api/metrics") return handleUsageMetrics(request, response);
   if (request.method === "GET" && url.pathname === "/api/twitch/auth") {
-    if (!originAllowed(request)) return sendJson(response, 403, { error: "Origin nicht erlaubt." });
     if (!twitchConfigured()) return sendJson(response, 503, { error: "Twitch ist auf dem Server noch nicht konfiguriert." });
     const state = randomBytes(24).toString("hex");
     twitchOAuthStates.set(state, Date.now());
