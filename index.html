@@ -2363,7 +2363,8 @@
       </section>
       <section class="live-provider-card live-provider-twitch" aria-label="Twitch LIVE Verbindung">
         <div class="live-provider-heading"><strong>🟣 TWITCH LIVE</strong></div>
-        <button type="button" id="twitch-connect-button" disabled aria-disabled="true">Mit Twitch verbinden</button>
+        <button type="button" id="twitch-connect-button">Mit Twitch verbinden</button>
+        <button type="button" id="twitch-disconnect-button" hidden>Verbindung trennen</button>
         <p id="twitch-connector-status" class="tiktok-connector-note" role="status" aria-live="polite">Noch nicht mit Twitch LIVE verbunden.</p>
       </section>
     </div>
@@ -4941,6 +4942,7 @@
         // eingestuften iframe. Der Chat muss dort trotzdem starten dürfen.
         if (!force && document.visibilityState !== 'visible') return;
         if (this.connected || this.connecting || (this.ws && this.ws.readyState < WebSocket.CLOSING)) return;
+        if (window.PlayfinityTwitchConnector?.connected) window.PlayfinityTwitchConnector.disconnect();
         this.connecting = true;
         const input = document.getElementById('tiktok-username');
         const username = (input?.value || '').trim().replace(/^@/, '');
@@ -5127,6 +5129,94 @@
     };
 
     window.PlayfinityTikTokConnector = TikTokConnector;
+
+
+    const TwitchConnector = {
+      baseUrl: 'https://playfinity-game-github-io.onrender.com',
+      ws: null, connected: false, username: '',
+      statusNode: document.getElementById('twitch-connector-status'),
+      connectButton: document.getElementById('twitch-connect-button'),
+      disconnectButton: document.getElementById('twitch-disconnect-button'),
+      setStatus(message) { if (this.statusNode) this.statusNode.textContent = message; },
+      init() {
+        this.connectButton?.addEventListener('click', () => {
+          this.setStatus('Weiterleitung zu Twitch …');
+          window.location.href = this.baseUrl + '/api/twitch/auth';
+        });
+        this.disconnectButton?.addEventListener('click', () => this.disconnect());
+        const params = new URLSearchParams(location.search);
+        if (params.get('twitch') === 'connected') {
+          const username = params.get('username') || '';
+          history.replaceState({}, '', location.pathname + location.hash);
+          this.connect(username);
+        }
+      },
+      async connect(username, attempt = 0) {
+        const normalized = String(username || '').trim().replace(/^@/, '').toLowerCase();
+        if (!/^[a-z0-9_]{2,25}$/.test(normalized)) { this.setStatus('Ungültiger Twitch-Benutzername.'); return; }
+        this.setStatus('Twitch-Chat wird verbunden …');
+        try {
+          const response = await fetch(this.baseUrl + '/api/twitch/connect?username=' + encodeURIComponent(normalized));
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.websocketPath) {
+            if (response.status === 409 && attempt < 20) {
+              setTimeout(() => this.connect(normalized, attempt + 1), 2000);
+              this.setStatus('Twitch wird vorbereitet …');
+              return;
+            }
+            throw new Error(data.error || 'Twitch-Chat konnte nicht verbunden werden.');
+          }
+          if (this.ws) this.ws.close();
+          const socket = new WebSocket(this.baseUrl.replace(/^https:/, 'wss:') + data.websocketPath);
+          this.ws = socket;
+          socket.onopen = () => {
+            if (this.ws !== socket) { socket.close(); return; }
+            if (window.PlayfinityTikTokConnector?.connected) window.PlayfinityTikTokConnector.disconnect();
+            this.connected = true; this.username = normalized;
+            activeLiveSource = 'twitch';
+            TikFinity.pausedForTikTok = true;
+            clearTimeout(TikFinity.reconnectTimer);
+            if (TikFinity.ws && TikFinity.ws.readyState < WebSocket.CLOSING) TikFinity.ws.close();
+            this.setStatus('Twitch LIVE verbunden: @' + normalized + ' · Chat bereit.');
+            if (this.connectButton) this.connectButton.disabled = true;
+            if (this.disconnectButton) this.disconnectButton.hidden = false;
+            PlayfinityPlayerPresence.setStreamer(normalized);
+            const dot = document.getElementById('ws-indicator'), label = document.getElementById('ws-label');
+            if (dot) dot.className = 'status-dot connected';
+            if (label) label.textContent = 'Twitch LIVE verbunden · @' + normalized;
+          };
+          socket.onmessage = event => {
+            try {
+              const message = JSON.parse(event.data);
+              if (message.type === 'chat') {
+                const user = { id: String(message.user?.username || 'unknown'), name: String(message.user?.nickname || message.user?.username || 'Zuschauer') };
+                TikFinity.lastUserName = user.name;
+                TikFinity.routeLiveChat(user, String(message.comment || '').trim(), 'twitch');
+              } else if (message.type === 'connector_error') this.setStatus(String(message.message || 'Twitch-Verbindung fehlgeschlagen.'));
+            } catch (_) {}
+          };
+          socket.onclose = () => {
+            if (this.ws !== socket) return;
+            this.ws = null; this.connected = false;
+            if (this.connectButton) this.connectButton.disabled = false;
+            if (this.disconnectButton) this.disconnectButton.hidden = true;
+            this.setStatus('Twitch-Verbindung getrennt.');
+          };
+          socket.onerror = () => this.setStatus('Fehler bei der Twitch-Verbindung.');
+        } catch (error) { this.setStatus(String(error.message || error)); }
+      },
+      disconnect() {
+        const socket = this.ws; this.ws = null; this.connected = false; this.username = '';
+        if (socket) socket.close(1000, 'Vom Streamer getrennt');
+        if (activeLiveSource === 'twitch') activeLiveSource = 'none';
+        TikFinity.pausedForTikTok = false;
+        if (!TikTokConnector.connected && !TikFinity.connected) TikFinity.connect();
+        if (this.connectButton) this.connectButton.disabled = false;
+        if (this.disconnectButton) this.disconnectButton.hidden = true;
+        this.setStatus('Twitch getrennt. TikFinity ist wieder verfügbar.');
+      }
+    };
+    window.PlayfinityTwitchConnector = TwitchConnector;
 
     const PlayfinityScores = {
       url:'https://vfandcnxeiuakxmjewmr.supabase.co',
@@ -6899,7 +6989,7 @@
         TikFinity.init();
         // In der Stream-Hülle verwaltet die äußere Stream-Seite den TikTok-Chat-Socket
         // und leitet Kommentare gezielt an diesen Spiel-Frame weiter.
-        if (!document.body.classList.contains('stream-mode')) TikTokConnector.init();
+        if (!document.body.classList.contains('stream-mode')) { TikTokConnector.init(); TwitchConnector.init(); }
         PlayfinityUsageMetrics.init();
         PlayfinityPlayerPresence.init();
       }
