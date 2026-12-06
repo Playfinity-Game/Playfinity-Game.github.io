@@ -605,7 +605,7 @@ const server = http.createServer(async (request, response) => {
       const user = profile.data[0], username = String(user.login || "").toLowerCase();
       const previous = twitchAccounts.get(username);
       if (previous) { clearTimeout(previous.refreshTimer); try { previous.eventSocket?.close(); } catch {} }
-      const account = { username, userId: user.id, accessToken: token.access_token, refreshToken: token.refresh_token, expiresAt: Date.now() + Number(token.expires_in || 14400) * 1000, clients: new Map(), eventSocket: null, eventSessionId: null, subscribed: false, refreshTimer: null };
+      const account = { username, userId: user.id, displayName: String(user.display_name || user.login || username), profileImageUrl: String(user.profile_image_url || ''), accessToken: token.access_token, refreshToken: token.refresh_token, expiresAt: Date.now() + Number(token.expires_in || 14400) * 1000, clients: new Map(), eventSocket: null, eventSessionId: null, subscribed: false, refreshTimer: null };
       twitchAccounts.set(username, account);
       startTwitchEventSocket(account);
       scheduleTwitchRefresh(account);
@@ -644,7 +644,7 @@ const server = http.createServer(async (request, response) => {
     if (!account || !account.eventSocket || account.eventSocket.readyState !== WebSocket.OPEN || !account.subscribed) return sendJson(response, 409, { error: "Twitch-Chat ist noch nicht bereit. Bitte kurz warten oder erneut verbinden." }, { "access-control-allow-origin": request.headers.origin, vary: "Origin" });
     const token = randomBytes(32).toString("hex");
     account.clients.set(token, null);
-    return sendJson(response, 200, { ok: true, username: account.username, websocketPath: "/twitch-ws/" + token }, { "access-control-allow-origin": request.headers.origin, vary: "Origin" });
+    return sendJson(response, 200, { ok: true, username: account.username, displayName: account.displayName || account.username, profileImageUrl: account.profileImageUrl || "", websocketPath: "/twitch-ws/" + token }, { "access-control-allow-origin": request.headers.origin, vary: "Origin" });
   }
 
 
