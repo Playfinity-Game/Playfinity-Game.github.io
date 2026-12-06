@@ -34,6 +34,116 @@ function playerSnapshot() {
 const sessionsByUsername = new Map();
 const requestBuckets = new Map();
 
+// Twitch OAuth + EventSub Chat. Tokens bleiben serverseitig und werden nie an den Browser ausgegeben.
+const twitchAccounts = new Map();
+const twitchOAuthStates = new Map();
+function twitchConfigured() {
+  return Boolean(process.env.TWITCH_CLIENT_ID && process.env.TWITCH_CLIENT_SECRET);
+}
+async function twitchApi(path, account, body) {
+  const response = await fetch("https://api.twitch.tv/helix/" + path, {
+    method: body ? "POST" : "GET",
+    headers: {
+      "Client-Id": process.env.TWITCH_CLIENT_ID,
+      "Authorization": "Bearer " + account.accessToken,
+      ...(body ? { "Content-Type": "application/json" } : {})
+    },
+    ...(body ? { body: JSON.stringify(body) } : {})
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error("Twitch API " + response.status + ": " + (data.message || "Anfrage fehlgeschlagen"));
+  return data;
+}
+async function subscribeTwitchChat(account, sessionId) {
+  await twitchApi("eventsub/subscriptions", account, {
+    type: "channel.chat.message", version: "1",
+    condition: { broadcaster_user_id: account.userId, user_id: account.userId },
+    transport: { method: "websocket", session_id: sessionId }
+  });
+  account.subscribed = true;
+  console.log("[Twitch] @" + account.username + ": EventSub-Chat abonniert.");
+}
+function scheduleTwitchRefresh(account) {
+  clearTimeout(account.refreshTimer);
+  const delay = Math.max(30_000, account.expiresAt - Date.now() - 60_000);
+  account.refreshTimer = setTimeout(async () => {
+    try {
+      const response = await fetch("https://id.twitch.tv/oauth2/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          grant_type: "refresh_token", refresh_token: account.refreshToken,
+          client_id: process.env.TWITCH_CLIENT_ID, client_secret: process.env.TWITCH_CLIENT_SECRET
+        })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || "Token konnte nicht erneuert werden.");
+      account.accessToken = data.access_token;
+      account.refreshToken = data.refresh_token || account.refreshToken;
+      account.expiresAt = Date.now() + Number(data.expires_in || 14400) * 1000;
+      account.subscribed = false;
+      startTwitchEventSocket(account);
+      scheduleTwitchRefresh(account);
+    } catch (error) {
+      console.error("[Twitch] Token-Erneuerung für @" + account.username + " fehlgeschlagen:", error.message);
+      for (const client of account.clients) if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify({ type: "connector_error", message: "Twitch-Anmeldung abgelaufen. Bitte erneut verbinden." }));
+    }
+  }, delay);
+  account.refreshTimer.unref?.();
+}
+function startTwitchEventSocket(account, reconnectUrl = "wss://eventsub.wss.twitch.tv/ws") {
+  const socket = new WebSocket(reconnectUrl);
+  account.eventSocket = socket;
+  socket.on("message", async raw => {
+    let message; try { message = JSON.parse(String(raw)); } catch { return; }
+    const type = message.metadata?.message_type;
+    if (type === "session_welcome") {
+      account.eventSessionId = message.payload?.session?.id || null;
+      if (!account.subscribed && account.eventSessionId) {
+        try { await subscribeTwitchChat(account, account.eventSessionId); }
+        catch (error) { console.error("[Twitch] EventSub-Abo für @" + account.username + " fehlgeschlagen:", error.message); }
+      }
+      for (const client of account.clients) if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify({ type: "connected", streamer: account.username }));
+      broadcastToStreamSources(account.username, { type: "chat-status", connected: true, platform: "twitch" });
+      return;
+    }
+    if (type === "session_reconnect") {
+      const url = message.payload?.session?.reconnect_url;
+      if (url) startTwitchEventSocket(account, url);
+      return;
+    }
+    if (type === "notification" && message.payload?.subscription?.type === "channel.chat.message") {
+      const event = message.payload.event || {};
+      const payload = {
+        type: "chat",
+        user: { username: event.ch chatter_user_login, nickname: event.chatter_user_name }
+      };
+      payload.user.username = event.chatter_user_login || "unknown";
+      payload.user.nickname = event.chatter_user_name || event.chatter_user_login || "Zuschauer";
+      payload.comment = String(event.message?.text || "").trim();
+      if (!payload.comment) return;
+      const outgoing = JSON.stringify({ ...payload, streamer: account.username, receivedAt: new Date().toISOString() });
+      for (const client of account.clients) if (client.readyState === WebSocket.OPEN) client.send(outgoing);
+      broadcastToStreamSources(account.username, payload);
+      console.log("[TwitchChat] @" + account.username + ": Nachricht von @" + payload.user.username);
+      return;
+    }
+    if (type === "revocation") {
+      console.warn("[Twitch] EventSub-Abo für @" + account.username + " wurde widerrufen.");
+    }
+  });
+  socket.on("close", () => {
+    if (account.eventSocket !== socket) return;
+    account.eventSocket = null;
+    broadcastToStreamSources(account.username, { type: "chat-status", connected: false, platform: "twitch" });
+  });
+  socket.on("error", error => console.error("[Twitch] EventSub-WebSocket:", error.message));
+}
+function twitchAccountFor(username) {
+  return twitchAccounts.get(String(username || "").toLowerCase()) || null;
+}
+
+
 const ADMIN_COOKIE = "__Host-playfinity-admin";
 let adminAuth = null;
 try { adminAuth = createAdminAuth(); }
@@ -466,6 +576,57 @@ const server = http.createServer(async (request, response) => {
   }
 
   if (url.pathname === "/api/metrics") return handleUsageMetrics(request, response);
+  if (request.method === "GET" && url.pathname === "/api/twitch/auth") {
+    if (!originAllowed(request)) return sendJson(response, 403, { error: "Origin nicht erlaubt." });
+    if (!twitchConfigured()) return sendJson(response, 503, { error: "Twitch ist auf dem Server noch nicht konfiguriert." });
+    const state = randomBytes(24).toString("hex");
+    twitchOAuthStates.set(state, Date.now());
+    for (const [key, created] of twitchOAuthStates) if (Date.now() - created > 10 * 60_000) twitchOAuthStates.delete(key);
+    const redirectUri = process.env.TWITCH_REDIRECT_URI || "https://playfinity-game-github-io.onrender.com/api/twitch/callback";
+    const params = new URLSearchParams({ client_id: process.env.TWITCH_CLIENT_ID, redirect_uri: redirectUri, response_type: "code", scope: "user:read:chat", state });
+    response.writeHead(302, { Location: "https://id.twitch.tv/oauth2/authorize?" + params.toString(), "cache-control": "no-store" });
+    return response.end();
+  }
+  if (request.method === "GET" && url.pathname === "/api/twitch/callback") {
+    const state = url.searchParams.get("state") || "";
+    if (!twitchOAuthStates.has(state) || Date.now() - twitchOAuthStates.get(state) > 10 * 60_000) return sendJson(response, 400, { error: "Twitch-Anmeldung abgelaufen. Bitte erneut versuchen." });
+    twitchOAuthStates.delete(state);
+    if (url.searchParams.has("error")) return sendJson(response, 400, { error: "Twitch-Anmeldung wurde abgebrochen." });
+    try {
+      const tokenResponse = await fetch("https://id.twitch.tv/oauth2/token", {
+        method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ client_id: process.env.TWITCH_CLIENT_ID, client_secret: process.env.TWITCH_CLIENT_SECRET, code: url.searchParams.get("code") || "", grant_type: "authorization_code", redirect_uri: process.env.TWITCH_REDIRECT_URI || "https://playfinity-game-github-io.onrender.com/api/twitch/callback" })
+      });
+      const token = await tokenResponse.json();
+      if (!tokenResponse.ok) throw new Error(token.message || "Token-Austausch fehlgeschlagen.");
+      const profileResponse = await fetch("https://api.twitch.tv/helix/users", { headers: { "Client-Id": process.env.TWITCH_CLIENT_ID, "Authorization": "Bearer " + token.access_token } });
+      const profile = await profileResponse.json();
+      if (!profileResponse.ok || !profile.data?.[0]) throw new Error("Twitch-Konto konnte nicht gelesen werden.");
+      const user = profile.data[0], username = String(user.login || "").toLowerCase();
+      const previous = twitchAccounts.get(username);
+      if (previous) { clearTimeout(previous.refreshTimer); try { previous.eventSocket?.close(); } catch {} }
+      const account = { username, userId: user.id, accessToken: token.access_token, refreshToken: token.refresh_token, expiresAt: Date.now() + Number(token.expires_in || 14400) * 1000, clients: new Set(), eventSocket: null, eventSessionId: null, subscribed: false, refreshTimer: null };
+      twitchAccounts.set(username, account);
+      startTwitchEventSocket(account);
+      scheduleTwitchRefresh(account);
+      console.log("[Twitch] @" + username + " hat PLAYFINITY autorisiert.");
+      response.writeHead(302, { Location: "https://playfinity-game.github.io/?twitch=connected&username=" + encodeURIComponent(username), "cache-control": "no-store" });
+      return response.end();
+    } catch (error) {
+      console.error("[Twitch OAuth] Callback fehlgeschlagen:", error.message);
+      return sendJson(response, 502, { error: "Twitch-Verbindung konnte nicht abgeschlossen werden.", detail: error.message });
+    }
+  }
+  if (request.method === "GET" && url.pathname === "/api/twitch/connect") {
+    if (!originAllowed(request)) return sendJson(response, 403, { error: "Origin nicht erlaubt." });
+    const username = normalizeStreamKey(url.searchParams.get("username"));
+    const account = twitchAccountFor(username);
+    if (!account || !account.eventSocket || account.eventSocket.readyState !== WebSocket.OPEN || !account.subscribed) return sendJson(response, 409, { error: "Twitch-Chat ist noch nicht bereit. Bitte kurz warten oder erneut verbinden." }, { "access-control-allow-origin": request.headers.origin, vary: "Origin" });
+    const token = randomBytes(32).toString("hex");
+    account.clients.add(token);
+    return sendJson(response, 200, { ok: true, username: account.username, websocketPath: "/twitch-ws/" + token }, { "access-control-allow-origin": request.headers.origin, vary: "Origin" });
+  }
+
 
   if (url.pathname === "/internal/admin-snapshot" && request.method === "GET") {
     const expected = process.env.ADMIN_DATA_BRIDGE_TOKEN;
@@ -835,6 +996,18 @@ server.on("upgrade", (request, socket, head) => {
     if (origin && origin !== "null" && !originAllowed(request)) { console.warn("[StreamSource] WebSocket rejected; Origin:", origin); socket.write("HTTP/1.1 403 Forbidden\\r\\n\\r\\n"); socket.destroy(); return; }
     console.log("[StreamSource] WebSocket upgrade accepted; Origin:", origin || "(missing)");
     websocketServer.handleUpgrade(request, socket, head, websocket => websocketServer.emit("stream-source-connection", websocket, pathname.slice("/stream-source/".length)));
+    return;
+  }
+  if (pathname.startsWith("/twitch-ws/")) {
+    if (!originAllowed(request)) { socket.write("HTTP/1.1 403 Forbidden\\r\\n\\r\\n"); socket.destroy(); return; }
+    const twitchToken = pathname.slice("/twitch-ws/".length);
+    const account = [...twitchAccounts.values()].find(item => item.clients.has(twitchToken));
+    if (!account) { socket.write("HTTP/1.1 403 Forbidden\\r\\n\\r\\n"); socket.destroy(); return; }
+    websocketServer.handleUpgrade(request, socket, head, websocket => {
+      websocket.send(JSON.stringify({ type: "connected", streamer: account.username }));
+      websocket.on("close", () => account.clients.delete(twitchToken));
+      websocket.on("error", () => account.clients.delete(twitchToken));
+    });
     return;
   }
   const token = pathname.startsWith("/ws/") ? pathname.slice(4) : "";
