@@ -2162,8 +2162,10 @@
       const result=document.getElementById('lcs-result');
       const options=document.getElementById('lcs-options');
       const tempo=112, beat=60/tempo;
-      // Bewusst einstimmig: keine Akkorde, keine gedoppelten Oktaven, keine Bass-Überlagerung.
-      const motif=[392.00,493.88,587.33,659.25,587.33,783.99,659.25,587.33,493.88,587.33,659.25,587.33,493.88,440.00,493.88,392.00];
+      // PLAYFINITY-Erkennungsmotiv: vier eigene Töne, elegant und modern.
+      // Die Quiz-Hintergrundmusik bleibt bewusst einstimmig und baut darauf auf.
+      const signature=[392.00,523.25,659.25,587.33];
+      const motif=[...signature,523.25,587.33,659.25,783.99,659.25,587.33,523.25,493.88,440.00,493.88,392.00];
       function audio(){
         if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();}
         if(ctx.state==='suspended')ctx.resume().catch(()=>{});
