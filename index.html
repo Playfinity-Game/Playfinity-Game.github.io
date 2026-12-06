@@ -3416,7 +3416,7 @@
         this.startTimer();
         const list=document.getElementById('guessmoji-guesses');
         const row=document.createElement('div');row.className='guessmoji-guess'+(correct?' correct':'');
-        const name=document.createElement('span');name.className='guessmoji-guess-name';name.textContent=identity.name||identity.uniqueId||identity.unique_id||'Zuschauer';
+        const name=document.createElement('span');name.className='guessmoji-guess-name';const platformIcon=identity.platform==='twitch'?'https://cdn.simpleicons.org/twitch/9146FF':identity.platform==='tiktok'?'https://cdn.simpleicons.org/tiktok/111111':'';if(platformIcon){const icon=document.createElement('img');icon.src=platformIcon;icon.alt=identity.platform==='twitch'?'Twitch':'TikTok';icon.width=16;icon.height=16;icon.style.cssText='vertical-align:middle;margin-right:6px';name.appendChild(icon);}name.append(document.createTextNode(identity.name||identity.uniqueId||identity.unique_id||'Zuschauer'));
         const message=document.createElement('span');message.className='guessmoji-guess-text';message.textContent=String(value).slice(0,60);
         row.append(name,message);list.prepend(row);
         if(correct){
@@ -6025,8 +6025,9 @@
         const item=this.lastChatGuess,style=this.rankStyle(item.rank);
         panel.hidden=false;
         panel.style.setProperty('--last-guess-color',style.color);
-        panel.innerHTML='<div class="wordfinity-last-chat-heading">LETZTER TIKTOK-CHAT</div>'+
-          '<div class="wordfinity-last-chat-row"><strong class="wordfinity-last-chat-name">'+this.escape(item.player||'Zuschauer')+'</strong>'+
+        const platformBadge=item.platform==='twitch'?'<img src="https://cdn.simpleicons.org/twitch/9146FF" alt="Twitch" width="17" height="17" style="vertical-align:middle;margin-right:6px">':item.platform==='tiktok'?'<img src="https://cdn.simpleicons.org/tiktok/111111" alt="TikTok" width="17" height="17" style="vertical-align:middle;margin-right:6px">':'';
+        panel.innerHTML='<div class="wordfinity-last-chat-heading">LETZTER LIVE-CHAT</div>'+
+          '<div class="wordfinity-last-chat-row"><strong class="wordfinity-last-chat-name">'+platformBadge+this.escape(item.player||'Zuschauer')+'</strong>'+
           '<span class="wordfinity-last-chat-rank" title="'+style.level+'">#'+item.rank+'</span></div>'+
           '<div class="wordfinity-last-chat-word">'+this.escape(item.word)+'</div>';
         panel.classList.remove('is-updating');void panel.offsetWidth;panel.classList.add('is-updating');
@@ -6047,7 +6048,7 @@
           const pct=Math.max(5,Math.round(100-(Math.log(Math.max(1,item.rank))/Math.log(20000))*100));
           row.innerHTML='<div class="guess-bar" style="width:'+pct+'%;background:'+style.color+';"></div>'+
             '<span class="guess-word">'+this.escape(item.word)+(item.isHint?'<span class="guess-hint-tag">💡 TIPP</span>':'')+'</span>'+
-            '<span class="kontexto-guess-player" style="--player-rank-color:'+style.color+'">'+this.escape(item.player)+'</span>'+
+            '<span class="kontexto-guess-player" style="--player-rank-color:'+style.color+'">'+(item.platform==='twitch'?'<img src="https://cdn.simpleicons.org/twitch/9146FF" alt="Twitch" width="15" height="15" style="vertical-align:middle;margin-right:5px">':item.platform==='tiktok'?'<img src="https://cdn.simpleicons.org/tiktok/111111" alt="TikTok" width="15" height="15" style="vertical-align:middle;margin-right:5px">':'')+this.escape(item.player)+'</span>'+
             '<strong class="guess-rank" style="color:'+style.color+';margin-left:auto" title="'+style.level+'">#'+item.rank+'</strong>';
           container.appendChild(row);
         });
