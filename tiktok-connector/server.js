@@ -617,6 +617,13 @@ const server = http.createServer(async (request, response) => {
       return sendJson(response, 502, { error: "Twitch-Verbindung konnte nicht abgeschlossen werden.", detail: error.message });
     }
   }
+  if (request.method === "GET" && url.pathname === "/api/twitch/status") {
+    if (!originAllowed(request)) return sendJson(response, 403, { error: "Origin nicht erlaubt." });
+    const username = normalizeStreamKey(url.searchParams.get("username"));
+    const account = twitchAccountFor(username);
+    const connected = Boolean(account?.eventSocket?.readyState === WebSocket.OPEN && account.subscribed);
+    return sendJson(response, 200, { connected, username: username || null }, { "access-control-allow-origin": request.headers.origin, vary: "Origin" });
+  }
   if (request.method === "GET" && url.pathname === "/api/twitch/connect") {
     if (!originAllowed(request)) return sendJson(response, 403, { error: "Origin nicht erlaubt." });
     const username = normalizeStreamKey(url.searchParams.get("username"));
@@ -1004,6 +1011,7 @@ server.on("upgrade", (request, socket, head) => {
     const account = [...twitchAccounts.values()].find(item => item.clients.has(twitchToken));
     if (!account) { socket.write("HTTP/1.1 403 Forbidden\\r\\n\\r\\n"); socket.destroy(); return; }
     websocketServer.handleUpgrade(request, socket, head, websocket => {
+      account.clients.set(twitchToken, websocket);
       websocket.send(JSON.stringify({ type: "connected", streamer: account.username }));
       websocket.on("close", () => account.clients.delete(twitchToken));
       websocket.on("error", () => account.clients.delete(twitchToken));
