@@ -617,6 +617,19 @@ const server = http.createServer(async (request, response) => {
       return sendJson(response, 502, { error: "Twitch-Verbindung konnte nicht abgeschlossen werden.", detail: error.message });
     }
   }
+  if (request.method === "POST" && url.pathname === "/api/twitch/disconnect") {
+    if (!originAllowed(request)) return sendJson(response, 403, { error: "Origin nicht erlaubt." });
+    const username = normalizeStreamKey(url.searchParams.get("username"));
+    const account = twitchAccountFor(username);
+    if (account) {
+      clearTimeout(account.refreshTimer);
+      try { account.eventSocket?.close(1000, "Twitch getrennt"); } catch {}
+      for (const client of account.clients.values()) if (client?.readyState === WebSocket.OPEN) client.close(1000, "Twitch getrennt");
+      twitchAccounts.delete(username);
+      broadcastToStreamSources(username, { type: "chat-status", connected: false, platform: "twitch" });
+    }
+    return sendJson(response, 200, { ok: true }, { "access-control-allow-origin": request.headers.origin, vary: "Origin" });
+  }
   if (request.method === "GET" && url.pathname === "/api/twitch/status") {
     if (!originAllowed(request)) return sendJson(response, 403, { error: "Origin nicht erlaubt." });
     const username = normalizeStreamKey(url.searchParams.get("username"));
