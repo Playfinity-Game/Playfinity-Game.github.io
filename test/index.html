@@ -2155,26 +2155,22 @@
     };
 
 
-    // PLAYFINITY MILLIONÄR – CC0 audio samples; deliberately isolated from every other game.
+    // PLAYFINITY MILLIONÄR – leise, zurückhaltende Quiz-Sounds; nur in diesem Spiel aktiv.
     const PlayfinityAudio = (() => {
       let enabled=true, scene='menu', mode='none', lastResult='';
       const button=document.getElementById('sound-toggle');
       const sources={
         heartbeat:'https://sfxmint.com/dl/tension-drone-03.mp3',
-        ticking:'https://sfxmint.com/dl/mechanical-clock-tick-40.mp3',
         click:'https://sfxmint.com/dl/ui-click-63.mp3',
         lockin:'https://sfxmint.com/dl/transition-braam-40.mp3',
         correct:'https://sfxmint.com/dl/game-show-win-04.mp3',
-        wrong:'https://sfxmint.com/dl/feedback-fail-69.mp3',
-        wrongBass:'https://sfxmint.com/dl/horror-drone-41.mp3'
+        wrong:'https://sfxmint.com/dl/feedback-fail-69.mp3'
       };
-      const loops={
-        heartbeat:new Audio(sources.heartbeat),
-        ticking:new Audio(sources.ticking)
-      };
-      loops.heartbeat.loop=true; loops.heartbeat.volume=.24; loops.heartbeat.preload='auto';
-      loops.ticking.loop=true; loops.ticking.volume=.075; loops.ticking.preload='auto';
-      const oneShotVolumes={click:.52,lockin:.72,correct:.9,wrong:.9,wrongBass:.55};
+      const loops={heartbeat:new Audio(sources.heartbeat)};
+      loops.heartbeat.loop=true;
+      loops.heartbeat.volume=.075;
+      loops.heartbeat.preload='auto';
+      const oneShotVolumes={click:.2,lockin:.32,correct:.46,wrong:.3};
       function syncToggle(){
         if(!button)return;
         button.hidden=!(scene==='lastchat'&&mode==='quiz');
@@ -2185,17 +2181,18 @@
       }
       function play(name){
         if(!enabled||scene!=='lastchat')return;
-        const a=new Audio(sources[name]);a.volume=oneShotVolumes[name]??.7;
+        const a=new Audio(sources[name]);
+        a.volume=oneShotVolumes[name]??.25;
         a.play().catch(()=>{});
       }
       function stopMusic(){
-        Object.values(loops).forEach(a=>{a.pause();try{a.currentTime=0;}catch(_){}});
+        loops.heartbeat.pause();
+        try{loops.heartbeat.currentTime=0;}catch(_){}
       }
       function startMusic(){
         stopMusic();
         if(!enabled||scene!=='lastchat'||mode!=='quiz')return;
         loops.heartbeat.play().catch(()=>{});
-        loops.ticking.play().catch(()=>{});
       }
       function stopForLockIn(){
         stopMusic();
@@ -2216,20 +2213,15 @@
         if(!enabled||scene!=='lastchat'||mode!=='quiz')return;
         if(kind==='click'){play('click');return;}
         if(kind==='lockin'){stopForLockIn();return;}
-        if(kind==='correct'){
-          stopMusic();play('correct');return;
-        }
-        if(kind==='wrong'){
-          stopMusic();play('wrongBass');setTimeout(()=>play('wrong'),120);return;
-        }
+        if(kind==='correct'){stopMusic();play('correct');return;}
+        if(kind==='wrong'){stopMusic();play('wrong');return;}
       }
       function toggle(){
         enabled=!enabled;
-        if(enabled){startMusic();}else stopMusic();
+        if(enabled)startMusic();else stopMusic();
         syncToggle();
       }
       button?.addEventListener('click',e=>{e.stopPropagation();toggle();});
-      document.addEventListener('pointerdown',()=>{if(enabled&&scene==='lastchat'&&mode==='quiz'){loops.heartbeat.load();loops.ticking.load();}},{once:true});
       document.addEventListener('click',e=>{
         if(!enabled||scene!=='lastchat')return;
         const b=e.target.closest('button');if(!b||b.id==='sound-toggle')return;
