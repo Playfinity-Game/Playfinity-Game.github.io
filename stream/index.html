@@ -162,6 +162,15 @@ function publishChatStatus(connected=!!chatConnectedUsername){
 async function connectTikTokForStream(username){
   const normalized=String(username||streamParams.get('streamer')||'').trim().replace(/^@/,'').toLowerCase();
   if(isTestMode||!/^[a-z0-9._]{2,24}$/.test(normalized))return false;
+  try {
+    const twitchStateResponse=await fetch(API+'/api/twitch/status?username='+encodeURIComponent(normalized));
+    const twitchState=await twitchStateResponse.json().catch(()=>({}));
+    if(twitchStateResponse.ok&&twitchState.connected){
+      chatConnectedUsername=normalized;publishChatStatus(true);
+      setSourceStatus('STREAMQUELLE + TWITCH-CHAT VERBUNDEN · WARTE AUF KOMMENTARE',true);
+      return true;
+    }
+  } catch(_) {}
   if(chatConnectedUsername===normalized){publishChatStatus(true);return true}
   if(chatConnectPromise)return chatConnectPromise;
   chatConnectPromise=(async()=>{
