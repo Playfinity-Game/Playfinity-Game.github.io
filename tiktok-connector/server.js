@@ -86,7 +86,7 @@ function scheduleTwitchRefresh(account) {
       scheduleTwitchRefresh(account);
     } catch (error) {
       console.error("[Twitch] Token-Erneuerung für @" + account.username + " fehlgeschlagen:", error.message);
-      for (const client of account.clients) if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify({ type: "connector_error", message: "Twitch-Anmeldung abgelaufen. Bitte erneut verbinden." }));
+      for (const client of account.clients.values()) if (client?.readyState === WebSocket.OPEN) client.send(JSON.stringify({ type: "connector_error", message: "Twitch-Anmeldung abgelaufen. Bitte erneut verbinden." }));
     }
   }, delay);
   account.refreshTimer.unref?.();
