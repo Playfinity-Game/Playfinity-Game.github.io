@@ -4,7 +4,6 @@ const config: CapacitorConfig = {
   appId: 'de.playfinity.game',
   appName: 'PLAYFINITY',
   webDir: 'www',
-  bundledWebRuntime: false,
   server: {
     androidScheme: 'https'
   }
