@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>PLAYFINITY</title>
   <meta name="theme-color" content="#070814">
   <!-- Cloudflare Web Analytics -->
@@ -59,7 +59,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 20px;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 20px 12px;
       background: rgba(10, 12, 28, 0.92);
       border-bottom: 1px solid rgba(0, 240, 255, 0.25);
       backdrop-filter: blur(14px);
@@ -592,7 +592,7 @@
       .wordle-mobile-entry{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:42px;color:var(--text-main);font-size:1rem;line-height:1.25;text-align:center}
       .wordle-mobile-letters{min-height:1.25em;letter-spacing:.12em}
       .wordle-mobile-word{min-height:1.25em;font-weight:800;color:var(--neon-cyan)}
-      header{padding:10px 12px;gap:7px}.logo-text{font-size:1.08rem;letter-spacing:1px}.btn-nav-back{padding:5px 8px;font-size:.68rem}.menu-toggle{flex-shrink:0}.screen#screen-fivex{padding:8px 12px 12px;min-height:calc(100dvh - 58px)}.wordle-container{justify-content:flex-start;gap:clamp(6px,1.5vh,12px);padding-top:0}.wordle-grid{margin:0 auto;gap:4px;max-width:min(300px,82vw);overflow:hidden}.wordle-row{gap:4px}.wordle-cell{border-radius:6px;font-size:1.2rem}.keyboard{margin-top:0;gap:4px}.keyboard-row{gap:4px}.key-btn{height:clamp(38px,5.8vh,44px);font-size:.92rem}}
+      header{padding:calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;gap:7px}.logo-text{font-size:1.08rem;letter-spacing:1px}.btn-nav-back{padding:5px 8px;font-size:.68rem}.menu-toggle{flex-shrink:0}.screen#screen-fivex{padding:8px 12px 12px;min-height:calc(100dvh - 58px)}.wordle-container{justify-content:flex-start;gap:clamp(6px,1.5vh,12px);padding-top:0}.wordle-grid{margin:0 auto;gap:4px;max-width:min(300px,82vw);overflow:hidden}.wordle-row{gap:4px}.wordle-cell{border-radius:6px;font-size:1.2rem}.keyboard{margin-top:0;gap:4px}.keyboard-row{gap:4px}.key-btn{height:clamp(38px,5.8vh,44px);font-size:.92rem}}
 
     /* ==========================================================================
        6. KONTEXTO SCREEN
@@ -2985,6 +2985,21 @@
         if (screenId === this.currentScreen) return;
         history.pushState({ screen: screenId }, '', '#' + screenId);
         this.renderScreen(screenId, true);
+      },
+
+      // Native Android-Zurück: erst Menüs schließen, dann aus dem Spiel ins Hauptmenü.
+      // false signalisiert der Android-Hülle, dass sie auf dem Hauptmenü schließen darf.
+      handleNativeBack() {
+        const appMenu = document.getElementById('app-menu');
+        if (appMenu?.classList.contains('open')) {
+          this.setMenuOpen(false);
+          return true;
+        }
+        if (this.currentScreen !== 'menu') {
+          this.go('menu');
+          return true;
+        }
+        return false;
       },
 
       renderScreen(screenId, isForwardNav) {
