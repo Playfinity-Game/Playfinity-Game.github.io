@@ -5205,9 +5205,11 @@
           socket.onerror = () => this.setStatus('Fehler bei der Twitch-Verbindung.');
         } catch (error) { this.setStatus(String(error.message || error)); }
       },
-      disconnect() {
+      async disconnect() {
+        const username = this.username;
         const socket = this.ws; this.ws = null; this.connected = false; this.username = '';
         if (socket) socket.close(1000, 'Vom Streamer getrennt');
+        if (username) { try { await fetch(this.baseUrl + '/api/twitch/disconnect?username=' + encodeURIComponent(username), { method: 'POST' }); } catch (_) {} }
         if (activeLiveSource === 'twitch') activeLiveSource = 'none';
         TikFinity.pausedForTikTok = false;
         if (!TikTokConnector.connected && !TikFinity.connected) TikFinity.connect();
