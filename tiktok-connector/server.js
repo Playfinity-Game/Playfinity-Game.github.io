@@ -103,7 +103,7 @@ function startTwitchEventSocket(account, reconnectUrl = "wss://eventsub.wss.twit
         try { await subscribeTwitchChat(account, account.eventSessionId); }
         catch (error) { console.error("[Twitch] EventSub-Abo für @" + account.username + " fehlgeschlagen:", error.message); }
       }
-      for (const client of account.clients) if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify({ type: "connected", streamer: account.username }));
+      for (const client of account.clients.values()) if (client?.readyState === WebSocket.OPEN) client.send(JSON.stringify({ type: "connected", streamer: account.username }));
       broadcastToStreamSources(account.username, { type: "chat-status", connected: true, platform: "twitch" });
       return;
     }
@@ -116,14 +116,14 @@ function startTwitchEventSocket(account, reconnectUrl = "wss://eventsub.wss.twit
       const event = message.payload.event || {};
       const payload = {
         type: "chat",
-        user: { username: event.ch chatter_user_login, nickname: event.chatter_user_name }
+        user: { username: event.chatter_user_login, nickname: event.chatter_user_name }
       };
       payload.user.username = event.chatter_user_login || "unknown";
       payload.user.nickname = event.chatter_user_name || event.chatter_user_login || "Zuschauer";
       payload.comment = String(event.message?.text || "").trim();
       if (!payload.comment) return;
       const outgoing = JSON.stringify({ ...payload, streamer: account.username, receivedAt: new Date().toISOString() });
-      for (const client of account.clients) if (client.readyState === WebSocket.OPEN) client.send(outgoing);
+      for (const client of account.clients.values()) if (client?.readyState === WebSocket.OPEN) client.send(outgoing);
       broadcastToStreamSources(account.username, payload);
       console.log("[TwitchChat] @" + account.username + ": Nachricht von @" + payload.user.username);
       return;
@@ -605,7 +605,7 @@ const server = http.createServer(async (request, response) => {
       const user = profile.data[0], username = String(user.login || "").toLowerCase();
       const previous = twitchAccounts.get(username);
       if (previous) { clearTimeout(previous.refreshTimer); try { previous.eventSocket?.close(); } catch {} }
-      const account = { username, userId: user.id, accessToken: token.access_token, refreshToken: token.refresh_token, expiresAt: Date.now() + Number(token.expires_in || 14400) * 1000, clients: new Set(), eventSocket: null, eventSessionId: null, subscribed: false, refreshTimer: null };
+      const account = { username, userId: user.id, accessToken: token.access_token, refreshToken: token.refresh_token, expiresAt: Date.now() + Number(token.expires_in || 14400) * 1000, clients: new Map(), eventSocket: null, eventSessionId: null, subscribed: false, refreshTimer: null };
       twitchAccounts.set(username, account);
       startTwitchEventSocket(account);
       scheduleTwitchRefresh(account);
@@ -623,7 +623,7 @@ const server = http.createServer(async (request, response) => {
     const account = twitchAccountFor(username);
     if (!account || !account.eventSocket || account.eventSocket.readyState !== WebSocket.OPEN || !account.subscribed) return sendJson(response, 409, { error: "Twitch-Chat ist noch nicht bereit. Bitte kurz warten oder erneut verbinden." }, { "access-control-allow-origin": request.headers.origin, vary: "Origin" });
     const token = randomBytes(32).toString("hex");
-    account.clients.add(token);
+    account.clients.set(token, null);
     return sendJson(response, 200, { ok: true, username: account.username, websocketPath: "/twitch-ws/" + token }, { "access-control-allow-origin": request.headers.origin, vary: "Origin" });
   }
 
