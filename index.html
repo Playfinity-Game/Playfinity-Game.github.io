@@ -6679,7 +6679,8 @@
       sendPresence() {
         if (!this.socket || this.socket.readyState !== WebSocket.OPEN) return;
         const solution = this.game === 'fivex' ? WordleGame.targetWord : this.game === 'wordfinity' ? (WordfinityGame.puzzle?.woerter?.[0] || '') : this.game === 'hangmann' ? HangmannGame.target?.word : '';
-        this.socket.send(JSON.stringify({type:'presence', game:this.game, active:document.visibilityState==='visible', streamerUsername:this.streamerUsername, solution: typeof solution === 'string' ? solution : ''}));
+        const platform = window.Capacitor?.isNativePlatform?.() ? 'app' : 'browser';
+        this.socket.send(JSON.stringify({type:'presence', platform, game:this.game, active:document.visibilityState==='visible', streamerUsername:this.streamerUsername, solution: typeof solution === 'string' ? solution : ''}));
       },
       setGame(game) {
         this.game = ['menu','fivex','wordfinity','playduko','megasize','hangmann','guessmoji','guesswhat'].includes(game) ? game : 'menu';
