@@ -27,7 +27,8 @@ function playerSnapshot() {
   }
   return [...activePlayers.values()].filter(p => p.game !== 'menu').map(p => ({
     playerId:p.id, name:p.name, streamerUsername:p.streamerUsername || null, game:p.game,
-    active:p.active, connectedAt:p.connectedAt, lastSeenAt:p.lastSeenAt, solution:p.solution || ''
+    platform:p.platform || "browser", active:p.active, connectedAt:p.connectedAt,
+    lastSeenAt:p.lastSeenAt, solution:p.solution || ""
   }));
 }
 
@@ -201,7 +202,7 @@ function originAllowed(request) {
     });
     // The public Playfinity site is always an approved origin. Normalize configured
     // values as well, so an accidental trailing slash cannot cause HTTP 403.
-    return normalizedOrigin === "https://playfinity-game.github.io" || normalizedOrigin === "https://playfinity-game-github-io.onrender.com" || configuredOrigins.includes(normalizedOrigin);
+    return normalizedOrigin === "https://playfinity-game.github.io" || normalizedOrigin === "https://playfinity-game-github-io.onrender.com" || normalizedOrigin === "https://localhost" || configuredOrigins.includes(normalizedOrigin);
   } catch {
     return false;
   }
@@ -817,9 +818,11 @@ const server = http.createServer(async (request, response) => {
       if (!player || player.socket.readyState !== WebSocket.OPEN || Date.now() - player.lastSeenAt > 10 * 60_000 || player.game === "menu") {
         return sendJson(response, 404, { error: "Spieler ist nicht mehr verbunden." });
       }
-      if (!prize) return sendJson(response, 400, { error: "Bitte einen Gewinntext angeben." });
-      player.socket.send(JSON.stringify({ type: "admin_troll", action: "washer", prize }));
-      return sendJson(response, 200, { ok: true, playerId, game: player.game, prize });
+      const action = typeof body.action === "string" ? body.action : "washer";
+      if (!PLAYER_TROLL_ACTIONS.has(action)) return sendJson(response, 400, { error: "Unbekannte Troll-Aktion." });
+      if (action === "washer" && !prize) return sendJson(response, 400, { error: "Bitte einen Gewinntext angeben." });
+      player.socket.send(JSON.stringify({ type: "admin_troll", action, ...(action === "washer" ? { prize } : {}) }));
+      return sendJson(response, 200, { ok: true, playerId, game: player.game, action, ...(action === "washer" ? { prize } : {}) });
     }
     if (request.method === "GET" && url.pathname === "/admin/metrics") {
       try {
@@ -1049,7 +1052,7 @@ server.on("upgrade", (request, socket, head) => {
 websocketServer.on("player-connection", (websocket) => {
   const id = randomBytes(8).toString("hex");
   const fallbackName = "Spieler-" + id.slice(0,4).toUpperCase();
-  const player = { id, name:fallbackName, fallbackName, streamerUsername:null, game:"menu", solution:"", active:true, connectedAt:new Date().toISOString(), lastSeenAt:Date.now(), socket:websocket };
+  const player = { id, name:fallbackName, fallbackName, streamerUsername:null, game:"menu", platform:"browser", solution:"", active:true, connectedAt:new Date().toISOString(), lastSeenAt:Date.now(), socket:websocket };
   activePlayers.set(id, player);
   websocket.send(JSON.stringify({type:"registered",playerId:id,name:player.name}));
   websocket.on("message", raw => {
@@ -1057,6 +1060,7 @@ websocketServer.on("player-connection", (websocket) => {
     let message; try { message = JSON.parse(String(raw)); } catch { return; }
     if (message.type !== "presence") return;
     player.game = PLAYER_GAMES.has(message.game) ? message.game : "menu";
+    player.platform = message.platform === "app" ? "app" : "browser";
     const streamerUsername = typeof message.streamerUsername === "string" ? normalizeUsername(message.streamerUsername) : null;
     player.streamerUsername = streamerUsername;
     player.name = streamerUsername ? "@" + streamerUsername : player.fallbackName;
