@@ -1810,17 +1810,7 @@
                       <span class="btn-play-card" style="color:var(--neon-gold)">Starten ›</span>
                     </div>
                   </div>
-          <!-- MEGASIZE Testversion -->
-                  <div class="game-card card-pink" onclick="window.location.href='./megsize/'">
-                    <div>
-                      <div class="card-badge" style="color: var(--neon-pink)">Testversion</div>
-                      <div class="card-title"><span style="color:var(--neon-pink)">MEGA</span><span style="color:var(--neon-gold)">SIZE</span></div>
-                      <div class="card-desc">Schätze echte Größen: Passe die rote Silhouette an und sammle Punkte in sechs Runden.</div>
-                    </div>
-                    <div class="card-footer">
-                      <span class="btn-play-card" style="color: var(--neon-pink)">Test starten ›</span>
-                    </div>
-                  </div>
+
         </div>
         <div class="dots" aria-label="Kartenposition"></div>
       </section>
@@ -2261,17 +2251,13 @@
           if (action === 'leaderboard') CommunityBoard.showAll();
           if (action === 'profile') showModal('Streamer-Profil', 'Verbindungsstatus: <b>' + (TikFinity.connected ? 'TikFinity verbunden' : 'TikFinity nicht verbunden') + '</b><br>Letzter Chat-Nutzer: ' + CommunityBoard.escape(TikFinity.lastUserName || 'Noch keiner'));
           if (action === 'settings') {
-            const settingsHtml = '<div class="menu-setting-group"><div class="menu-setting-heading">LAST CHAT STANDING</div>' +
-              '<p style="color:var(--text-muted);font-size:.82rem;line-height:1.5;margin:0 0 10px">Öffne hier das separate Streamer-Fenster zum Steuern der Live-Runden und Anzeigen der richtigen Antworten.</p>' +
-              '<button type="button" id="lcs-open-streamer-settings" style="width:100%;padding:12px;border:1px solid var(--neon-purple);border-radius:9px;background:rgba(176,38,255,.16);color:#fff;font-weight:800;cursor:pointer">🎛 Streamer-Steuerung öffnen</button>' +
-              '</div><div class="menu-setting-group"><div class="menu-setting-heading">Automatik</div>' +
+            const settingsHtml = '<div class="menu-setting-group"><div class="menu-setting-heading">Automatik</div>' +
               '<label class="menu-setting"><input id="fivex-auto-next" type="checkbox"> <span>FIVE-X</span></label>' +
               '<label class="menu-setting"><input id="hangmann-auto-next" type="checkbox"> <span>Hangman</span></label>' +
               '<label class="menu-setting"><input id="guesswhat-auto-next" type="checkbox"> <span>GUESSWHAT</span></label>' +
               '</div><div class="menu-setting-group"><div class="menu-setting-heading">Kategorie anzeigen</div>' +
               '<label class="menu-setting"><input id="hangmann-auto-category" type="checkbox"> <span>Hangman</span></label></div>';
             showModal('Einstellungen', settingsHtml);
-            document.getElementById('lcs-open-streamer-settings')?.addEventListener('click',()=>LastChatStanding.openSecret());
             [
               ['wordle-auto-next','playfinity_wordle_auto_next',true],
               ['hangmann-auto-next','playfinity_hangmann_auto_next',true],
@@ -3614,11 +3600,6 @@
       updateGameTitle(){
         const title=document.getElementById('lcs-title');
         if(title) title.innerHTML=this.gameMode==='solo'?'PLAYFINITY <span>MILLIONÄR</span>':'LAST CHAT <span>STANDING</span>';
-      },
-      openSecret(){
-        const popup=window.open('./last-chat-streamer.html','playfinityLCSStreamer','popup=yes,width=560,height=900');
-        if(!popup){document.getElementById('lcs-status').textContent='Popup blockiert – bitte Popups für diese Testseite erlauben.';return;}
-        setTimeout(()=>this.broadcast({type:'snapshot',state:this.snapshot()}),350);
       },
       broadcast(message){try{this.channel?.postMessage(message);}catch(e){}},
       snapshot(){return {players:[...this.players.values()],eliminated:this.eliminated,stage:this.stage,question:this.question,seconds:this.seconds,phase:this.phase,correct:this.question?.a??null,gameMode:this.gameMode,timerEnabled:this.timerEnabled,timerDuration:this.timerDuration,chatEnabled:this.chatEnabled,optionsVisible:this.optionsVisible,joker5050Used:this.joker5050Used,joker5050Hidden:this.joker5050Hidden,jokerAudienceUsed:this.jokerAudienceUsed,jokerPhoneUsed:this.jokerPhoneUsed};},
