@@ -64,6 +64,71 @@
     z-index: 0;
   }
 
+  .site-header {
+    position: relative;
+    z-index: 20;
+    flex: 0 0 58px;
+    min-height: 58px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background: rgba(10, 12, 28, 0.92);
+    border-bottom: 1px solid rgba(0, 240, 255, 0.25);
+    backdrop-filter: blur(14px);
+  }
+  .site-header .brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .site-header .logo-text {
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+  }
+  .site-header .btn-nav-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.2);
+    color: #f8fafc;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .site-header .btn-nav-back:hover { background:rgba(255,0,127,.25);border-color:#ff007f;color:#fff; }
+  .header-game-label {
+    margin-left: auto;
+    color: #00f0ff;
+    border: 1px solid rgba(0,240,255,.3);
+    background: rgba(0,240,255,.08);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  @media (max-width: 520px) {
+    .site-header { padding: 9px 10px; }
+    .site-header .logo-text { font-size: 1.08rem; letter-spacing: 1px; }
+    .site-header .btn-nav-back { padding: 5px 8px; font-size: .68rem; }
+    .header-game-label { font-size: 9px; padding: 4px 7px; }
+  }
+
   .topbar {
     position: relative;
     z-index: 10;
@@ -1158,10 +1223,12 @@
 </head>
 <body>
 
-<header class="topbar">
-  <button class="btn-back" onclick="goStart()">‹ Spielmodus</button>
-  <div class="brand-logo">PLAYFINITY</div>
-  <div class="badge-mode" id="modeBadge">DEALFINITY</div>
+<header class="site-header">
+  <button class="btn-nav-back" type="button" onclick="window.location.href='../'"><span>‹ Zurück zum Hub</span></button>
+  <div class="brand" role="link" tabindex="0" onclick="window.location.href='../'" onkeydown="if(event.key==='Enter'||event.key===' '){window.location.href='../';}">
+    <div class="logo-text">PLAYFINITY</div>
+  </div>
+  <div class="header-game-label" id="modeBadge">DEALFINITY</div>
 </header>
 
 <main class="screen active" id="screenStart">
