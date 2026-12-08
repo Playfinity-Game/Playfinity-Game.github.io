@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>PLAYFINITY · DEALFINITY</title>
+<style>
+  :root {
+    --bg-deep: #04060e;
+    --bg-studio: #090e1d;
+    --bg-panel: rgba(11, 17, 34, 0.82);
+    --cyan: #22d3ee;
+    --cyan-soft: rgba(34, 211, 238, 0.16);
+    --cyan-glow: rgba(34, 211, 238, 0.42);
+    --violet: #a855f7;
+    --violet-glow: rgba(168, 85, 247, 0.35);
+    --gold: #fbbf24;
+    --gold-bright: #fde68a;
+    --gold-glow: rgba(251, 191, 36, 0.45);
+    --red: #ef4444;
+    --red-glow: rgba(239, 68, 68, 0.4);
+    --green: #10b981;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --glass-border: rgba(255, 255, 255, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 85% 55% at 50% 0%, rgba(34, 211, 238, 0.11) 0%, transparent 65%),
+      radial-gradient(ellipse 70% 50% at 80% 15%, rgba(168, 85, 247, 0.12) 0%, transparent 60%),
+      radial-gradient(circle at 50% 100%, #0d1630 0%, var(--bg-studio) 48%, var(--bg-deep) 100%);
+    color: var(--text);
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(168, 85, 247, 0.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.8) 20%, transparent 85%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .topbar {
+    position: relative;
+    z-index: 10;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    background: rgba(5, 8, 18, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.18);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .btn-back {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--glass-border);
+    color: var(--text);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+  .btn-back:hover {
+    background: rgba(34, 211, 238, 0.14);
+    border-color: rgba(34, 211, 238, 0.45);
+  }
+
+  .brand-logo {
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: 3.5px;
+    background: linear-gradient(90deg, var(--cyan) 0%, #e879f9 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.3));
+  }
+
+  .badge-mode {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(34, 211, 238, 0.12);
+    border: 1px solid rgba(34, 211, 238, 0.4);
+    color: var(--cyan);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.15);
+  }
+
+  .screen {
+    position: relative;
+    z-index: 2;
+    display: none;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 14px;
+  }
+  .screen.active {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #screenStart {
+    padding: 8px 14px 14px;
+    overflow: hidden;
+  }
+
+  .stage-spotlights {
+    position: fixed;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(100vw, 860px);
+    height: 75vh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: visible;
+  }
+
+  .beam {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform-origin: top center;
+    filter: blur(10px);
+    opacity: 0.85;
+  }
+
+  .beam-left {
+    width: 240px;
+    height: 430px;
+    margin-left: -120px;
+    background: linear-gradient(180deg, rgba(34, 211, 238, 0.34) 0%, rgba(34, 211, 238, 0.08) 58%, transparent 100%);
+    clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+    transform: rotate(17deg) translateX(-105px);
+  }
+
+  .beam-right {
+    width: 240px;
+    height: 430px;
+    margin-left: -120px;
+    background: linear-gradient(180deg, rgba(168, 85, 247, 0.34) 0%, rgba(168, 85, 247, 0.08) 58%, transparent 100%);
+    clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+    transform: rotate(-17deg) translateX(105px);
+  }
+
+  .beam-center {
+    width: 300px;
+    height: 420px;
+    margin-left: -150px;
+    background: linear-gradient(180deg, rgba(251, 191, 36, 0.28) 0%, rgba(255, 255, 255, 0.12) 40%, transparent 95%);
+    clip-path: polygon(40% 0%, 60% 0%, 96% 100%, 4% 100%);
+  }
+
+  .start-center {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 3vh, 26px);
+  }
+
+  .hero-showcase {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 12px;
+  }
+
+  .hero-floor-glow {
+    position: absolute;
+    bottom: -14px;
+    width: clamp(240px, 68vw, 370px);
+    height: 36px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center,
+      rgba(251, 191, 36, 0.42) 0%,
+      rgba(34, 211, 238, 0.25) 45%,
+      rgba(168, 85, 247, 0.12) 70%,
+      transparent 100%);
+    filter: blur(6px);
+    pointer-events: none;
+  }
+
+  .hero-briefcase {
+    position: relative;
+    width: clamp(246px, 72vw, 350px);
+    height: clamp(148px, 24vh, 200px);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 20px;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 8%, rgba(255, 255, 255, 0.2) 0%, transparent 60%),
+      radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.14), transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.14), transparent 50%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 6px),
+      repeating-linear-gradient(-45deg, #121b30 0px, #121b30 4px, #0b1120 4px, #0b1120 8px);
+    border: 2px solid rgba(34, 211, 238, 0.65);
+    box-shadow:
+      0 0 28px rgba(34, 211, 238, 0.28),
+      0 0 55px rgba(168, 85, 247, 0.2),
+      0 18px 36px rgba(0, 0, 0, 0.8),
+      inset 0 2px 8px rgba(255, 255, 255, 0.18),
+      inset 0 -8px 18px rgba(0, 0, 0, 0.7);
+    animation: heroFloat 4.2s ease-in-out infinite;
+  }
+
+  @keyframes heroFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .hero-handle {
+    position: absolute;
+    top: -15px;
+    width: 34%;
+    height: 15px;
+    border: 3px solid #64748b;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    background: linear-gradient(180deg, #1e293b 0%, #090d16 100%);
+    box-shadow: 0 -2px 10px rgba(34, 211, 238, 0.25), inset 0 2px 3px rgba(255,255,255,0.25);
+  }
+  .hero-handle::before, .hero-handle::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    width: 12px;
+    height: 6px;
+    background: linear-gradient(180deg, #e2e8f0, #64748b);
+    border-radius: 2px;
+  }
+  .hero-handle::before { left: -7px; }
+  .hero-handle::after { right: -7px; }
+
+  .hero-latch {
+    position: absolute;
+    top: 10px;
+    width: 18px;
+    height: 14px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #f8fafc 0%, #94a3b8 48%, #334155 100%);
+    border: 1px solid #475569;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), 0 0 8px rgba(251, 191, 36, 0.3);
+  }
+  .hero-latch.l { left: 14%; }
+  .hero-latch.r { right: 14%; }
+
+  .hero-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--gold);
+    opacity: 0.7;
+  }
+  .hero-corner.tl { top: 6px; left: 6px; border-right: none; border-bottom: none; border-radius: 6px 0 0 0; }
+  .hero-corner.tr { top: 6px; right: 6px; border-left: none; border-bottom: none; border-radius: 0 6px 0 0; }
+  .hero-corner.bl { bottom: 6px; left: 6px; border-right: none; border-top: none; border-radius: 0 0 0 6px; }
+  .hero-corner.br { bottom: 6px; right: 6px; border-left: none; border-top: none; border-radius: 0 0 6px 0; }
+.hero-plate {
+    width: 88%;
+    padding: clamp(10px, 2vh, 16px) 12px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(6, 10, 22, 0.88) 0%, rgba(12, 18, 36, 0.94) 100%);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    box-shadow: inset 0 1px 12px rgba(34, 211, 238, 0.16), 0 4px 16px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .case-brand-top {
+    font-size: clamp(13px, 3.2vw, 17px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    padding-left: 5px;
+    background: linear-gradient(90deg, #e0f2fe 0%, var(--cyan) 50%, #e879f9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.45));
+  }
+
+  .case-plate-line {
+    width: 68%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.7;
+  }
+
+  .case-brand-main {
+    font-size: clamp(24px, 6.2vw, 35px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    padding-left: 3px;
+    line-height: 1.05;
+    background: linear-gradient(180deg, #ffffff 10%, var(--gold-bright) 48%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.48));
+  }
+
+  .mode-panel {
+    width: 100%;
+    max-width: 390px;
+    background: var(--bg-panel);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 20px;
+    padding: clamp(14px, 2.4vh, 20px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .mode-panel-label {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .mode-choice {
+    padding: clamp(12px, 2vh, 15px) 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    background: linear-gradient(135deg, rgba(20, 32, 60, 0.92) 0%, rgba(10, 16, 32, 0.96) 100%);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+  .mode-choice:hover {
+    transform: translateY(-2px);
+    border-color: var(--cyan);
+    box-shadow: 0 0 24px var(--cyan-glow);
+  }
+  .mode-choice.mp {
+    border-color: rgba(251, 191, 36, 0.38);
+  }
+  .mode-choice.mp:hover {
+    border-color: var(--gold);
+    box-shadow: 0 0 24px var(--gold-glow);
+  }
+  .mode-choice strong {
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+  .mode-choice span {
+    font-size: 10px;
+    color: var(--cyan);
+    font-weight: 800;
+    letter-spacing: 1.4px;
+  }
+  .mode-choice.mp span {
+    color: var(--gold);
+  }
+
+  .lobby-box {
+    margin: auto;
+    width: 100%;
+    max-width: 540px;
+    max-height: 100%;
+    background: var(--bg-panel);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(34, 211, 238, 0.25);
+    border-radius: 22px;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  }
+  .lobby-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    gap: 7px;
+    min-height: 92px;
+    max-height: 36vh;
+    overflow-y: auto;
+    padding: 12px;
+    background: rgba(4, 7, 16, 0.65);
+    border-radius: 14px;
+    border: 1px dashed rgba(34, 211, 238, 0.32);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .player-chip {
+    background: rgba(34, 211, 238, 0.14);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    color: var(--cyan);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .btn-primary {
+    background: linear-gradient(90deg, #06b6d4, #6366f1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-weight: 800;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.28);
+    transition: 0.2s;
+  }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--glass-border);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .status-strip {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--bg-panel);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: 12px;
+    padding: 7px 14px;
+    margin-bottom: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+  .status-main {
+    font-size: clamp(12px, 3vw, 15px);
+    font-weight: 800;
+    color: var(--gold-bright);
+    letter-spacing: 0.3px;
+  }
+  .status-sub {
+    font-size: clamp(11px, 2.4vw, 12px);
+    color: var(--cyan);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .stage-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 142px 1fr 142px;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .money-ladder {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+    min-height: 0;
+  }
+
+  .money-pill {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    font-variant-numeric: tabular-nums;
+    backdrop-filter: blur(8px);
+    transition: opacity 0.28s ease, transform 0.25s ease, filter 0.28s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .money-pill::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 55% 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.14), transparent);
+    pointer-events: none;
+  }
+
+  .money-pill.low {
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.24) 0%, rgba(8, 145, 178, 0.14) 100%);
+    color: #cffafe;
+    border: 1px solid rgba(34, 211, 238, 0.5);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .money-pill.high {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.26) 0%, rgba(180, 83, 9, 0.16) 100%);
+    color: #fef3c7;
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .money-pill.out {
+    opacity: 0.18;
+    filter: grayscale(0.85) brightness(0.65);
+    text-decoration: line-through;
+    box-shadow: none;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .cases-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 10px;
+    min-height: 0;
+    padding-top: 4px;
+  }
+
+  .briefcase {
+    position: relative;
+    border-radius: 13px;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.16), transparent 62%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 6px),
+      repeating-linear-gradient(-45deg, #131c33 0px, #131c33 4px, #0c1222 4px, #0c1222 8px);
+    border: 1.5px solid rgba(34, 211, 238, 0.42);
+    box-shadow:
+      0 0 12px rgba(34, 211, 238, 0.12),
+      inset 0 1px 4px rgba(255, 255, 255, 0.12),
+      0 8px 16px rgba(0, 0, 0, 0.55);
+  }
+
+  .briefcase::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    width: 32%;
+    height: 6px;
+    border: 2px solid #475569;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    background: #0a101f;
+    box-shadow: 0 -1px 5px rgba(34, 211, 238, 0.25);
+  }
+
+  .latch-l, .latch-r {
+    position: absolute;
+    top: 8%;
+    width: 7px;
+    height: 11px;
+    background: linear-gradient(180deg, #f8fafc 0%, #94a3b8 50%, #334155 100%);
+    border: 1px solid #475569;
+    border-radius: 2px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  }
+  .latch-l { left: 13%; }
+  .latch-r { right: 13%; }
+
+  .briefcase:hover:not(.opened):not(.mine) {
+    transform: translateY(-2px) scale(1.015);
+    border-color: var(--cyan);
+    box-shadow:
+      0 0 20px var(--cyan-glow),
+      0 0 8px var(--violet-glow),
+      inset 0 1px 6px rgba(255, 255, 255, 0.2);
+  }
+
+  .num-circle {
+    width: clamp(30px, 5vw, 40px);
+    height: clamp(30px, 5vw, 40px);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 25%, #fef9c3 0%, #fbbf24 38%, #b45309 88%, #78350f 100%);
+    border: 2px solid #fde68a;
+    color: #090d16;
+    font-weight: 900;
+    font-size: clamp(13px, 2.4vw, 17px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0 0 14px rgba(251, 191, 36, 0.45),
+      inset 0 2px 3px rgba(255, 255, 255, 0.75);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .owner-tag {
+    margin-top: 3px;
+    font-size: 9px;
+    font-weight: 700;
+    color: #e2e8f0;
+    background: rgba(4, 7, 16, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1px 6px;
+    border-radius: 999px;
+    max-width: 88%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .briefcase.mine {
+    border-color: var(--gold);
+    background:
+      radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.26), transparent 65%),
+      repeating-linear-gradient(45deg, rgba(251,191,36,0.04) 0px, rgba(251,191,36,0.04) 2px, transparent 2px, transparent 6px),
+      linear-gradient(180deg, #271f0f 0%, #110e15 100%);
+    box-shadow: 0 0 22px var(--gold-glow), inset 0 1px 6px rgba(253, 230, 138, 0.25);
+    cursor: default;
+  }
+  .briefcase.mine::before {
+    border-color: var(--gold);
+  }
+
+  .briefcase.opened {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    cursor: default;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  .briefcase.opened::before { display: none; }
+
+  .case-lid {
+    width: 96%;
+    height: 26%;
+    min-height: 14px;
+    border-radius: 9px 9px 2px 2px;
+    background: linear-gradient(180deg, #1b1020 0%, #2a1019 65%, #3a121e 100%);
+    border: 1.5px solid rgba(239, 68, 68, 0.55);
+    border-bottom: 2px solid #94a3b8;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.7), 0 -4px 10px rgba(239, 68, 68, 0.18);
+    position: relative;
+    transform-origin: bottom center;
+  }
+  .case-lid::before, .case-lid::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    width: 10px;
+    height: 4px;
+    background: linear-gradient(90deg, #64748b, #f1f5f9, #64748b);
+    border-radius: 1px;
+  }
+  .case-lid::before { left: 18%; }
+  .case-lid::after { right: 18%; }
+
+  .case-interior {
+    flex: 1;
+    width: 100%;
+    border-radius: 4px 4px 12px 12px;
+    background:
+      radial-gradient(circle at 50% 25%, rgba(239, 68, 68, 0.22), transparent 72%),
+      linear-gradient(180deg, #19090f 0%, #090509 100%);
+    border: 1.5px solid rgba(239, 68, 68, 0.65);
+    border-top: none;
+    box-shadow:
+      inset 0 8px 14px rgba(0, 0, 0, 0.85),
+      0 6px 14px rgba(0, 0, 0, 0.5),
+      0 0 14px rgba(239, 68, 68, 0.16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 4px;
+    gap: 2px;
+  }
+
+  .briefcase.opened.just-opened .case-lid {
+    animation: lidFlipOpen 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .briefcase.opened.just-opened .case-interior {
+    animation: vaultReveal 0.3s ease-out forwards;
+  }
+
+  @keyframes lidFlipOpen {
+    0% { transform: scaleY(0.2) translateY(8px); opacity: 0.4; }
+    100% { transform: scaleY(1) translateY(0); opacity: 1; }
+  }
+  @keyframes vaultReveal {
+    0% { transform: scale(0.95); opacity: 0.6; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .tag-open {
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #fff;
+    background: linear-gradient(90deg, #dc2626, #ef4444);
+    border: 1px solid rgba(254, 202, 202, 0.5);
+    padding: 1px 7px;
+    border-radius: 999px;
+    box-shadow: 0 0 10px var(--red-glow);
+  }
+  .val-open {
+    font-size: clamp(11px, 2.4vw, 14px);
+    font-weight: 900;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  }
+@media (min-width: 761px) {
+    .topbar {
+      height: 54px;
+      padding: 0 26px;
+    }
+    .brand-logo {
+      font-size: 19px;
+      letter-spacing: 4.5px;
+    }
+    .badge-mode {
+      font-size: 11px;
+      padding: 5px 14px;
+    }
+
+    .screen {
+      max-width: 1240px;
+      padding: 14px 24px 18px;
+    }
+
+    .stage-spotlights {
+      top: 54px;
+      width: min(100vw, 1200px);
+      height: 82vh;
+    }
+    .beam-left {
+      width: 340px;
+      height: 540px;
+      margin-left: -170px;
+      transform: rotate(21deg) translateX(-165px);
+    }
+    .beam-right {
+      width: 340px;
+      height: 540px;
+      margin-left: -170px;
+      transform: rotate(-21deg) translateX(165px);
+    }
+    .beam-center {
+      width: 420px;
+      height: 520px;
+      margin-left: -210px;
+    }
+
+    .start-center {
+      gap: clamp(18px, 3.2vh, 32px);
+    }
+    .hero-floor-glow {
+      width: clamp(340px, 38vw, 490px);
+      height: 46px;
+      bottom: -18px;
+    }
+    .hero-briefcase {
+      width: clamp(320px, 34vw, 430px);
+      height: clamp(172px, 27vh, 232px);
+      border-radius: 22px;
+      padding: 20px 26px;
+    }
+    .hero-handle {
+      top: -18px;
+      height: 18px;
+      border-width: 3.5px;
+    }
+    .hero-plate {
+      padding: clamp(12px, 2.2vh, 18px) 18px;
+      gap: 6px;
+    }
+    .case-brand-top {
+      font-size: clamp(15px, 1.5vw, 19px);
+      letter-spacing: 6px;
+    }
+    .case-brand-main {
+      font-size: clamp(30px, 3.3vw, 42px);
+      letter-spacing: 4px;
+    }
+
+    .mode-panel {
+      max-width: 560px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 18px 20px;
+    }
+    .mode-panel-label {
+      grid-column: 1 / -1;
+      margin-bottom: 2px;
+    }
+    .mode-choice {
+      padding: 16px 14px;
+    }
+
+    .status-strip {
+      max-width: 1156px;
+      width: 100%;
+      margin: 0 auto 12px;
+      padding: 10px 18px;
+    }
+    .status-main {
+      font-size: 16px;
+    }
+    .status-sub {
+      font-size: 12px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .stage-grid {
+      grid-template-columns: minmax(175px, 215px) minmax(0, 680px) minmax(175px, 215px);
+      justify-content: center;
+      gap: clamp(16px, 2.2vw, 28px);
+    }
+
+    .money-ladder {
+      padding: 10px;
+      border-radius: 16px;
+      background: rgba(7, 11, 24, 0.72);
+      backdrop-filter: blur(12px);
+      gap: clamp(6px, 0.9vh, 10px);
+    }
+    #ladderLow {
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(34, 211, 238, 0.06);
+    }
+    #ladderHigh {
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(251, 191, 36, 0.06);
+    }
+
+    .money-pill {
+      font-size: clamp(13px, 1.3vw, 16px);
+      border-radius: 10px;
+    }
+
+    .cases-board {
+      gap: clamp(10px, 1.4vw, 16px);
+      padding-top: 6px;
+    }
+    .briefcase {
+      border-radius: 15px;
+    }
+    .briefcase::before {
+      top: -7px;
+      height: 7px;
+    }
+    .num-circle {
+      width: clamp(38px, 5vh, 48px);
+      height: clamp(38px, 5vh, 48px);
+      font-size: clamp(15px, 2vh, 19px);
+    }
+    .owner-tag {
+      margin-top: 5px;
+      font-size: 10px;
+      padding: 2px 8px;
+    }
+    .tag-open {
+      font-size: 9px;
+      padding: 2px 9px;
+    }
+    .val-open {
+      font-size: clamp(14px, 1.45vw, 18px);
+    }
+
+    .call-window {
+      max-width: 440px;
+      padding: 26px 24px;
+    }
+    .caller-ring {
+      width: 100px;
+      height: 100px;
+    }
+    .offer-big {
+      font-size: 34px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .screen {
+      padding: 6px 10px 8px;
+    }
+    .status-strip {
+      padding: 6px 10px;
+      margin-bottom: 6px;
+    }
+    .stage-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr auto;
+      gap: 6px;
+    }
+    .money-ladder {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .money-pill {
+      padding: 5px 2px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+    .cases-board {
+      gap: 6px;
+      padding-top: 3px;
+    }
+    .briefcase {
+      border-radius: 10px;
+    }
+    .briefcase::before {
+      top: -4px;
+      height: 4px;
+      border-width: 1.5px;
+    }
+    .latch-l, .latch-r {
+      width: 5px;
+      height: 8px;
+    }
+    .num-circle {
+      width: 28px;
+      height: 28px;
+      font-size: 12px;
+    }
+    .owner-tag {
+      font-size: 8px;
+      padding: 0 4px;
+    }
+    .case-lid {
+      height: 22%;
+      min-height: 10px;
+    }
+    .tag-open {
+      font-size: 7px;
+      padding: 0 5px;
+    }
+  }
+
+  .call-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 15, 0.86);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .call-overlay.active { display: flex; }
+
+  .call-window {
+    width: 100%;
+    max-width: 400px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.14), transparent 55%),
+      linear-gradient(180deg, #121c34 0%, #090e1c 100%);
+    border: 2px solid var(--gold);
+    border-radius: 24px;
+    padding: 20px 18px;
+    text-align: center;
+    box-shadow:
+      0 0 60px rgba(251, 191, 36, 0.28),
+      0 24px 60px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes modalPop {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .call-badge-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: var(--cyan);
+    background: rgba(34, 211, 238, 0.12);
+    border: 1px solid rgba(34, 211, 238, 0.4);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .caller-ring {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    border: 3px solid var(--cyan);
+    box-shadow: 0 0 26px var(--cyan-glow), 0 0 0 5px rgba(34, 211, 238, 0.12);
+    overflow: hidden;
+    background: #1e293b;
+  }
+  .caller-ring svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .caller-title {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+  }
+  .caller-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 4px 0 14px;
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  .offer-card {
+    background: linear-gradient(180deg, rgba(4, 7, 16, 0.72), rgba(10, 16, 32, 0.85));
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 16px;
+    box-shadow: inset 0 0 20px rgba(251, 191, 36, 0.08);
+  }
+  .offer-small {
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    font-weight: 800;
+  }
+  .offer-big {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--gold-bright);
+    text-shadow: 0 0 18px var(--gold-glow);
+    margin-top: 2px;
+  }
+
+  .call-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .btn-yes {
+    background: linear-gradient(180deg, #10b981, #047857);
+    border: 1px solid rgba(167, 243, 208, 0.35);
+    color: #fff;
+    font-weight: 900;
+    font-size: 15px;
+    padding: 13px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+    transition: 0.15s;
+  }
+  .btn-no {
+    background: linear-gradient(180deg, #ef4444, #b91c1c);
+    border: 1px solid rgba(254, 202, 202, 0.35);
+    color: #fff;
+    font-weight: 900;
+    font-size: 15px;
+    padding: 13px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.28);
+    transition: 0.15s;
+  }
+  .btn-yes:hover, .btn-no:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+  .mp-bar-wrap {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .mp-bar {
+    height: 7px;
+    background: var(--red);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 6px 0 4px;
+  }
+  .mp-bar-fill {
+    height: 100%;
+    background: var(--green);
+    width: 50%;
+    transition: width 0.2s;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="btn-back" onclick="goStart()">‹ Spielmodus</button>
+  <div class="brand-logo">PLAYFINITY</div>
+  <div class="badge-mode" id="modeBadge">DEALFINITY</div>
+</header>
+
+<main class="screen active" id="screenStart">
+  <div class="stage-spotlights">
+    <div class="beam beam-left"></div>
+    <div class="beam beam-center"></div>
+    <div class="beam beam-right"></div>
+  </div>
+
+  <div class="start-center">
+    <div class="hero-showcase">
+      <div class="hero-floor-glow"></div>
+      <div class="hero-briefcase">
+        <div class="hero-handle"></div>
+        <div class="hero-latch l"></div>
+        <div class="hero-latch r"></div>
+        <div class="hero-corner tl"></div>
+        <div class="hero-corner tr"></div>
+        <div class="hero-corner bl"></div>
+        <div class="hero-corner br"></div>
+
+        <div class="hero-plate">
+          <div class="case-brand-top">PLAYFINITY</div>
+          <div class="case-plate-line"></div>
+          <div class="case-brand-main">DEALFINITY</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mode-panel">
+      <div class="mode-panel-label">Spielmodus wählen</div>
+      <button class="mode-choice" onclick="startSolo()">
+        <strong>DEALFINITY · SOLO</strong>
+        <span>EINZELSPIELER</span>
+      </button>
+      <button class="mode-choice mp" onclick="openLobby()">
+        <strong>DEALFINITY · LIVE CHAT</strong>
+        <span>MEHRSPIELER</span>
+      </button>
+    </div>
+  </div>
+</main>
+
+<main class="screen" id="screenLobby">
+  <div class="lobby-box">
+    <div class="mode-panel-label">MEHRSPIELER · KOFFER-PATEN</div>
+    <h2 style="font-size:19px; font-weight:900;">Live-Chat Teilnehmer</h2>
+    <p style="font-size:13px; color:var(--muted);">Schreibe <strong style="color:var(--cyan);">!join</strong> in den Chat (max. 16 Koffer-Paten).</p>
+
+    <div class="lobby-chips" id="lobbyChips">Warte auf !join im Chat...</div>
+
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn-ghost" onclick="fillDemoChat()">+ Demo-Chat füllen</button>
+      <button class="btn-primary" onclick="startMultiplayer()">Runde starten (<span id="lobbyCount">0</span>/16)</button>
+    </div>
+  </div>
+</main>
+
+<main class="screen" id="screenGame">
+  <div class="status-strip">
+    <div class="status-main" id="statusPrompt">Wähle deinen Glückskoffer!</div>
+    <div class="status-sub" id="statusRound">Start</div>
+  </div>
+
+  <div class="stage-grid">
+    <div class="money-ladder" id="ladderLow"></div>
+    <div class="cases-board" id="casesBoard"></div>
+    <div class="money-ladder" id="ladderHigh"></div>
+  </div>
+</main>
+
+<div class="call-overlay" id="callOverlay">
+  <div class="call-window">
+    <div class="call-badge-top">📞 EINGEHENDER ANRUF DER BANK</div>
+    <div class="caller-ring" id="callerPortrait"></div>
+    <div class="caller-title" id="callerName">Professor Wolfgang</div>
+    <div class="caller-sub" id="callerQuote">„Die Zahlen sprechen eine klare Sprache.“</div>
+
+    <div class="offer-card">
+      <div class="offer-small" id="offerTitle">Bank-Angebot</div>
+      <div class="offer-big" id="offerValue">125.000 PUNKTE</div>
+    </div>
+
+    <div class="call-actions" id="callActions">
+      <button class="btn-yes" onclick="onDeal()">✓ DEAL</button>
+      <button class="btn-no" onclick="onNoDeal()">✕ NO DEAL</button>
+    </div>
+
+    <div class="mp-bar-wrap" id="mpVoteWrap" style="display:none;">
+      <div>Chat-Abstimmung: <strong style="color:var(--green);">!deal</strong> (<span id="vDeal">0</span>) vs. <strong style="color:var(--red);">!nodeal</strong> (<span id="vNoDeal">0</span>)</div>
+      <div class="mp-bar"><div class="mp-bar-fill" id="mpBarFill"></div></div>
+    </div>
+  </div>
+</div>
+<script>
+const PRIZES = [1, 10, 50, 100, 500, 1000, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 750000, 900000, 1000000];
+const PICKS_PER_ROUND = [4, 4, 3, 2, 1];
+
+const BANKERS = [
+  {
+    name: "Professor Wolfgang",
+    quote: "„Mathematisch gesehen solltest du dieses Angebot sofort annehmen.“",
+    svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="bgW" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="#0b1324"/></radialGradient></defs>
+      <rect width="120" height="120" fill="url(#bgW)"/>
+      <path d="M22 120 C22 86, 98 86, 98 120" fill="#1e293b"/>
+      <path d="M48 88 L60 112 L72 88 Z" fill="#38bdf8"/>
+      <circle cx="60" cy="54" r="24" fill="#f1c27d"/>
+      <path d="M36 50 C36 26, 84 26, 84 50 C84 38, 36 38, 36 50 Z" fill="#e2e8f0"/>
+      <path d="M40 62 C40 84, 80 84, 80 62 C74 72, 46 72, 40 62 Z" fill="#e2e8f0"/>
+      <rect x="44" y="48" width="13" height="8" rx="2" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="63" y="48" width="13" height="8" rx="2" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <line x1="57" y1="52" x2="63" y2="52" stroke="#38bdf8" stroke-width="2"/>
+      <circle cx="50.5" cy="52" r="2" fill="#0f172a"/>
+      <circle cx="69.5" cy="52" r="2" fill="#0f172a"/>
+    </svg>`
+  },
+  {
+    name: "Jaqueline",
+    quote: "„Ein starkes Angebot – riskierst du wirklich alles für den einen Koffer?“",
+    svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="bgJ" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#130924"/></radialGradient></defs>
+      <rect width="120" height="120" fill="url(#bgJ)"/>
+      <path d="M30 56 C30 22, 90 22, 90 56 L94 96 L26 96 Z" fill="#3b0764"/>
+      <path d="M24 120 C24 88, 96 88, 96 120" fill="#86198f"/>
+      <circle cx="60" cy="55" r="22" fill="#f5cba7"/>
+      <path d="M38 50 C42 30, 78 30, 82 50 C72 38, 48 38, 38 50 Z" fill="#581c87"/>
+      <circle cx="52" cy="53" r="2.2" fill="#1e1b4b"/>
+      <circle cx="68" cy="53" r="2.2" fill="#1e1b4b"/>
+      <path d="M54 66 Q60 71 66 66" fill="none" stroke="#be185d" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    name: "Dr. Olaf",
+    quote: "„Ich liebe Risiko – nimmst du die sicheren Punkte oder zockst du weiter?“",
+    svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="bgO" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#78350f"/><stop offset="100%" stop-color="#140d07"/></radialGradient></defs>
+      <rect width="120" height="120" fill="url(#bgO)"/>
+      <path d="M22 120 C22 86, 98 86, 98 120" fill="#1e3a8a"/>
+      <path d="M52 88 L60 112 L68 88 Z" fill="#fbbf24"/>
+      <circle cx="60" cy="55" r="23" fill="#eab676"/>
+      <path d="M38 46 C42 28, 78 28, 82 46" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="51" cy="53" r="2.3" fill="#0f172a"/>
+      <circle cx="69" cy="53" r="2.3" fill="#0f172a"/>
+      <path d="M51 67 Q60 74 69 67" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>`
+  }
+];
+
+let gameMode = 'solo';
+let lobbyUsers = [];
+let cases = [];
+let myCaseIdx = null;
+let roundIdx = 0;
+let picksRemaining = 0;
+let offerAmount = 0;
+let bankerIdx = 0;
+let isFinished = false;
+let votesDeal = 0;
+let votesNoDeal = 0;
+let lastOpenedIdx = null;
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[ch]));
+}
+
+function switchScreen(id) {
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goStart() {
+  document.getElementById('callOverlay').classList.remove('active');
+  document.getElementById('modeBadge').textContent = 'DEALFINITY';
+  switchScreen('screenStart');
+}
+
+function startSolo() {
+  gameMode = 'solo';
+  document.getElementById('modeBadge').textContent = 'SOLO';
+  setupBoard([]);
+}
+
+function openLobby() {
+  gameMode = 'mp';
+  lobbyUsers = [];
+  renderLobby();
+  document.getElementById('modeBadge').textContent = 'MEHRSPIELER';
+  switchScreen('screenLobby');
+}
+
+function fillDemoChat() {
+  const sample = ['@ZockerTom', '@Lara_S', '@MaxPower', '@GamerGirl99', '@Ben_08', '@KathiLive', '@NicoPlays', '@Finn_TV', '@MayaStream', '@Lukas99', '@Sarah_X', '@Timon', '@Elena_G', '@Janik', '@Leon_99', '@MilaTV'];
+  sample.forEach(u => {
+    if (!lobbyUsers.includes(u) && lobbyUsers.length < 16) lobbyUsers.push(u);
+  });
+  renderLobby();
+}
+
+function renderLobby() {
+  const container = document.getElementById('lobbyChips');
+  container.innerHTML = lobbyUsers.length
+    ? lobbyUsers.map(u => `<span class="player-chip">${escapeHtml(u)}</span>`).join('')
+    : 'Warte auf !join im Chat...';
+  document.getElementById('lobbyCount').textContent = lobbyUsers.length;
+}
+
+function startMultiplayer() {
+  setupBoard([...lobbyUsers]);
+}
+
+function setupBoard(players) {
+  const shuffled = [...PRIZES].sort(() => Math.random() - 0.5);
+  cases = shuffled.map((val, i) => ({
+    num: i + 1,
+    val: val,
+    opened: false,
+    owner: gameMode === 'mp' ? (players[i] || `Slot #${i + 1}`) : null
+  }));
+
+  myCaseIdx = null;
+  roundIdx = 0;
+  picksRemaining = PICKS_PER_ROUND[0];
+  bankerIdx = 0;
+  isFinished = false;
+  lastOpenedIdx = null;
+
+  renderLadders();
+  renderCases();
+  refreshStatus();
+  switchScreen('screenGame');
+}
+
+function renderLadders() {
+  const low = PRIZES.slice(0, 8);
+  const high = PRIZES.slice(8, 16);
+
+  document.getElementById('ladderLow').innerHTML = low.map(v => {
+    const out = cases.some(c => c.opened && c.val === v);
+    return `<div class="money-pill low ${out ? 'out' : ''}">${v.toLocaleString('de-DE')}</div>`;
+  }).join('');
+
+  document.getElementById('ladderHigh').innerHTML = high.map(v => {
+    const out = cases.some(c => c.opened && c.val === v);
+    return `<div class="money-pill high ${out ? 'out' : ''}">${v.toLocaleString('de-DE')}</div>`;
+  }).join('');
+}
+
+function renderCases() {
+  const board = document.getElementById('casesBoard');
+  board.innerHTML = cases.map((c, idx) => {
+    const isMine = idx === myCaseIdx;
+    if (c.opened) {
+      const animClass = idx === lastOpenedIdx ? 'just-opened' : '';
+      return `
+        <div class="briefcase opened ${animClass}">
+          <div class="case-lid"></div>
+          <div class="case-interior">
+            <div class="tag-open">OFFEN</div>
+            <div class="val-open">${c.val.toLocaleString('de-DE')}</div>
+            ${c.owner ? `<div class="owner-tag">${escapeHtml(c.owner)}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <div class="briefcase ${isMine ? 'mine' : ''}" onclick="clickCase(${idx})">
+        <div class="latch-l"></div>
+        <div class="latch-r"></div>
+        <div class="num-circle">${c.num}</div>
+        ${isMine
+          ? '<div class="owner-tag" style="color:var(--gold); font-weight:800; border-color:rgba(251,191,36,0.45);">DEIN KOFFER</div>'
+          : (c.owner ? `<div class="owner-tag">${escapeHtml(c.owner)}</div>` : '')}
+      </div>
+    `;
+  }).join('');
+}
+
+function refreshStatus() {
+  if (isFinished) return;
+  const prompt = document.getElementById('statusPrompt');
+  const round = document.getElementById('statusRound');
+
+  if (myCaseIdx === null) {
+    prompt.textContent = gameMode === 'solo'
+      ? 'Wähle deinen Glückskoffer!'
+      : 'Wähle den Hauptkoffer für den Stream!';
+    round.textContent = 'Start';
+  } else {
+    prompt.textContent = `Öffne noch ${picksRemaining} Koffer!`;
+    round.textContent = `Runde ${roundIdx + 1}/${PICKS_PER_ROUND.length} · Dein Koffer: #${myCaseIdx + 1}`;
+  }
+}
+
+function clickCase(idx) {
+  if (isFinished || cases[idx].opened) return;
+
+  if (myCaseIdx === null) {
+    myCaseIdx = idx;
+    renderCases();
+    refreshStatus();
+    return;
+  }
+
+  if (idx === myCaseIdx || picksRemaining <= 0) return;
+
+  cases[idx].opened = true;
+  lastOpenedIdx = idx;
+  picksRemaining--;
+  renderLadders();
+  renderCases();
+
+  const stillClosed = cases.filter(c => !c.opened).length;
+  if (stillClosed <= 2) {
+    setTimeout(openFinalModal, 420);
+    return;
+  }
+
+  if (picksRemaining === 0) {
+    setTimeout(openBankModal, 450);
+  } else {
+    refreshStatus();
+  }
+}
+
+function openBankModal() {
+  const remainingVals = cases.filter(c => !c.opened).map(c => c.val);
+  const avg = remainingVals.reduce((a, b) => a + b, 0) / remainingVals.length;
+  const factor = 0.38 + (roundIdx * 0.13);
+  offerAmount = Math.round((avg * factor) / 100) * 100;
+
+  const banker = BANKERS[bankerIdx % BANKERS.length];
+  bankerIdx++;
+
+  document.getElementById('callerPortrait').innerHTML = banker.svg;
+  document.getElementById('callerName').textContent = banker.name;
+  document.getElementById('callerQuote').textContent = banker.quote;
+  document.getElementById('offerTitle').textContent = 'Bank-Angebot';
+  document.getElementById('offerValue').textContent = `${offerAmount.toLocaleString('de-DE')} PUNKTE`;
+
+  document.getElementById('callActions').innerHTML = `
+    <button class="btn-yes" onclick="onDeal()">✓ DEAL</button>
+    <button class="btn-no" onclick="onNoDeal()">✕ NO DEAL</button>
+  `;
+
+  const mpWrap = document.getElementById('mpVoteWrap');
+  if (gameMode === 'mp') {
+    votesDeal = 0;
+    votesNoDeal = 0;
+    updateMpVoteBar();
+    mpWrap.style.display = 'block';
+  } else {
+    mpWrap.style.display = 'none';
+  }
+
+  document.getElementById('callOverlay').classList.add('active');
+}
+
+function onDeal() {
+  isFinished = true;
+  const myVal = cases[myCaseIdx].val;
+  document.getElementById('callerQuote').textContent = `Deal angenommen! In deinem Koffer #${myCaseIdx + 1} waren ${myVal.toLocaleString('de-DE')} Punkte.`;
+  document.getElementById('offerTitle').textContent = 'Dein Gewinn';
+  document.getElementById('offerValue').textContent = `${offerAmount.toLocaleString('de-DE')} PUNKTE`;
+  document.getElementById('mpVoteWrap').style.display = 'none';
+  document.getElementById('callActions').innerHTML = `
+    <button class="btn-primary" style="grid-column: span 2;" onclick="goStart()">Neues Spiel starten</button>
+  `;
+  document.getElementById('statusPrompt').textContent = `Gewonnen: ${offerAmount.toLocaleString('de-DE')} Punkte!`;
+}
+
+function onNoDeal() {
+  document.getElementById('callOverlay').classList.remove('active');
+  roundIdx = Math.min(roundIdx + 1, PICKS_PER_ROUND.length - 1);
+  picksRemaining = PICKS_PER_ROUND[roundIdx];
+  refreshStatus();
+}
+
+function openFinalModal() {
+  isFinished = true;
+  const myCase = cases[myCaseIdx];
+  const lastCase = cases.find((c, i) => !c.opened && i !== myCaseIdx);
+  const banker = BANKERS[bankerIdx % BANKERS.length];
+
+  document.getElementById('callerPortrait').innerHTML = banker.svg;
+  document.getElementById('callerName').textContent = banker.name;
+  document.getElementById('callerQuote').textContent = `Letzte Entscheidung: Koffer #${myCase.num} behalten oder gegen #${lastCase.num} tauschen?`;
+  document.getElementById('offerTitle').textContent = 'Finale · 2 Koffer übrig';
+  document.getElementById('offerValue').textContent = `#${myCase.num} vs #${lastCase.num}`;
+  document.getElementById('mpVoteWrap').style.display = 'none';
+
+  document.getElementById('callActions').innerHTML = `
+    <button class="btn-yes" onclick="endShowdown(${myCase.val}, ${myCase.num})">#${myCase.num} behalten</button>
+    <button class="btn-no" onclick="endShowdown(${lastCase.val}, ${lastCase.num})">Gegen #${lastCase.num} tauschen</button>
+  `;
+  document.getElementById('callOverlay').classList.add('active');
+}
+
+function endShowdown(wonVal, caseNum) {
+  lastOpenedIdx = null;
+  cases.forEach(c => c.opened = true);
+  renderLadders();
+  renderCases();
+
+  document.getElementById('callerQuote').textContent = `Du hast dich für Koffer #${caseNum} entschieden!`;
+  document.getElementById('offerTitle').textContent = 'Hauptgewinn';
+  document.getElementById('offerValue').textContent = `${wonVal.toLocaleString('de-DE')} PUNKTE`;
+  document.getElementById('callActions').innerHTML = `
+    <button class="btn-primary" style="grid-column: span 2;" onclick="goStart()">Zurück zur Auswahl</button>
+  `;
+  document.getElementById('statusPrompt').textContent = `Finale beendet: ${wonVal.toLocaleString('de-DE')} Punkte!`;
+}
+
+function updateMpVoteBar() {
+  document.getElementById('vDeal').textContent = votesDeal;
+  document.getElementById('vNoDeal').textContent = votesNoDeal;
+  const sum = votesDeal + votesNoDeal;
+  const pct = sum === 0 ? 50 : Math.round((votesDeal / sum) * 100);
+  document.getElementById('mpBarFill').style.width = `${pct}%`;
+}
+
+window.playfinityOnChat = function(username, message) {
+  const rawUsername = String(username || '').trim();
+  if (!rawUsername) return;
+  const msg = String(message || '').trim().toLowerCase();
+  const user = rawUsername.startsWith('@') ? rawUsername : `@${rawUsername}`;
+
+  if (document.getElementById('screenLobby').classList.contains('active') && msg === '!join') {
+    if (!lobbyUsers.includes(user) && lobbyUsers.length < 16) {
+      lobbyUsers.push(user);
+      renderLobby();
+    }
+    return;
+  }
+
+  if (document.getElementById('callOverlay').classList.contains('active') && gameMode === 'mp') {
+    if (msg === '!deal' || msg === 'deal') { votesDeal++; updateMpVoteBar(); }
+    if (msg === '!nodeal' || msg === 'nodeal') { votesNoDeal++; updateMpVoteBar(); }
+  }
+};
+</script>
+</body>
+</html>
