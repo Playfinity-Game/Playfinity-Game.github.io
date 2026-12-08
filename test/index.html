@@ -1659,7 +1659,7 @@
 @media(max-width:600px){#screen-wordchaos{padding:6px 8px}#screen-wordchaos .wc-native{gap:4px}#screen-wordchaos .wc-status-bar{gap:5px}#screen-wordchaos .wc-stat-chip{padding:5px 9px;font-size:.72rem}#screen-wordchaos .wc-panel{padding:7px 8px;border-radius:13px}#screen-wordchaos .wc-panel-title{margin-bottom:5px;font-size:.66rem}#screen-wordchaos .wc-crossword{width:min(100%,350px);gap:clamp(2px,.8vw,4px)}#screen-wordchaos .wc-cell{border-radius:5px;font-size:clamp(.75rem,4vw,1rem)}#screen-wordchaos .wc-preview-slot{height:28px}#screen-wordchaos .wc-wheel{width:clamp(160px,43vw,194px);height:clamp(160px,43vw,194px);max-width:43vw;max-height:43vw;margin-bottom:4px}#screen-wordchaos .wc-center-hub{width:42px;height:42px}#screen-wordchaos .wc-node{width:35px;height:35px;margin:-17.5px 0 0 -17.5px;font-size:1rem}#screen-wordchaos .wc-btn-row{gap:5px}#screen-wordchaos .wc-btn{min-height:31px;padding:4px 5px;font-size:clamp(.64rem,2.9vw,.75rem)}}
 @media(max-width:380px){#screen-wordchaos .wc-stat-chip{padding:4px 6px;font-size:.66rem}#screen-wordchaos .wc-wheel{width:156px;height:156px;max-width:156px;max-height:156px}#screen-wordchaos .wc-node{width:33px;height:33px;margin:-16.5px 0 0 -16.5px}#screen-wordchaos .wc-center-hub{width:39px;height:39px}}
 @media(max-height:650px) and (max-width:600px){#screen-wordchaos .wc-wheel{width:clamp(150px,27vh,180px);height:clamp(150px,27vh,180px);max-width:27vh;max-height:27vh}#screen-wordchaos .wc-panel{padding-top:5px;padding-bottom:5px}#screen-wordchaos .wc-preview-slot{height:24px}}
-</style>
+  .dealfinity-card { color: inherit; text-decoration: none; cursor: pointer; }\n</style>
 </head>
 
 <body>
@@ -1790,14 +1790,14 @@
                     </div>
                   </div>
                   <!-- DEALFINITY -->
-                  <div class="game-card card-gold" onclick="window.location.href='./DEALFINITY/'">
+                  <a class="game-card card-gold dealfinity-card" href="./DEALFINITY/" aria-label="DEALFINITY starten">
                     <div>
                       <div class="card-badge" style="color:var(--neon-gold)">DEAL · RISIKO · MILLION</div>
                       <div class="card-title"><span style="color:var(--neon-cyan)">DEAL</span><span style="color:var(--neon-gold)">FINITY</span></div>
                       <div class="card-desc">Wähle deinen Koffer, öffne Gewinne und entscheide: DEAL oder NO DEAL!</div>
                     </div>
                     <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-gold)">Test starten ›</span></div>
-                  </div>
+                  </a>
                 </div>
         </div>
         <div class="dots" aria-label="Kartenposition"></div>
