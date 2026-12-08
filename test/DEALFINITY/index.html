@@ -64,69 +64,42 @@
     z-index: 0;
   }
 
-  .site-header {
-    position: relative;
-    z-index: 20;
-    flex: 0 0 58px;
-    min-height: 58px;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 20px;
-    background: rgba(10, 12, 28, 0.92);
-    border-bottom: 1px solid rgba(0, 240, 255, 0.25);
-    backdrop-filter: blur(14px);
+  header {
+    display:flex;align-items:center;justify-content:space-between;padding:12px 20px;
+    background:rgba(10,12,28,.92);border-bottom:1px solid rgba(0,240,255,.25);
+    backdrop-filter:blur(14px);position:sticky;top:0;z-index:600;min-height:60px;
   }
-  .site-header .brand {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    cursor: pointer;
-    white-space: nowrap;
+  .brand {position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;cursor:pointer;z-index:1;white-space:nowrap}
+  .logo-text {
+    font-size:1.4rem;font-weight:900;letter-spacing:2px;
+    background:linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5);background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    text-shadow:0 0 20px rgba(0,240,255,.25);animation:pfLogoColorFlow 7s ease-in-out infinite alternate;
   }
-  .site-header .logo-text {
-    font-size: 1.4rem;
-    font-weight: 900;
-    letter-spacing: 2px;
-    background: linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5);
-    background-size: 250% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    text-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
-  }
-  .site-header .btn-nav-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.2);
-    color: #f8fafc;
-    padding: 6px 14px;
-    border-radius: 8px;
-    font-size: .85rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .site-header .btn-nav-back:hover { background:rgba(255,0,127,.25);border-color:#ff007f;color:#fff; }
-  .header-game-label {
-    margin-left: auto;
-    color: #00f0ff;
-    border: 1px solid rgba(0,240,255,.3);
-    background: rgba(0,240,255,.08);
-    border-radius: 999px;
-    padding: 5px 10px;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
-  }
-  @media (max-width: 520px) {
-    .site-header { padding: 9px 10px; }
-    .site-header .logo-text { font-size: 1.08rem; letter-spacing: 1px; }
-    .site-header .btn-nav-back { padding: 5px 8px; font-size: .68rem; }
-    .header-game-label { font-size: 9px; padding: 4px 7px; }
+  @keyframes pfLogoColorFlow {from{background-position:0% 50%}to{background-position:100% 50%}}
+  .btn-nav-back {background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#f8fafc;padding:6px 14px;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+  .btn-nav-back:hover {background:rgba(255,0,127,.25);border-color:#ff007f;color:#fff}
+  .pause-toggle,.sound-toggle,.menu-toggle {flex-shrink:0;position:relative;z-index:2;width:38px;height:36px;border-radius:9px;font-size:1.05rem;cursor:pointer}
+  .pause-toggle {margin-left:auto;margin-right:8px;border:1px solid rgba(0,255,157,.32);background:rgba(0,255,157,.08);color:#00ff9d}
+  .sound-toggle {margin-right:8px;border:1px solid rgba(255,208,0,.32);background:rgba(255,208,0,.08);color:#ffd000}
+  .sound-toggle[aria-pressed="false"] {opacity:.55;color:#9aa0b8;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
+  .menu-toggle {margin-left:0;border:1px solid rgba(0,240,255,.28);background:rgba(0,240,255,.08);color:#00f0ff}
+  .app-menu {display:none;position:fixed;top:68px;right:14px;z-index:650;width:min(300px,calc(100vw - 28px));padding:12px;background:rgba(10,12,28,.98);border:1px solid rgba(0,240,255,.25);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);backdrop-filter:blur(16px);flex-direction:column;gap:6px}
+  .app-menu.open {display:flex}
+  .app-menu button {width:100%;border:0;border-radius:9px;padding:12px;color:#f0f4ff;background:rgba(255,255,255,.045);text-align:left;font:700 .9rem system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;cursor:pointer}
+  .app-menu button:hover {background:rgba(0,240,255,.1);color:#00f0ff}
+  .pause-overlay {position:fixed;inset:60px 0 0;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,6,18,.82);backdrop-filter:blur(8px)}
+  .pause-overlay[hidden] {display:none}
+  .pause-overlay-card {width:min(420px,100%);padding:28px;border:1px solid #00f0ff;border-radius:18px;background:rgba(18,20,44,.96);box-shadow:0 0 36px rgba(0,240,255,.25);text-align:center;display:flex;flex-direction:column;gap:16px}
+  .pause-overlay-title {font-size:1.5rem;font-weight:950;letter-spacing:2px;color:#00f0ff}
+  .pause-overlay-card p {color:#aab2ce}
+  @media(max-width:520px) {
+    header {padding:9px 10px;min-height:56px}
+    .logo-text {font-size:1.08rem;letter-spacing:1px}
+    .btn-nav-back {padding:5px 8px;font-size:.68rem}
+    .pause-toggle,.sound-toggle,.menu-toggle {width:34px;height:34px;margin-right:5px}
+    .app-menu {top:62px;right:10px}
+    .pause-overlay {inset:56px 0 0}
   }
 
   .topbar {
@@ -1223,13 +1196,27 @@
 </head>
 <body>
 
-<header class="site-header">
-  <button class="btn-nav-back" type="button" onclick="window.location.href='../'"><span>‹ Zurück zum Hub</span></button>
-  <div class="brand" role="link" tabindex="0" onclick="window.location.href='../'" onkeydown="if(event.key==='Enter'||event.key===' '){window.location.href='../';}">
+<header>
+  <div class="brand" id="brand-home" role="link" tabindex="0" aria-label="PLAYFINITY Startseite">
     <div class="logo-text">PLAYFINITY</div>
   </div>
-  <div class="header-game-label" id="modeBadge">DEALFINITY</div>
+  <button class="btn-nav-back" id="btn-back" type="button"><span>‹ Zurück zum Hub</span></button>
+  <button class="pause-toggle" id="pause-toggle" type="button" aria-pressed="false" aria-label="Spiel pausieren" title="Spiel pausieren">Ⅱ</button>
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Sounds ausschalten" title="Sounds ein/aus">♫</button>
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button>
 </header>
+<nav class="app-menu" id="app-menu" aria-label="PLAYFINITY Menü">
+  <button type="button" data-menu-action="home">⌂ &nbsp; Zurück zum Hub</button>
+  <button type="button" data-menu-action="restart">↻ &nbsp; Neues Spiel starten</button>
+  <button type="button" data-menu-action="help">❔ &nbsp; Hilfe &amp; Chat-Befehle</button>
+</nav>
+<div id="pause-overlay" class="pause-overlay" hidden>
+  <div class="pause-overlay-card">
+    <div class="pause-overlay-title">SPIEL PAUSIERT</div>
+    <p>Dein DEALFINITY-Spiel ist angehalten.</p>
+    <button id="pause-resume" class="btn-primary" type="button">▶ Weiter spielen</button>
+  </div>
+</div>
 
 <main class="screen active" id="screenStart">
   <div class="stage-spotlights">
@@ -1402,21 +1389,20 @@ function switchScreen(id) {
 
 function goStart() {
   document.getElementById('callOverlay').classList.remove('active');
-  document.getElementById('modeBadge').textContent = 'DEALFINITY';
   switchScreen('screenStart');
 }
 
 function startSolo() {
+  playDealfinityTone(740);
   gameMode = 'solo';
-  document.getElementById('modeBadge').textContent = 'SOLO';
   setupBoard([]);
 }
 
 function openLobby() {
+  playDealfinityTone(520);
   gameMode = 'mp';
   lobbyUsers = [];
   renderLobby();
-  document.getElementById('modeBadge').textContent = 'MEHRSPIELER';
   switchScreen('screenLobby');
 }
 
@@ -1524,6 +1510,7 @@ function refreshStatus() {
 }
 
 function clickCase(idx) {
+  playDealfinityTone(620);
   if (isFinished || cases[idx].opened) return;
 
   if (myCaseIdx === null) {
@@ -1588,6 +1575,7 @@ function openBankModal() {
 }
 
 function onDeal() {
+  playDealfinityTone(880);
   isFinished = true;
   const myVal = cases[myCaseIdx].val;
   document.getElementById('callerQuote').textContent = `Deal angenommen! In deinem Koffer #${myCaseIdx + 1} waren ${myVal.toLocaleString('de-DE')} Punkte.`;
@@ -1601,6 +1589,7 @@ function onDeal() {
 }
 
 function onNoDeal() {
+  playDealfinityTone(440);
   document.getElementById('callOverlay').classList.remove('active');
   roundIdx = Math.min(roundIdx + 1, PICKS_PER_ROUND.length - 1);
   picksRemaining = PICKS_PER_ROUND[roundIdx];
@@ -1649,6 +1638,75 @@ function updateMpVoteBar() {
   const pct = sum === 0 ? 50 : Math.round((votesDeal / sum) * 100);
   document.getElementById('mpBarFill').style.width = `${pct}%`;
 }
+
+// Gemeinsame PLAYFINITY-Kopfzeilenfunktionen für DEALFINITY.
+let dealfinitySoundEnabled = true;
+let dealfinityAudioContext = null;
+function playDealfinityTone(frequency = 660) {
+  if (!dealfinitySoundEnabled) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!dealfinityAudioContext) dealfinityAudioContext = new AudioCtx();
+    if (dealfinityAudioContext.state === 'suspended') dealfinityAudioContext.resume().catch(() => {});
+    const osc = dealfinityAudioContext.createOscillator();
+    const gain = dealfinityAudioContext.createGain();
+    const now = dealfinityAudioContext.currentTime;
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(frequency, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.035, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+    osc.connect(gain); gain.connect(dealfinityAudioContext.destination);
+    osc.start(now); osc.stop(now + 0.15);
+  } catch (_) {}
+}
+const dealfinityPauseButton = document.getElementById('pause-toggle');
+const dealfinityPauseOverlay = document.getElementById('pause-overlay');
+function setDealfinityPaused(paused) {
+  dealfinityPauseOverlay.hidden = !paused;
+  dealfinityPauseButton.setAttribute('aria-pressed', paused ? 'true' : 'false');
+  dealfinityPauseButton.textContent = paused ? '▶' : 'Ⅱ';
+  dealfinityPauseButton.setAttribute('aria-label', paused ? 'Spiel fortsetzen' : 'Spiel pausieren');
+  dealfinityPauseButton.title = paused ? 'Spiel fortsetzen' : 'Spiel pausieren';
+}
+dealfinityPauseButton.addEventListener('click', () => setDealfinityPaused(dealfinityPauseOverlay.hidden));
+document.getElementById('pause-resume').addEventListener('click', () => setDealfinityPaused(false));
+document.getElementById('sound-toggle').addEventListener('click', event => {
+  dealfinitySoundEnabled = !dealfinitySoundEnabled;
+  event.currentTarget.setAttribute('aria-pressed', String(dealfinitySoundEnabled));
+  event.currentTarget.setAttribute('aria-label', dealfinitySoundEnabled ? 'Sounds ausschalten' : 'Sounds einschalten');
+  event.currentTarget.title = dealfinitySoundEnabled ? 'Sounds ausschalten' : 'Sounds einschalten';
+  event.currentTarget.textContent = dealfinitySoundEnabled ? '♫' : '♪';
+  if (dealfinitySoundEnabled) playDealfinityTone(880);
+});
+document.getElementById('btn-back').addEventListener('click', () => { window.location.href = '../'; });
+document.getElementById('brand-home').addEventListener('click', () => { window.location.href = '../'; });
+document.getElementById('brand-home').addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); window.location.href = '../'; }
+});
+const dealfinityMenu = document.getElementById('app-menu');
+const dealfinityMenuToggle = document.getElementById('menu-toggle');
+dealfinityMenuToggle.addEventListener('click', () => {
+  const open = dealfinityMenu.classList.toggle('open');
+  dealfinityMenuToggle.setAttribute('aria-expanded', String(open));
+  dealfinityMenuToggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+});
+dealfinityMenu.addEventListener('click', event => {
+  const action = event.target.closest('[data-menu-action]')?.dataset.menuAction;
+  if (!action) return;
+  dealfinityMenu.classList.remove('open');
+  dealfinityMenuToggle.setAttribute('aria-expanded', 'false');
+  if (action === 'home') window.location.href = '../';
+  if (action === 'restart') goStart();
+  if (action === 'help') window.alert('DEALFINITY\\n\\nSOLO: Wähle deinen eigenen Koffer und öffne die übrigen Koffer.\\nLIVE CHAT: Zuschauer schreiben !join. Bei einem Bank-Angebot stimmen sie mit !deal oder !nodeal ab.');
+});
+document.addEventListener('click', event => {
+  if (!dealfinityMenu.contains(event.target) && !dealfinityMenuToggle.contains(event.target)) {
+    dealfinityMenu.classList.remove('open');
+    dealfinityMenuToggle.setAttribute('aria-expanded', 'false');
+  }
+});
 
 window.playfinityOnChat = function(username, message) {
   const rawUsername = String(username || '').trim();
