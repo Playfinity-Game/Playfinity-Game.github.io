@@ -2297,7 +2297,61 @@
       }
     }
 
-  </style>
+  
+  /* Desktop-Launcher: alle Spiele direkt sichtbar, sauber nach Spieltyp gruppiert. */
+  @media (min-width: 561px) {
+    #screen-menu {
+      width: 100%;
+      max-width: 1440px;
+      padding: 22px 30px 36px;
+    }
+    #screen-menu .category-section {
+      margin: 0 0 30px;
+    }
+    #screen-menu .category-header {
+      justify-content: flex-start;
+      margin: 0 0 12px;
+      padding: 0 2px;
+    }
+    #screen-menu .row-track {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      overflow: visible;
+      padding: 4px 2px 8px;
+      scroll-snap-type: none;
+    }
+    #screen-menu .row-track > .game-card {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 190px;
+      flex: initial;
+      scroll-snap-align: none;
+    }
+    #screen-menu .row-track > .game-card.is-active {
+      transform: none;
+    }
+    #screen-menu .row-track > .game-card:hover {
+      transform: translateY(-3px);
+    }
+  }
+  @media (min-width: 1100px) {
+    #screen-menu .row-track {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    #screen-menu .row-track > .game-card {
+      min-height: 205px;
+      padding: 20px;
+    }
+    #screen-menu .category-section {
+      margin-bottom: 34px;
+    }
+  }
+
+</style>
 
 </head>
 
@@ -2359,7 +2413,6 @@
       <section class="category-section" data-category="wortraetsel">
         <div class="category-header">
           <h2 class="category-title">WORTRÄTSEL</h2>
-          <button class="see-all-btn" type="button" aria-expanded="false">Alle ansehen &gt;</button>
         </div>
         <div class="row-track" aria-label="Worträtsel">
           <div class="game-card" onclick="PlayfinityRouter.go('fivex')">
@@ -2401,7 +2454,6 @@
       <section class="category-section" data-category="quiz-show">
         <div class="category-header">
           <h2 class="category-title">QUIZ &amp; SHOW</h2>
-          <button class="see-all-btn" type="button" aria-expanded="false">Alle ansehen &gt;</button>
         </div>
         <div class="row-track" aria-label="Quiz und Show">
           <div class="game-card card-gold" onclick="PlayfinityRouter.go('guesswhat')">
@@ -2422,13 +2474,11 @@
             <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-purple)">Spielen ›</span></div>
           </div>
 </div>
-        <div class="dots" aria-label="Kartenposition"></div>
       </section>
 
       <section class="category-section" data-category="zahlen-schaetzen">
         <div class="category-header">
-          <h2 class="category-title">ZAHLEN &amp; SCHÄTZEN</h2>
-          <button class="see-all-btn" type="button" aria-expanded="false">Alle ansehen &gt;</button>
+          <h2 class="category-title">LOGIK &amp; ZAHLEN</h2>
         </div>
         <div class="row-track" aria-label="Zahlen und Schätzen">
           <div class="game-card card-gold" onclick="PlayfinityRouter.go('playduko')">
@@ -2448,7 +2498,6 @@
             <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-pink);cursor:default">Bald verfügbar</span></div>
           </div>
         </div>
-        <div class="dots" aria-label="Kartenposition"></div>
       </section>
     </section>
 
@@ -6942,56 +6991,6 @@
       PlayfinityPlayerPresence.init();
     });
   </script>
-<script>
-// Launcher-Reihen: aktive Karte folgt Auswahl und Scrollposition.
-    document.querySelectorAll('#screen-menu .category-section').forEach((section) => {
-      const track = section.querySelector('.row-track');
-      const cards = [...track.querySelectorAll('.game-card')];
-      const dotsRoot = section.querySelector('.dots');
-      const seeAll = section.querySelector('.see-all-btn');
-      cards.forEach((card, index) => {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'dot' + (index === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', 'Spielkarte ' + (index + 1) + ' anzeigen');
-        dot.addEventListener('click', () => cards[index].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'}));
-        dotsRoot.appendChild(dot);
-      });
-      const dots = [...dotsRoot.querySelectorAll('.dot')];
-      function setActiveCard(target) {
-        const idx = cards.indexOf(target);
-        if (idx < 0) return;
-        cards.forEach((card, i) => card.classList.toggle('is-active', i === idx));
-        dots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
-      }
-      cards.forEach(card => {
-        card.addEventListener('pointerenter', () => setActiveCard(card));
-        card.addEventListener('focusin', () => setActiveCard(card));
-        card.addEventListener('click', () => setActiveCard(card));
-      });
-      let scrollFrame = 0;
-      track.addEventListener('scroll', () => {
-        if (scrollFrame) cancelAnimationFrame(scrollFrame);
-        scrollFrame = requestAnimationFrame(() => {
-          const center = track.getBoundingClientRect().left + track.clientWidth * .45;
-          let closest = cards[0], minDist = Infinity;
-          cards.forEach(card => {
-            const rect = card.getBoundingClientRect();
-            const dist = Math.abs(rect.left + rect.width / 2 - center);
-            if (dist < minDist) { minDist = dist; closest = card; }
-          });
-          setActiveCard(closest);
-          scrollFrame = 0;
-        });
-      }, {passive:true});
-      seeAll.addEventListener('click', () => {
-        const expanded = section.classList.toggle('is-expanded');
-        seeAll.setAttribute('aria-expanded', String(expanded));
-        seeAll.textContent = expanded ? 'Weniger anzeigen ↑' : 'Alle ansehen >';
-        dotsRoot.hidden = expanded;
-      });
-      if (cards[0]) setActiveCard(cards[0]);
-    });
-</script>
+
 </body>
 </html>
