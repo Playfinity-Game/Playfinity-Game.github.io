@@ -1754,6 +1754,15 @@
   10.5%{opacity:1;transform:translate3d(-820px,-4vh,0)}
   11%,100%{opacity:0;transform:translate3d(-900px,-5vh,0)}
 }
+.pf-xmas-chaos-flyover{position:fixed;z-index:9999;left:0;top:17vh;width:min(760px,84vw);height:auto;pointer-events:none;opacity:0;transform:translate3d(calc(100vw + 820px),0,0);filter:drop-shadow(0 7px 10px rgba(0,0,0,.5));will-change:transform,opacity}
+.pf-xmas-chaos-flyover svg{display:block;width:100%;height:auto;overflow:visible}
+.pf-xmas-chaos-flyover.is-flying{animation:pf-xmas-chaos-flight 9s linear both}
+@keyframes pf-xmas-chaos-flight{
+  0%{opacity:0;transform:translate3d(calc(100vw + 820px),0,0)}
+  8%{opacity:1}
+  92%{opacity:1;transform:translate3d(-820px,-3vh,0)}
+  100%{opacity:0;transform:translate3d(-900px,-4vh,0)}
+}
 @keyframes pf-xmas-twinkle{from{opacity:.68}to{opacity:1}}
 @keyframes pf-xmas-colors{from{filter:hue-rotate(0deg) drop-shadow(0 0 3px rgba(255,218,140,.42))}to{filter:hue-rotate(360deg) drop-shadow(0 0 4px rgba(255,218,140,.55))}}
 @media(max-width:680px){
@@ -1805,6 +1814,39 @@
   <g fill="#fff0b0"><circle cx="26" cy="89" r="3"/><circle cx="45" cy="96" r="3"/><circle cx="65" cy="100" r="3"/><circle cx="85" cy="101" r="3"/></g>
  </g>
 </svg></div>
+
+  <div class="pf-xmas-chaos-flyover" id="pf-xmas-chaos-flyover" aria-hidden="true">
+   <svg viewBox="0 0 760 170" role="presentation">
+    <defs>
+     <linearGradient id="pf-chaos-red" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ff747d"/><stop offset="1" stop-color="#9d173c"/></linearGradient>
+     <linearGradient id="pf-chaos-gold" x1="0" x2="1"><stop stop-color="#fff0b0"/><stop offset="1" stop-color="#d89a35"/></linearGradient>
+    </defs>
+    <!-- Santa läuft vorneweg und zieht den Schlitten -->
+    <path d="M104 88 Q160 72 225 91" fill="none" stroke="#e9c36b" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"/>
+    <g stroke-linecap="round" stroke-linejoin="round">
+     <path d="M70 76 48 104 25 112 M74 78 99 104 121 108" fill="none" stroke="#26334b" stroke-width="12"/>
+     <path d="M67 71 42 91 23 84 M75 70 101 81 116 72" fill="none" stroke="#b51f3e" stroke-width="13"/>
+     <path d="M60 56 Q75 44 91 58 L91 91 58 91Z" fill="url(#pf-chaos-red)" stroke="#f8d9a0" stroke-width="3"/>
+     <circle cx="55" cy="39" r="20" fill="#f2c49b" stroke="#fff0d6" stroke-width="3"/>
+     <path d="M36 35 Q39 9 62 13 Q83 15 78 38 Q60 24 36 35Z" fill="#c91f42"/>
+     <path d="M35 35 Q57 29 79 39" fill="none" stroke="#fff" stroke-width="8"/>
+     <circle cx="80" cy="14" r="7" fill="#fff"/>
+     <path d="M40 43 29 48 39 53" fill="#fff" stroke="#fff" stroke-width="4"/>
+     <path d="M48 38h3 M62 38h3" stroke="#422" stroke-width="3"/>
+     <path d="M49 49 Q56 54 63 48" fill="none" stroke="#a33" stroke-width="2"/>
+    </g>
+    <!-- Schlitten mit den Rentieren als Passagiere -->
+    <path d="M225 116 Q360 139 610 111 L676 96 650 135 Q410 166 248 139Z" fill="url(#pf-chaos-red)" stroke="#ffd28a" stroke-width="5"/>
+    <path d="M235 145 Q440 174 672 132" fill="none" stroke="url(#pf-chaos-gold)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M248 110 Q405 92 628 108" fill="none" stroke="#f8d9a0" stroke-width="8" stroke-linecap="round"/>
+    <g fill="#a96b35" stroke="#70451f" stroke-width="3" stroke-linejoin="round">
+     <g transform="translate(285 35)"><path d="M20 70 Q30 47 67 52 L91 75 82 100 35 100Z"/><path d="M27 58 Q8 42 16 24 L28 31 37 52 M22 40 4 34 M24 39 35 19" fill="none" stroke="#b77b35" stroke-width="5"/><path d="M18 45 4 40 11 57 29 60Z"/><circle cx="16" cy="52" r="12" fill="#a96b35"/><circle cx="10" cy="50" r="2.5" fill="#fff"/><path d="M2 57 8 62 14 57" fill="#d94a4a"/></g>
+     <g transform="translate(420 31)"><path d="M20 70 Q30 47 67 52 L91 75 82 100 35 100Z"/><path d="M27 58 Q8 42 16 24 L28 31 37 52 M22 40 4 34 M24 39 35 19" fill="none" stroke="#b77b35" stroke-width="5"/><path d="M18 45 4 40 11 57 29 60Z"/><circle cx="16" cy="52" r="12" fill="#a96b35"/><circle cx="10" cy="50" r="2.5" fill="#fff"/><path d="M2 57 8 62 14 57" fill="#d94a4a"/></g>
+     <g transform="translate(555 36)"><path d="M20 70 Q30 47 67 52 L91 75 82 100 35 100Z"/><path d="M27 58 Q8 42 16 24 L28 31 37 52 M22 40 4 34 M24 39 35 19" fill="none" stroke="#b77b35" stroke-width="5"/><path d="M18 45 4 40 11 57 29 60Z"/><circle cx="16" cy="52" r="12" fill="#a96b35"/><circle cx="10" cy="50" r="2.5" fill="#fff"/><path d="M2 57 8 62 14 57" fill="#d94a4a"/></g>
+    </g>
+    <g fill="#fff0b0"><circle cx="270" cy="121" r="4"/><circle cx="380" cy="130" r="4"/><circle cx="500" cy="130" r="4"/><circle cx="620" cy="116" r="4"/></g>
+   </svg>
+  </div>
 
   <!-- STICKY HEADER -->
   <header>
@@ -5504,5 +5546,24 @@
  }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addRealSnow,{once:true});
  else addRealSnow();
+})();
+</script>
+
+<script>
+(function(){
+  function scheduleChaosSanta(){
+    var sleigh=document.getElementById('pf-xmas-chaos-flyover');
+    if(!sleigh || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var wait=90000+Math.random()*90000;
+    window.setTimeout(function(){
+      sleigh.classList.add('is-flying');
+      window.setTimeout(function(){
+        sleigh.classList.remove('is-flying');
+        scheduleChaosSanta();
+      },9200);
+    },wait);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',scheduleChaosSanta,{once:true});
+  else scheduleChaosSanta();
 })();
 </script>
