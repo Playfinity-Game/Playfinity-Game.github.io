@@ -1736,8 +1736,6 @@
   
 /* Weihnachtsdeko – nur auf /test, dezent und sauber am PLAYFINITY-Design */
 .pf-xmas-preview .brand{position:relative;isolation:isolate}
-.pf-xmas-hat{position:absolute;width:45px;height:33px;right:-4px;top:-19px;z-index:4;pointer-events:none;overflow:visible;transform:rotate(18deg);transform-origin:75% 85%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
-.pf-xmas-hat svg{display:block;width:100%;height:100%}
 .pf-xmas-card-lights{position:absolute;z-index:5;inset:0;border-radius:inherit;pointer-events:none;opacity:.92;
   background:
     radial-gradient(circle,#fff0b0 0 2px,rgba(255,215,120,.5) 2.5px,transparent 5px) 0 1px/34px 8px repeat-x,
@@ -1759,7 +1757,6 @@
 @keyframes pf-xmas-twinkle{from{opacity:.68}to{opacity:1}}
 @keyframes pf-xmas-colors{from{filter:hue-rotate(0deg) drop-shadow(0 0 3px rgba(255,218,140,.42))}to{filter:hue-rotate(360deg) drop-shadow(0 0 4px rgba(255,218,140,.55))}}
 @media(max-width:680px){
-  .pf-xmas-hat{width:36px;height:27px;right:-3px;top:-16px}
   .pf-xmas-flyover{top:13vh;width:88vw}
   .pf-xmas-card-lights{inset:0}
 }
@@ -5476,14 +5473,7 @@
         card.appendChild(lights);
       }
     });
-    var brand=document.querySelector('.pf-xmas-preview .brand');
-    if(brand && !brand.querySelector('.pf-xmas-hat')){
-      var hat=document.createElement('span');
-      hat.className='pf-xmas-hat';
-      hat.setAttribute('aria-hidden','true');
-      hat.innerHTML='<svg viewBox="0 0 120 86"><path d="M12 59 C20 36 38 17 61 11 C77 7 87 15 83 28 C80 39 88 43 103 43 C82 55 48 62 12 59Z" fill="#d92345" stroke="#9e1735" stroke-width="3" stroke-linejoin="round"/><path d="M13 55 C31 51 54 48 77 48 C91 48 103 52 106 60 C109 68 101 73 91 71 C61 66 34 69 13 65 C5 63 6 57 13 55Z" fill="#fffaf2" stroke="#d9dce6" stroke-width="3" stroke-linejoin="round"/><path d="M20 59 Q24 52 29 59 Q34 52 39 59 Q44 52 49 58 Q55 51 60 57 Q66 51 72 56 Q78 51 84 57" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="85" cy="13" r="10" fill="#fffaf2" stroke="#d9dce6" stroke-width="3"/><path d="M85 5 Q91 8 94 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
-      brand.appendChild(hat);
-    }
+
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addChristmasDecor,{once:true});
   else addChristmasDecor();
