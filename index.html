@@ -6742,18 +6742,18 @@
           const style = document.createElement('style');
           style.textContent = `
             #pf-admin-effect.elite2 .pf-effect-label{display:none}
-            .pf-elite2-badge{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:14px;padding:12px 18px;border-radius:16px;background:#12101d;border:1px solid rgba(139,92,246,.45);box-shadow:0 10px 40px rgba(0,0,0,.55),0 0 34px rgba(139,92,246,.18);z-index:10002;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:calc(100vw - 28px);box-sizing:border-box}
-            .pf-elite2-grid{width:68px;height:68px;flex:0 0 68px;overflow:visible}
-            .pf-elite2-grid line{stroke:rgba(155,130,255,.34);stroke-width:1.5}.pf-elite2-grid .outer{stroke:rgba(175,155,255,.85);stroke-width:2.5}
+            .pf-elite2-badge{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:22px;padding:20px 28px;border-radius:20px;background:#12101d;border:1px solid rgba(0,240,255,.5);box-shadow:0 10px 40px rgba(0,0,0,.55),0 0 38px rgba(0,240,255,.2),0 0 28px rgba(255,0,127,.16);z-index:10002;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:calc(100vw - 28px);box-sizing:border-box}
+            .pf-elite2-grid{width:104px;height:104px;flex:0 0 104px;overflow:visible}
+            .pf-elite2-grid line{stroke:rgba(0,240,255,.38);stroke-width:1.8}.pf-elite2-grid .outer{stroke:rgba(255,0,127,.9);stroke-width:2.8}
             .pf-elite2-num{font-size:15px;font-weight:700;fill:rgba(235,232,255,.78);text-anchor:middle;dominant-baseline:central;opacity:0;transform-box:fill-box;transform-origin:center;animation:pfElite2Num 4.2s ease-in-out infinite}
-            .pf-elite2-n1{animation-delay:.15s}.pf-elite2-n2{animation-delay:.45s}.pf-elite2-n3{animation-delay:.75s}.pf-elite2-n4{fill:#20c9b7;animation-delay:1.05s}
-            .pf-elite2-cell{fill:none;stroke:#20c9b7;stroke-width:2;opacity:0;animation:pfElite2Cell 4.2s ease-in-out infinite;animation-delay:1.05s}
-            .pf-elite2-copy{display:flex;flex-direction:column;line-height:1.05}.pf-elite2-tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#20c9b7;margin-bottom:4px;opacity:.9}
-            .pf-elite2-name{font-size:24px;font-weight:900;letter-spacing:.1em;color:#fff;text-shadow:0 0 14px rgba(139,92,246,.45);animation:pfElite2Glow 4.2s ease-in-out infinite}
+            .pf-elite2-n1{animation-delay:.15s}.pf-elite2-n2{animation-delay:.45s}.pf-elite2-n3{animation-delay:.75s}.pf-elite2-n4{fill:#ff007f;animation-delay:1.05s}
+            .pf-elite2-cell{fill:none;stroke:#00f0ff;stroke-width:2.5;opacity:0;animation:pfElite2Cell 4.2s ease-in-out infinite;animation-delay:1.05s}
+            .pf-elite2-copy{display:flex;flex-direction:column;line-height:1.05}.pf-elite2-tag{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:#00f0ff;margin-bottom:8px;opacity:.95}
+            .pf-elite2-name{font-size:40px;font-weight:1000;letter-spacing:.12em;background:linear-gradient(135deg,#00f0ff 0%,#b026ff 50%,#ff007f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 20px rgba(0,240,255,.28);animation:pfElite2Glow 4.2s ease-in-out infinite}
             @keyframes pfElite2Num{0%,8%{opacity:0;transform:scale(.6)}18%,82%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(.85)}}
             @keyframes pfElite2Cell{0%,15%{opacity:0}28%,55%{opacity:1}75%,100%{opacity:0}}
-            @keyframes pfElite2Glow{0%,20%{text-shadow:0 0 8px rgba(139,92,246,.25);transform:translateY(0)}35%,55%{text-shadow:0 0 18px rgba(32,201,183,.55),0 0 26px rgba(139,92,246,.45);transform:translateY(-1px)}75%,100%{text-shadow:0 0 8px rgba(139,92,246,.25);transform:translateY(0)}}
-            @media(max-width:480px){.pf-elite2-badge{gap:10px;padding:10px 12px}.pf-elite2-grid{width:56px;height:56px;flex-basis:56px}.pf-elite2-name{font-size:20px}}
+            @keyframes pfElite2Glow{0%,20%{text-shadow:0 0 8px rgba(139,92,246,.25);transform:translateY(0)}35%,55%{text-shadow:0 0 20px rgba(0,240,255,.65),0 0 30px rgba(255,0,127,.5);transform:translateY(-1px)}75%,100%{text-shadow:0 0 8px rgba(139,92,246,.25);transform:translateY(0)}}
+            @media(max-width:480px){.pf-elite2-badge{gap:14px;padding:14px 16px}.pf-elite2-grid{width:76px;height:76px;flex-basis:76px}.pf-elite2-tag{font-size:11px;margin-bottom:5px}.pf-elite2-name{font-size:29px}}
             @media(prefers-reduced-motion:reduce){.pf-elite2-num,.pf-elite2-cell,.pf-elite2-name{animation:none;opacity:1}}
           `;
           const badge = document.createElement('div');
