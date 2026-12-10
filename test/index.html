@@ -1706,30 +1706,6 @@
 @media(prefers-reduced-motion:reduce){.pf-xmas-flyover{animation:none;display:none}.pf-xmas-card-lights{animation:none}}
 
 
-/* Einheitliche Kartenmaße auf der Test-Startseite */
-#screen-menu .game-card{
-  box-sizing:border-box;
-  height:220px;
-  min-height:220px;
-  display:flex;
-  flex-direction:column;
-}
-#screen-menu .game-card .card-title{
-  line-height:1.2;
-  min-height:2.4em;
-}
-#screen-menu .game-card .card-desc{
-  display:-webkit-box;
-  -webkit-box-orient:vertical;
-  -webkit-line-clamp:3;
-  overflow:hidden;
-}
-@media(max-width:560px){
-  #screen-menu .game-card{
-    height:190px;
-    min-height:190px;
-  }
-}
 </style>
 </head>
 
@@ -1829,11 +1805,11 @@
                     </div>
                     <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-purple)">Jetzt raten ›</span></div>
                   </div>
-        </div>
                   <div class="game-card card-purple" onclick="PlayfinityRouter.go('wordchaos')">
             <div><div class="card-badge" style="color:var(--neon-green)">Neues Worträtsel</div><div class="card-title"><span style="color:var(--neon-cyan)">WORD</span><span style="color:var(--neon-green)">CHAOS</span></div><div class="card-desc">Verbinde Buchstaben und löse das Kreuzworträtsel.</div></div>
             <div class="card-footer"><span class="btn-play-card">Starten ›</span></div>
           </div>
+        </div>
 <div class="dots" aria-label="Kartenposition"></div>
       </section>
       <section class="category-section" data-category="quiz-show">
