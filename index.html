@@ -2418,13 +2418,14 @@
   animation:pf-xmas-colors 7s linear infinite,pf-xmas-twinkle 2.4s ease-in-out infinite alternate;
 }
 .pf-xmas-card-lights::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,222,160,.12);border-radius:inherit}
-.pf-xmas-flyover{position:fixed;z-index:9998;left:0;top:15vh;width:min(760px,82vw);height:auto;pointer-events:none;opacity:0;filter:drop-shadow(0 7px 10px rgba(0,0,0,.5));animation:pf-xmas-flight 96s linear infinite;will-change:transform,opacity}
-.pf-xmas-flyover svg{display:block;width:100%;height:auto;overflow:visible}
-@keyframes pf-xmas-flight{
-  0%,3.5%{opacity:0;transform:translate3d(calc(100vw + 820px),0,0)}
-  4.2%{opacity:1}
-  10.5%{opacity:1;transform:translate3d(-820px,-4vh,0)}
-  11%,100%{opacity:0;transform:translate3d(-900px,-5vh,0)}
+.pf-xmas-lottie-flyover{position:fixed;z-index:9999;left:0;top:0;width:min(600px,86vw);aspect-ratio:12/5;pointer-events:none;opacity:0;filter:drop-shadow(0 7px 10px rgba(0,0,0,.5));transform-origin:center center;will-change:transform,opacity}
+.pf-xmas-lottie-flyover.is-flying{animation:pf-xmas-lottie-flight 6s ease-in-out both}
+.pf-xmas-lottie-flyover svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes pf-xmas-lottie-flight{
+  0%{opacity:0;transform:translate3d(var(--sx),var(--sy),0) rotate(var(--angle)) scale(var(--scale))}
+  8%{opacity:1}
+  92%{opacity:1;transform:translate3d(var(--ex),var(--ey),0) rotate(calc(var(--angle) + var(--spin))) scale(var(--scale))}
+  100%{opacity:0;transform:translate3d(var(--ex),var(--ey),0) rotate(calc(var(--angle) + var(--spin))) scale(var(--scale))}
 }
 .pf-xmas-tree-flyer{position:fixed;z-index:10000;left:0;top:0;width:clamp(82px,13vw,148px);height:auto;pointer-events:none;opacity:0;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42));will-change:transform,opacity}
 .pf-xmas-tree-flyer.is-flying{animation:pf-xmas-tree-flight var(--tree-duration,11s) cubic-bezier(.36,.02,.58,1) both}
@@ -2457,7 +2458,7 @@
     document.body.classList.add('pf-xmas-expired');
     var style=document.getElementById('playfinity-christmas-decor');
     if(style) style.remove();
-    document.querySelectorAll('#pf-xmas-snow,.pf-xmas-flyover,.pf-xmas-tree-flyer,.pf-xmas-card-lights').forEach(function(node){node.remove();});
+    document.querySelectorAll('#pf-xmas-snow,.pf-xmas-flyover,#pf-xmas-lottie-flyover,.pf-xmas-tree-flyer,.pf-xmas-card-lights').forEach(function(node){node.remove();});
   }
   if(Date.now() >= expiry){
     removeChristmasDecor();
@@ -2467,35 +2468,7 @@
 })();
 </script>
 <div id="pf-xmas-snow" aria-hidden="true"></div>
-<div class="pf-xmas-flyover" aria-hidden="true">
-<svg viewBox="0 0 760 150" role="presentation">
- <defs>
-  <linearGradient id="pf-sleigh-red" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ff6b75"/><stop offset="1" stop-color="#9d173c"/></linearGradient>
-  <linearGradient id="pf-gold" x1="0" x2="1"><stop stop-color="#fff0b0"/><stop offset="1" stop-color="#d89a35"/></linearGradient>
- </defs>
- <g fill="none" stroke="#b77b35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M75 65 Q54 45 42 21 M54 47 L29 37 M55 48 L68 28 M112 63 Q103 36 115 15 M108 40 L91 27 M110 42 L130 29 M150 65 Q148 37 165 18 M157 42 L143 27 M157 42 L178 32"/>
- </g>
- <g fill="#a96b35" stroke="#70451f" stroke-width="2" stroke-linejoin="round">
-  <g transform="translate(20 30)"><path d="M12 47 Q30 28 62 37 L83 49 73 60 43 60 26 75 20 73 29 55 9 59Z"/><path d="M69 40 77 19 91 17 96 24 85 34 83 48Z"/><path d="M91 18 102 13 99 24Z" fill="#f2c4a0"/><path d="M37 58 31 90 M49 58 54 89 M70 55 78 85" fill="none" stroke-width="5"/><circle cx="91" cy="24" r="2.5" fill="#fff"/></g>
-  <g transform="translate(145 26) scale(.92)"><path d="M12 47 Q30 28 62 37 L83 49 73 60 43 60 26 75 20 73 29 55 9 59Z"/><path d="M69 40 77 19 91 17 96 24 85 34 83 48Z"/><path d="M91 18 102 13 99 24Z" fill="#f2c4a0"/><path d="M37 58 31 90 M49 58 54 89 M70 55 78 85" fill="none" stroke-width="5"/><circle cx="91" cy="24" r="2.5" fill="#fff"/></g>
-  <g transform="translate(270 22) scale(.86)"><path d="M12 47 Q30 28 62 37 L83 49 73 60 43 60 26 75 20 73 29 55 9 59Z"/><path d="M69 40 77 19 91 17 96 24 85 34 83 48Z"/><path d="M91 18 102 13 99 24Z" fill="#f2c4a0"/><path d="M37 58 31 90 M49 58 54 89 M70 55 78 85" fill="none" stroke-width="5"/><circle cx="91" cy="24" r="2.5" fill="#fff"/></g>
- </g>
- <path d="M90 95 C190 105 280 101 365 86" fill="none" stroke="#e9c36b" stroke-width="3" stroke-dasharray="7 7"/>
- <g transform="translate(380 22)"><g transform="translate(180 0) scale(-1 1)">
-  <path d="M15 83 Q55 111 135 94 L166 82 151 105 Q76 128 22 101Z" fill="url(#pf-sleigh-red)" stroke="#ffd28a" stroke-width="4"/>
-  <path d="M20 107 Q90 132 167 105" fill="none" stroke="url(#pf-gold)" stroke-width="6" stroke-linecap="round"/>
-  <path d="M46 83 40 45 Q67 25 96 44 L106 83Z" fill="#b51f3e" stroke="#f8d9a0" stroke-width="3"/>
-  <circle cx="73" cy="35" r="19" fill="#f2c49b" stroke="#fff0d6" stroke-width="3"/>
-  <path d="M52 31 Q55 5 78 10 Q99 12 95 33 Q77 21 52 31Z" fill="#c91f42"/>
-  <path d="M51 31 Q73 25 96 33" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-  <circle cx="97" cy="10" r="7" fill="#fff"/>
-  <path d="M64 37h3 M81 37h3" stroke="#422" stroke-width="3" stroke-linecap="round"/>
-  <path d="M70 46 Q76 52 83 46" fill="none" stroke="#a33" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M102 57 133 74 119 89 92 76Z" fill="#b51f3e" stroke="#f8d9a0" stroke-width="3"/>
-  <g fill="#fff0b0"><circle cx="26" cy="89" r="3"/><circle cx="45" cy="96" r="3"/><circle cx="65" cy="100" r="3"/><circle cx="85" cy="101" r="3"/></g>
- </g></g>
-</svg></div>
+<div id="pf-xmas-lottie-flyover" class="pf-xmas-lottie-flyover" aria-hidden="true"></div>
 <div class="pf-xmas-tree-flyer" id="pf-xmas-tree-flyer" aria-hidden="true">
    <svg viewBox="0 0 180 250" role="presentation">
     <defs>
@@ -7251,6 +7224,48 @@
  }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addRealSnow,{once:true});
  else addRealSnow();
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js" defer></script>
+<script id="pf-xmas-lottie-controller">
+(function(){
+  function startSleighFlybys(){
+    var box=document.getElementById('pf-xmas-lottie-flyover');
+    if(!box || !window.lottie || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var active=null;
+    function schedule(delay){window.setTimeout(fly,delay);}
+    function fly(){
+      if(!document.body.contains(box)) return;
+      var vw=window.innerWidth,vh=window.innerHeight;
+      var w=box.getBoundingClientRect().width||Math.min(600,vw*.86),h=w*250/600;
+      var routes=[
+        {sx:-w-24,sy:vh*.16,ex:vw+24,ey:vh*.16,angle:0},
+        {sx:vw+24,sy:vh*.23,ex:-w-24,ey:vh*.23,angle:0},
+        {sx:vw*.24,sy:-h-24,ex:vw*.64,ey:vh+24,angle:78},
+        {sx:-w-24,sy:-h-24,ex:vw+24,ey:vh+24,angle:28},
+        {sx:vw+24,sy:-h-24,ex:-w-24,ey:vh+24,angle:-28}
+      ];
+      var route=routes[Math.floor(Math.random()*routes.length)];
+      var variant=Math.random()<.58?'santa-sleigh.json':'grinch-sleigh.json';
+      box.style.setProperty('--sx',route.sx+'px');box.style.setProperty('--sy',route.sy+'px');
+      box.style.setProperty('--ex',route.ex+'px');box.style.setProperty('--ey',route.ey+'px');
+      box.style.setProperty('--angle',route.angle+'deg');
+      box.style.setProperty('--spin',((Math.random()<.5?-1:1)*(4+Math.random()*5)*360)+'deg');
+      box.style.setProperty('--scale',(0.78+Math.random()*.2).toFixed(2));
+      box.classList.remove('is-flying');
+      if(active){active.destroy();active=null;}
+      active=window.lottie.loadAnimation({container:box,renderer:'svg',loop:true,autoplay:true,path:'/assets/'+variant,rendererSettings:{preserveAspectRatio:'xMidYMid meet',progressiveLoad:true}});
+      void box.offsetWidth;box.classList.add('is-flying');
+      window.setTimeout(function(){
+        box.classList.remove('is-flying');
+        if(active){active.destroy();active=null;}
+        if(document.body.contains(box)) schedule(36000+Math.random()*39000);
+      },6100);
+    }
+    schedule(11000+Math.random()*9000);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startSleighFlybys,{once:true});
+  else startSleighFlybys();
 })();
 </script>
 </body>
