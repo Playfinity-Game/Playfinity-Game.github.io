@@ -1689,6 +1689,15 @@
 .pf-xmas-card-lights{position:absolute;z-index:5;inset:2px;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 5% 3px,#ffe9a6 0 2px,transparent 4px),radial-gradient(circle at 15% 3px,#ff5c8a 0 2px,transparent 4px),radial-gradient(circle at 25% 3px,#68f7ff 0 2px,transparent 4px),radial-gradient(circle at 35% 3px,#ffe9a6 0 2px,transparent 4px),radial-gradient(circle at 45% 3px,#ff5c8a 0 2px,transparent 4px),radial-gradient(circle at 55% 3px,#68f7ff 0 2px,transparent 4px),radial-gradient(circle at 65% 3px,#ffe9a6 0 2px,transparent 4px),radial-gradient(circle at 75% 3px,#ff5c8a 0 2px,transparent 4px),radial-gradient(circle at 85% 3px,#68f7ff 0 2px,transparent 4px),radial-gradient(circle at 95% 3px,#ffe9a6 0 2px,transparent 4px);background-repeat:no-repeat;background-size:100% 9px;opacity:.9;filter:drop-shadow(0 0 3px rgba(255,220,130,.55));animation:pf-xmas-twinkle 2.8s ease-in-out infinite alternate}
 .game-card{position:relative}
 .game-card .pf-xmas-card-lights{border:1px solid rgba(255,224,160,.28)}
+.pf-xmas-card-lights{
+  background-image:
+    repeating-radial-gradient(circle at 5px 4px,#ffe9a6 0 2px,transparent 3px 22px),
+    repeating-radial-gradient(circle at 5px 4px,#ff5c8a 0 2px,transparent 3px 22px),
+    repeating-radial-gradient(circle at 4px 5px,#68f7ff 0 2px,transparent 3px 22px),
+    repeating-radial-gradient(circle at 4px 5px,#ffe9a6 0 2px,transparent 3px 22px);
+  background-size:100% 9px,100% 9px,9px 100%,9px 100%;
+  background-position:top,bottom,left,right
+}
 #screen-menu .card-title{text-shadow:0 0 9px rgba(0,240,255,.12),0 0 12px rgba(255,0,127,.1)}
 .pf-xmas-flyover{position:fixed;z-index:9998;left:0;top:17vh;white-space:nowrap;pointer-events:none;font-size:clamp(28px,4.2vw,54px);line-height:1;filter:drop-shadow(0 4px 9px rgba(0,0,0,.7));opacity:0;animation:pf-xmas-flight 110s linear infinite;will-change:transform,opacity}
 @keyframes pf-xmas-flight{0%,3%{opacity:0;transform:translate3d(-45vw,0,0)}4%{opacity:1}11%{opacity:1;transform:translate3d(110vw,-5vh,0)}12%,100%{opacity:0;transform:translate3d(125vw,-7vh,0)}}
