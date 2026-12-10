@@ -5554,13 +5554,19 @@
   function scheduleChaosSanta(){
     var sleigh=document.getElementById('pf-xmas-chaos-flyover');
     if(!sleigh || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var params=new URLSearchParams(window.location.search);
+    var forcePreview=params.get('chaos')==='1';
+    function fly(){
+      sleigh.classList.remove('is-flying');
+      void sleigh.offsetWidth;
+      sleigh.classList.add('is-flying');
+      window.setTimeout(function(){sleigh.classList.remove('is-flying');},9200);
+    }
+    if(forcePreview){window.setTimeout(fly,350);return;}
     var wait=90000+Math.random()*90000;
     window.setTimeout(function(){
-      sleigh.classList.add('is-flying');
-      window.setTimeout(function(){
-        sleigh.classList.remove('is-flying');
-        scheduleChaosSanta();
-      },9200);
+      fly();
+      window.setTimeout(scheduleChaosSanta,9200);
     },wait);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',scheduleChaosSanta,{once:true});
