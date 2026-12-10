@@ -1691,6 +1691,25 @@
 @keyframes pfSnowFall{from{transform:translate3d(0,-80px,0)}to{transform:translate3d(18px,420px,0)}}
 @media(prefers-reduced-motion:reduce){#pf-xmas-snow,#pf-xmas-snow::before,#pf-xmas-snow::after{animation:none}}
 
+
+/* Real visible snowflakes for the test preview */
+#pf-xmas-snow{background:none!important;overflow:hidden;opacity:1!important;mix-blend-mode:normal!important}
+#pf-xmas-snow::before,#pf-xmas-snow::after{content:none!important;display:none!important}
+#pf-xmas-snow .pf-snowflake{
+ position:absolute;top:-12vh;left:var(--left);color:#fff;
+ font-family:Arial,sans-serif;font-size:var(--size);line-height:1;
+ opacity:var(--opacity);text-shadow:0 0 5px rgba(190,230,255,.9),0 0 12px rgba(255,255,255,.65);
+ will-change:transform;animation:pfRealSnowFall var(--duration) linear var(--delay) infinite;
+}
+@keyframes pfRealSnowFall{
+ 0%{transform:translate3d(0,-12vh,0) rotate(0deg)}
+ 25%{transform:translate3d(var(--drift),25vh,0) rotate(90deg)}
+ 50%{transform:translate3d(calc(var(--drift) * -0.55),55vh,0) rotate(180deg)}
+ 75%{transform:translate3d(var(--drift),82vh,0) rotate(270deg)}
+ 100%{transform:translate3d(0,115vh,0) rotate(360deg)}
+}
+@media(prefers-reduced-motion:reduce){#pf-xmas-snow .pf-snowflake{animation:none;display:none}}
+
 </style>
   <style id="desktop-size-adjustments">
     /* Desktop: größere Spielauswahl, kompaktere aktive Spielflächen. */
@@ -5468,5 +5487,32 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addChristmasDecor,{once:true});
   else addChristmasDecor();
+})();
+</script>
+
+
+<script>
+(function(){
+ function addRealSnow(){
+   var layer=document.getElementById('pf-xmas-snow');
+   if(!layer || layer.dataset.ready==='1') return;
+   layer.dataset.ready='1';
+   var count=window.matchMedia('(max-width: 700px)').matches?22:38;
+   for(var i=0;i<count;i++){
+     var flake=document.createElement('span');
+     flake.className='pf-snowflake';
+     flake.textContent=i%4===0?'❄':(i%4===1?'❅':'❆');
+     flake.setAttribute('aria-hidden','true');
+     flake.style.setProperty('--left',(Math.random()*100)+'vw');
+     flake.style.setProperty('--size',(10+Math.random()*16)+'px');
+     flake.style.setProperty('--opacity',(0.48+Math.random()*0.48).toFixed(2));
+     flake.style.setProperty('--duration',(12+Math.random()*15)+'s');
+     flake.style.setProperty('--delay',(-Math.random()*26)+'s');
+     flake.style.setProperty('--drift',(-45+Math.random()*90)+'px');
+     layer.appendChild(flake);
+   }
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addRealSnow,{once:true});
+ else addRealSnow();
 })();
 </script>
