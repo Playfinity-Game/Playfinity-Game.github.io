@@ -1747,12 +1747,12 @@
 }
 .pf-xmas-card-lights::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,222,160,.12);border-radius:inherit}
 .pf-xmas-flyover{position:fixed;z-index:9998;left:0;top:15vh;width:min(760px,82vw);height:auto;pointer-events:none;opacity:0;filter:drop-shadow(0 7px 10px rgba(0,0,0,.5));animation:pf-xmas-flight 96s linear infinite;will-change:transform,opacity}
-.pf-xmas-flyover svg{display:block;width:100%;height:auto;overflow:visible}
+.pf-xmas-flyover svg{display:block;width:100%;height:auto;overflow:visible;transform:scaleX(-1)}
 @keyframes pf-xmas-flight{
-  0%,3.5%{opacity:0;transform:translate3d(-820px,0,0)}
+  0%,3.5%{opacity:0;transform:translate3d(calc(100vw + 820px),0,0)}
   4.2%{opacity:1}
-  10.5%{opacity:1;transform:translate3d(calc(100vw + 820px),-4vh,0)}
-  11%,100%{opacity:0;transform:translate3d(calc(100vw + 900px),-5vh,0)}
+  10.5%{opacity:1;transform:translate3d(-820px,-4vh,0)}
+  11%,100%{opacity:0;transform:translate3d(-900px,-5vh,0)}
 }
 @keyframes pf-xmas-twinkle{from{opacity:.68}to{opacity:1}}
 @keyframes pf-xmas-colors{from{filter:hue-rotate(0deg) drop-shadow(0 0 3px rgba(255,218,140,.42))}to{filter:hue-rotate(360deg) drop-shadow(0 0 4px rgba(255,218,140,.55))}}
