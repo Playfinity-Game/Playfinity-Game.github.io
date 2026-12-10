@@ -2449,6 +2449,23 @@
 </head>
 
 <body>
+<script id="pf-xmas-auto-expiry">
+(function(){
+  // Weihnachtsdeko endet automatisch am 27.12.2026 um 00:00 Uhr deutscher Zeit (MEZ).
+  var expiry = new Date('2026-12-27T00:00:00+01:00').getTime();
+  function removeChristmasDecor(){
+    document.body.classList.add('pf-xmas-expired');
+    var style=document.getElementById('playfinity-christmas-decor');
+    if(style) style.remove();
+    document.querySelectorAll('#pf-xmas-snow,.pf-xmas-flyover,.pf-xmas-tree-flyer,.pf-xmas-card-lights').forEach(function(node){node.remove();});
+  }
+  if(Date.now() >= expiry){
+    removeChristmasDecor();
+  } else {
+    window.setTimeout(removeChristmasDecor, expiry-Date.now());
+  }
+})();
+</script>
 <div id="pf-xmas-snow" aria-hidden="true"></div>
 <div class="pf-xmas-flyover" aria-hidden="true">
 <svg viewBox="0 0 760 150" role="presentation">
