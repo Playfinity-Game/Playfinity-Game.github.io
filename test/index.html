@@ -1754,6 +1754,17 @@
   10.5%{opacity:1;transform:translate3d(-820px,-4vh,0)}
   11%,100%{opacity:0;transform:translate3d(-900px,-5vh,0)}
 }
+.pf-xmas-tree-flyer{position:fixed;z-index:10000;left:0;top:0;width:clamp(82px,13vw,148px);height:auto;pointer-events:none;opacity:0;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42));will-change:transform,opacity}
+.pf-xmas-tree-flyer.is-flying{animation:pf-xmas-tree-flight var(--tree-duration,11s) cubic-bezier(.36,.02,.58,1) both}
+.pf-xmas-tree-flyer svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes pf-xmas-tree-flight{
+  0%{opacity:0;transform:translate3d(var(--tree-sx),var(--tree-sy),0) rotate(-24deg) scale(var(--tree-scale))}
+  8%{opacity:1}
+  88%{opacity:1;transform:translate3d(var(--tree-ex),var(--tree-ey),0) rotate(var(--tree-spin)) scale(var(--tree-scale))}
+  100%{opacity:0;transform:translate3d(var(--tree-ex),var(--tree-ey),0) rotate(calc(var(--tree-spin) + 35deg)) scale(var(--tree-scale))}
+}
+@media(max-width:680px){.pf-xmas-tree-flyer{width:clamp(76px,21vw,112px)}}
+@media(prefers-reduced-motion:reduce){.pf-xmas-tree-flyer{display:none!important}}
 @keyframes pf-xmas-twinkle{from{opacity:.68}to{opacity:1}}
 @keyframes pf-xmas-colors{from{filter:hue-rotate(0deg) drop-shadow(0 0 3px rgba(255,218,140,.42))}to{filter:hue-rotate(360deg) drop-shadow(0 0 4px rgba(255,218,140,.55))}}
 @media(max-width:680px){
@@ -1806,6 +1817,28 @@
  </g>
 </svg></div>
 
+
+  <div class="pf-xmas-tree-flyer" id="pf-xmas-tree-flyer" aria-hidden="true">
+   <svg viewBox="0 0 180 250" role="presentation">
+    <defs>
+     <linearGradient id="pf-tree-green" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#35e68b"/><stop offset=".52" stop-color="#087b53"/><stop offset="1" stop-color="#06452f"/></linearGradient>
+     <linearGradient id="pf-tree-gold" x1="0" x2="1"><stop stop-color="#fff5b8"/><stop offset="1" stop-color="#ffad32"/></linearGradient>
+     <radialGradient id="pf-tree-red"><stop stop-color="#ffb0a7"/><stop offset="1" stop-color="#e72f58"/></radialGradient>
+    </defs>
+    <path d="M90 12 99 34 122 35 104 50 111 72 90 59 69 72 76 50 58 35 81 34Z" fill="url(#pf-tree-gold)" stroke="#fff4c2" stroke-width="2"/>
+    <path d="M90 38 25 119 56 113 15 166 57 157 31 204 149 204 123 157 165 166 124 113 155 119Z" fill="url(#pf-tree-green)" stroke="#75ffc0" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M90 49 48 116 70 111 35 162 72 153 48 195 M90 49 132 116 110 111 145 162 108 153 132 195" fill="none" stroke="#a8ffd2" stroke-opacity=".48" stroke-width="3" stroke-linecap="round"/>
+    <path d="M90 202v30" stroke="#9b5b32" stroke-width="17" stroke-linecap="round"/>
+    <path d="M90 74 Q45 108 92 126 T88 178" fill="none" stroke="#ffe58a" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="3 5"/>
+    <g stroke="#fff4cf" stroke-width="1.5">
+     <circle cx="69" cy="104" r="7" fill="url(#pf-tree-red)"/><circle cx="111" cy="119" r="7" fill="#49dfff"/>
+     <circle cx="54" cy="151" r="7" fill="#ffcf4a"/><circle cx="126" cy="160" r="7" fill="url(#pf-tree-red)"/>
+     <circle cx="82" cy="177" r="6" fill="#bb8aff"/><circle cx="105" cy="190" r="6" fill="#49dfff"/>
+    </g>
+    <g fill="#fff5c5"><path d="m40 132 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><path d="m140 88 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><circle cx="91" cy="143" r="3"/></g>
+    <path d="M66 233h48" stroke="#d99a52" stroke-width="4" stroke-linecap="round"/>
+   </svg>
+  </div>
 
   <!-- STICKY HEADER -->
   <header>
@@ -5481,6 +5514,41 @@
 })();
 </script>
 
+
+<script>
+(function(){
+ function scheduleChristmasTree(){
+  var tree=document.getElementById('pf-xmas-tree-flyer');
+  if(!tree || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function fly(){
+   var vw=window.innerWidth, vh=window.innerHeight;
+   var routes=[
+    {sx:vw+180,sy:-180,ex:-220,ey:vh+180},
+    {sx:vw+180,sy:vh*.18,ex:-220,ey:vh*.82},
+    {sx:vw*.72,sy:-260,ex:vw*.18,ey:vh+260},
+    {sx:vw*.25,sy:-260,ex:vw*.78,ey:vh+260},
+    {sx:-220,sy:-180,ex:vw+220,ey:vh+180}
+   ];
+   var route=routes[Math.floor(Math.random()*routes.length)];
+   var scale=.72+Math.random()*.55;
+   tree.style.setProperty('--tree-sx',route.sx+'px');
+   tree.style.setProperty('--tree-sy',route.sy+'px');
+   tree.style.setProperty('--tree-ex',route.ex+'px');
+   tree.style.setProperty('--tree-ey',route.ey+'px');
+   tree.style.setProperty('--tree-scale',scale.toFixed(2));
+   tree.style.setProperty('--tree-spin',(540+Math.random()*900)*(Math.random()<.5?-1:1)+'deg');
+   tree.style.setProperty('--tree-duration',(9+Math.random()*5).toFixed(1)+'s');
+   tree.classList.remove('is-flying');void tree.offsetWidth;tree.classList.add('is-flying');
+   window.setTimeout(function(){tree.classList.remove('is-flying');scheduleChristmasTree();},14500);
+  }
+  var delay=window.sessionStorage.getItem('pf-xmas-tree-seen')?'75000':'12000';
+  window.sessionStorage.setItem('pf-xmas-tree-seen','1');
+  window.setTimeout(fly,Number(delay)+Math.random()*9000);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scheduleChristmasTree,{once:true});
+ else scheduleChristmasTree();
+})();
+</script>
 
 <script>
 (function(){
