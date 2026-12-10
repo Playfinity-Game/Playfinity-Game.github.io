@@ -1682,10 +1682,24 @@
         zoom: .88;
       }
     }
-  </style>
+  
+/* PLAYFINITY Weihnachtsvorschau – ausschließlich /test */
+.pf-xmas-preview .brand{position:relative}
+.pf-xmas-preview .brand::after{content:"🎅";position:absolute;right:-12px;top:-17px;font-size:25px;line-height:1;transform:rotate(18deg);filter:drop-shadow(0 0 5px rgba(255,255,255,.55));pointer-events:none}
+.pf-xmas-card-lights{position:absolute;z-index:5;inset:2px;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 5% 3px,#ffe9a6 0 2px,transparent 4px),radial-gradient(circle at 15% 3px,#ff5c8a 0 2px,transparent 4px),radial-gradient(circle at 25% 3px,#68f7ff 0 2px,transparent 4px),radial-gradient(circle at 35% 3px,#ffe9a6 0 2px,transparent 4px),radial-gradient(circle at 45% 3px,#ff5c8a 0 2px,transparent 4px),radial-gradient(circle at 55% 3px,#68f7ff 0 2px,transparent 4px),radial-gradient(circle at 65% 3px,#ffe9a6 0 2px,transparent 4px),radial-gradient(circle at 75% 3px,#ff5c8a 0 2px,transparent 4px),radial-gradient(circle at 85% 3px,#68f7ff 0 2px,transparent 4px),radial-gradient(circle at 95% 3px,#ffe9a6 0 2px,transparent 4px);background-repeat:no-repeat;background-size:100% 9px;opacity:.9;filter:drop-shadow(0 0 3px rgba(255,220,130,.55));animation:pf-xmas-twinkle 2.8s ease-in-out infinite alternate}
+.game-card{position:relative}
+.game-card .pf-xmas-card-lights{border:1px solid rgba(255,224,160,.28)}
+#screen-menu .card-title{text-shadow:0 0 9px rgba(0,240,255,.12),0 0 12px rgba(255,0,127,.1)}
+.pf-xmas-flyover{position:fixed;z-index:9998;left:0;top:17vh;white-space:nowrap;pointer-events:none;font-size:clamp(28px,4.2vw,54px);line-height:1;filter:drop-shadow(0 4px 9px rgba(0,0,0,.7));opacity:0;animation:pf-xmas-flight 78s linear infinite;will-change:transform,opacity}
+@keyframes pf-xmas-flight{0%,3%{opacity:0;transform:translate3d(-45vw,0,0)}4%{opacity:1}11%{opacity:1;transform:translate3d(110vw,-5vh,0)}12%,100%{opacity:0;transform:translate3d(125vw,-7vh,0)}}
+@keyframes pf-xmas-twinkle{from{opacity:.55}to{opacity:1}}
+@media(max-width:680px){.pf-xmas-preview .brand::after{right:-9px;top:-13px;font-size:20px}.pf-xmas-flyover{top:13vh;font-size:clamp(23px,7vw,36px)}.pf-xmas-card-lights{inset:1px}}
+@media(prefers-reduced-motion:reduce){.pf-xmas-flyover{animation:none;display:none}.pf-xmas-card-lights{animation:none}}
+
+</style>
 </head>
 
-<body>
+<body class="pf-xmas-preview">
   <div class="orb-bg" aria-hidden="true">
     <div class="orb orb--cyan"></div>
     <div class="orb orb--purple"></div>
@@ -1695,6 +1709,8 @@
 
 
   <div id="pf-admin-effect" aria-hidden="true"><div class="pf-effect-label"></div></div>
+
+  <div class="pf-xmas-flyover" aria-hidden="true">🦌 🦌 🦌 🛷🎅</div>
 
   <!-- STICKY HEADER -->
   <header>
@@ -5348,5 +5364,23 @@
     buildGrid();
     renderWheel();
   
+})();
+</script>
+
+
+<script>
+(function(){
+  function addChristmasCardLights(){
+    document.querySelectorAll('#screen-menu .game-card').forEach(function(card){
+      if(!card.querySelector('.pf-xmas-card-lights')){
+        var lights=document.createElement('span');
+        lights.className='pf-xmas-card-lights';
+        lights.setAttribute('aria-hidden','true');
+        card.appendChild(lights);
+      }
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addChristmasCardLights,{once:true});
+  else addChristmasCardLights();
 })();
 </script>
