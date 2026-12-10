@@ -1683,29 +1683,35 @@
       }
     }
   
-/* PLAYFINITY Weihnachtsvorschau – ausschließlich /test */
-.pf-xmas-preview .brand{position:relative}
-.pf-xmas-preview .brand::after{content:"🎅";position:absolute;right:-12px;top:-17px;font-size:25px;line-height:1;transform:rotate(18deg);filter:drop-shadow(0 0 5px rgba(255,255,255,.55));pointer-events:none}
-.pf-xmas-card-lights{position:absolute;z-index:5;inset:2px;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 5% 3px,#ffe9a6 0 2px,transparent 4px),radial-gradient(circle at 15% 3px,#ff5c8a 0 2px,transparent 4px),radial-gradient(circle at 25% 3px,#68f7ff 0 2px,transparent 4px),radial-gradient(circle at 35% 3px,#ffe9a6 0 2px,transparent 4px),radial-gradient(circle at 45% 3px,#ff5c8a 0 2px,transparent 4px),radial-gradient(circle at 55% 3px,#68f7ff 0 2px,transparent 4px),radial-gradient(circle at 65% 3px,#ffe9a6 0 2px,transparent 4px),radial-gradient(circle at 75% 3px,#ff5c8a 0 2px,transparent 4px),radial-gradient(circle at 85% 3px,#68f7ff 0 2px,transparent 4px),radial-gradient(circle at 95% 3px,#ffe9a6 0 2px,transparent 4px);background-repeat:no-repeat;background-size:100% 9px;opacity:.9;filter:drop-shadow(0 0 3px rgba(255,220,130,.55));animation:pf-xmas-twinkle 2.8s ease-in-out infinite alternate}
-.game-card{position:relative}
-.game-card .pf-xmas-card-lights{border:1px solid rgba(255,224,160,.28)}
-.pf-xmas-card-lights{
-  background-image:
-    repeating-radial-gradient(circle at 5px 4px,#ffe9a6 0 2px,transparent 3px 22px),
-    repeating-radial-gradient(circle at 5px 4px,#ff5c8a 0 2px,transparent 3px 22px),
-    repeating-radial-gradient(circle at 4px 5px,#68f7ff 0 2px,transparent 3px 22px),
-    repeating-radial-gradient(circle at 4px 5px,#ffe9a6 0 2px,transparent 3px 22px);
-  background-size:100% 9px,100% 9px,9px 100%,9px 100%;
-  background-position:top,bottom,left,right
+/* Weihnachtsdeko – nur auf /test, dezent und sauber am PLAYFINITY-Design */
+.pf-xmas-preview .brand{position:relative;isolation:isolate}
+.pf-xmas-hat{position:absolute;width:58px;height:43px;left:50%;top:-27px;transform:translateX(-50%) rotate(-12deg);z-index:4;pointer-events:none;overflow:visible;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+.pf-xmas-hat svg{display:block;width:100%;height:100%}
+.pf-xmas-card-lights{position:absolute;z-index:5;inset:0;border-radius:inherit;pointer-events:none;opacity:.92;
+  background:
+    radial-gradient(circle,#fff0b0 0 2px,rgba(255,215,120,.5) 2.5px,transparent 5px) 0 1px/34px 8px repeat-x,
+    radial-gradient(circle,#ff6688 0 2px,rgba(255,70,120,.45) 2.5px,transparent 5px) 17px calc(100% - 1px)/34px 8px repeat-x,
+    radial-gradient(circle,#76f5ff 0 2px,rgba(80,225,255,.4) 2.5px,transparent 5px) 1px 0/8px 34px repeat-y,
+    radial-gradient(circle,#c49aff 0 2px,rgba(175,110,255,.4) 2.5px,transparent 5px) calc(100% - 1px) 17px/8px 34px repeat-y;
+  filter:drop-shadow(0 0 3px rgba(255,218,140,.42));
+  animation:pf-xmas-twinkle 2.4s ease-in-out infinite alternate;
 }
-#screen-menu .card-title{text-shadow:0 0 9px rgba(0,240,255,.12),0 0 12px rgba(255,0,127,.1)}
-.pf-xmas-flyover{position:fixed;z-index:9998;left:0;top:17vh;white-space:nowrap;pointer-events:none;font-size:clamp(28px,4.2vw,54px);line-height:1;filter:drop-shadow(0 4px 9px rgba(0,0,0,.7));opacity:0;animation:pf-xmas-flight 110s linear infinite;will-change:transform,opacity}
-@keyframes pf-xmas-flight{0%,3%{opacity:0;transform:translate3d(-45vw,0,0)}4%{opacity:1}11%{opacity:1;transform:translate3d(110vw,-5vh,0)}12%,100%{opacity:0;transform:translate3d(125vw,-7vh,0)}}
-@keyframes pf-xmas-twinkle{from{opacity:.55}to{opacity:1}}
-@media(max-width:680px){.pf-xmas-preview .brand::after{right:-9px;top:-13px;font-size:20px}.pf-xmas-flyover{top:13vh;font-size:clamp(23px,7vw,36px)}.pf-xmas-card-lights{inset:1px}}
+.pf-xmas-card-lights::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,222,160,.12);border-radius:inherit}
+.pf-xmas-flyover{position:fixed;z-index:9998;left:0;top:15vh;width:min(760px,82vw);height:auto;pointer-events:none;opacity:0;filter:drop-shadow(0 7px 10px rgba(0,0,0,.5));animation:pf-xmas-flight 96s linear infinite;will-change:transform,opacity}
+.pf-xmas-flyover svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes pf-xmas-flight{
+  0%,3.5%{opacity:0;transform:translate3d(-820px,0,0)}
+  4.2%{opacity:1}
+  10.5%{opacity:1;transform:translate3d(calc(100vw + 820px),-4vh,0)}
+  11%,100%{opacity:0;transform:translate3d(calc(100vw + 900px),-5vh,0)}
+}
+@keyframes pf-xmas-twinkle{from{opacity:.68}to{opacity:1}}
+@media(max-width:680px){
+  .pf-xmas-hat{width:43px;height:33px;top:-21px}
+  .pf-xmas-flyover{top:13vh;width:88vw}
+  .pf-xmas-card-lights{inset:0}
+}
 @media(prefers-reduced-motion:reduce){.pf-xmas-flyover{animation:none;display:none}.pf-xmas-card-lights{animation:none}}
-
-
 </style>
 </head>
 
@@ -1720,7 +1726,35 @@
 
   <div id="pf-admin-effect" aria-hidden="true"><div class="pf-effect-label"></div></div>
 
-  <div class="pf-xmas-flyover" aria-hidden="true">🦌 🦌 🦌 🛷🎅</div>
+  <div class="pf-xmas-flyover" aria-hidden="true">
+<svg viewBox="0 0 760 150" role="presentation">
+ <defs>
+  <linearGradient id="pf-sleigh-red" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ff6b75"/><stop offset="1" stop-color="#9d173c"/></linearGradient>
+  <linearGradient id="pf-gold" x1="0" x2="1"><stop stop-color="#fff0b0"/><stop offset="1" stop-color="#d89a35"/></linearGradient>
+ </defs>
+ <g fill="none" stroke="#b77b35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M75 65 Q54 45 42 21 M54 47 L29 37 M55 48 L68 28 M112 63 Q103 36 115 15 M108 40 L91 27 M110 42 L130 29 M150 65 Q148 37 165 18 M157 42 L143 27 M157 42 L178 32"/>
+ </g>
+ <g fill="#a96b35" stroke="#70451f" stroke-width="2" stroke-linejoin="round">
+  <g transform="translate(20 30)"><path d="M12 47 Q30 28 62 37 L83 49 73 60 43 60 26 75 20 73 29 55 9 59Z"/><path d="M69 40 77 19 91 17 96 24 85 34 83 48Z"/><path d="M91 18 102 13 99 24Z" fill="#f2c4a0"/><path d="M37 58 31 90 M49 58 54 89 M70 55 78 85" fill="none" stroke-width="5"/><circle cx="91" cy="24" r="2.5" fill="#fff"/></g>
+  <g transform="translate(145 26) scale(.92)"><path d="M12 47 Q30 28 62 37 L83 49 73 60 43 60 26 75 20 73 29 55 9 59Z"/><path d="M69 40 77 19 91 17 96 24 85 34 83 48Z"/><path d="M91 18 102 13 99 24Z" fill="#f2c4a0"/><path d="M37 58 31 90 M49 58 54 89 M70 55 78 85" fill="none" stroke-width="5"/><circle cx="91" cy="24" r="2.5" fill="#fff"/></g>
+  <g transform="translate(270 22) scale(.86)"><path d="M12 47 Q30 28 62 37 L83 49 73 60 43 60 26 75 20 73 29 55 9 59Z"/><path d="M69 40 77 19 91 17 96 24 85 34 83 48Z"/><path d="M91 18 102 13 99 24Z" fill="#f2c4a0"/><path d="M37 58 31 90 M49 58 54 89 M70 55 78 85" fill="none" stroke-width="5"/><circle cx="91" cy="24" r="2.5" fill="#fff"/></g>
+ </g>
+ <path d="M90 95 C190 105 280 101 365 86" fill="none" stroke="#e9c36b" stroke-width="3" stroke-dasharray="7 7"/>
+ <g transform="translate(380 22)">
+  <path d="M15 83 Q55 111 135 94 L166 82 151 105 Q76 128 22 101Z" fill="url(#pf-sleigh-red)" stroke="#ffd28a" stroke-width="4"/>
+  <path d="M20 107 Q90 132 167 105" fill="none" stroke="url(#pf-gold)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M46 83 40 45 Q67 25 96 44 L106 83Z" fill="#b51f3e" stroke="#f8d9a0" stroke-width="3"/>
+  <circle cx="73" cy="35" r="19" fill="#f2c49b" stroke="#fff0d6" stroke-width="3"/>
+  <path d="M52 31 Q55 5 78 10 Q99 12 95 33 Q77 21 52 31Z" fill="#c91f42"/>
+  <path d="M51 31 Q73 25 96 33" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="97" cy="10" r="7" fill="#fff"/>
+  <path d="M64 37h3 M81 37h3" stroke="#422" stroke-width="3" stroke-linecap="round"/>
+  <path d="M70 46 Q76 52 83 46" fill="none" stroke="#a33" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M102 57 133 74 119 89 92 76Z" fill="#b51f3e" stroke="#f8d9a0" stroke-width="3"/>
+  <g fill="#fff0b0"><circle cx="26" cy="89" r="3"/><circle cx="45" cy="96" r="3"/><circle cx="65" cy="100" r="3"/><circle cx="85" cy="101" r="3"/></g>
+ </g>
+</svg></div>
 
   <!-- STICKY HEADER -->
   <header>
@@ -5380,7 +5414,7 @@
 
 <script>
 (function(){
-  function addChristmasCardLights(){
+  function addChristmasDecor(){
     document.querySelectorAll('#screen-menu .game-card').forEach(function(card){
       if(!card.querySelector('.pf-xmas-card-lights')){
         var lights=document.createElement('span');
@@ -5389,8 +5423,16 @@
         card.appendChild(lights);
       }
     });
+    var brand=document.querySelector('.pf-xmas-preview .brand');
+    if(brand && !brand.querySelector('.pf-xmas-hat')){
+      var hat=document.createElement('span');
+      hat.className='pf-xmas-hat';
+      hat.setAttribute('aria-hidden','true');
+      hat.innerHTML='<svg viewBox="0 0 100 72"><path d="M13 53 Q23 19 62 7 Q72 4 77 15 Q82 29 91 52 Q57 63 13 53Z" fill="#d92548" stroke="#9e1735" stroke-width="3"/><path d="M14 49 Q50 39 91 49 L94 62 Q54 72 10 61Z" fill="#fff8ed" stroke="#d7dce5" stroke-width="3"/><circle cx="77" cy="12" r="10" fill="#fff8ed" stroke="#d7dce5" stroke-width="2"/></svg>';
+      brand.appendChild(hat);
+    }
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addChristmasCardLights,{once:true});
-  else addChristmasCardLights();
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addChristmasDecor,{once:true});
+  else addChristmasDecor();
 })();
 </script>
