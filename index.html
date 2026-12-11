@@ -2421,6 +2421,7 @@
 .pf-xmas-lottie-flyover{position:fixed;z-index:9999;left:0;top:0;width:min(600px,86vw);aspect-ratio:12/5;pointer-events:none;opacity:0;filter:drop-shadow(0 7px 10px rgba(0,0,0,.5));transform-origin:center center;will-change:transform,opacity}
 .pf-xmas-lottie-flyover.is-flying{animation:pf-xmas-lottie-flight 6s ease-in-out both}
 .pf-xmas-lottie-flyover svg{display:block;width:100%;height:100%;overflow:visible}
+.pf-xmas-lottie-flyover.is-reversed svg{transform:scaleX(-1);transform-origin:center}
 @keyframes pf-xmas-lottie-flight{
   0%{opacity:0;transform:translate3d(var(--sx),var(--sy),0) scale(var(--scale))}
   8%{opacity:1}
@@ -7250,7 +7251,8 @@
       box.style.setProperty('--sx',route.sx+'px');box.style.setProperty('--sy',route.sy+'px');
       box.style.setProperty('--ex',route.ex+'px');box.style.setProperty('--ey',route.ey+'px');
       box.style.setProperty('--scale',(0.78+Math.random()*.2).toFixed(2));
-      box.classList.remove('is-flying');
+      box.classList.remove('is-flying','is-reversed');
+      if(route.ex < route.sx) box.classList.add('is-reversed');
       if(active){active.destroy();active=null;}
       active=window.lottie.loadAnimation({container:box,renderer:'svg',loop:true,autoplay:true,path:'/assets/'+variant,rendererSettings:{preserveAspectRatio:'xMidYMid meet',progressiveLoad:true}});
       void box.offsetWidth;box.classList.add('is-flying');
