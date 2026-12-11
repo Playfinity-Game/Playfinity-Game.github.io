@@ -2059,7 +2059,7 @@
             <button type="button" class="wc-btn" id="wc-btn-reset" hidden>Level zurücksetzen</button>
           </div>
         </section>
-        <div class="wc-victory" id="wc-victory"><div class="wc-modal"><h2 id="wc-victory-title">🏆 RÄTSEL GESCHAFFT!</h2><p id="wc-victory-text">Alle 7 Tiere gefunden – stark!</p><button type="button" class="wc-btn teal" id="wc-btn-replay">Nächstes Rätsel</button></div></div>
+        <div class="wc-victory" id="wc-victory"><div class="wc-modal"><h2 id="wc-victory-title">🏆 RÄTSEL GESCHAFFT!</h2><p id="wc-victory-text">Alle 7 Wörter gefunden – stark!</p><button type="button" class="wc-btn teal" id="wc-btn-replay">Nächstes Rätsel</button></div></div>
       </div>
     </section>
 
@@ -5104,40 +5104,36 @@
 (() => {
 
     const PUZZLES = [
-      {category:'Haustiere',words:['HUND','KATZE','MAUS','HAMSTER','ESEL','RATTE','KANINCHEN']},
-      {category:'Haustiere',words:['HUND','KATZE','MAUS','HAMSTER','PFERD','ESEL','RATTE']},
-      {category:'Haustiere',words:['HUND','KATZE','MAUS','HAMSTER','PFERD','FISCH','RATTE']},
-      {category:'Haustiere',words:['HUND','KATZE','MAUS','HAMSTER','PFERD','PONY','RATTE']},
-      {category:'Haustiere',words:['HUND','MAUS','HAMSTER','ESEL','FISCH','RATTE','KANINCHEN']},
-      {category:'Haustiere',words:['HUND','MAUS','HAMSTER','PFERD','ESEL','FISCH','KANINCHEN']},
-
-      {category:'Bauernhoftiere',words:['HENNE','HAHN','ENTE','GANS','ESEL','ZIEGE','STIER']},
-      {category:'Bauernhoftiere',words:['KUH','HAHN','ENTE','GANS','ESEL','HUND','KALB']},
-      {category:'Bauernhoftiere',words:['KUH','HENNE','ENTE','GANS','ESEL','HUND','KALB']},
-      {category:'Bauernhoftiere',words:['KUH','HENNE','HAHN','ENTE','ESEL','HUND','KALB']},
-      {category:'Bauernhoftiere',words:['KUH','HENNE','HAHN','ENTE','GANS','ESEL','HUND']},
-      {category:'Bauernhoftiere',words:['ENTE','GANS','ESEL','SCHAF','SCHWEIN','ZIEGE','STIER']},
-
-      {category:'Waldtiere',words:['REH','FUCHS','HASE','DACHS','OTTER','SPECHT','FROSCH']},
-      {category:'Waldtiere',words:['REH','FUCHS','HASE','DACHS','SPATZ','SPECHT','FROSCH']},
-      {category:'Waldtiere',words:['REH','FUCHS','HASE','EULE','MAUS','DACHS','FROSCH']},
-      {category:'Waldtiere',words:['REH','FUCHS','HASE','MAUS','DACHS','HIRSCH','FROSCH']},
-      {category:'Waldtiere',words:['REH','FUCHS','HASE','MAUS','DACHS','OTTER','FROSCH']},
-      {category:'Waldtiere',words:['REH','WOLF','FUCHS','HASE','EULE','DACHS','FROSCH']},
-
-      {category:'Zoo & Safari',words:['LÖWE','TIGER','AFFE','PANDA','GIRAFFE','ELEFANT','NILPFERD']},
-      {category:'Zoo & Safari',words:['LÖWE','TIGER','ZEBRA','AFFE','BÄR','GIRAFFE','ELEFANT']},
-      {category:'Zoo & Safari',words:['LÖWE','TIGER','ZEBRA','AFFE','BÄR','GIRAFFE','GORILLA']},
-      {category:'Zoo & Safari',words:['TIGER','AFFE','PANDA','BÄR','GIRAFFE','ELEFANT','NILPFERD']},
-      {category:'Zoo & Safari',words:['TIGER','AFFE','PANDA','GIRAFFE','ELEFANT','GORILLA','NILPFERD']},
-      {category:'Zoo & Safari',words:['TIGER','ZEBRA','AFFE','BÄR','GIRAFFE','ELEFANT','GORILLA']},
-
-      {category:'Meerestiere',words:['HAI','DELFIN','SEEHUND','SEESTERN','PINGUIN','GARNELE','AUSTER']},
-      {category:'Meerestiere',words:['WAL','HAI','DELFIN','KREBS','SEEHUND','GARNELE','AUSTER']},
-      {category:'Meerestiere',words:['WAL','HAI','DELFIN','OTTER','SEEHUND','GARNELE','AUSTER']},
-      {category:'Meerestiere',words:['WAL','HAI','DELFIN','QUALLE','SEEHUND','GARNELE','AUSTER']},
-      {category:'Meerestiere',words:['WAL','HAI','DELFIN','SEEHUND','MUSCHEL','GARNELE','AUSTER']},
-      {category:'Meerestiere',words:['WAL','HAI','ROBBE','OTTER','KREBS','MUSCHEL','AUSTER']}
+      {category:'Alltag',words:["SCHALTER","SCHAL","ALTER","LAST","LACH","RATE","SEHR"]},
+      {category:'Alltag',words:["HANDTUCH","HAND","HUND","TUCH","DACH","NACHT","HAUT"]},
+      {category:'Alltag',words:["KREUZUNG","KREUZ","ZEUG","ZUG","KURZ","NEU","NUR"]},
+      {category:'Alltag',words:["FUSSBALL","BALL","FALL","FUSS","BUS","AUS","ALS"]},
+      {category:'Alltag',words:["KLEIDUNG","KLEID","KIND","DING","KUNDE","KUGEL","KLUG"]},
+      {category:'Alltag',words:["KALENDER","KERN","LAND","LADEN","RAND","ADER","ELAN"]},
+      {category:'Zuhause',words:["SCHRAUBE","BRAUSE","BAUER","SAUER","SAUBER","RAUB","RAUS"]},
+      {category:'Zuhause',words:["SCHLANGE","SCHLAG","ANGEL","LANG","LANGE","HALS","NASE"]},
+      {category:'Zuhause',words:["GESCHIRR","GIER","REICH","RIECH","SICH","HERR","IRRE"]},
+      {category:'Zuhause',words:["TROMPETE","TEMPO","PORE","ROTE","TOP","TOR","TEE"]},
+      {category:'Zuhause',words:["SCHNEIDE","SCHEIN","SCHIEN","EIS","SEIN","NEID","DEIN"]},
+      {category:'Zuhause',words:["STREICHE","REICHE","REICH","EICHE","TEICH","STICH","REIS"]},
+      {category:'Freizeit',words:["GEBRAUCH","BAUCH","RAUCH","BRAUE","GABE","BACH","RACHE"]},
+      {category:'Freizeit',words:["ANFANGEN","ANFANG","FANG","NAGE","NAGEN","ENG","FAN"]},
+      {category:'Freizeit',words:["ABENDROT","ABEND","BROT","BAND","ODER","ROTE","BOTE"]},
+      {category:'Freizeit',words:["KÜNSTLER","KÜSTE","LÜSTER","KERN","NEST","REST","STERN"]},
+      {category:'Freizeit',words:["FREUNDIN","FREUND","RUND","RUNDE","NEU","UND","RUIN"]},
+      {category:'Freizeit',words:["NACHBARN","NACHBAR","BACH","NACH","RAN","BAHN","HARN"]},
+      {category:'Natur & Alltag',words:["WANDERER","WANDER","WAND","RAND","WARE","ERDE","WENDE"]},
+      {category:'Natur & Alltag',words:["PFLASTER","LAST","FEST","FAST","STAPEL","FELS","ALT"]},
+      {category:'Natur & Alltag',words:["BAUSTEIN","BAUEN","STEIN","BEIN","BUNT","SEIN","NEU"]},
+      {category:'Natur & Alltag',words:["KORNFELD","KORN","KERN","FERN","DORN","OFEN","FOND"]},
+      {category:'Natur & Alltag',words:["MUSIKANT","MUSIK","KAMIN","SANK","TANK","MIST","MAUS"]},
+      {category:'Natur & Alltag',words:["SPIELTAG","SPIEL","TAG","LIEGT","TEIL","STEG","LAGE"]},
+      {category:'Wortmix',words:["SCHATTEN","NACHT","TASCHE","HASE","ACHT","TANTE","HAT"]},
+      {category:'Wortmix',words:["FENSTERN","FENSTER","STERN","ERNST","REST","NEST","FERN"]},
+      {category:'Wortmix',words:["STREITEN","STEIN","REITEN","STERN","SEITE","REISE","TIER"]},
+      {category:'Wortmix',words:["SPARGELN","SPARGEL","SPAN","GANS","PLAN","NASE","LANGE"]},
+      {category:'Wortmix',words:["SCHLAGER","SCHLAG","LAGER","LAGE","LACH","HASE","RACHE"]},
+      {category:'Wortmix',words:["FLUGZEUG","FLUG","ZUG","ZEUG","FUGE","GEL","ELF"]}
     ];
 
     function makeLevel(data) {
@@ -5159,7 +5155,7 @@
 
     let currentLevelIndex = 0;
     try {
-      const saved = Number(localStorage.getItem('playfinity-wordchaos-level-v2'));
+      const saved = Number(localStorage.getItem('playfinity-wordchaos-level-v3'));
       if (Number.isInteger(saved) && saved >= 0 && saved < PUZZLES.length) currentLevelIndex = saved;
     } catch (_) {}
 
@@ -5375,11 +5371,11 @@
 
       if (solved.size === LEVEL.words.length) {
         const lastLevel = currentLevelIndex === PUZZLES.length - 1;
-        try { localStorage.setItem('playfinity-wordchaos-level-v2', String(lastLevel ? 0 : currentLevelIndex + 1)); } catch (_) {}
+        try { localStorage.setItem('playfinity-wordchaos-level-v3', String(lastLevel ? 0 : currentLevelIndex + 1)); } catch (_) {}
         setTimeout(() => {
           spawnSparks(window.innerWidth / 2, window.innerHeight / 2, '#f59e0b', 45);
           victoryTitleEl.textContent = lastLevel ? '🏆 ALLE 30 RÄTSEL GESCHAFFT!' : '🏆 RÄTSEL GESCHAFFT!';
-          victoryTextEl.textContent = lastLevel ? 'Du hast alle 30 Tierrätsel gelöst!' : 'Alle 7 Tiere gefunden – stark!';
+          victoryTextEl.textContent = lastLevel ? 'Du hast alle 30 Tierrätsel gelöst!' : 'Alle 7 Wörter gefunden – stark!';
           replayButton.textContent = lastLevel ? 'Von vorn starten' : 'Nächstes Rätsel';
           victoryEl.classList.add('show');
         }, target.word.length * 65 + 550);
