@@ -5523,3 +5523,23 @@
   #screen-wordchaos .wc-wheel{width:clamp(195px,34vh,225px);height:clamp(195px,34vh,225px);max-width:min(78vw,225px);max-height:min(78vw,225px)}
   #screen-wordchaos .wc-level-label{font-size:.58rem}
 }
+
+<style>
+
+/* WORDCHAOS – center controls stay visible; remove word-preview line below wheel */
+#screen-wordchaos .wc-wheel{position:relative!important;isolation:isolate}
+#screen-wordchaos .wc-line-svg{z-index:6;pointer-events:none}
+#screen-wordchaos .wc-center-actions{
+  position:absolute!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;width:max-content!important;z-index:12!important;
+  pointer-events:auto!important;
+}
+#screen-wordchaos .wc-center-action{
+  position:relative!important;z-index:13!important;display:grid!important;
+  visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+}
+#screen-wordchaos .wc-preview-slot{display:none!important;height:0!important;min-height:0!important}
+
+</style>
