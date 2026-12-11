@@ -1661,47 +1661,31 @@
 @media(max-height:650px) and (max-width:600px){#screen-wordchaos .wc-wheel{width:clamp(150px,27vh,180px);height:clamp(150px,27vh,180px);max-width:27vh;max-height:27vh}#screen-wordchaos .wc-panel{padding-top:5px;padding-bottom:5px}#screen-wordchaos .wc-preview-slot{height:24px}}
   .dealfinity-card { color: inherit; text-decoration: none; cursor: pointer; }\n
 
-/* WORDCHAOS – Design 2: PLAYFINITY Neon-Rahmen */
-#screen-wordchaos .wc-panel:has(#wc-crossword){
-  border:1px solid transparent;
-  background:linear-gradient(145deg,rgba(8,17,37,.96),rgba(12,12,32,.94)) padding-box,
-             linear-gradient(115deg,#00eaff 0%,#247bff 48%,#c026ff 100%) border-box;
-  box-shadow:0 0 10px rgba(0,234,255,.16),0 0 20px rgba(192,38,255,.12),inset 0 0 18px rgba(0,234,255,.035);
-}
-#screen-wordchaos .wc-panel:has(#wc-crossword) .wc-panel-title{
-  color:#b9f8ff;
-  text-shadow:0 0 9px rgba(0,234,255,.48),0 0 14px rgba(192,38,255,.25);
-}
-#screen-wordchaos .wc-crossword{
-  padding:7px;
-  border:1px solid transparent;
-  border-radius:13px;
-  background:linear-gradient(145deg,rgba(5,12,28,.9),rgba(12,10,30,.88)) padding-box,
-             linear-gradient(135deg,rgba(0,234,255,.7),rgba(65,91,255,.55),rgba(192,38,255,.72)) border-box;
-  box-shadow:0 0 13px rgba(0,234,255,.11),0 0 17px rgba(192,38,255,.09);
-}
-#screen-wordchaos .wc-cell:not(.empty){
-  border:1px solid transparent;
-  border-radius:6px;
-  background:linear-gradient(145deg,#111d36,#0a1328) padding-box,
-             linear-gradient(135deg,rgba(0,234,255,.82),rgba(85,92,255,.62),rgba(192,38,255,.78)) border-box;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 0 5px rgba(0,234,255,.12);
-  color:#f4f8ff;
-}
-#screen-wordchaos .wc-cell.revealed{
-  background:linear-gradient(145deg,#0d8068,#0c493e) padding-box,
-             linear-gradient(135deg,#00f0ff,#00ff9d,#b026ff) border-box;
-}
-#screen-wordchaos .wc-cell.hinted{
-  background:linear-gradient(145deg,#171d35,#101329) padding-box,
-             linear-gradient(135deg,#ffd000,#ff8a00,#b026ff) border-box;
-  box-shadow:0 0 10px rgba(255,208,0,.32),0 0 12px rgba(192,38,255,.16);
-}
-@media(max-width:600px){
-  #screen-wordchaos .wc-crossword{padding:5px;border-radius:11px}
-  #screen-wordchaos .wc-cell:not(.empty){border-radius:5px}
-}
-
+/* WORDCHAOS – vollständiges Design 2 im PLAYFINITY-Neon-Look */
+#screen-wordchaos .wc-native{gap:9px}
+#screen-wordchaos .wc-status-bar{gap:9px}
+#screen-wordchaos .wc-stat-chip{padding:8px 15px;border:1px solid transparent;border-radius:999px;background:linear-gradient(120deg,rgba(8,19,40,.96),rgba(17,12,39,.96)) padding-box,linear-gradient(110deg,#00eaff,#5265ff 55%,#c026ff) border-box;box-shadow:0 0 12px rgba(0,234,255,.13),0 0 14px rgba(192,38,255,.1);color:#eafaff;text-shadow:0 0 8px rgba(0,234,255,.18)}
+#screen-wordchaos .wc-stat-chip.combo{background:linear-gradient(120deg,rgba(10,17,39,.96),rgba(29,12,39,.96)) padding-box,linear-gradient(110deg,#5265ff,#c026ff,#ff4ba6) border-box}
+#screen-wordchaos .wc-panel{border:1px solid transparent;border-radius:18px;background:linear-gradient(145deg,rgba(8,17,37,.97),rgba(12,12,32,.95)) padding-box,linear-gradient(115deg,#00eaff 0%,#247bff 48%,#c026ff 100%) border-box;box-shadow:0 0 12px rgba(0,234,255,.15),0 0 22px rgba(192,38,255,.12),inset 0 0 18px rgba(0,234,255,.035)}
+#screen-wordchaos .wc-panel-title{color:#b9f8ff;text-shadow:0 0 9px rgba(0,234,255,.48),0 0 14px rgba(192,38,255,.25);letter-spacing:.16em}
+#screen-wordchaos .wc-crossword{padding:7px;border:1px solid transparent;border-radius:13px;background:linear-gradient(145deg,rgba(5,12,28,.9),rgba(12,10,30,.88)) padding-box,linear-gradient(135deg,rgba(0,234,255,.7),rgba(65,91,255,.55),rgba(192,38,255,.72)) border-box;box-shadow:0 0 13px rgba(0,234,255,.11),0 0 17px rgba(192,38,255,.09)}
+#screen-wordchaos .wc-cell:not(.empty){border:1px solid transparent;border-radius:6px;background:linear-gradient(145deg,#111d36,#0a1328) padding-box,linear-gradient(135deg,rgba(0,234,255,.82),rgba(85,92,255,.62),rgba(192,38,255,.78)) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 0 5px rgba(0,234,255,.12);color:#f4f8ff}
+#screen-wordchaos .wc-cell.revealed{background:linear-gradient(145deg,#0d8068,#0c493e) padding-box,linear-gradient(135deg,#00f0ff,#00ff9d,#b026ff) border-box}
+#screen-wordchaos .wc-cell.hinted{background:linear-gradient(145deg,#171d35,#101329) padding-box,linear-gradient(135deg,#ffd000,#ff8a00,#b026ff) border-box;box-shadow:0 0 10px rgba(255,208,0,.32),0 0 12px rgba(192,38,255,.16)}
+#screen-wordchaos .wc-preview{border:1px solid transparent;background:linear-gradient(120deg,rgba(7,22,43,.98),rgba(21,12,43,.98)) padding-box,linear-gradient(100deg,#00eaff,#5365ff,#c026ff) border-box;color:#eafaff;box-shadow:0 0 14px rgba(0,234,255,.2),0 0 18px rgba(192,38,255,.14)}
+#screen-wordchaos .wc-preview.shake{border-color:transparent;background:linear-gradient(120deg,rgba(38,10,30,.98),rgba(28,12,40,.98)) padding-box,linear-gradient(100deg,#ff4b8b,#c026ff) border-box}
+#screen-wordchaos .wc-wheel{border:1.5px solid transparent;background:radial-gradient(circle,rgba(22,32,62,.98),rgba(7,12,29,.98)) padding-box,linear-gradient(135deg,#00eaff,#5365ff 52%,#c026ff) border-box;box-shadow:0 0 18px rgba(0,234,255,.2),0 0 28px rgba(192,38,255,.16),inset 0 0 24px rgba(0,234,255,.08)}
+#screen-wordchaos .wc-center-hub{border:1px solid transparent;background:linear-gradient(145deg,#18294a,#17132f) padding-box,linear-gradient(135deg,#00eaff,#5265ff,#c026ff) border-box;color:#b9f8ff;box-shadow:0 0 14px rgba(0,234,255,.2)}
+#screen-wordchaos .wc-node{border:1px solid transparent;background:linear-gradient(145deg,#1a2945,#10172c) padding-box,linear-gradient(135deg,rgba(0,234,255,.9),rgba(85,92,255,.65),rgba(192,38,255,.85)) border-box;box-shadow:0 0 8px rgba(0,234,255,.14);color:#f5f8ff}
+#screen-wordchaos .wc-node.selected{background:linear-gradient(135deg,#00eaff,#6474ff 58%,#c026ff);border-color:#fff;color:#07101f;box-shadow:0 0 15px rgba(0,234,255,.65),0 0 24px rgba(192,38,255,.4)}
+#screen-wordchaos .wc-btn{min-height:38px;padding:8px 11px;border:1px solid transparent;border-radius:11px;background:linear-gradient(120deg,rgba(14,26,49,.98),rgba(20,14,43,.98)) padding-box,linear-gradient(110deg,rgba(0,234,255,.85),rgba(82,101,255,.7),rgba(192,38,255,.85)) border-box;color:#eafaff;font-size:.78rem;font-weight:850;box-shadow:0 0 9px rgba(0,234,255,.1);transition:transform .15s,box-shadow .15s,filter .15s}
+#screen-wordchaos .wc-btn:hover{transform:translateY(-1px);filter:brightness(1.15);box-shadow:0 0 13px rgba(0,234,255,.22),0 0 16px rgba(192,38,255,.16)}
+#screen-wordchaos .wc-btn:active{transform:translateY(0) scale(.98)}
+#screen-wordchaos .wc-btn.teal{background:linear-gradient(110deg,rgba(0,234,255,.14),rgba(82,101,255,.13),rgba(192,38,255,.16)) padding-box,linear-gradient(110deg,#00eaff,#5265ff,#c026ff) border-box;color:#c8faff;text-shadow:0 0 8px rgba(0,234,255,.28)}
+#screen-wordchaos .wc-btn.gold{background:linear-gradient(110deg,rgba(255,208,0,.1),rgba(192,38,255,.12)) padding-box,linear-gradient(110deg,#ffd000,#ff8a00,#c026ff) border-box;color:#ffe8a3}
+#screen-wordchaos .wc-modal{border:1px solid transparent;background:linear-gradient(145deg,#0d1830,#160f2e) padding-box,linear-gradient(115deg,#00eaff,#5265ff,#c026ff) border-box;box-shadow:0 0 22px rgba(0,234,255,.22),0 0 38px rgba(192,38,255,.2)}
+#screen-wordchaos .wc-modal h2{color:#c5faff;text-shadow:0 0 12px rgba(0,234,255,.45),0 0 18px rgba(192,38,255,.3)}
+@media(max-width:600px){#screen-wordchaos .wc-crossword{padding:5px;border-radius:11px}#screen-wordchaos .wc-cell:not(.empty){border-radius:5px}#screen-wordchaos .wc-btn{min-height:35px;padding:6px 6px}}
 </style>
   <style id="desktop-size-adjustments">
     /* Desktop: größere Spielauswahl, kompaktere aktive Spielflächen. */
