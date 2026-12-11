@@ -5206,8 +5206,8 @@
     }
 
     function updateStats() {
-      progEl.textContent = `${solved.size} / ${LEVEL.words.length} Wörter`;
-      strkEl.textContent = streak;
+      if (progEl) progEl.textContent = `${solved.size} / ${LEVEL.words.length} Wörter`;
+      if (strkEl) strkEl.textContent = streak;
     }
 
     // Wheel
