@@ -1660,6 +1660,48 @@
 @media(max-width:380px){#screen-wordchaos .wc-stat-chip{padding:4px 6px;font-size:.66rem}#screen-wordchaos .wc-wheel{width:156px;height:156px;max-width:156px;max-height:156px}#screen-wordchaos .wc-node{width:33px;height:33px;margin:-16.5px 0 0 -16.5px}#screen-wordchaos .wc-center-hub{width:39px;height:39px}}
 @media(max-height:650px) and (max-width:600px){#screen-wordchaos .wc-wheel{width:clamp(150px,27vh,180px);height:clamp(150px,27vh,180px);max-width:27vh;max-height:27vh}#screen-wordchaos .wc-panel{padding-top:5px;padding-bottom:5px}#screen-wordchaos .wc-preview-slot{height:24px}}
   .dealfinity-card { color: inherit; text-decoration: none; cursor: pointer; }\n
+
+/* WORDCHAOS – Design 2: PLAYFINITY Neon-Rahmen */
+#screen-wordchaos .wc-panel:has(#wc-crossword){
+  border:1px solid transparent;
+  background:linear-gradient(145deg,rgba(8,17,37,.96),rgba(12,12,32,.94)) padding-box,
+             linear-gradient(115deg,#00eaff 0%,#247bff 48%,#c026ff 100%) border-box;
+  box-shadow:0 0 10px rgba(0,234,255,.16),0 0 20px rgba(192,38,255,.12),inset 0 0 18px rgba(0,234,255,.035);
+}
+#screen-wordchaos .wc-panel:has(#wc-crossword) .wc-panel-title{
+  color:#b9f8ff;
+  text-shadow:0 0 9px rgba(0,234,255,.48),0 0 14px rgba(192,38,255,.25);
+}
+#screen-wordchaos .wc-crossword{
+  padding:7px;
+  border:1px solid transparent;
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(5,12,28,.9),rgba(12,10,30,.88)) padding-box,
+             linear-gradient(135deg,rgba(0,234,255,.7),rgba(65,91,255,.55),rgba(192,38,255,.72)) border-box;
+  box-shadow:0 0 13px rgba(0,234,255,.11),0 0 17px rgba(192,38,255,.09);
+}
+#screen-wordchaos .wc-cell:not(.empty){
+  border:1px solid transparent;
+  border-radius:6px;
+  background:linear-gradient(145deg,#111d36,#0a1328) padding-box,
+             linear-gradient(135deg,rgba(0,234,255,.82),rgba(85,92,255,.62),rgba(192,38,255,.78)) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 0 5px rgba(0,234,255,.12);
+  color:#f4f8ff;
+}
+#screen-wordchaos .wc-cell.revealed{
+  background:linear-gradient(145deg,#0d8068,#0c493e) padding-box,
+             linear-gradient(135deg,#00f0ff,#00ff9d,#b026ff) border-box;
+}
+#screen-wordchaos .wc-cell.hinted{
+  background:linear-gradient(145deg,#171d35,#101329) padding-box,
+             linear-gradient(135deg,#ffd000,#ff8a00,#b026ff) border-box;
+  box-shadow:0 0 10px rgba(255,208,0,.32),0 0 12px rgba(192,38,255,.16);
+}
+@media(max-width:600px){
+  #screen-wordchaos .wc-crossword{padding:5px;border-radius:11px}
+  #screen-wordchaos .wc-cell:not(.empty){border-radius:5px}
+}
+
 </style>
   <style id="desktop-size-adjustments">
     /* Desktop: größere Spielauswahl, kompaktere aktive Spielflächen. */
