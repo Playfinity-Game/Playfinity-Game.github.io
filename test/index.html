@@ -1686,6 +1686,49 @@
 #screen-wordchaos .wc-modal{border:1px solid transparent;background:linear-gradient(145deg,#0d1830,#160f2e) padding-box,linear-gradient(115deg,#00eaff,#5265ff,#c026ff) border-box;box-shadow:0 0 22px rgba(0,234,255,.22),0 0 38px rgba(192,38,255,.2)}
 #screen-wordchaos .wc-modal h2{color:#c5faff;text-shadow:0 0 12px rgba(0,234,255,.45),0 0 18px rgba(192,38,255,.3)}
 @media(max-width:600px){#screen-wordchaos .wc-crossword{padding:5px;border-radius:11px}#screen-wordchaos .wc-cell:not(.empty){border-radius:5px}#screen-wordchaos .wc-btn{min-height:35px;padding:6px 6px}}
+
+/* WORDCHAOS – freie PLAYFINITY-Fläche: äußere Panels entfernen */
+#screen-wordchaos .wc-native{
+  flex:0 0 auto;
+  gap:4px;
+  min-height:0;
+}
+#screen-wordchaos .wc-panel{
+  width:100%;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+#screen-wordchaos .wc-panel-title{
+  margin:0 0 5px;
+}
+#screen-wordchaos .wc-crossword{
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+#screen-wordchaos .wc-wheel-panel{
+  flex:0 0 auto;
+  min-height:0;
+  gap:0;
+}
+#screen-wordchaos .wc-wheel{
+  margin-top:0;
+  margin-bottom:3px;
+}
+#screen-wordchaos .wc-preview-slot{
+  height:24px;
+}
+@media(max-width:600px){
+  #screen-wordchaos .wc-native{gap:3px}
+  #screen-wordchaos .wc-panel-title{margin-bottom:4px}
+  #screen-wordchaos .wc-preview-slot{height:20px}
+}
 </style>
   <style id="desktop-size-adjustments">
     /* Desktop: größere Spielauswahl, kompaktere aktive Spielflächen. */
