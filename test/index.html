@@ -5125,7 +5125,7 @@
       {category:'Natur & Alltag',words:["WANDERER","WANDER","WAND","RAND","WARE","ERDE","WENDE"]},
       {category:'Natur & Alltag',words:["PFLASTER","LAST","FEST","FAST","STAPEL","FELS","ALT"]},
       {category:'Natur & Alltag',words:["BAUSTEIN","BAUEN","STEIN","BEIN","BUNT","SEIN","NEU"]},
-      {category:'Natur & Alltag',words:["KORNFELD","KORN","KERN","FERN","DORN","OFEN","FOND"]},
+      {category:'Natur & Alltag',words:["KORNFELD","KORN","KERN","FERN","DORN","OFEN","FELD"]},
       {category:'Natur & Alltag',words:["MUSIKANT","MUSIK","KAMIN","SANK","TANK","MIST","MAUS"]},
       {category:'Natur & Alltag',words:["SPIELTAG","SPIEL","TAG","LIEGT","TEIL","STEG","LAGE"]},
       {category:'Wortmix',words:["SCHATTEN","NACHT","TASCHE","HASE","ACHT","TANTE","HAT"]},
@@ -5375,7 +5375,7 @@
         setTimeout(() => {
           spawnSparks(window.innerWidth / 2, window.innerHeight / 2, '#f59e0b', 45);
           victoryTitleEl.textContent = lastLevel ? '🏆 ALLE 30 RÄTSEL GESCHAFFT!' : '🏆 RÄTSEL GESCHAFFT!';
-          victoryTextEl.textContent = lastLevel ? 'Du hast alle 30 Tierrätsel gelöst!' : 'Alle 7 Wörter gefunden – stark!';
+          victoryTextEl.textContent = lastLevel ? 'Du hast alle 30 Rätsel gelöst!' : 'Alle 7 Wörter gefunden – stark!';
           replayButton.textContent = lastLevel ? 'Von vorn starten' : 'Nächstes Rätsel';
           victoryEl.classList.add('show');
         }, target.word.length * 65 + 550);
