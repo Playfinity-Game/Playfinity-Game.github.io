@@ -1660,56 +1660,6 @@
 @media(max-width:380px){#screen-wordchaos .wc-stat-chip{padding:4px 6px;font-size:.66rem}#screen-wordchaos .wc-wheel{width:156px;height:156px;max-width:156px;max-height:156px}#screen-wordchaos .wc-node{width:33px;height:33px;margin:-16.5px 0 0 -16.5px}#screen-wordchaos .wc-center-hub{width:39px;height:39px}}
 @media(max-height:650px) and (max-width:600px){#screen-wordchaos .wc-wheel{width:clamp(150px,27vh,180px);height:clamp(150px,27vh,180px);max-width:27vh;max-height:27vh}#screen-wordchaos .wc-panel{padding-top:5px;padding-bottom:5px}#screen-wordchaos .wc-preview-slot{height:24px}}
   .dealfinity-card { color: inherit; text-decoration: none; cursor: pointer; }\n
-/* Christmas preview: gentle snowfall across the hub and every game screen */
-#pf-xmas-snow{
-  position:fixed; inset:-120px 0 0; z-index:9998; pointer-events:none;
-  overflow:hidden; opacity:.72; mix-blend-mode:screen;
-  background-image:
-    radial-gradient(2px 2px at 7% 13%,rgba(255,255,255,.95) 98%,transparent),
-    radial-gradient(2px 2px at 22% 47%,rgba(220,242,255,.9) 98%,transparent),
-    radial-gradient(1.5px 1.5px at 38% 26%,rgba(255,255,255,.9) 98%,transparent),
-    radial-gradient(2px 2px at 54% 68%,rgba(235,248,255,.85) 98%,transparent),
-    radial-gradient(1.5px 1.5px at 73% 18%,rgba(255,255,255,.95) 98%,transparent),
-    radial-gradient(2px 2px at 89% 55%,rgba(225,243,255,.9) 98%,transparent);
-  background-size: 260px 260px;
-  animation:pfSnowFall 19s linear infinite;
-}
-#pf-xmas-snow::before,#pf-xmas-snow::after{
-  content:""; position:absolute; inset:-100px 0 0; pointer-events:none;
-  background-image:
-    radial-gradient(3px 3px at 12% 21%,rgba(255,255,255,.95) 98%,transparent),
-    radial-gradient(2.5px 2.5px at 31% 73%,rgba(225,244,255,.9) 98%,transparent),
-    radial-gradient(3px 3px at 61% 39%,rgba(255,255,255,.9) 98%,transparent),
-    radial-gradient(2px 2px at 83% 82%,rgba(235,248,255,.9) 98%,transparent);
-  background-size: 370px 370px;
-  animation:pfSnowFall 27s linear infinite;
-}
-#pf-xmas-snow::after{
-  opacity:.65; filter:blur(.5px); background-size:520px 520px;
-  animation-duration:36s; animation-delay:-13s;
-}
-@keyframes pfSnowFall{from{transform:translate3d(0,-80px,0)}to{transform:translate3d(18px,420px,0)}}
-@media(prefers-reduced-motion:reduce){#pf-xmas-snow,#pf-xmas-snow::before,#pf-xmas-snow::after{animation:none}}
-
-
-/* Real visible snowflakes for the test preview */
-#pf-xmas-snow{background:none!important;overflow:hidden;opacity:1!important;mix-blend-mode:normal!important}
-#pf-xmas-snow::before,#pf-xmas-snow::after{content:none!important;display:none!important}
-#pf-xmas-snow .pf-snowflake{
- position:absolute;top:-12vh;left:var(--left);color:#fff;
- font-family:Arial,sans-serif;font-size:var(--size);line-height:1;
- opacity:var(--opacity);text-shadow:0 0 5px rgba(190,230,255,.9),0 0 12px rgba(255,255,255,.65);
- will-change:transform;animation:pfRealSnowFall var(--duration) linear var(--delay) infinite;
-}
-@keyframes pfRealSnowFall{
- 0%{transform:translate3d(0,-12vh,0) rotate(0deg)}
- 25%{transform:translate3d(var(--drift),25vh,0) rotate(90deg)}
- 50%{transform:translate3d(calc(var(--drift) * -0.55),55vh,0) rotate(180deg)}
- 75%{transform:translate3d(var(--drift),82vh,0) rotate(270deg)}
- 100%{transform:translate3d(0,115vh,0) rotate(360deg)}
-}
-@media(prefers-reduced-motion:reduce){#pf-xmas-snow .pf-snowflake{animation:none;display:none}}
-
 </style>
   <style id="desktop-size-adjustments">
     /* Desktop: größere Spielauswahl, kompaktere aktive Spielflächen. */
@@ -1734,49 +1684,11 @@
       }
     }
   
-/* Weihnachtsdeko – nur auf /test, dezent und sauber am PLAYFINITY-Design */
-.pf-xmas-preview .brand{position:relative;isolation:isolate}
-.pf-xmas-card-lights{position:absolute;z-index:5;inset:0;border-radius:inherit;pointer-events:none;opacity:.92;
-  background:
-    radial-gradient(circle,#fff0b0 0 2px,rgba(255,215,120,.5) 2.5px,transparent 5px) 0 1px/34px 8px repeat-x,
-    radial-gradient(circle,#ff6688 0 2px,rgba(255,70,120,.45) 2.5px,transparent 5px) 17px calc(100% - 1px)/34px 8px repeat-x,
-    radial-gradient(circle,#76f5ff 0 2px,rgba(80,225,255,.4) 2.5px,transparent 5px) 1px 0/8px 34px repeat-y,
-    radial-gradient(circle,#c49aff 0 2px,rgba(175,110,255,.4) 2.5px,transparent 5px) calc(100% - 1px) 17px/8px 34px repeat-y;
-  filter:drop-shadow(0 0 3px rgba(255,218,140,.42));
-  animation:pf-xmas-colors 7s linear infinite,pf-xmas-twinkle 2.4s ease-in-out infinite alternate;
-}
-.pf-xmas-card-lights::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,222,160,.12);border-radius:inherit}
-.pf-xmas-flyover{position:fixed;z-index:9998;left:0;top:15vh;width:min(760px,82vw);height:auto;pointer-events:none;opacity:0;filter:drop-shadow(0 7px 10px rgba(0,0,0,.5));animation:pf-xmas-flight 96s linear infinite;will-change:transform,opacity}
-.pf-xmas-flyover svg{display:block;width:100%;height:auto;overflow:visible}
-@keyframes pf-xmas-flight{
-  0%,3.5%{opacity:0;transform:translate3d(calc(100vw + 820px),0,0)}
-  4.2%{opacity:1}
-  10.5%{opacity:1;transform:translate3d(-820px,-4vh,0)}
-  11%,100%{opacity:0;transform:translate3d(-900px,-5vh,0)}
-}
-.pf-xmas-tree-flyer{position:fixed;z-index:10000;left:0;top:0;width:clamp(82px,13vw,148px);height:auto;pointer-events:none;opacity:0;filter:drop-shadow(0 8px 12px rgba(0,0,0,.42));will-change:transform,opacity}
-.pf-xmas-tree-flyer.is-flying{animation:pf-xmas-tree-flight var(--tree-duration,11s) cubic-bezier(.36,.02,.58,1) both}
-.pf-xmas-tree-flyer svg{display:block;width:100%;height:auto;overflow:visible}
-@keyframes pf-xmas-tree-flight{
-  0%{opacity:0;transform:translate3d(var(--tree-sx),var(--tree-sy),0) rotate(-24deg) scale(var(--tree-scale))}
-  8%{opacity:1}
-  88%{opacity:1;transform:translate3d(var(--tree-ex),var(--tree-ey),0) rotate(var(--tree-spin)) scale(var(--tree-scale))}
-  100%{opacity:0;transform:translate3d(var(--tree-ex),var(--tree-ey),0) rotate(calc(var(--tree-spin) + 35deg)) scale(var(--tree-scale))}
-}
-@media(max-width:680px){.pf-xmas-tree-flyer{width:clamp(76px,21vw,112px)}}
-@media(prefers-reduced-motion:reduce){.pf-xmas-tree-flyer{display:none!important}}
-@keyframes pf-xmas-twinkle{from{opacity:.68}to{opacity:1}}
-@keyframes pf-xmas-colors{from{filter:hue-rotate(0deg) drop-shadow(0 0 3px rgba(255,218,140,.42))}to{filter:hue-rotate(360deg) drop-shadow(0 0 4px rgba(255,218,140,.55))}}
-@media(max-width:680px){
-  .pf-xmas-flyover{top:13vh;width:88vw}
-  .pf-xmas-card-lights{inset:0}
-}
-@media(prefers-reduced-motion:reduce){.pf-xmas-flyover{animation:none;display:none}.pf-xmas-card-lights{animation:none}}
 </style>
 </head>
 
-<body class="pf-xmas-preview">
-<div id="pf-xmas-snow" aria-hidden="true"></div>
+<body>
+
   <div class="orb-bg" aria-hidden="true">
     <div class="orb orb--cyan"></div>
     <div class="orb orb--purple"></div>
@@ -1786,59 +1698,6 @@
 
 
   <div id="pf-admin-effect" aria-hidden="true"><div class="pf-effect-label"></div></div>
-
-  <div class="pf-xmas-flyover" aria-hidden="true">
-<svg viewBox="0 0 760 150" role="presentation">
- <defs>
-  <linearGradient id="pf-sleigh-red" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ff6b75"/><stop offset="1" stop-color="#9d173c"/></linearGradient>
-  <linearGradient id="pf-gold" x1="0" x2="1"><stop stop-color="#fff0b0"/><stop offset="1" stop-color="#d89a35"/></linearGradient>
- </defs>
- <g fill="none" stroke="#b77b35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M75 65 Q54 45 42 21 M54 47 L29 37 M55 48 L68 28 M112 63 Q103 36 115 15 M108 40 L91 27 M110 42 L130 29 M150 65 Q148 37 165 18 M157 42 L143 27 M157 42 L178 32"/>
- </g>
- <g fill="#a96b35" stroke="#70451f" stroke-width="2" stroke-linejoin="round">
-  <g transform="translate(20 30)"><path d="M12 47 Q30 28 62 37 L83 49 73 60 43 60 26 75 20 73 29 55 9 59Z"/><path d="M69 40 77 19 91 17 96 24 85 34 83 48Z"/><path d="M91 18 102 13 99 24Z" fill="#f2c4a0"/><path d="M37 58 31 90 M49 58 54 89 M70 55 78 85" fill="none" stroke-width="5"/><circle cx="91" cy="24" r="2.5" fill="#fff"/></g>
-  <g transform="translate(145 26) scale(.92)"><path d="M12 47 Q30 28 62 37 L83 49 73 60 43 60 26 75 20 73 29 55 9 59Z"/><path d="M69 40 77 19 91 17 96 24 85 34 83 48Z"/><path d="M91 18 102 13 99 24Z" fill="#f2c4a0"/><path d="M37 58 31 90 M49 58 54 89 M70 55 78 85" fill="none" stroke-width="5"/><circle cx="91" cy="24" r="2.5" fill="#fff"/></g>
-  <g transform="translate(270 22) scale(.86)"><path d="M12 47 Q30 28 62 37 L83 49 73 60 43 60 26 75 20 73 29 55 9 59Z"/><path d="M69 40 77 19 91 17 96 24 85 34 83 48Z"/><path d="M91 18 102 13 99 24Z" fill="#f2c4a0"/><path d="M37 58 31 90 M49 58 54 89 M70 55 78 85" fill="none" stroke-width="5"/><circle cx="91" cy="24" r="2.5" fill="#fff"/></g>
- </g>
- <path d="M90 95 C190 105 280 101 365 86" fill="none" stroke="#e9c36b" stroke-width="3" stroke-dasharray="7 7"/>
- <g transform="translate(380 22)"><g transform="translate(180 0) scale(-1 1)">
-  <path d="M15 83 Q55 111 135 94 L166 82 151 105 Q76 128 22 101Z" fill="url(#pf-sleigh-red)" stroke="#ffd28a" stroke-width="4"/>
-  <path d="M20 107 Q90 132 167 105" fill="none" stroke="url(#pf-gold)" stroke-width="6" stroke-linecap="round"/>
-  <path d="M46 83 40 45 Q67 25 96 44 L106 83Z" fill="#b51f3e" stroke="#f8d9a0" stroke-width="3"/>
-  <circle cx="73" cy="35" r="19" fill="#f2c49b" stroke="#fff0d6" stroke-width="3"/>
-  <path d="M52 31 Q55 5 78 10 Q99 12 95 33 Q77 21 52 31Z" fill="#c91f42"/>
-  <path d="M51 31 Q73 25 96 33" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-  <circle cx="97" cy="10" r="7" fill="#fff"/>
-  <path d="M64 37h3 M81 37h3" stroke="#422" stroke-width="3" stroke-linecap="round"/>
-  <path d="M70 46 Q76 52 83 46" fill="none" stroke="#a33" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M102 57 133 74 119 89 92 76Z" fill="#b51f3e" stroke="#f8d9a0" stroke-width="3"/>
-  <g fill="#fff0b0"><circle cx="26" cy="89" r="3"/><circle cx="45" cy="96" r="3"/><circle cx="65" cy="100" r="3"/><circle cx="85" cy="101" r="3"/></g>
- </g></g>
-</svg></div>
-
-
-  <div class="pf-xmas-tree-flyer" id="pf-xmas-tree-flyer" aria-hidden="true">
-   <svg viewBox="0 0 180 250" role="presentation">
-    <defs>
-     <linearGradient id="pf-tree-green" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#35e68b"/><stop offset=".52" stop-color="#087b53"/><stop offset="1" stop-color="#06452f"/></linearGradient>
-     <linearGradient id="pf-tree-gold" x1="0" x2="1"><stop stop-color="#fff5b8"/><stop offset="1" stop-color="#ffad32"/></linearGradient>
-     <radialGradient id="pf-tree-red"><stop stop-color="#ffb0a7"/><stop offset="1" stop-color="#e72f58"/></radialGradient>
-    </defs>
-    <path d="M90 12 99 34 122 35 104 50 111 72 90 59 69 72 76 50 58 35 81 34Z" fill="url(#pf-tree-gold)" stroke="#fff4c2" stroke-width="2"/>
-    <path d="M90 38 25 119 56 113 15 166 57 157 31 204 149 204 123 157 165 166 124 113 155 119Z" fill="url(#pf-tree-green)" stroke="#75ffc0" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M90 49 48 116 70 111 35 162 72 153 48 195 M90 49 132 116 110 111 145 162 108 153 132 195" fill="none" stroke="#a8ffd2" stroke-opacity=".48" stroke-width="3" stroke-linecap="round"/>
-    <path d="M90 202v30" stroke="#9b5b32" stroke-width="17" stroke-linecap="round"/>
-    <path d="M90 74 Q45 108 92 126 T88 178" fill="none" stroke="#ffe58a" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="3 5"/>
-    <g stroke="#fff4cf" stroke-width="1.5">
-     <circle cx="69" cy="104" r="7" fill="url(#pf-tree-red)"/><circle cx="111" cy="119" r="7" fill="#49dfff"/>
-     <circle cx="54" cy="151" r="7" fill="#ffcf4a"/><circle cx="126" cy="160" r="7" fill="url(#pf-tree-red)"/>
-     <circle cx="82" cy="177" r="6" fill="#bb8aff"/><circle cx="105" cy="190" r="6" fill="#49dfff"/>
-    </g>
-    <g fill="#fff5c5"><path d="m40 132 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><path d="m140 88 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/><circle cx="91" cy="143" r="3"/></g>
-    <path d="M66 233h48" stroke="#d99a52" stroke-width="4" stroke-linecap="round"/>
-   </svg>
-  </div>
 
   <!-- STICKY HEADER -->
   <header>
@@ -5496,84 +5355,6 @@
 </script>
 
 
-<script>
-(function(){
-  function addChristmasDecor(){
-    document.querySelectorAll('#screen-menu .game-card').forEach(function(card){
-      if(!card.querySelector('.pf-xmas-card-lights')){
-        var lights=document.createElement('span');
-        lights.className='pf-xmas-card-lights';
-        lights.setAttribute('aria-hidden','true');
-        card.appendChild(lights);
-      }
-    });
 
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addChristmasDecor,{once:true});
-  else addChristmasDecor();
-})();
-</script>
-
-
-<script>
-(function(){
- function scheduleChristmasTree(){
-  var tree=document.getElementById('pf-xmas-tree-flyer');
-  if(!tree || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  function fly(){
-   var vw=window.innerWidth, vh=window.innerHeight;
-   var routes=[
-    {sx:vw+180,sy:-180,ex:-220,ey:vh+180},
-    {sx:vw+180,sy:vh*.18,ex:-220,ey:vh*.82},
-    {sx:vw*.72,sy:-260,ex:vw*.18,ey:vh+260},
-    {sx:vw*.25,sy:-260,ex:vw*.78,ey:vh+260},
-    {sx:-220,sy:-180,ex:vw+220,ey:vh+180}
-   ];
-   var route=routes[Math.floor(Math.random()*routes.length)];
-   var scale=.72+Math.random()*.55;
-   tree.style.setProperty('--tree-sx',route.sx+'px');
-   tree.style.setProperty('--tree-sy',route.sy+'px');
-   tree.style.setProperty('--tree-ex',route.ex+'px');
-   tree.style.setProperty('--tree-ey',route.ey+'px');
-   tree.style.setProperty('--tree-scale',scale.toFixed(2));
-   tree.style.setProperty('--tree-spin',(540+Math.random()*900)*(Math.random()<.5?-1:1)+'deg');
-   tree.style.setProperty('--tree-duration',(9+Math.random()*5).toFixed(1)+'s');
-   tree.classList.remove('is-flying');void tree.offsetWidth;tree.classList.add('is-flying');
-   window.setTimeout(function(){tree.classList.remove('is-flying');scheduleChristmasTree();},14500);
-  }
-  var delay=window.sessionStorage.getItem('pf-xmas-tree-seen')?'75000':'12000';
-  window.sessionStorage.setItem('pf-xmas-tree-seen','1');
-  window.setTimeout(fly,Number(delay)+Math.random()*9000);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scheduleChristmasTree,{once:true});
- else scheduleChristmasTree();
-})();
-</script>
-
-<script>
-(function(){
- function addRealSnow(){
-   var layer=document.getElementById('pf-xmas-snow');
-   if(!layer || layer.dataset.ready==='1') return;
-   layer.dataset.ready='1';
-   var count=window.matchMedia('(max-width: 700px)').matches?22:38;
-   for(var i=0;i<count;i++){
-     var flake=document.createElement('span');
-     flake.className='pf-snowflake';
-     flake.textContent=i%4===0?'❄':(i%4===1?'❅':'❆');
-     flake.setAttribute('aria-hidden','true');
-     flake.style.setProperty('--left',(Math.random()*100)+'vw');
-     flake.style.setProperty('--size',(10+Math.random()*16)+'px');
-     flake.style.setProperty('--opacity',(0.48+Math.random()*0.48).toFixed(2));
-     flake.style.setProperty('--duration',(12+Math.random()*15)+'s');
-     flake.style.setProperty('--delay',(-Math.random()*26)+'s');
-     flake.style.setProperty('--drift',(-45+Math.random()*90)+'px');
-     layer.appendChild(flake);
-   }
- }
- if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addRealSnow,{once:true});
- else addRealSnow();
-})();
-</script>
 
 
