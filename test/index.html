@@ -2042,16 +2042,24 @@
     <section class="screen" id="screen-wordchaos">
       <div class="wc-native">
         <canvas class="wc-fx-canvas" id="wc-fx-canvas" aria-hidden="true"></canvas>
+        <div class="wc-level-label" id="wc-level-label">HAUSTIERE · RÄTSEL 1 / 30</div>
         <div class="wc-crossword" id="wc-crossword"></div>
         <div class="wc-preview-slot"><div class="wc-preview" id="wc-preview"></div></div>
         <section class="wc-wheel-panel">
-          <div class="wc-wheel" id="wc-wheel"><svg class="wc-line-svg" id="wc-line-svg" aria-hidden="true"></svg><button type="button" class="wc-center-hub" id="wc-hub-shuffle" title="Buchstaben mischen" aria-label="Buchstaben mischen">⤨</button></div>
-          <div class="wc-btn-row">
-            <button type="button" class="wc-btn teal" id="wc-btn-shuffle" hidden>⤨ Mischen</button><button type="button" class="wc-btn" id="wc-btn-clear" hidden>Auswahl löschen</button>
-            <button type="button" class="wc-btn gold wc-hint-icon" id="wc-btn-hint" aria-label="Tipp" title="Tipp">💡</button><button type="button" class="wc-btn" id="wc-btn-reset" hidden>Level zurücksetzen</button>
+          <div class="wc-wheel" id="wc-wheel">
+            <svg class="wc-line-svg" id="wc-line-svg" aria-hidden="true"></svg>
+            <div class="wc-center-actions">
+              <button type="button" class="wc-center-action" id="wc-hub-shuffle" title="Buchstaben mischen" aria-label="Buchstaben mischen">⤨</button>
+              <button type="button" class="wc-center-action wc-hint-action" id="wc-btn-hint" aria-label="Tipp" title="Tipp">💡</button>
+            </div>
+          </div>
+          <div class="wc-btn-row" hidden>
+            <button type="button" class="wc-btn teal" id="wc-btn-shuffle" hidden>⤨ Mischen</button>
+            <button type="button" class="wc-btn" id="wc-btn-clear" hidden>Auswahl löschen</button>
+            <button type="button" class="wc-btn" id="wc-btn-reset" hidden>Level zurücksetzen</button>
           </div>
         </section>
-        <div class="wc-victory" id="wc-victory"><div class="wc-modal"><h2>🏆 LEVEL GESCHAFFT!</h2><p>Alle 7 Wörter gelöst – starke Leistung!</p><button type="button" class="wc-btn teal" id="wc-btn-replay">Nochmal spielen</button></div></div>
+        <div class="wc-victory" id="wc-victory"><div class="wc-modal"><h2 id="wc-victory-title">🏆 RÄTSEL GESCHAFFT!</h2><p id="wc-victory-text">Alle 7 Tiere gefunden – stark!</p><button type="button" class="wc-btn teal" id="wc-btn-replay">Nächstes Rätsel</button></div></div>
       </div>
     </section>
 
@@ -5095,21 +5103,67 @@
 <script>
 (() => {
 
-    const LEVEL = {
-      letters: ['S', 'T', 'R', 'A', 'N', 'D', 'E', 'N'],
-      rows: 5,
-      cols: 8,
-      words: [
-        { word: 'STRANDEN', row: 0, col: 0, dir: 'H' },
-        { word: 'SAND',     row: 0, col: 0, dir: 'V' },
-        { word: 'TANNE',    row: 0, col: 1, dir: 'V' },
-        { word: 'RAND',     row: 0, col: 2, dir: 'V' },
-        { word: 'NASE',     row: 0, col: 4, dir: 'V' },
-        { word: 'ERDE',     row: 0, col: 6, dir: 'V' },
-        { word: 'STERN',    row: 4, col: 1, dir: 'H' }
-      ]
-    };
+    const PUZZLES = [
+      {category:'Haustiere',words:['HUND','KATZE','MAUS','HAMSTER','PONY','ESEL','PAPAGEI']},
+      {category:'Haustiere',words:['KATZE','MAUS','HAMSTER','KANINCHEN','PFERD','PONY','ESEL']},
+      {category:'Haustiere',words:['MAUS','HAMSTER','KANINCHEN','PFERD','PONY','ESEL','PAPAGEI']},
+      {category:'Haustiere',words:['HAMSTER','KANINCHEN','PFERD','PONY','ESEL','PAPAGEI','FISCH']},
+      {category:'Haustiere',words:['KANINCHEN','PFERD','PONY','ESEL','PAPAGEI','FISCH','RATTE']},
+      {category:'Haustiere',words:['PFERD','PONY','ESEL','PAPAGEI','FISCH','RATTE','HUND']},
 
+      {category:'Bauernhoftiere',words:['KUH','HENNE','HAHN','ENTE','GANS','ESEL','SCHAF']},
+      {category:'Bauernhoftiere',words:['SCHWEIN','SCHAF','ZIEGE','PFERD','ESEL','HAHN','HENNE']},
+      {category:'Bauernhoftiere',words:['SCHAF','ZIEGE','PFERD','ESEL','HAHN','HENNE','ENTE']},
+      {category:'Bauernhoftiere',words:['ZIEGE','PFERD','ESEL','HAHN','HENNE','ENTE','GANS']},
+      {category:'Bauernhoftiere',words:['PFERD','ESEL','HAHN','HENNE','ENTE','GANS','HUND']},
+      {category:'Bauernhoftiere',words:['ESEL','HAHN','HENNE','ENTE','GANS','HUND','KANINCHEN']},
+
+      {category:'Waldtiere',words:['REH','WOLF','FUCHS','HASE','IGEL','EULE','MAUS']},
+      {category:'Waldtiere',words:['REH','WOLF','FUCHS','IGEL','EULE','DACHS','HASE']},
+      {category:'Waldtiere',words:['HIRSCH','WOLF','IGEL','DACHS','BIBER','EICHHÖRNCHEN','EULE']},
+      {category:'Waldtiere',words:['WOLF','IGEL','DACHS','BIBER','EICHHÖRNCHEN','EULE','SPECHT']},
+      {category:'Waldtiere',words:['IGEL','DACHS','BIBER','EICHHÖRNCHEN','EULE','SPECHT','FROSCH']},
+      {category:'Waldtiere',words:['DACHS','BIBER','EICHHÖRNCHEN','EULE','SPECHT','FROSCH','HASE']},
+
+      {category:'Zoo & Safari',words:['LÖWE','TIGER','ZEBRA','AFFE','PANDA','BÄR','GIRAFFE']},
+      {category:'Zoo & Safari',words:['TIGER','ELEFANT','GIRAFFE','ZEBRA','AFFE','PANDA','GORILLA']},
+      {category:'Zoo & Safari',words:['ELEFANT','GIRAFFE','ZEBRA','AFFE','PANDA','GORILLA','NASHORN']},
+      {category:'Zoo & Safari',words:['GIRAFFE','ZEBRA','AFFE','PANDA','GORILLA','NASHORN','NILPFERD']},
+      {category:'Zoo & Safari',words:['ZEBRA','AFFE','PANDA','GORILLA','NASHORN','NILPFERD','KROKODIL']},
+      {category:'Zoo & Safari',words:['AFFE','PANDA','GORILLA','NASHORN','NILPFERD','KROKODIL','SCHLANGE']},
+
+      {category:'Meerestiere',words:['WAL','HAI','DELFIN','ROBBE','OTTER','KREBS','QUALLE']},
+      {category:'Meerestiere',words:['HAI','DELFIN','ROBBE','SEEHUND','OTTER','KREBS','QUALLE']},
+      {category:'Meerestiere',words:['DELFIN','ROBBE','SEEHUND','OTTER','KREBS','QUALLE','SEESTERN']},
+      {category:'Meerestiere',words:['ROBBE','SEEHUND','OTTER','KREBS','QUALLE','SEESTERN','PINGUIN']},
+      {category:'Meerestiere',words:['SEEHUND','OTTER','KREBS','QUALLE','SEESTERN','PINGUIN','TINTENFISCH']},
+      {category:'Meerestiere',words:['OTTER','KREBS','QUALLE','SEESTERN','PINGUIN','TINTENFISCH','WAL']}
+    ];
+
+    function makeLevel(data) {
+      const maxCounts = new Map();
+      data.words.forEach(word => {
+        const counts = new Map();
+        Array.from(word).forEach(char => counts.set(char, (counts.get(char) || 0) + 1));
+        counts.forEach((count, char) => maxCounts.set(char, Math.max(maxCounts.get(char) || 0, count)));
+      });
+      const letters = Array.from(maxCounts.keys()).sort().flatMap(char => Array(maxCounts.get(char)).fill(char));
+      return {
+        category: data.category,
+        rows: data.words.length,
+        cols: Math.max(...data.words.map(word => Array.from(word).length)),
+        letters,
+        words: data.words.map((word, row) => ({word, row, col:0, dir:'H'}))
+      };
+    }
+
+    let currentLevelIndex = 0;
+    try {
+      const saved = Number(localStorage.getItem('playfinity-wordchaos-level-v2'));
+      if (Number.isInteger(saved) && saved >= 0 && saved < PUZZLES.length) currentLevelIndex = saved;
+    } catch (_) {}
+
+    let LEVEL = makeLevel(PUZZLES[currentLevelIndex]);
     let order = [...LEVEL.letters];
     let solved = new Set();
     let revealed = new Set();
@@ -5126,8 +5180,11 @@
     const progEl = document.getElementById('wc-progress');
     const strkEl = document.getElementById('wc-streak');
     const victoryEl = document.getElementById('wc-victory');
+    const categoryEl = document.getElementById('wc-level-label');
+    const victoryTitleEl = document.getElementById('wc-victory-title');
+    const victoryTextEl = document.getElementById('wc-victory-text');
+    const replayButton = document.getElementById('wc-btn-replay');
 
-    // Sparks FX
     const canvas = document.getElementById('wc-fx-canvas');
     const ctx = canvas.getContext('2d');
     let sparks = [];
@@ -5143,28 +5200,22 @@
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
         const speed = 2 + Math.random() * 4;
-        sparks.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 1,
-          color
-        });
+        sparks.push({x, y, vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed, life:1, color});
       }
     }
 
     function loopFx() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       sparks = sparks.filter(s => s.life > 0);
-      for (const s of sparks) {
-        s.x += s.vx;
-        s.y += s.vy;
-        s.vy += 0.12;
-        s.life -= 0.028;
-        ctx.globalAlpha = Math.max(0, s.life);
-        ctx.fillStyle = s.color;
+      for (const spark of sparks) {
+        spark.x += spark.vx;
+        spark.y += spark.vy;
+        spark.vy += 0.12;
+        spark.life -= 0.028;
+        ctx.globalAlpha = Math.max(0, spark.life);
+        ctx.fillStyle = spark.color;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, 3, 0, Math.PI * 2);
+        ctx.arc(spark.x, spark.y, 3, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -5172,72 +5223,78 @@
     }
     loopFx();
 
-    // Grid
     const cellMap = new Map();
     function buildGrid() {
       gridEl.innerHTML = '';
+      gridEl.style.gridTemplateColumns = 'repeat(' + LEVEL.cols + ', minmax(0, 1fr))';
       cellMap.clear();
-      LEVEL.words.forEach(w => {
-        for (let i = 0; i < w.word.length; i++) {
-          const r = w.row + (w.dir === 'V' ? i : 0);
-          const c = w.col + (w.dir === 'H' ? i : 0);
-          cellMap.set(`${r},${c}`, w.word[i]);
-        }
+      LEVEL.words.forEach(wordData => {
+        Array.from(wordData.word).forEach((char, index) => {
+          const key = wordData.row + ',' + index;
+          cellMap.set(key, char);
+        });
       });
 
-      for (let r = 0; r < LEVEL.rows; r++) {
-        for (let c = 0; c < LEVEL.cols; c++) {
-          const k = `${r},${c}`;
-          const div = document.createElement('div');
-          div.dataset.key = k;
-          if (cellMap.has(k)) {
-            div.className = 'wc-cell active';
-            if (revealed.has(k)) {
-              div.classList.add('revealed');
-              div.textContent = cellMap.get(k);
+      for (let row = 0; row < LEVEL.rows; row++) {
+        for (let col = 0; col < LEVEL.cols; col++) {
+          const key = row + ',' + col;
+          const cell = document.createElement('div');
+          cell.dataset.key = key;
+          if (cellMap.has(key)) {
+            cell.className = 'wc-cell active';
+            if (revealed.has(key)) {
+              cell.classList.add('revealed');
+              cell.textContent = cellMap.get(key);
             }
           } else {
-            div.className = 'wc-cell empty';
+            cell.className = 'wc-cell empty';
+            cell.setAttribute('aria-hidden', 'true');
           }
-          gridEl.appendChild(div);
+          gridEl.appendChild(cell);
         }
       }
       updateStats();
     }
 
     function updateStats() {
-      if (progEl) progEl.textContent = `${solved.size} / ${LEVEL.words.length} Wörter`;
+      if (progEl) progEl.textContent = solved.size + ' / ' + LEVEL.words.length + ' Wörter';
       if (strkEl) strkEl.textContent = streak;
     }
 
-    // Wheel
     function renderWheel() {
-      nodes.forEach(n => n.remove());
+      nodes.forEach(node => node.remove());
       nodes = [];
       const size = wheelEl.clientWidth;
+      if (!size) return;
       const center = size / 2;
       const radius = size * 0.365;
+      const spacing = (Math.PI * 2 * radius) / order.length;
+      const nodeSize = Math.min(38, Math.max(21, Math.floor(spacing * 0.86)));
 
-      order.forEach((char, idx) => {
-        const angle = (idx / order.length) * Math.PI * 2 - Math.PI / 2;
+      order.forEach((char, index) => {
+        const angle = (index / order.length) * Math.PI * 2 - Math.PI / 2;
         const x = center + Math.cos(angle) * radius;
         const y = center + Math.sin(angle) * radius;
-        const el = document.createElement('div');
-        el.className = 'wc-node';
-        el.textContent = char;
-        el.style.left = `${x}px`;
-        el.style.top = `${y}px`;
-        el.dataset.x = x;
-        el.dataset.y = y;
-        wheelEl.appendChild(el);
-        nodes.push(el);
+        const node = document.createElement('div');
+        node.className = 'wc-node';
+        node.textContent = char;
+        node.style.left = x + 'px';
+        node.style.top = y + 'px';
+        node.style.width = nodeSize + 'px';
+        node.style.height = nodeSize + 'px';
+        node.style.margin = (-nodeSize / 2) + 'px 0 0 ' + (-nodeSize / 2) + 'px';
+        node.style.fontSize = Math.max(12, Math.floor(nodeSize * 0.48)) + 'px';
+        node.dataset.x = x;
+        node.dataset.y = y;
+        wheelEl.appendChild(node);
+        nodes.push(node);
       });
     }
 
     function updateSwipeUI() {
-      nodes.forEach((el, i) => el.classList.toggle('selected', picked.includes(i)));
-      const current = picked.map(i => order[i]).join('');
-      if (current.length > 0) {
+      nodes.forEach((node, index) => node.classList.toggle('selected', picked.includes(index)));
+      const current = picked.map(index => order[index]).join('');
+      if (current.length) {
         prevEl.textContent = current;
         prevEl.classList.add('visible');
       } else {
@@ -5246,14 +5303,10 @@
 
       svgEl.innerHTML = '';
       if (!picked.length) return;
-      const pts = picked.map(i => ({
-        x: parseFloat(nodes[i].dataset.x),
-        y: parseFloat(nodes[i].dataset.y)
-      }));
-      if (pointer && dragging) pts.push(pointer);
-
+      const points = picked.map(index => ({x:parseFloat(nodes[index].dataset.x), y:parseFloat(nodes[index].dataset.y)}));
+      if (pointer && dragging) points.push(pointer);
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' '));
+      path.setAttribute('d', points.map((point, index) => (index === 0 ? 'M' : 'L') + ' ' + point.x + ' ' + point.y).join(' '));
       path.setAttribute('fill', 'none');
       path.setAttribute('stroke', '#00e5c3');
       path.setAttribute('stroke-width', '6');
@@ -5266,29 +5319,23 @@
       const rect = wheelEl.getBoundingClientRect();
       const x = clientX - rect.left;
       const y = clientY - rect.top;
-      pointer = { x, y };
+      pointer = {x, y};
       const nodeRadius = nodes[0] ? nodes[0].offsetWidth / 2 : 18;
-      return nodes.findIndex(n => Math.hypot(x - n.dataset.x, y - n.dataset.y) <= nodeRadius + 7);
+      return nodes.findIndex(node => Math.hypot(x - Number(node.dataset.x), y - Number(node.dataset.y)) <= nodeRadius + 7);
     }
 
-    // Fly-in Hop Animation from Preview Pill into Grid Cell
     function flyLetterToCell(char, startRect, targetCell, delay) {
       setTimeout(() => {
         const endRect = targetCell.getBoundingClientRect();
         const flyer = document.createElement('div');
         flyer.className = 'wc-flying-letter';
         flyer.textContent = char;
-        flyer.style.left = `${startRect.left + startRect.width / 2 - 18}px`;
-        flyer.style.top = `${startRect.top + startRect.height / 2 - 18}px`;
+        flyer.style.left = (startRect.left + startRect.width / 2 - 18) + 'px';
+        flyer.style.top = (startRect.top + startRect.height / 2 - 18) + 'px';
         document.body.appendChild(flyer);
-
         const dx = (endRect.left + endRect.width / 2) - (startRect.left + startRect.width / 2);
         const dy = (endRect.top + endRect.height / 2) - (startRect.top + startRect.height / 2);
-
-        requestAnimationFrame(() => {
-          flyer.style.transform = `translate(${dx}px, ${dy}px) scale(1.08)`;
-        });
-
+        requestAnimationFrame(() => { flyer.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(1.08)'; });
         setTimeout(() => {
           flyer.remove();
           targetCell.classList.remove('hinted', 'revealed');
@@ -5301,9 +5348,8 @@
     }
 
     function checkGuess(raw) {
-      const word = raw.trim().toUpperCase();
-      const target = LEVEL.words.find(w => w.word === word);
-
+      const word = String(raw || '').trim().toUpperCase();
+      const target = LEVEL.words.find(item => item.word === word);
       if (!target || solved.has(word)) {
         if (!target) {
           streak = 0;
@@ -5318,50 +5364,45 @@
       solved.add(word);
       streak++;
       updateStats();
-
       const originRect = prevEl.getBoundingClientRect();
-      for (let i = 0; i < target.word.length; i++) {
-        const r = target.row + (target.dir === 'V' ? i : 0);
-        const c = target.col + (target.dir === 'H' ? i : 0);
-        const key = `${r},${c}`;
+
+      Array.from(target.word).forEach((char, index) => {
+        const key = target.row + ',' + index;
         revealed.add(key);
-        const cell = gridEl.querySelector(`[data-key="${key}"]`);
-        if (cell) {
-          flyLetterToCell(target.word[i], originRect, cell, i * 85);
-        }
-      }
+        const cell = gridEl.querySelector('[data-key="' + key + '"]');
+        if (cell) flyLetterToCell(char, originRect, cell, index * 65);
+      });
 
       if (solved.size === LEVEL.words.length) {
+        const lastLevel = currentLevelIndex === PUZZLES.length - 1;
+        try { localStorage.setItem('playfinity-wordchaos-level-v2', String(lastLevel ? 0 : currentLevelIndex + 1)); } catch (_) {}
         setTimeout(() => {
           spawnSparks(window.innerWidth / 2, window.innerHeight / 2, '#f59e0b', 45);
+          victoryTitleEl.textContent = lastLevel ? '🏆 ALLE 30 RÄTSEL GESCHAFFT!' : '🏆 RÄTSEL GESCHAFFT!';
+          victoryTextEl.textContent = lastLevel ? 'Du hast alle 30 Tierrätsel gelöst!' : 'Alle 7 Tiere gefunden – stark!';
+          replayButton.textContent = lastLevel ? 'Von vorn starten' : 'Nächstes Rätsel';
           victoryEl.classList.add('show');
-        }, target.word.length * 85 + 550);
+        }, target.word.length * 65 + 550);
       }
     }
 
-    // Hook for TikTok LIVE / TikFinity Chat
-    window.submitWordChaosGuess = function(word) {
-      checkGuess(word);
-    };
+    window.submitWordChaosGuess = checkGuess;
 
-    wheelEl.addEventListener('pointerdown', e => {
-      if (e.target.closest('#wc-hub-shuffle')) return;
+    wheelEl.addEventListener('pointerdown', event => {
+      if (event.target.closest('.wc-center-action')) return;
       dragging = true;
       picked = [];
-      const i = hitNode(e.clientX, e.clientY);
-      if (i !== -1) picked.push(i);
+      const index = hitNode(event.clientX, event.clientY);
+      if (index !== -1) picked.push(index);
       updateSwipeUI();
     });
 
-    window.addEventListener('pointermove', e => {
+    window.addEventListener('pointermove', event => {
       if (!dragging) return;
-      const i = hitNode(e.clientX, e.clientY);
-      if (i !== -1) {
-        if (i === picked[picked.length - 2]) {
-          picked.pop();
-        } else if (!picked.includes(i)) {
-          picked.push(i);
-        }
+      const index = hitNode(event.clientX, event.clientY);
+      if (index !== -1) {
+        if (index === picked[picked.length - 2]) picked.pop();
+        else if (!picked.includes(index)) picked.push(index);
       }
       updateSwipeUI();
     });
@@ -5370,69 +5411,85 @@
       if (!dragging) return;
       dragging = false;
       pointer = null;
-      if (picked.length > 0) {
-        checkGuess(picked.map(i => order[i]).join(''));
-      }
+      if (picked.length) checkGuess(picked.map(index => order[index]).join(''));
       picked = [];
       updateSwipeUI();
     });
 
     function shuffleLetters() {
-      for (let i = order.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [order[i], order[j]] = [order[j], order[i]];
+      for (let index = order.length - 1; index > 0; index--) {
+        const swap = Math.floor(Math.random() * (index + 1));
+        [order[index], order[swap]] = [order[swap], order[index]];
       }
       renderWheel();
     }
 
-    document.getElementById('wc-hub-shuffle').addEventListener('click', shuffleLetters);
-    document.getElementById('wc-btn-shuffle').addEventListener('click', shuffleLetters);
-    document.getElementById('wc-btn-clear').addEventListener('click', () => {
-      picked = [];
-      updateSwipeUI();
-    });
-
-    document.getElementById('wc-btn-hint').addEventListener('click', () => {
-      const left = [...cellMap.keys()].filter(k => !revealed.has(k));
-      if (!left.length) return;
-      const key = left[Math.floor(Math.random() * left.length)];
+    function giveHint() {
+      const remaining = Array.from(cellMap.keys()).filter(key => !revealed.has(key));
+      if (!remaining.length) return;
+      const key = remaining[Math.floor(Math.random() * remaining.length)];
       revealed.add(key);
-      const cell = gridEl.querySelector(`[data-key="${key}"]`);
+      const cell = gridEl.querySelector('[data-key="' + key + '"]');
       if (cell) {
         cell.classList.add('hinted');
         cell.textContent = cellMap.get(key);
-        const r = cell.getBoundingClientRect();
-        spawnSparks(r.left + r.width / 2, r.top + r.height / 2, '#f59e0b', 16);
+        const rect = cell.getBoundingClientRect();
+        spawnSparks(rect.left + rect.width / 2, rect.top + rect.height / 2, '#f59e0b', 16);
       }
-    });
+    }
 
     function resetLevel() {
       solved.clear();
       revealed.clear();
       streak = 0;
       picked = [];
+      dragging = false;
+      pointer = null;
       victoryEl.classList.remove('show');
       buildGrid();
       renderWheel();
       updateSwipeUI();
     }
 
-    document.getElementById('wc-btn-reset').addEventListener('click', resetLevel);
-    document.getElementById('wc-btn-replay').addEventListener('click', resetLevel);
+    function loadLevel(index) {
+      currentLevelIndex = index;
+      LEVEL = makeLevel(PUZZLES[currentLevelIndex]);
+      order = [...LEVEL.letters];
+      solved.clear();
+      revealed.clear();
+      streak = 0;
+      picked = [];
+      dragging = false;
+      pointer = null;
+      victoryEl.classList.remove('show');
+      categoryEl.textContent = LEVEL.category.toUpperCase() + '  ·  RÄTSEL ' + (currentLevelIndex + 1) + ' / ' + PUZZLES.length;
+      buildGrid();
+      renderWheel();
+      updateSwipeUI();
+    }
 
-    // Das Rad wird erst positioniert, sobald Playfinity den Spielbildschirm sichtbar macht.
+    function nextLevel() {
+      loadLevel(currentLevelIndex === PUZZLES.length - 1 ? 0 : currentLevelIndex + 1);
+    }
+
+    document.getElementById('wc-hub-shuffle').addEventListener('click', shuffleLetters);
+    document.getElementById('wc-btn-hint').addEventListener('click', giveHint);
+    document.getElementById('wc-btn-shuffle').addEventListener('click', shuffleLetters);
+    document.getElementById('wc-btn-clear').addEventListener('click', () => { picked = []; updateSwipeUI(); });
+    document.getElementById('wc-btn-reset').addEventListener('click', resetLevel);
+    replayButton.addEventListener('click', nextLevel);
+
     const wordChaosScreen = document.getElementById('screen-wordchaos');
     const wordChaosScreenObserver = new MutationObserver(() => {
       if (wordChaosScreen.classList.contains('active')) requestAnimationFrame(renderWheel);
     });
-    wordChaosScreenObserver.observe(wordChaosScreen, { attributes: true, attributeFilter: ['class'] });
+    wordChaosScreenObserver.observe(wordChaosScreen, {attributes:true, attributeFilter:['class']});
     window.addEventListener('resize', () => {
       if (wordChaosScreen.classList.contains('active')) renderWheel();
     });
 
     buildGrid();
     renderWheel();
-  
 })();
 </script>
 
@@ -5440,3 +5497,33 @@
 
 
 
+
+
+/* WORDCHAOS: Kategorien, kompakter Tier-Wortaufbau und Aktionssymbole im Rad */
+#screen-wordchaos .wc-level-label{width:min(100%,390px);text-align:center;color:#e8faff;font-size:.72rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;text-shadow:0 0 10px rgba(0,234,255,.25);padding:2px 0}
+#screen-wordchaos .wc-crossword{grid-template-columns:repeat(var(--wc-cols,8),minmax(0,1fr));row-gap:clamp(3px,.7vw,6px);column-gap:clamp(2px,.55vw,4px)}
+#screen-wordchaos .wc-cell{border-radius:5px}
+#screen-wordchaos .wc-wheel{width:clamp(250px,70vw,300px);height:clamp(250px,70vw,300px);max-width:min(86vw,300px);max-height:min(86vw,300px);margin:0 auto 4px}
+#screen-wordchaos .wc-center-actions{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:6px;z-index:7}
+#screen-wordchaos .wc-center-action{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(0,234,255,.55);background:linear-gradient(145deg,rgba(13,31,57,.98),rgba(21,18,49,.98));color:#00eaff;font-size:1.28rem;font-weight:900;box-shadow:0 0 14px rgba(0,234,255,.16);cursor:pointer;padding:0;touch-action:manipulation}
+#screen-wordchaos .wc-center-action.wc-hint-action{border-color:rgba(192,38,255,.65);color:#fff1a8;box-shadow:0 0 14px rgba(192,38,255,.2)}
+#screen-wordchaos .wc-center-action:active{transform:scale(.94)}
+#screen-wordchaos .wc-btn-row[hidden]{display:none!important}
+@media(max-width:600px){
+  #screen-wordchaos{padding:4px 6px}
+  #screen-wordchaos .wc-native{gap:4px}
+  #screen-wordchaos .wc-level-label{font-size:.64rem;padding:0}
+  #screen-wordchaos .wc-crossword{width:min(100%,390px);gap:3px}
+  #screen-wordchaos .wc-cell{border-radius:4px;font-size:clamp(.65rem,3.2vw,.9rem)}
+  #screen-wordchaos .wc-preview-slot{height:25px}
+  #screen-wordchaos .wc-wheel{width:clamp(250px,70vw,290px);height:clamp(250px,70vw,290px);max-width:min(86vw,290px);max-height:min(86vw,290px)}
+  #screen-wordchaos .wc-center-action{width:38px;height:38px;flex-basis:38px;font-size:1.18rem}
+}
+@media(max-height:700px) and (max-width:600px){
+  #screen-wordchaos .wc-wheel{width:clamp(218px,38vh,260px);height:clamp(218px,38vh,260px);max-width:min(82vw,260px);max-height:min(82vw,260px)}
+  #screen-wordchaos .wc-preview-slot{height:21px}
+}
+@media(max-height:600px) and (max-width:600px){
+  #screen-wordchaos .wc-wheel{width:clamp(195px,34vh,225px);height:clamp(195px,34vh,225px);max-width:min(78vw,225px);max-height:min(78vw,225px)}
+  #screen-wordchaos .wc-level-label{font-size:.58rem}
+}
