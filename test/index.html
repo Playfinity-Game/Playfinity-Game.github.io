@@ -1729,6 +1729,21 @@
   #screen-wordchaos .wc-panel-title{margin-bottom:4px}
   #screen-wordchaos .wc-preview-slot{height:20px}
 }
+
+/* WORDCHAOS – reduzierte Oberfläche: nur Tipp-Glühbirne sichtbar */
+#screen-wordchaos .wc-status-bar,
+#screen-wordchaos .wc-panel-title{display:none!important}
+#screen-wordchaos .wc-btn-row{display:flex;justify-content:center;align-items:center;width:100%;margin:2px auto 0}
+#screen-wordchaos .wc-btn-row button[hidden]{display:none!important}
+#screen-wordchaos .wc-btn.wc-hint-icon{
+ display:grid;place-items:center;width:46px;height:46px;min-height:46px;padding:0;
+ border:1px solid transparent;border-radius:50%;
+ background:linear-gradient(145deg,rgba(13,25,48,.96),rgba(22,13,44,.96)) padding-box,
+ linear-gradient(135deg,#00eaff,#5265ff,#c026ff) border-box;
+ color:#fff;font-size:1.55rem;line-height:1;
+ box-shadow:0 0 12px rgba(0,234,255,.22),0 0 18px rgba(192,38,255,.16);
+}
+#screen-wordchaos .wc-btn.wc-hint-icon:hover{filter:brightness(1.15);transform:translateY(-1px)}
 </style>
   <style id="desktop-size-adjustments">
     /* Desktop: größere Spielauswahl, kompaktere aktive Spielflächen. */
@@ -2034,8 +2049,8 @@
           <div class="wc-panel-title">BUCHSTABEN VERBINDEN</div>
           <div class="wc-wheel" id="wc-wheel"><svg class="wc-line-svg" id="wc-line-svg" aria-hidden="true"></svg><button type="button" class="wc-center-hub" id="wc-hub-shuffle" title="Buchstaben mischen" aria-label="Buchstaben mischen">⤨</button></div>
           <div class="wc-btn-row">
-            <button type="button" class="wc-btn teal" id="wc-btn-shuffle">⤨ Mischen</button><button type="button" class="wc-btn" id="wc-btn-clear">Auswahl löschen</button>
-            <button type="button" class="wc-btn gold" id="wc-btn-hint">💡 Tipp</button><button type="button" class="wc-btn" id="wc-btn-reset">Level zurücksetzen</button>
+            <button type="button" class="wc-btn teal" id="wc-btn-shuffle" hidden>⤨ Mischen</button><button type="button" class="wc-btn" id="wc-btn-clear" hidden>Auswahl löschen</button>
+            <button type="button" class="wc-btn gold wc-hint-icon" id="wc-btn-hint" aria-label="Tipp" title="Tipp">💡</button><button type="button" class="wc-btn" id="wc-btn-reset" hidden>Level zurücksetzen</button>
           </div>
         </section>
         <div class="wc-victory" id="wc-victory"><div class="wc-modal"><h2>🏆 LEVEL GESCHAFFT!</h2><p>Alle 7 Wörter gelöst – starke Leistung!</p><button type="button" class="wc-btn teal" id="wc-btn-replay">Nochmal spielen</button></div></div>
