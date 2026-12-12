@@ -5504,6 +5504,7 @@
           socket.onclose = () => {
             if (this.ws !== socket) return;
             this.ws = null; this.connected = false;
+            PlayfinityPlayerPresence.setStreamer("");
             if (this.connectButton) this.connectButton.disabled = false;
             if (this.disconnectButton) this.disconnectButton.hidden = true;
             if (this.followersOnlyCheckbox) this.followersOnlyCheckbox.disabled = true;
@@ -5516,6 +5517,7 @@
         const username = this.username;
         try { localStorage.removeItem('playfinity_twitch_username_v1'); localStorage.removeItem('playfinity_twitch_avatar_v1'); localStorage.removeItem('playfinity_twitch_display_name_v1'); } catch (_) {}
         const socket = this.ws; this.ws = null; this.connected = false; this.username = '';
+        PlayfinityPlayerPresence.setStreamer('');
         if (socket) socket.close(1000, 'Vom Streamer getrennt');
         if (username) { try { await fetch(this.baseUrl + '/api/twitch/disconnect?username=' + encodeURIComponent(username), { method: 'POST' }); } catch (_) {} }
         if (activeLiveSource === 'twitch') activeLiveSource = 'none';
