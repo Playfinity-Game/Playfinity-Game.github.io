@@ -3318,7 +3318,7 @@
         PlayfinityPlayerPresence.sendPresence();
       }
       function reset(message='Wähle ein Spiel und erstelle ein Battle oder tritt mit einem Code bei.'){
-        restoreWordle();restoreWordfinity();restoreHangmann();current=null;ready=false;startRequested=false;
+        restoreWordle();restoreWordfinity();restoreHangmann();current=null;ready=false;startRequested=false;if(PlayfinityRouter.currentScreen==='hangmann')PlayfinityRouter.go('battle');
         const battleBanner=document.getElementById('pf-battle-live-banner');if(battleBanner)battleBanner.remove();
         if(el('room'))el('room').hidden=true;
         if(el('create-controls'))el('create-controls').hidden=false;
