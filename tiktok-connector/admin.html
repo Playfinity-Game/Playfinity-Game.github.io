@@ -21,6 +21,7 @@
 <section id="dashboard" class="hidden"><div class="panel"><div class="row"><div><h2 style="margin:0">Kontrollzentrum</h2><p class="muted" style="margin:6px 0 0">Angemeldet · Live-Daten</p></div><button id="logout" class="secondary">Ausloggen</button></div></div>
 <div class="panel"><div class="row"><h3>🔴 Live Streamer</h3><span id="liveCount" class="pill">Lädt …</span></div><div id="liveConnections" class="muted">Wird geladen …</div></div>
 <div class="panel"><div class="row"><h3>🎮 Live-Spieler</h3><span id="activePlayerCount" class="pill">0 Spieler</span></div><p class="note">Getrennt nach PLAYFINITY-App und Browser · aktualisiert sich automatisch</p><div class="player-columns"><section class="player-column"><div class="row"><h4>📱 APP</h4><span id="appPlayerCount" class="pill">0</span></div><div id="appPlayers" class="muted">Noch keine App-Spieler.</div></section><section class="player-column"><div class="row"><h4>🌐 BROWSER</h4><span id="browserPlayerCount" class="pill">0</span></div><div id="browserPlayers" class="muted">Noch keine Browser-Spieler.</div></section></div></div>\n<div class="panel"><div class="row"><h3>🔐 Aktuelle Spiellösungen</h3><span class="pill">Nur Admin</span></div><div id="activeSolutions" class="muted">Wird geladen …</div><p class="note">Zeigt nur Lösungen aktiver, verbundener Playfinity-Fenster. Die Anzeige ist schreibgeschützt und verändert keine Spielrunde.</p></div>
+<div class="panel"><div class="row"><h3>⚔️ Aktuelle Battle-Lösungen</h3><span class="pill">Nur Admin</span></div><div id="activeBattles" class="muted">Wird geladen …</div><p class="note">Geheime Wörter aller aktiven Battle-Runden – nur im geschützten Admin-Menü sichtbar.</p></div>
 <div id="streamerControls" class="panel hidden"><div class="row"><h3 id="selectedStreamerTitle">Streamer-Steuerung</h3><button id="closeStreamerControls" class="secondary">Schließen</button></div><p class="note">Die Effekte werden nur an die verbundenen Playfinity-Fenster dieses Streamers gesendet.</p><div id="streamerActions" class="grid"></div><div id="streamerActionMessage" role="status" class="note"></div></div>
 <div class="panel"><div class="row"><h3>Spielzeit-Statistik</h3><span id="metricsState" class="pill">Lädt …</span></div><h4 style="margin:12px 0 6px;color:#b7a3ff">📊 Gesamt seit letztem Serverstart</h4><div class="grid"><div><small class="muted">Seitenaufrufe gesamt</small><h2 id="mViews">–</h2></div><div><small class="muted">Besucher gesamt</small><h2 id="mVisitors">–</h2></div><div><small class="muted">Gesamte Spielzeit</small><h2 id="mTotal">–</h2></div><div><small class="muted">Ø Spielzeit / Besuch</small><h2 id="mAverage">–</h2></div><div><small class="muted">Aktive Spiel-Sitzungen</small><h2 id="mActive">–</h2></div><div><small class="muted">Längste Sitzung gesamt</small><h2 id="mLongest">–</h2></div></div><h4 style="margin:20px 0 6px;color:#b7a3ff">☀️ Heute · <span id="mDay">–</span></h4><div class="grid"><div><small class="muted">Seitenaufrufe heute</small><h2 id="mTodayViews">–</h2></div><div><small class="muted">Besucher heute</small><h2 id="mTodayVisitors">–</h2></div><div><small class="muted">Spielzeit heute</small><h2 id="mTodayTotal">–</h2></div><div><small class="muted">Ø Spielzeit / Besuch heute</small><h2 id="mTodayAverage">–</h2></div><div><small class="muted">Längste Sitzung heute</small><h2 id="mTodayLongest">–</h2></div></div><p class="note">Anonyme Statistik im Arbeitsspeicher. Gesamtwerte laufen über mehrere Tage weiter und werden nicht mehr täglich auf null gesetzt. Wichtig: Bei Render-Neustarts oder wenn der kostenlose Server einschläft, können die Werte verloren gehen. Bitte regelmäßig Screenshots sichern. Keine neuen Keys nötig.</p></div><div id="message" role="status"></div></section></main>
 <script>
@@ -119,7 +120,21 @@ async function refreshLive(){
   $("#appPlayerCount").textContent=String(appPlayers.length);
   $("#browserPlayerCount").textContent=String(browserPlayers.length);
   renderPlayerColumn("#appPlayers",appPlayers);renderPlayerColumn("#browserPlayers",browserPlayers);
-  const solutionRoot=$("#activeSolutions");solutionRoot.innerHTML="";
+  const battleRoot=$("#activeBattles");battleRoot.innerHTML="";
+   const battles=Array.isArray(data.battles)?data.battles:[];
+   if(!battles.length){battleRoot.textContent="Aktuell keine aktiven Battles."}
+   else{
+    const labels={fivex:"FIVE-X",wordfinity:"WORDFINITY",hangmann:"HANGMANN"};
+    for(const battle of battles){
+     const row=document.createElement("div");row.className="solution-row";
+     const title=document.createElement("strong");title.textContent=(labels[battle.game]||String(battle.game||"BATTLE").toUpperCase())+" · "+(battle.host||"Streamer A")+" vs. "+(battle.guest||"Streamer B");
+     const meta=document.createElement("small");meta.style.cssText="display:block;color:var(--muted);margin-top:4px";
+     meta.textContent="Code "+(battle.code||"–")+" · Runde "+(battle.round||1)+" · Spielstand "+(battle.score?.host||0)+":"+(battle.score?.guest||0)+" · "+(battle.status==="running"?"Läuft":battle.status==="finished"?"Beendet":"Wartet");
+     const word=document.createElement("span");word.className="solution-word";word.textContent=battle.solution||"Lösung wird vorbereitet …";
+     row.append(title,meta,word);battleRoot.append(row);
+    }
+   }
+   const solutionRoot=$("#activeSolutions");solutionRoot.innerHTML="";
   const solutions=data.solutions||[];
   if(!solutions.length){solutionRoot.textContent="Noch keine aktuelle Lösung empfangen."}
   else{const labels={hangmann:"HANGMANN",fivex:"FIVE-X",wordfinity:"WORDFINITY"};for(const item of solutions){if(!labels[item.game])continue;const row=document.createElement("div");row.className="solution-row";const title=document.createElement("strong");title.textContent=labels[item.game]+" · @"+item.streamerUsername;const word=document.createElement("span");word.className="solution-word";word.textContent=item.solution;row.append(title,word);solutionRoot.append(row)}}
