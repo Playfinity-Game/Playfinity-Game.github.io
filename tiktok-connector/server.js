@@ -89,7 +89,7 @@ function handleBattleMessage(player,message) {
   if(battleForPlayer(player)){battleError(player,"Du bist bereits in einem Battle.");return;}
   const game=String(message.game||"");if(!BATTLE_GAMES.has(game)){battleError(player,"Dieses Spiel wird in der Battle Arena nicht unterstützt.");return;}
   let code;do{code=randomBytes(4).toString("hex").slice(0,6).toUpperCase();}while(battleRooms.has(code));
-  const room={code,game,status:"waiting",targetWord:null,host:{username,player,ready:false},guest:null,pendingGuest:null,createdAt:Date.now(),score:{host:0,guest:0},round:0};
+  const room={code,game,status:"waiting",targetWord:null,host:{username,player,ready:false},guest:null,pendingGuest:null,declined:new Map(),createdAt:Date.now(),score:{host:0,guest:0},round:0};
   battleRooms.set(code,room);playerBattle.set(player.id,code);sendBattleState(room);return;
  }
  if(action==="request-join"){
@@ -99,6 +99,7 @@ function handleBattleMessage(player,message) {
   if(!room||room.status!=="waiting"||room.guest||!room.host.player.active||Date.now()-room.host.player.lastSeenAt>60000){battleError(player,"Diese Battle-Lobby ist nicht mehr verfügbar.");broadcastBattleLobbies();return;}
   if(room.host.username.toLowerCase()===username.toLowerCase()){battleError(player,"Du kannst deiner eigenen Battle-Lobby nicht beitreten.");return;}
   if(room.pendingGuest){battleError(player,"Für diese Lobby liegt bereits eine Beitrittsanfrage vor.");return;}
+  if((room.declined?.get(username.toLowerCase())||0)>Date.now()){battleError(player,"Bitte warte noch etwas, bevor du diesen Streamer erneut anfragst.");return;}
   const pending={username,player,createdAt:Date.now()};room.pendingGuest=pending;
   if(room.host.player.socket.readyState===WebSocket.OPEN)room.host.player.socket.send(JSON.stringify({type:"battle-join-request",request:{code,username}}));
   if(player.socket.readyState===WebSocket.OPEN)player.socket.send(JSON.stringify({type:"battle-join-response",status:"pending",message:"Anfrage gesendet. Warte auf die Bestätigung des Streamers."}));
@@ -115,7 +116,8 @@ function handleBattleMessage(player,message) {
    battleJoinResponse(pending.player,"accepted","Beitritt bestätigt. Viel Erfolg im Battle!");
    sendBattleState(room);return;
   }
-  battleJoinResponse(pending.player,"rejected","Der Streamer hat die Anfrage abgelehnt.");battleJoinResponse(player,"rejected","Beitrittsanfrage abgelehnt.");broadcastBattleLobbies();return;
+  room.declined ||= new Map();room.declined.set(pending.username.toLowerCase(),Date.now()+60000);
+  battleJoinResponse(pending.player,"rejected","Der Streamer hat die Anfrage abgelehnt. Du kannst es in einer Minute erneut versuchen.");battleJoinResponse(player,"rejected","Beitrittsanfrage abgelehnt.");broadcastBattleLobbies();return;
  }
  if(action==="ready"){const room=battleForPlayer(player);if(!room){battleError(player,"Du bist in keinem Battle.");return;}if(room.status==="running"){battleError(player,"Das gemeinsame Rätsel läuft bereits.");return;}const member=room.host.player===player?room.host:room.guest?.player===player?room.guest:null;if(!member){battleError(player,"Du gehörst nicht zu diesem Battle.");return;}member.ready=message.ready===true;room.status=room.guest&&room.host.ready&&room.guest.ready?"ready":"waiting";sendBattleState(room);return;}
  if(action==="start"){const room=battleForPlayer(player);if(!room||room.host.player!==player){battleError(player,"Nur der erstellende Streamer darf das gemeinsame Rätsel starten.");return;}if(room.status!=="ready"||!room.guest||!room.host.ready||!room.guest.ready){battleError(player,"Beide Streamer müssen zuerst READY sein.");return;}if(room.game==="wordfinity"){loadBattleWordfinityPuzzle(room).catch(error=>{room.status="ready";battleError(room.host.player,"Wordfinity konnte nicht vorbereitet werden: "+error.message);battleError(room.guest.player,"Wordfinity konnte nicht vorbereitet werden: "+error.message);});return;}if(room.game!=="fivex"){battleError(player,"Dieses Battle-Spiel wird noch vorbereitet.");return;}const target=String(message.targetWord||"").toUpperCase();if(!/^[A-ZÄÖÜẞ]{5}$/.test(target)){battleError(player,"Das gemeinsame FIVE-X-Zielwort ist ungültig.");return;}room.targetWord=target;room.status="running";sendBattleState(room);return;}
