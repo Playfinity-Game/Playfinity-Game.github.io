@@ -261,15 +261,15 @@ function allowRequest(request) {
 }
 
 function userSummary(user = {}) {
-  // Current connector User payloads can expose explicit booleans as well as
-  // the legacy numeric/string follow status fields.
+  // In current TikTok LIVE chat payloads, followInfo.followStatus is the
+  // relationship value we can use. The sibling followStatus can be 0 even
+  // when followInfo.followStatus is 1 or 2, so it must not take precedence.
+  // isFollower/isFollowing are also not reliable here: the connector can
+  // expose both as false while followInfo contains a positive status.
   const explicitFollower = user.isFollower === true || user.isFollowing === true;
-  const explicitNonFollower = user.isFollower === false || user.isFollowing === false;
-  // Prefer a positive boolean signal; otherwise use the numeric relationship
-  // fields before treating a default false boolean as a confirmed non-follower.
   const rawFollowStatus = explicitFollower
     ? 1
-    : (user.followStatus ?? user.followInfo?.followStatus ?? user.followRole ?? (explicitNonFollower ? 0 : null));
+    : (user.followInfo?.followStatus ?? user.followRole ?? user.followStatus ?? null);
   const followStatus = rawFollowStatus === 0 || rawFollowStatus === 1 || rawFollowStatus === 2 || rawFollowStatus === "0" || rawFollowStatus === "1" || rawFollowStatus === "2"
     ? Number(rawFollowStatus)
     : null;
