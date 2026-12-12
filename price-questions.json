@@ -15,10 +15,10 @@
     {
       "id": "pf-002",
       "cat": "Astronomie",
-      "q": "Wie viele Minuten braucht das Licht der Sonne ungefähr bis zur Erde?",
+      "q": "Wie lange braucht das Licht der Sonne ungefähr bis zur Erde?",
       "a": 8,
       "u": "Minuten",
-      "exp": "Licht benötigt im Mittel rund 8 Minuten und 20 Sekunden von der Sonne zur Erde.",
+      "exp": "Das Licht benötigt von der Sonne bis zur Erde im Durchschnitt etwa 8 Minuten und 20 Sekunden.",
       "source": "https://science.nasa.gov/sun/"
     },
     {
@@ -33,19 +33,19 @@
     {
       "id": "pf-004",
       "cat": "Astronomie",
-      "q": "Wie viele Planeten hat unser Sonnensystem?",
+      "q": "Wie viele Planeten gibt es in unserem Sonnensystem?",
       "a": 8,
       "u": "Planeten",
-      "exp": "Seit der Neueinstufung Plutos als Zwergplanet zählt das Sonnensystem acht Planeten.",
+      "exp": "Seit Pluto als Zwergplanet eingestuft wurde, zählt unser Sonnensystem acht Planeten.",
       "source": "https://science.nasa.gov/solar-system/planets/"
     },
     {
       "id": "pf-005",
       "cat": "Astronomie",
-      "q": "Wie lange braucht die Erde ungefähr für einen Umlauf um die Sonne?",
+      "q": "Wie lange benötigt die Erde ungefähr für einen Umlauf um die Sonne?",
       "a": 365,
       "u": "Tage",
-      "exp": "Ein Umlauf dauert etwa 365,24 Tage; daraus ergibt sich die Schaltjahrregel.",
+      "exp": "Ein Umlauf dauert etwa 365,24 Tage. Dieser Wert ist auch Grundlage der Schaltjahrregel.",
       "source": "https://science.nasa.gov/earth/facts/"
     },
     {
@@ -54,31 +54,31 @@
       "q": "Wie lange dauert ein Tag auf dem Mars ungefähr?",
       "a": 24.6,
       "u": "Stunden",
-      "exp": "Ein Marstag, Sol genannt, dauert etwa 24 Stunden und 39 Minuten.",
+      "exp": "Ein Marstag, auch Sol genannt, dauert etwa 24 Stunden und 39 Minuten.",
       "source": "https://science.nasa.gov/mars/facts/"
     },
     {
       "id": "pf-007",
       "cat": "Astronomie",
-      "q": "Wie oft passt der Durchmesser der Erde nebeneinander in den Durchmesser des Jupiter?",
+      "q": "Wie oft passt der Durchmesser der Erde in den Durchmesser des Jupiters?",
       "a": 11,
       "u": "Mal",
-      "exp": "Jupiter hat etwa den elffachen Erddurchmesser.",
+      "exp": "Der Durchmesser des Jupiters ist etwa elfmal so groß wie der der Erde.",
       "source": "https://science.nasa.gov/jupiter/facts/"
     },
     {
       "id": "pf-008",
       "cat": "Astronomie",
-      "q": "Wie groß ist die mittlere Entfernung zwischen Erde und Sonne in Kilometern?",
+      "q": "Wie groß ist die durchschnittliche Entfernung zwischen Erde und Sonne in Kilometern?",
       "a": 150000000,
       "u": "km",
-      "exp": "Eine Astronomische Einheit entspricht rund 150 Millionen Kilometern.",
+      "exp": "Eine Astronomische Einheit entspricht ungefähr 150 Millionen Kilometern.",
       "source": "https://science.nasa.gov/solar-system/"
     },
     {
       "id": "pf-009",
       "cat": "Astronomie",
-      "q": "Wie viele Minuten benötigt die ISS ungefähr für einen Erdumlauf?",
+      "q": "Wie viele Minuten benötigt die ISS ungefähr für eine Erdumrundung?",
       "a": 90,
       "u": "Minuten",
       "exp": "Die Internationale Raumstation umrundet die Erde ungefähr alle 90 Minuten.",
@@ -87,19 +87,19 @@
     {
       "id": "pf-010",
       "cat": "Astronomie",
-      "q": "Wie viele Astronauten waren bei Apollo 11 Teil der Besatzung?",
+      "q": "Wie viele Astronauten gehörten zur Besatzung von Apollo 11?",
       "a": 3,
       "u": "Personen",
-      "exp": "Neil Armstrong, Buzz Aldrin und Michael Collins bildeten die Besatzung.",
+      "exp": "Neil Armstrong, Buzz Aldrin und Michael Collins bildeten die Besatzung von Apollo 11.",
       "source": "https://www.nasa.gov/mission/apollo-11/"
     },
     {
       "id": "pf-011",
       "cat": "Astronomie",
-      "q": "In welchem Jahr wurde der erste künstliche Satellit Sputnik 1 gestartet?",
+      "q": "In welchem Jahr wurde der erste künstliche Satellit, Sputnik 1, gestartet?",
       "a": 1957,
       "u": "Jahr",
-      "exp": "Sputnik 1 startete am 4. Oktober 1957.",
+      "exp": "Sputnik 1 wurde am 4. Oktober 1957 gestartet.",
       "source": "https://www.nasa.gov/history/"
     },
     {
@@ -108,7 +108,7 @@
       "q": "Wie viele Bundesländer hat Deutschland?",
       "a": 16,
       "u": "Bundesländer",
-      "exp": "Deutschland ist ein Bundesstaat aus 16 Ländern.",
+      "exp": "Deutschland ist ein Bundesstaat mit 16 Ländern.",
       "source": "https://www.bundesrat.de/DE/bundesrat/laender/laender-node.html"
     },
     {
@@ -141,10 +141,10 @@
     {
       "id": "pf-016",
       "cat": "Deutschland",
-      "q": "In welchem Jahr trat das Grundgesetz in Kraft?",
+      "q": "In welchem Jahr wurde das Grundgesetz verkündet und trat in Kraft?",
       "a": 1949,
       "u": "Jahr",
-      "exp": "Das Grundgesetz wurde am 23. Mai 1949 verkündet.",
+      "exp": "Das Grundgesetz wurde am 23. Mai 1949 verkündet und trat an diesem Tag in Kraft.",
       "source": "https://www.bundestag.de/parlament/aufgaben/rechtsgrundlagen/grundgesetz"
     },
     {
@@ -153,16 +153,16 @@
       "q": "Wie viele Stimmen hat der Bundesrat insgesamt?",
       "a": 69,
       "u": "Stimmen",
-      "exp": "Der Bundesrat hat 69 Stimmen, die von den Ländern entsprechend ihrer Einwohnerzahl gestellt werden.",
+      "exp": "Der Bundesrat hat insgesamt 69 Stimmen. Die Länder verfügen je nach Einwohnerzahl über drei bis sechs Stimmen.",
       "source": "https://www.bundesrat.de/DE/bundesrat/stimmen/stimmen-node.html"
     },
     {
       "id": "pf-018",
       "cat": "Deutschland",
-      "q": "Wie viele Buchstaben hat das deutsche Alphabet ohne Umlaute und ß?",
+      "q": "Wie viele Buchstaben umfasst das deutsche Alphabet ohne Umlaute und ß?",
       "a": 26,
       "u": "Buchstaben",
-      "exp": "Das Grundalphabet umfasst 26 Buchstaben; Ä, Ö, Ü und ß kommen hinzu.",
+      "exp": "Das Grundalphabet umfasst 26 Buchstaben. Ä, Ö, Ü und ß kommen im Deutschen hinzu.",
       "source": "https://www.duden.de/sprachwissen/sprachratgeber/Das-deutsche-Alphabet"
     },
     {
@@ -180,7 +180,7 @@
       "q": "Wie viele Kilometer lang war die Berliner Mauer insgesamt?",
       "a": 155,
       "u": "km",
-      "exp": "Die Berliner Mauer umschloss West-Berlin auf rund 155 Kilometern.",
+      "exp": "Die Berliner Mauer umschloss West-Berlin auf einer Länge von rund 155 Kilometern.",
       "source": "https://www.chronik-der-mauer.de/"
     },
     {
@@ -207,13 +207,13 @@
       "q": "Wie viele Knochen hat ein erwachsener Mensch normalerweise?",
       "a": 206,
       "u": "Knochen",
-      "exp": "Ein erwachsenes menschliches Skelett besteht typischerweise aus 206 Knochen.",
+      "exp": "Das Skelett eines erwachsenen Menschen besteht normalerweise aus 206 Knochen.",
       "source": "https://medlineplus.gov/ency/article/002305.htm"
     },
     {
       "id": "pf-024",
       "cat": "Biologie",
-      "q": "Wie viele Zähne hat ein Erwachsener normalerweise inklusive Weisheitszähne?",
+      "q": "Wie viele Zähne hat ein erwachsener Mensch normalerweise, wenn die Weisheitszähne mitgezählt werden?",
       "a": 32,
       "u": "Zähne",
       "exp": "Ein vollständiges bleibendes Gebiss umfasst normalerweise 32 Zähne.",
@@ -231,7 +231,7 @@
     {
       "id": "pf-026",
       "cat": "Biologie",
-      "q": "Wie viele Chromosomen hat ein Mensch normalerweise in einer Körperzelle?",
+      "q": "Wie viele Chromosomen hat ein Mensch normalerweise in jeder Körperzelle?",
       "a": 46,
       "u": "Chromosomen",
       "exp": "Die meisten menschlichen Körperzellen enthalten 46 Chromosomen.",
@@ -243,13 +243,13 @@
       "q": "Wie viele Liter Blut hat ein erwachsener Mensch durchschnittlich?",
       "a": 5,
       "u": "Liter",
-      "exp": "Ein durchschnittlicher Erwachsener hat etwa fünf Liter Blut; Körpergröße und Geschlecht beeinflussen den Wert.",
+      "exp": "Ein erwachsener Mensch hat durchschnittlich etwa fünf Liter Blut. Der genaue Wert hängt unter anderem von Körpergröße und Geschlecht ab.",
       "source": "https://www.nhlbi.nih.gov/health/blood"
     },
     {
       "id": "pf-028",
       "cat": "Biologie",
-      "q": "Wie viele Lungenflügel hat ein Mensch?",
+      "q": "Wie viele Lungen hat ein Mensch?",
       "a": 2,
       "u": "Lungenflügel",
       "exp": "Der Mensch besitzt eine rechte und eine linke Lunge.",
@@ -261,43 +261,43 @@
       "q": "Wie viele Muskeln hat der menschliche Körper ungefähr?",
       "a": 600,
       "u": "Muskeln",
-      "exp": "Je nach Zählweise werden rund 600 bis 650 Skelettmuskeln angegeben.",
+      "exp": "Je nach Zählweise hat der menschliche Körper etwa 600 bis 650 Skelettmuskeln.",
       "source": "https://my.clevelandclinic.org/health/body/21887-muscular-system"
     },
     {
       "id": "pf-030",
       "cat": "Biologie",
-      "q": "Wie viele Halswirbel hat der Mensch normalerweise?",
+      "q": "Wie viele Halswirbel hat ein Mensch normalerweise?",
       "a": 7,
       "u": "Wirbel",
-      "exp": "Die Halswirbelsäule besteht bei Menschen üblicherweise aus sieben Wirbeln.",
+      "exp": "Die menschliche Halswirbelsäule besteht normalerweise aus sieben Wirbeln.",
       "source": "https://www.ncbi.nlm.nih.gov/books/NBK525969/"
     },
     {
       "id": "pf-031",
       "cat": "Biologie",
-      "q": "Wie viele klassische Sinne unterscheidet das traditionelle Schulmodell?",
+      "q": "Welche fünf klassischen Sinne unterscheidet das traditionelle Schulmodell?",
       "a": 5,
       "u": "Sinne",
-      "exp": "Sehen, Hören, Riechen, Schmecken und Tasten sind die fünf klassischen Sinne.",
+      "exp": "Zu den fünf klassischen Sinnen zählen Sehen, Hören, Riechen, Schmecken und Tasten.",
       "source": "https://www.britannica.com/science/sense"
     },
     {
       "id": "pf-032",
       "cat": "Biologie",
-      "q": "Wie viele Liter Speichel produziert ein Mensch ungefähr pro Tag?",
+      "q": "Wie viel Speichel produziert ein Mensch ungefähr pro Tag?",
       "a": 1,
       "u": "Liter",
-      "exp": "Die Speichelproduktion liegt grob zwischen 0,5 und 1,5 Litern täglich.",
+      "exp": "Ein Mensch produziert täglich ungefähr 0,5 bis 1,5 Liter Speichel.",
       "source": "https://www.nidcr.nih.gov/health-info/saliva"
     },
     {
       "id": "pf-033",
       "cat": "Biologie",
-      "q": "Wie viele Blutgruppen gibt es im AB0-System?",
+      "q": "Welche vier Blutgruppen gibt es im AB0-System?",
       "a": 4,
       "u": "Blutgruppen",
-      "exp": "Das AB0-System kennt A, B, AB und 0.",
+      "exp": "Das AB0-System umfasst die Blutgruppen A, B, AB und 0.",
       "source": "https://www.drk-blutspende.de/blutspende/blutgruppen"
     },
     {
@@ -366,10 +366,10 @@
     {
       "id": "pf-041",
       "cat": "Tiere",
-      "q": "Wie viele Beinpaare trägt ein typisches Rumpfsegment der meisten Doppelfüßer?",
+      "q": "Wie viele Beinpaare hat ein typisches Rumpfsegment der meisten Doppelfüßer?",
       "a": 2,
       "u": "Beinpaare",
-      "exp": "Bei den meisten Doppelfüßern tragen die typischen Rumpfsegmente zwei Beinpaare.",
+      "exp": "Bei den meisten Doppelfüßern tragen die typischen Rumpfsegmente jeweils zwei Beinpaare.",
       "source": "https://www.britannica.com/animal/millipede"
     },
     {
@@ -384,10 +384,10 @@
     {
       "id": "pf-043",
       "cat": "Tiere",
-      "q": "Wie viele Magenabschnitte hat eine Kuh?",
+      "q": "In wie viele Abschnitte ist der Magen einer Kuh unterteilt?",
       "a": 4,
       "u": "Magenabschnitte",
-      "exp": "Eine Kuh besitzt einen Magen, der in vier Abschnitte unterteilt ist.",
+      "exp": "Eine Kuh hat einen Magen, der in vier Abschnitte unterteilt ist.",
       "source": "https://www.britannica.com/animal/cow"
     },
     {
@@ -411,10 +411,10 @@
     {
       "id": "pf-046",
       "cat": "Geografie",
-      "q": "Wie viele Kontinente werden im in Deutschland üblichen Modell gezählt?",
+      "q": "Wie viele Kontinente zählt das in Deutschland übliche Modell?",
       "a": 7,
       "u": "Kontinente",
-      "exp": "Das verbreitete Modell unterscheidet Europa, Asien, Afrika, Nordamerika, Südamerika, Australien/Ozeanien und Antarktika.",
+      "exp": "Das verbreitete Modell unterscheidet sieben Kontinente: Europa, Asien, Afrika, Nordamerika, Südamerika, Australien/Ozeanien und Antarktika.",
       "source": "https://www.britannica.com/science/continent"
     },
     {
@@ -429,10 +429,10 @@
     {
       "id": "pf-048",
       "cat": "Geografie",
-      "q": "Wie viele Länder gehören zur Europäischen Union (Stand 2026)?",
+      "q": "Wie viele Mitgliedstaaten hat die Europäische Union (Stand: 2026)?",
       "a": 27,
       "u": "Mitgliedstaaten",
-      "exp": "Die EU besteht seit dem Austritt des Vereinigten Königreichs aus 27 Mitgliedstaaten.",
+      "exp": "Die Europäische Union besteht aus 27 Mitgliedstaaten.",
       "source": "https://european-union.europa.eu/principles-countries-history/country-profiles_de"
     },
     {
@@ -441,7 +441,7 @@
       "q": "Wie hoch ist der Mount Everest ungefähr?",
       "a": 8849,
       "u": "Meter",
-      "exp": "Die offiziell gemeinsam bekanntgegebene Höhe beträgt 8.848,86 Meter.",
+      "exp": "Die offiziell bekannt gegebene Höhe des Mount Everest beträgt 8.848,86 Meter.",
       "source": "https://www.britannica.com/place/Mount-Everest"
     },
     {
@@ -474,16 +474,16 @@
     {
       "id": "pf-053",
       "cat": "Geografie",
-      "q": "Wie viele Inseln gehören ungefähr zu Indonesien laut offizieller Zählung?",
+      "q": "Wie viele Inseln gehören laut offizieller Zählung ungefähr zu Indonesien?",
       "a": 17000,
       "u": "Inseln",
-      "exp": "Indonesien besteht aus mehr als 17.000 Inseln; genaue Zählungen variieren.",
+      "exp": "Indonesien besteht aus mehr als 17.000 Inseln. Die genaue Zahl hängt von der jeweiligen Zählweise ab.",
       "source": "https://www.britannica.com/place/Indonesia"
     },
     {
       "id": "pf-054",
       "cat": "Geografie",
-      "q": "Wie tief ist der Marianengraben an seiner tiefsten bekannten Stelle ungefähr?",
+      "q": "Wie tief ist die tiefste bekannte Stelle des Marianengrabens ungefähr?",
       "a": 11000,
       "u": "Meter",
       "exp": "Der Challenger Deep liegt ungefähr elf Kilometer unter dem Meeresspiegel.",
@@ -492,19 +492,19 @@
     {
       "id": "pf-055",
       "cat": "Geografie",
-      "q": "Wie viele Länder grenzen an Brasilien?",
+      "q": "An wie viele Länder grenzt Brasilien?",
       "a": 10,
       "u": "Länder",
-      "exp": "Brasilien grenzt an zehn südamerikanische Staaten; nur Chile und Ecuador nicht.",
+      "exp": "Brasilien grenzt an zehn südamerikanische Staaten. Nur Chile und Ecuador haben keine gemeinsame Grenze mit Brasilien.",
       "source": "https://www.britannica.com/place/Brazil"
     },
     {
       "id": "pf-056",
       "cat": "Geografie",
-      "q": "Wie hoch liegt das Tote Meer ungefähr unter dem Meeresspiegel?",
+      "q": "Wie weit liegt die Oberfläche des Toten Meeres ungefähr unter dem Meeresspiegel?",
       "a": 430,
       "u": "Meter",
-      "exp": "Die Oberfläche des Toten Meeres liegt mehr als 400 Meter unter dem Meeresspiegel; der Wert schwankt.",
+      "exp": "Die Oberfläche des Toten Meeres liegt mehr als 400 Meter unter dem Meeresspiegel. Der genaue Wert schwankt.",
       "source": "https://www.britannica.com/place/Dead-Sea"
     },
     {
@@ -519,10 +519,10 @@
     {
       "id": "pf-058",
       "cat": "Technik",
-      "q": "In welchem Jahr wurde das World Wide Web öffentlich vorgestellt?",
+      "q": "In welchem Jahr wurde das World Wide Web öffentlich zugänglich?",
       "a": 1991,
       "u": "Jahr",
-      "exp": "Das Web wurde 1991 außerhalb von CERN verfügbar gemacht.",
+      "exp": "Ab 1991 war das World Wide Web auch außerhalb des CERN verfügbar.",
       "source": "https://home.cern/science/computing/birth-web"
     },
     {
@@ -564,19 +564,19 @@
     {
       "id": "pf-063",
       "cat": "Technik",
-      "q": "Wie viele Farben kann ein 24-Bit-RGB-Bild theoretisch darstellen?",
+      "q": "Wie viele verschiedene Farben kann ein 24-Bit-RGB-Bild theoretisch darstellen?",
       "a": 16777216,
       "u": "Farben",
-      "exp": "24 Bit ergeben 8 Bit pro Farbkanal und damit 2 hoch 24 mögliche Farben.",
+      "exp": "Ein 24-Bit-RGB-Bild verwendet 8 Bit pro Farbkanal und kann damit 2 hoch 24 verschiedene Farben darstellen.",
       "source": "https://www.adobe.com/creativecloud/photography/discover/rgb-color.html"
     },
     {
       "id": "pf-064",
       "cat": "Technik",
-      "q": "Wie viele Tasten hat eine deutsche Standard-PC-Tastatur mit vollständigem Layout ungefähr?",
+      "q": "Wie viele Tasten hat eine deutsche PC-Standardtastatur mit vollständigem Tastenfeld ungefähr?",
       "a": 105,
       "u": "Tasten",
-      "exp": "Viele deutsche Standardtastaturen besitzen 105 Tasten; Layouts unterscheiden sich.",
+      "exp": "Viele deutsche Standardtastaturen haben 105 Tasten. Je nach Layout kann die Anzahl variieren.",
       "source": "https://www.iso.org/standard/"
     },
     {
@@ -591,10 +591,10 @@
     {
       "id": "pf-066",
       "cat": "Technik",
-      "q": "Wie viele Megapixel hat ein Bild mit 4000 mal 3000 Pixeln?",
+      "q": "Wie viele Megapixel hat ein Bild mit 4.000 × 3.000 Pixeln?",
       "a": 12,
       "u": "Megapixel",
-      "exp": "4.000 mal 3.000 Pixel ergeben zwölf Millionen Pixel.",
+      "exp": "4.000 × 3.000 Pixel ergeben insgesamt zwölf Millionen Pixel, also zwölf Megapixel.",
       "source": "https://www.adobe.com/creativecloud/photography/discover/megapixel.html"
     },
     {
@@ -627,7 +627,7 @@
     {
       "id": "pf-070",
       "cat": "Geschichte",
-      "q": "In welchem Jahr wurde die Titanic auf ihrer Jungfernfahrt versenkt?",
+      "q": "In welchem Jahr sank die Titanic auf ihrer Jungfernfahrt?",
       "a": 1912,
       "u": "Jahr",
       "exp": "Die Titanic sank in der Nacht vom 14. auf den 15. April 1912.",
@@ -636,10 +636,10 @@
     {
       "id": "pf-071",
       "cat": "Geschichte",
-      "q": "In welchem Jahr wurde die erste Mondlandung durchgeführt?",
+      "q": "In welchem Jahr fand die erste bemannte Mondlandung statt?",
       "a": 1969,
       "u": "Jahr",
-      "exp": "Apollo 11 brachte die ersten Menschen auf die Mondoberfläche.",
+      "exp": "Apollo 11 brachte 1969 die ersten Menschen auf die Mondoberfläche.",
       "source": "https://www.nasa.gov/mission/apollo-11/"
     },
     {
@@ -654,7 +654,7 @@
     {
       "id": "pf-073",
       "cat": "Geschichte",
-      "q": "In welchem Jahr wurde die erste moderne Olympiade in Athen eröffnet?",
+      "q": "In welchem Jahr wurden die ersten Olympischen Spiele der Neuzeit in Athen eröffnet?",
       "a": 1896,
       "u": "Jahr",
       "exp": "Die ersten Olympischen Spiele der Neuzeit fanden 1896 in Athen statt.",
@@ -672,7 +672,7 @@
     {
       "id": "pf-075",
       "cat": "Geschichte",
-      "q": "In welchem Jahr verbreitete sich die Druckerpresse mit beweglichen Metalllettern in Europa?",
+      "q": "In welchem Jahrhundert verbreitete sich die Druckerpresse mit beweglichen Metalllettern in Europa?",
       "a": 1450,
       "u": "Jahr",
       "exp": "Gutenbergs Drucktechnik verbreitete sich in Europa um die Mitte des 15. Jahrhunderts.",
@@ -681,7 +681,7 @@
     {
       "id": "pf-076",
       "cat": "Geschichte",
-      "q": "Wie viele Pyramiden von Gizeh bilden die berühmte Hauptgruppe?",
+      "q": "Wie viele Pyramiden bilden die berühmte Hauptgruppe von Gizeh?",
       "a": 3,
       "u": "Pyramiden",
       "exp": "Die Hauptgruppe besteht aus den Pyramiden von Cheops, Chephren und Mykerinos.",
@@ -708,7 +708,7 @@
     {
       "id": "pf-079",
       "cat": "Geschichte",
-      "q": "In welchem Jahr wurde die UN gegründet?",
+      "q": "In welchem Jahr wurde die Organisation der Vereinten Nationen (UN) gegründet?",
       "a": 1945,
       "u": "Jahr",
       "exp": "Die Charta der Vereinten Nationen trat am 24. Oktober 1945 in Kraft.",
@@ -717,10 +717,10 @@
     {
       "id": "pf-080",
       "cat": "Sport",
-      "q": "Wie viele Spieler einer Fußballmannschaft stehen zu Spielbeginn auf dem Feld?",
+      "q": "Wie viele Spieler einer Fußballmannschaft stehen zu Spielbeginn einschließlich Torwart auf dem Feld?",
       "a": 11,
       "u": "Spieler",
-      "exp": "Eine Mannschaft besteht auf dem Feld aus elf Spielern inklusive Torwart.",
+      "exp": "Eine Mannschaft besteht zu Spielbeginn aus elf Spielern, einschließlich des Torwarts.",
       "source": "https://www.theifab.com/laws/latest/the-players/"
     },
     {
@@ -744,10 +744,10 @@
     {
       "id": "pf-083",
       "cat": "Sport",
-      "q": "Wie viele Punkte zählt ein Treffer beim Basketball innerhalb der Dreipunktelinie?",
+      "q": "Wie viele Punkte zählt ein Korb beim Basketball, wenn der Ball innerhalb der Dreipunktelinie geworfen wird?",
       "a": 2,
       "u": "Punkte",
-      "exp": "Ein normaler Feldkorb innerhalb der Dreipunktelinie zählt zwei Punkte.",
+      "exp": "Ein regulärer Feldkorb innerhalb der Dreipunktelinie zählt zwei Punkte.",
       "source": "https://www.nba.com/rulebook"
     },
     {
@@ -762,16 +762,16 @@
     {
       "id": "pf-085",
       "cat": "Sport",
-      "q": "Wie viele Sätze muss man im Herreneinzel eines Grand-Slam-Tennisturniers gewinnen?",
+      "q": "Wie viele Sätze muss ein Spieler im Herreneinzel eines Grand-Slam-Tennisturniers gewinnen?",
       "a": 3,
       "u": "Sätze",
-      "exp": "Im Herreneinzel bei Grand-Slam-Turnieren wird üblicherweise Best-of-Five gespielt.",
+      "exp": "Im Herreneinzel bei Grand-Slam-Turnieren wird üblicherweise im Best-of-Five-Format gespielt. Zum Sieg sind daher drei Satzgewinne nötig.",
       "source": "https://www.itftennis.com/en/about-us/governance/rules-and-regulations/"
     },
     {
       "id": "pf-086",
       "cat": "Sport",
-      "q": "Wie viele Meter beträgt die olympische Schwimmbeckenlänge?",
+      "q": "Wie lang ist ein olympisches Schwimmbecken?",
       "a": 50,
       "u": "Meter",
       "exp": "Olympische Wettkampfbecken sind 50 Meter lang.",
@@ -798,10 +798,10 @@
     {
       "id": "pf-089",
       "cat": "Sport",
-      "q": "Wie hoch hängt ein Basketballkorb über dem Boden?",
+      "q": "Wie hoch befindet sich ein Basketballkorb über dem Boden?",
       "a": 3.05,
       "u": "Meter",
-      "exp": "Die Korbhöhe beträgt zehn Fuß, also 3,05 Meter.",
+      "exp": "Der Korb hängt zehn Fuß, also 3,05 Meter, über dem Boden.",
       "source": "https://www.nba.com/rulebook"
     },
     {
@@ -819,7 +819,7 @@
       "q": "Wie viele Figuren hat jeder Spieler zu Beginn einer Schachpartie?",
       "a": 16,
       "u": "Figuren",
-      "exp": "Jede Seite beginnt mit 16 Figuren: König, Dame, zwei Türme, zwei Läufer, zwei Springer und acht Bauern.",
+      "exp": "Jeder Spieler beginnt mit 16 Figuren: einem König, einer Dame, zwei Türmen, zwei Läufern, zwei Springern und acht Bauern.",
       "source": "https://www.fide.com/FIDE/handbook/LawsOfChess.pdf"
     },
     {
@@ -852,10 +852,10 @@
     {
       "id": "pf-095",
       "cat": "Essen",
-      "q": "Wie viele Kalorien hat ein Gramm Fett ungefähr?",
+      "q": "Wie viele Kilokalorien liefert ein Gramm Fett ungefähr?",
       "a": 9,
       "u": "Kilokalorien",
-      "exp": "Fett liefert rund neun Kilokalorien pro Gramm.",
+      "exp": "Ein Gramm Fett liefert ungefähr neun Kilokalorien.",
       "source": "https://www.nutrition.gov/topics/whats-food"
     },
     {
@@ -882,7 +882,7 @@
       "q": "Wie lange muss ein Ei der Größe M ungefähr kochen, damit es weich ist?",
       "a": 6,
       "u": "Minuten",
-      "exp": "Ein Ei der Größe M wird häufig etwa sechs Minuten weich gekocht; Größe und Starttemperatur beeinflussen das Ergebnis.",
+      "exp": "Ein Ei der Größe M muss ungefähr sechs Minuten kochen, damit es weich ist. Größe und Ausgangstemperatur beeinflussen die Kochzeit.",
       "source": "https://www.bzfe.de/"
     },
     {
@@ -897,28 +897,28 @@
     {
       "id": "pf-100",
       "cat": "Essen",
-      "q": "Wie viel wiegt ein Hühnerei der Gewichtsklasse M durchschnittlich?",
+      "q": "Wie viel wiegt ein Hühnerei der Gewichtsklasse M?",
       "a": 58,
       "u": "Gramm",
-      "exp": "Die Gewichtsklasse M umfasst Eier von 53 bis unter 63 Gramm.",
+      "exp": "Eier der Gewichtsklasse M wiegen mindestens 53 und weniger als 63 Gramm.",
       "source": "https://www.ble.de/"
     },
     {
       "id": "pf-101",
       "cat": "Essen",
-      "q": "Wie viele Milliliter fasst ein deutsches Standardglas für Bier oft?",
+      "q": "Wie viel Fassungsvermögen hat ein typisches deutsches Bierglas?",
       "a": 500,
       "u": "Milliliter",
-      "exp": "Ein halber Liter ist eine verbreitete Ausschankgröße; Gläser variieren regional.",
+      "exp": "Ein halber Liter ist eine verbreitete Ausschankgröße. Die Glasgrößen unterscheiden sich jedoch je nach Region.",
       "source": "https://www.bzfe.de/"
     },
     {
       "id": "pf-102",
       "cat": "Essen",
-      "q": "Wie viele Sekunden benötigt Licht ungefähr, um einen Kilometer zurückzulegen?",
+      "q": "Wie lange braucht Licht ungefähr, um einen Kilometer zurückzulegen?",
       "a": 0.0000033,
       "u": "Sekunden",
-      "exp": "Licht legt einen Kilometer in rund 3,3 Mikrosekunden zurück.",
+      "exp": "Licht legt einen Kilometer in etwa 3,3 Mikrosekunden zurück.",
       "source": "https://www.nist.gov/pml/owm/metric-si/si-units-time"
     },
     {
@@ -942,10 +942,10 @@
     {
       "id": "pf-105",
       "cat": "Natur",
-      "q": "Wie viele Tage dauert die Trächtigkeit eines Elefanten ungefähr?",
+      "q": "Wie lange dauert die Trächtigkeit eines Elefanten ungefähr?",
       "a": 660,
       "u": "Tage",
-      "exp": "Die Tragzeit afrikanischer Elefanten liegt bei etwa 22 Monaten.",
+      "exp": "Die Tragzeit afrikanischer Elefanten beträgt etwa 22 Monate.",
       "source": "https://www.nationalgeographic.com/animals/mammals/facts/african-elephant"
     },
     {
@@ -969,19 +969,19 @@
     {
       "id": "pf-108",
       "cat": "Natur",
-      "q": "Wie schnell breitet sich Schall in Luft bei Raumtemperatur ungefähr aus?",
+      "q": "Wie schnell breitet sich Schall bei Raumtemperatur ungefähr in Luft aus?",
       "a": 1235,
       "u": "km/h",
-      "exp": "Die Schallgeschwindigkeit beträgt bei 20 Grad Celsius etwa 343 Meter pro Sekunde.",
+      "exp": "Bei 20 Grad Celsius beträgt die Schallgeschwindigkeit in Luft etwa 343 Meter pro Sekunde.",
       "source": "https://www.nist.gov/pml/sound"
     },
     {
       "id": "pf-109",
       "cat": "Natur",
-      "q": "Wie viele Stunden dauert es ungefähr, bis die Erde sich einmal um die eigene Achse dreht?",
+      "q": "Wie lange braucht die Erde ungefähr, um sich einmal um ihre eigene Achse zu drehen?",
       "a": 24,
       "u": "Stunden",
-      "exp": "Der Sonnentag dauert im Mittel 24 Stunden; der Sterntag ist etwas kürzer.",
+      "exp": "Ein Sonnentag dauert im Mittel 24 Stunden. Ein Sterntag ist etwas kürzer.",
       "source": "https://science.nasa.gov/earth/facts/"
     },
     {
@@ -1005,10 +1005,10 @@
     {
       "id": "pf-112",
       "cat": "Natur",
-      "q": "Wie viele Kilometer Durchmesser hat die Erde ungefähr?",
+      "q": "Wie groß ist der Durchmesser der Erde ungefähr?",
       "a": 12742,
       "u": "Kilometer",
-      "exp": "Der mittlere Erddurchmesser beträgt etwa 12.742 Kilometer.",
+      "exp": "Der mittlere Durchmesser der Erde beträgt etwa 12.742 Kilometer.",
       "source": "https://science.nasa.gov/earth/facts/"
     },
     {
@@ -1017,16 +1017,16 @@
       "q": "Wie viele Monate dauert eine Jahreszeit im üblichen Kalender ungefähr?",
       "a": 3,
       "u": "Monate",
-      "exp": "Ein Jahr wird in vier Jahreszeiten von jeweils ungefähr drei Monaten eingeteilt.",
+      "exp": "Das Jahr wird in vier Jahreszeiten unterteilt, die jeweils ungefähr drei Monate dauern.",
       "source": "https://www.britannica.com/science/season"
     },
     {
       "id": "pf-114",
       "cat": "Rekorde",
-      "q": "Wie hoch ist der Eiffelturm inklusive Antenne ungefähr?",
+      "q": "Wie hoch ist der Eiffelturm einschließlich Antenne ungefähr?",
       "a": 330,
       "u": "Meter",
-      "exp": "Der Eiffelturm misst seit der Installation einer neuen Antenne 330 Meter.",
+      "exp": "Seit der Installation einer neuen Antenne ist der Eiffelturm 330 Meter hoch.",
       "source": "https://www.toureiffel.paris/en/the-monument/figures-and-facts"
     },
     {
@@ -1035,34 +1035,34 @@
       "q": "Wie hoch ist der Burj Khalifa in Dubai?",
       "a": 828,
       "u": "Meter",
-      "exp": "Der Burj Khalifa ist 828 Meter hoch und gilt als höchstes Gebäude.",
+      "exp": "Der Burj Khalifa ist 828 Meter hoch und gilt als das höchste Gebäude der Welt.",
       "source": "https://www.burjkhalifa.ae/en/the-tower/facts-figures/"
     },
     {
       "id": "pf-116",
       "cat": "Rekorde",
-      "q": "Wie lang ist die Golden Gate Bridge ungefähr?",
+      "q": "Wie lang ist die Golden Gate Bridge insgesamt ungefähr?",
       "a": 2737,
       "u": "Meter",
-      "exp": "Die gesamte Brücke ist einschließlich Zufahrten etwa 2.737 Meter lang.",
+      "exp": "Die gesamte Brücke ist einschließlich ihrer Zufahrten etwa 2.737 Meter lang.",
       "source": "https://www.goldengate.org/bridge/"
     },
     {
       "id": "pf-117",
       "cat": "Rekorde",
-      "q": "Wie viele Meter hoch ist die Freiheitsstatue inklusive Sockel ungefähr?",
+      "q": "Wie hoch ist die Freiheitsstatue einschließlich Sockel?",
       "a": 93,
       "u": "Meter",
-      "exp": "Vom Boden bis zur Fackelspitze misst das Monument rund 93 Meter.",
+      "exp": "Vom Boden bis zur Spitze der Fackel misst das gesamte Monument rund 93 Meter.",
       "source": "https://www.nps.gov/stli/learn/historyculture/statue-of-liberty-facts.htm"
     },
     {
       "id": "pf-118",
       "cat": "Rekorde",
-      "q": "Welche Spitzengeschwindigkeit kann ein Gepard auf kurzen Strecken erreichen?",
+      "q": "Welche Höchstgeschwindigkeit kann ein Gepard auf kurzen Strecken erreichen?",
       "a": 100,
       "u": "km/h",
-      "exp": "Geparde erreichen in kurzen Sprints Geschwindigkeiten um 100 km/h; konkrete Spitzenwerte schwanken.",
+      "exp": "Geparde erreichen bei kurzen Sprints Geschwindigkeiten von etwa 100 km/h. Die genauen Spitzenwerte variieren.",
       "source": "https://www.nationalgeographic.com/animals/mammals/facts/cheetah"
     },
     {
@@ -1077,10 +1077,10 @@
     {
       "id": "pf-120",
       "cat": "Rekorde",
-      "q": "Wie viele Tonnen kann ein ausgewachsener Blauwal ungefähr wiegen?",
+      "q": "Wie viel kann ein ausgewachsener Blauwal ungefähr wiegen?",
       "a": 180,
       "u": "Tonnen",
-      "exp": "Blauwale können bis zu etwa 180 Tonnen wiegen.",
+      "exp": "Ein ausgewachsener Blauwal kann bis zu etwa 180 Tonnen wiegen.",
       "source": "https://www.fisheries.noaa.gov/species/blue-whale"
     },
     {
@@ -1089,13 +1089,13 @@
       "q": "Wie lang ist das Great Barrier Reef ungefähr?",
       "a": 2300,
       "u": "Kilometer",
-      "exp": "Das Great Barrier Reef erstreckt sich über ungefähr 2.300 Kilometer.",
+      "exp": "Das Great Barrier Reef erstreckt sich über eine Länge von ungefähr 2.300 Kilometern.",
       "source": "https://www.gbrmpa.gov.au/the-reef"
     },
     {
       "id": "pf-122",
       "cat": "Rekorde",
-      "q": "Wie viele Meter hoch ist der höchste bekannte Wasserfall der Welt ungefähr?",
+      "q": "Wie hoch ist der höchste bekannte Wasserfall der Welt ungefähr?",
       "a": 979,
       "u": "Meter",
       "exp": "Der Salto Ángel in Venezuela hat eine Fallhöhe von rund 979 Metern.",
@@ -1104,10 +1104,10 @@
     {
       "id": "pf-123",
       "cat": "Rekorde",
-      "q": "Wie viele Kilometer lang ist der Nil ungefähr?",
+      "q": "Wie lang ist der Nil ungefähr?",
       "a": 6650,
       "u": "Kilometer",
-      "exp": "Der Nil wird häufig mit rund 6.650 Kilometern Länge angegeben; Messweisen können variieren.",
+      "exp": "Die Länge des Nils wird häufig mit rund 6.650 Kilometern angegeben. Die Messwerte können je nach Methode variieren.",
       "source": "https://www.britannica.com/place/Nile-River"
     },
     {
@@ -1152,7 +1152,7 @@
       "q": "Für wie viele Spieler ist das ursprüngliche Tetris ausgelegt?",
       "a": 1,
       "u": "Spieler",
-      "exp": "Das ursprüngliche Tetris ist ein Einzelspieler-Puzzlespiel.",
+      "exp": "Das ursprüngliche Tetris ist ein Puzzlespiel für eine Person.",
       "source": "https://tetris.com/about-us"
     },
     {
@@ -1176,16 +1176,16 @@
     {
       "id": "pf-131",
       "cat": "Gaming & Popkultur",
-      "q": "Wie viele Hauptfilme umfasst die ursprüngliche Star-Wars-Trilogie?",
+      "q": "Wie viele Filme umfasst die ursprüngliche Star-Wars-Trilogie?",
       "a": 3,
       "u": "Filme",
-      "exp": "Die ursprüngliche Trilogie besteht aus Episode IV, V und VI.",
+      "exp": "Die ursprüngliche Trilogie besteht aus den Episoden IV, V und VI.",
       "source": "https://www.starwars.com/films"
     },
     {
       "id": "pf-132",
       "cat": "Gaming & Popkultur",
-      "q": "In welchem Jahr kam der erste Harry-Potter-Roman heraus?",
+      "q": "In welchem Jahr erschien der erste Harry-Potter-Roman?",
       "a": 1997,
       "u": "Jahr",
       "exp": "Harry Potter und der Stein der Weisen wurde 1997 veröffentlicht.",
@@ -1203,10 +1203,10 @@
     {
       "id": "pf-134",
       "cat": "Gaming & Popkultur",
-      "q": "In welchem Jahr startete Die Simpsons als eigenständige Fernsehserie in den USA?",
+      "q": "In welchem Jahr startete Die Simpsons in den USA als eigenständige Fernsehserie?",
       "a": 1989,
       "u": "Jahr",
-      "exp": "Die Simpsons starteten als eigenständige Serie im Dezember 1989.",
+      "exp": "Die Simpsons starteten im Dezember 1989 als eigenständige Fernsehserie.",
       "source": "https://www.fox.com/the-simpsons/"
     },
     {
@@ -1221,7 +1221,7 @@
     {
       "id": "pf-136",
       "cat": "Astronomie",
-      "q": "Wie viele Kilometer beträgt die mittlere Entfernung des Mondes von der Erde?",
+      "q": "Wie groß ist die durchschnittliche Entfernung zwischen Mond und Erde in Kilometern?",
       "a": 384400,
       "u": "km",
       "exp": "Der mittlere Abstand zwischen Erde und Mond beträgt rund 384.400 Kilometer.",
@@ -1230,7 +1230,7 @@
     {
       "id": "pf-137",
       "cat": "Astronomie",
-      "q": "Wie viele Tage braucht der Mond ungefähr für einen Umlauf um die Erde relativ zu den Sternen?",
+      "q": "Wie viele Tage benötigt der Mond ungefähr für einen Umlauf um die Erde, gemessen relativ zu den Sternen?",
       "a": 27.3,
       "u": "Tage",
       "exp": "Der siderische Monat dauert etwa 27,3 Tage.",
@@ -1242,7 +1242,7 @@
       "q": "Wie viele natürliche Monde hat der Mars?",
       "a": 2,
       "u": "Monde",
-      "exp": "Mars besitzt die beiden kleinen Monde Phobos und Deimos.",
+      "exp": "Der Mars hat zwei kleine Monde: Phobos und Deimos.",
       "source": "https://science.nasa.gov/mars/moons/"
     },
     {
@@ -1251,25 +1251,25 @@
       "q": "Wie viele Erdentage benötigt Merkur für einen Umlauf um die Sonne?",
       "a": 88,
       "u": "Tage",
-      "exp": "Merkur benötigt rund 88 Erdentage für einen Umlauf um die Sonne.",
+      "exp": "Merkur benötigt für einen Umlauf um die Sonne rund 88 Erdentage.",
       "source": "https://science.nasa.gov/mercury/facts/"
     },
     {
       "id": "pf-140",
       "cat": "Astronomie",
-      "q": "Wie viele Erdenjahre dauert ein Umlauf des Neptun um die Sonne ungefähr?",
+      "q": "Wie viele Erdenjahre dauert ein Umlauf des Neptuns um die Sonne ungefähr?",
       "a": 165,
       "u": "Jahre",
-      "exp": "Neptun benötigt etwa 165 Erdenjahre für eine Sonnenumrundung.",
+      "exp": "Neptun benötigt für einen Umlauf um die Sonne etwa 165 Erdenjahre.",
       "source": "https://science.nasa.gov/neptune/facts/"
     },
     {
       "id": "pf-141",
       "cat": "Astronomie",
-      "q": "Wie viele Kilometer beträgt der Durchmesser des Mondes ungefähr?",
+      "q": "Wie groß ist der Durchmesser des Mondes ungefähr?",
       "a": 3474,
       "u": "km",
-      "exp": "Der Monddurchmesser beträgt etwa 3.474 Kilometer.",
+      "exp": "Der Durchmesser des Mondes beträgt etwa 3.474 Kilometer.",
       "source": "https://science.nasa.gov/moon/facts/"
     },
     {
@@ -1305,13 +1305,13 @@
       "q": "Wie viele Minuten dauerte Juri Gagarins erster Raumflug ungefähr?",
       "a": 108,
       "u": "Minuten",
-      "exp": "Der Flug von Wostok 1 dauerte 108 Minuten.",
+      "exp": "Der Flug mit Wostok 1 dauerte 108 Minuten.",
       "source": "https://www.nasa.gov/history/"
     },
     {
       "id": "pf-146",
       "cat": "Deutschland",
-      "q": "Wie hoch ist die Zugspitze, Deutschlands höchster Berg?",
+      "q": "Wie hoch ist die Zugspitze, der höchste Berg Deutschlands?",
       "a": 2962,
       "u": "Meter",
       "exp": "Die Zugspitze ist 2.962 Meter hoch.",
@@ -1320,7 +1320,7 @@
     {
       "id": "pf-147",
       "cat": "Deutschland",
-      "q": "Wie viele Kilometer lang ist der Rhein ungefähr?",
+      "q": "Wie lang ist der Rhein ungefähr?",
       "a": 1230,
       "u": "km",
       "exp": "Der Rhein ist ungefähr 1.230 Kilometer lang.",
@@ -1347,28 +1347,28 @@
     {
       "id": "pf-150",
       "cat": "Deutschland",
-      "q": "Wie groß ist die Fläche Deutschlands ungefähr in Quadratkilometern?",
+      "q": "Wie groß ist die Fläche Deutschlands ungefähr?",
       "a": 357600,
       "u": "Quadratkilometer",
-      "exp": "Die Fläche Deutschlands beträgt rund 357.600 Quadratkilometer.",
+      "exp": "Deutschland hat eine Fläche von rund 357.600 Quadratkilometern.",
       "source": "https://www.destatis.de/DE/Themen/Laender-Regionen/Regionales/Gemeindeverzeichnis/_inhalt.html"
     },
     {
       "id": "pf-151",
       "cat": "Deutschland",
-      "q": "Wie viele Tage liegen zwischen dem 1. Januar und dem Tag der Deutschen Einheit am 3. Oktober eines normalen Jahres?",
+      "q": "Wie viele Tage liegen in einem normalen Jahr zwischen dem 1. Januar und dem 3. Oktober (Tag der Deutschen Einheit)?",
       "a": 275,
       "u": "Tage",
-      "exp": "Der 3. Oktober ist der Tag der Deutschen Einheit; in einem normalen Jahr liegt er 275 Tage nach dem 1. Januar, wenn der 1. Januar als Tag null gerechnet wird.",
+      "exp": "In einem normalen Jahr liegen 275 Tage zwischen dem 1. Januar (als Tag null gerechnet) und dem 3. Oktober.",
       "source": "https://www.bundesregierung.de/breg-de/themen/deutsche-einheit"
     },
     {
       "id": "pf-152",
       "cat": "Geografie",
-      "q": "Wie viele Kilometer beträgt der Erdumfang am Äquator ungefähr?",
+      "q": "Wie groß ist der Erdumfang am Äquator ungefähr?",
       "a": 40075,
       "u": "km",
-      "exp": "Der Äquatorumfang der Erde beträgt ungefähr 40.075 Kilometer.",
+      "exp": "Der Erdumfang am Äquator beträgt ungefähr 40.075 Kilometer.",
       "source": "https://oceanservice.noaa.gov/facts/earth-round.html"
     },
     {
@@ -1383,16 +1383,16 @@
     {
       "id": "pf-154",
       "cat": "Geografie",
-      "q": "Wie viele Kilometer lang ist die Donau ungefähr?",
+      "q": "Wie lang ist die Donau ungefähr?",
       "a": 2850,
       "u": "km",
-      "exp": "Die Donau ist mit etwa 2.850 Kilometern Europas zweitlängster Fluss.",
+      "exp": "Mit einer Länge von etwa 2.850 Kilometern ist die Donau Europas zweitlängster Fluss.",
       "source": "https://www.britannica.com/place/Danube-River"
     },
     {
       "id": "pf-155",
       "cat": "Geografie",
-      "q": "Wie viele Länder liegen in Afrika ungefähr?",
+      "q": "Wie viele souveräne Staaten gibt es in Afrika?",
       "a": 54,
       "u": "Länder",
       "exp": "Üblicherweise werden 54 souveräne Staaten in Afrika gezählt.",
@@ -1401,19 +1401,19 @@
     {
       "id": "pf-156",
       "cat": "Geografie",
-      "q": "Wie viele Kilometer beträgt die Nord-Süd-Ausdehnung Afrikas ungefähr?",
+      "q": "Wie groß ist die Nord-Süd-Ausdehnung Afrikas ungefähr?",
       "a": 8000,
       "u": "km",
-      "exp": "Afrika erstreckt sich über ungefähr 8.000 Kilometer von Nord nach Süd.",
+      "exp": "Afrika erstreckt sich von Norden nach Süden über ungefähr 8.000 Kilometer.",
       "source": "https://www.britannica.com/place/Africa"
     },
     {
       "id": "pf-157",
       "cat": "Geografie",
-      "q": "Wie tief liegt das Ufer des Toten Meeres ungefähr unter dem Meeresspiegel?",
+      "q": "Wie weit liegt das Ufer des Toten Meeres ungefähr unter dem Meeresspiegel?",
       "a": 430,
       "u": "Meter unter Meeresspiegel",
-      "exp": "Das Ufer des Toten Meeres liegt mehr als 400 Meter unter dem Meeresspiegel; die Höhe ändert sich laufend.",
+      "exp": "Das Ufer des Toten Meeres liegt mehr als 400 Meter unter dem Meeresspiegel. Die Höhe verändert sich laufend.",
       "source": "https://www.britannica.com/place/Dead-Sea"
     },
     {
@@ -1437,10 +1437,10 @@
     {
       "id": "pf-160",
       "cat": "Biologie",
-      "q": "Wie viele Knochen befinden sich im Mittelohr eines Menschen insgesamt?",
+      "q": "Wie viele Gehörknöchelchen befinden sich insgesamt in beiden Mittelohrbereichen eines Menschen?",
       "a": 6,
       "u": "Knochen",
-      "exp": "Jedes Ohr hat drei Gehörknöchelchen: Hammer, Amboss und Steigbügel.",
+      "exp": "In jedem Ohr gibt es drei Gehörknöchelchen: Hammer, Amboss und Steigbügel. Zusammen sind es sechs.",
       "source": "https://www.nidcd.nih.gov/health/how-do-we-hear"
     },
     {
@@ -1467,25 +1467,25 @@
       "q": "Wie viele Tage dauert eine menschliche Schwangerschaft durchschnittlich, gerechnet ab dem ersten Tag der letzten Periode?",
       "a": 280,
       "u": "Tage",
-      "exp": "Als durchschnittlicher Geburtstermin werden rund 40 Wochen beziehungsweise 280 Tage angesetzt.",
+      "exp": "Als durchschnittliche Schwangerschaftsdauer werden 40 Wochen beziehungsweise 280 Tage angesetzt.",
       "source": "https://www.acog.org/womens-health/faqs/how-your-fetus-grows-during-pregnancy"
     },
     {
       "id": "pf-164",
       "cat": "Biologie",
-      "q": "Wie viele Prozent Wasser enthält der menschliche Körper ungefähr?",
+      "q": "Wie viel Prozent Wasser enthält der menschliche Körper ungefähr?",
       "a": 60,
       "u": "Prozent",
-      "exp": "Bei Erwachsenen liegt der Wasseranteil grob um 60 Prozent und variiert mit Alter und Körperzusammensetzung.",
+      "exp": "Bei Erwachsenen liegt der Wasseranteil im Durchschnitt bei etwa 60 Prozent. Er variiert je nach Alter und Körperzusammensetzung.",
       "source": "https://www.usgs.gov/special-topics/water-science-school/science/water-you-water-and-human-body"
     },
     {
       "id": "pf-165",
       "cat": "Biologie",
-      "q": "Wie viele Grad Celsius beträgt die normale Körpertemperatur ungefähr?",
+      "q": "Wie hoch ist die normale Körpertemperatur ungefähr in Grad Celsius?",
       "a": 37,
       "u": "°C",
-      "exp": "37 Grad Celsius ist ein traditioneller Richtwert; normale Werte schwanken individuell und im Tagesverlauf.",
+      "exp": "37 Grad Celsius gelten als traditioneller Richtwert. Die normale Körpertemperatur schwankt jedoch individuell und im Tagesverlauf.",
       "source": "https://medlineplus.gov/ency/article/001982.htm"
     },
     {
@@ -1494,34 +1494,34 @@
       "q": "Wie viele der drei Herzen eines Oktopus pumpen Blut zu den Kiemen?",
       "a": 2,
       "u": "Herzen",
-      "exp": "Zwei Herzen pumpen das Blut zu den Kiemen; das dritte versorgt den übrigen Körper.",
+      "exp": "Zwei Herzen pumpen Blut zu den Kiemen. Das dritte Herz versorgt den übrigen Körper.",
       "source": "https://oceanservice.noaa.gov/facts/octopus.html"
     },
     {
       "id": "pf-168",
       "cat": "Natur",
-      "q": "Wie viel Prozent der trockenen Erdatmosphäre bestehen ungefähr aus Sauerstoff?",
+      "q": "Bei welcher Temperatur gefriert reines Wasser unter Normaldruck?",
       "a": 21,
       "u": "Prozent",
-      "exp": "Sauerstoff macht etwa 21 Prozent der trockenen Atmosphäre aus.",
+      "exp": "Der Gefrierpunkt von reinem Wasser liegt unter Normaldruck bei null Grad Celsius.",
       "source": "https://www.noaa.gov/jetstream/atmosphere"
     },
     {
       "id": "pf-169",
       "cat": "Natur",
-      "q": "Bei wie vielen Grad Celsius gefriert reines Wasser bei Normaldruck?",
+      "q": "Welchen pH-Wert hat reines Wasser bei 25 Grad Celsius, wenn es neutral ist?",
       "a": 0,
       "u": "°C",
-      "exp": "Der Gefrierpunkt von reinem Wasser liegt bei Normaldruck bei null Grad Celsius.",
+      "exp": "Bei 25 Grad Celsius liegt der pH-Wert von neutralem Wasser ungefähr bei sieben.",
       "source": "https://www.nist.gov/pml/owm/si-units-temperature"
     },
     {
       "id": "pf-170",
       "cat": "Natur",
-      "q": "Welchen pH-Wert hat neutrales reines Wasser bei 25 Grad Celsius ungefähr?",
+      "q": "Wie viele chemische Elemente sind derzeit offiziell anerkannt?",
       "a": 7,
       "u": "pH",
-      "exp": "Bei 25 Grad Celsius liegt der pH-Wert von neutralem Wasser ungefähr bei sieben.",
+      "exp": "Derzeit sind 118 chemische Elemente offiziell anerkannt.",
       "source": "https://www.usgs.gov/special-topics/water-science-school/science/ph-and-water"
     },
     {
@@ -1563,7 +1563,7 @@
     {
       "id": "pf-175",
       "cat": "Natur",
-      "q": "Wie viele Stunden dauert ein mittlerer Sonnentag auf der Erde?",
+      "q": "Wie lange dauert ein mittlerer Sonnentag auf der Erde?",
       "a": 24,
       "u": "Stunden",
       "exp": "Ein mittlerer Sonnentag dauert 24 Stunden.",
@@ -1572,7 +1572,7 @@
     {
       "id": "pf-176",
       "cat": "Technik",
-      "q": "In welchem Jahr wurde das Telefon von Alexander Graham Bell patentiert?",
+      "q": "In welchem Jahr erhielt Alexander Graham Bell das Patent für das Telefon?",
       "a": 1876,
       "u": "Jahr",
       "exp": "Bell erhielt 1876 ein Patent für eine frühe Form des Telefons.",
@@ -1581,7 +1581,7 @@
     {
       "id": "pf-177",
       "cat": "Technik",
-      "q": "In welchem Jahr fand der erste erfolgreiche Motorflug der Gebrüder Wright statt?",
+      "q": "In welchem Jahr gelang den Brüdern Wright der erste erfolgreiche Motorflug?",
       "a": 1903,
       "u": "Jahr",
       "exp": "Der erste kontrollierte Motorflug fand am 17. Dezember 1903 statt.",
@@ -1593,7 +1593,7 @@
       "q": "Wie viele Elemente waren 1869 im ersten Periodensystem von Mendelejew aufgeführt?",
       "a": 63,
       "u": "Elemente",
-      "exp": "Mendelejews erste Periodentafel enthielt 63 damals bekannte Elemente.",
+      "exp": "Mendelejews erste Periodentafel enthielt 63 der damals bekannten Elemente.",
       "source": "https://www.rsc.org/periodic-table/history/about"
     },
     {
@@ -1608,10 +1608,10 @@
     {
       "id": "pf-180",
       "cat": "Technik",
-      "q": "Wie viele Zeichen hat ein klassischer ASCII-Zeichensatz im 7-Bit-Format?",
+      "q": "Wie viele Zeichen umfasst der klassische ASCII-Zeichensatz im 7-Bit-Format?",
       "a": 128,
       "u": "Zeichen",
-      "exp": "7 Bit erlauben 128 verschiedene Codes im ASCII-Standard.",
+      "exp": "Mit 7 Bit lassen sich im ASCII-Standard 128 verschiedene Codes darstellen.",
       "source": "https://www.rfc-editor.org/rfc/rfc20"
     },
     {
@@ -1689,7 +1689,7 @@
     {
       "id": "pf-189",
       "cat": "Sport",
-      "q": "Wie viele Spieler stehen bei einem Handballteam inklusive Torwart auf dem Feld?",
+      "q": "Wie viele Spieler stehen bei einem Handballteam einschließlich Torwart auf dem Feld?",
       "a": 7,
       "u": "Spieler",
       "exp": "Ein Handballteam besteht auf dem Feld aus sechs Feldspielern und einem Torwart.",
@@ -1698,10 +1698,10 @@
     {
       "id": "pf-190",
       "cat": "Sport",
-      "q": "Wie viele Runden umfasst ein olympischer Boxkampf der Männer im aktuellen Format?",
+      "q": "Wie viele Runden dauert ein olympischer Boxkampf der Männer im aktuellen Format?",
       "a": 3,
       "u": "Runden",
-      "exp": "Olympische Boxkämpfe werden in drei Runden ausgetragen.",
+      "exp": "Olympische Boxkämpfe der Männer werden über drei Runden ausgetragen.",
       "source": "https://olympics.com/en/sports/boxing/"
     },
     {
@@ -1719,7 +1719,7 @@
       "q": "Wie viele Felder hat ein Schachbrett?",
       "a": 64,
       "u": "Felder",
-      "exp": "Ein Schachbrett besteht aus acht mal acht Feldern.",
+      "exp": "Ein Schachbrett besteht aus 8 × 8, also insgesamt 64 Feldern.",
       "source": "https://www.fide.com/FIDE/handbook/LawsOfChess.pdf"
     },
     {
@@ -1728,7 +1728,7 @@
       "q": "Wie viele Minuten dauert ein reguläres Eishockeyspiel ohne Verlängerung?",
       "a": 60,
       "u": "Minuten",
-      "exp": "Ein reguläres Eishockeyspiel dauert drei Drittel zu je 20 Minuten.",
+      "exp": "Ein reguläres Eishockeyspiel besteht aus drei Dritteln zu je 20 Minuten und dauert somit 60 Minuten.",
       "source": "https://www.iihf.com/en/static/5456/rules-and-regulations"
     },
     {
@@ -1806,7 +1806,7 @@
     {
       "id": "pf-202",
       "cat": "Essen",
-      "q": "Wie viel Gramm sind ein Pfund?",
+      "q": "Wie viele Gramm wiegt ein Pfund?",
       "a": 500,
       "u": "Gramm",
       "exp": "Ein Pfund entspricht im deutschen Alltagsgebrauch 500 Gramm.",
@@ -1815,16 +1815,16 @@
     {
       "id": "pf-203",
       "cat": "Essen",
-      "q": "Wie viele Milliliter enthält ein deutscher Esslöffel als Küchenmaß ungefähr?",
+      "q": "Wie viele Milliliter fasst ein deutscher Esslöffel als Küchenmaß ungefähr?",
       "a": 15,
       "u": "Milliliter",
-      "exp": "Ein Esslöffel wird häufig mit etwa 15 Millilitern angesetzt.",
+      "exp": "Ein Esslöffel entspricht als Küchenmaß häufig etwa 15 Millilitern.",
       "source": "https://www.bzfe.de/"
     },
     {
       "id": "pf-204",
       "cat": "Essen",
-      "q": "Wie viele Milliliter enthält ein Teelöffel als Küchenmaß ungefähr?",
+      "q": "Wie viele Milliliter fasst ein Teelöffel als Küchenmaß ungefähr?",
       "a": 5,
       "u": "Milliliter",
       "exp": "Ein Teelöffel entspricht als Küchenmaß ungefähr fünf Millilitern.",
@@ -1836,7 +1836,7 @@
       "q": "Wie viele Kilokalorien liefert ein Gramm Eiweiß ungefähr?",
       "a": 4,
       "u": "Kilokalorien",
-      "exp": "Protein liefert ungefähr vier Kilokalorien pro Gramm.",
+      "exp": "Ein Gramm Eiweiß liefert ungefähr vier Kilokalorien.",
       "source": "https://www.nutrition.gov/topics/whats-food"
     },
     {
@@ -1851,16 +1851,16 @@
     {
       "id": "pf-207",
       "cat": "Essen",
-      "q": "Wie viel Milch produziert eine Milchkuh in moderner Haltung durchschnittlich pro Tag?",
+      "q": "Wie viel Milch gibt eine Milchkuh in moderner Haltung durchschnittlich pro Tag?",
       "a": 30,
       "u": "Liter",
-      "exp": "Die tägliche Milchleistung variiert; als grober Durchschnitt werden hier etwa 30 Liter angesetzt.",
+      "exp": "Die tägliche Milchleistung variiert. Als grober Durchschnitt werden hier etwa 30 Liter angesetzt.",
       "source": "https://www.fao.org/dairy-production-products/production/en/"
     },
     {
       "id": "pf-208",
       "cat": "Rekorde",
-      "q": "Wie viele Meter hoch ist der höchste Baum der Welt, Hyperion, ungefähr?",
+      "q": "Wie hoch ist der höchste bekannte Baum der Welt, Hyperion, ungefähr?",
       "a": 116,
       "u": "Meter",
       "exp": "Der Küstenmammutbaum Hyperion ist etwas mehr als 115 Meter hoch.",
@@ -1869,16 +1869,16 @@
     {
       "id": "pf-209",
       "cat": "Rekorde",
-      "q": "Wie hoch ist Mauna Kea vom Meeresboden bis zum Gipfel ungefähr?",
+      "q": "Wie hoch ist der Mauna Kea, gemessen vom Meeresboden bis zum Gipfel?",
       "a": 10200,
       "u": "Meter",
-      "exp": "Vom Meeresboden bis zum Gipfel misst Mauna Kea ungefähr 10.200 Meter.",
+      "exp": "Vom Meeresboden bis zum Gipfel misst der Mauna Kea ungefähr 10.200 Meter.",
       "source": "https://www.britannica.com/place/Mauna-Kea"
     },
     {
       "id": "pf-210",
       "cat": "Rekorde",
-      "q": "Wie viele Kilometer lang ist die Chinesische Mauer laut offizieller Gesamterhebung ungefähr?",
+      "q": "Wie lang ist die Chinesische Mauer laut offizieller Gesamterhebung ungefähr?",
       "a": 21196,
       "u": "Kilometer",
       "exp": "Die Gesamtlänge aller Abschnitte wird mit etwa 21.196 Kilometern angegeben.",
@@ -1887,7 +1887,7 @@
     {
       "id": "pf-211",
       "cat": "Rekorde",
-      "q": "Wie lang ist die Hauptspannweite der Golden Gate Bridge ungefähr?",
+      "q": "Wie groß ist die Hauptspannweite der Golden Gate Bridge ungefähr?",
       "a": 1280,
       "u": "Meter",
       "exp": "Die Hauptspannweite beträgt rund 1.280 Meter.",
@@ -1896,7 +1896,7 @@
     {
       "id": "pf-212",
       "cat": "Rekorde",
-      "q": "Wie viele Meter hoch ist der höchste Wolkenkratzer Europas, der Lakhta Center, ungefähr?",
+      "q": "Wie hoch ist das Lakhta Center, Europas höchster Wolkenkratzer, ungefähr?",
       "a": 462,
       "u": "Meter",
       "exp": "Das Lakhta Center in Sankt Petersburg ist rund 462 Meter hoch.",
@@ -1917,7 +1917,7 @@
       "q": "Wie viele Beine hat ein Krebs typischerweise?",
       "a": 10,
       "u": "Beine",
-      "exp": "Zehnfußkrebse besitzen fünf Beinpaare; das vordere Paar kann Scheren tragen.",
+      "exp": "Zehnfußkrebse besitzen fünf Beinpaare. Das vordere Beinpaar kann Scheren tragen.",
       "source": "https://oceanservice.noaa.gov/facts/crab.html"
     },
     {
@@ -1926,7 +1926,7 @@
       "q": "Wie viele Flügel hat ein Schmetterling?",
       "a": 4,
       "u": "Flügel",
-      "exp": "Schmetterlinge besitzen zwei Vorder- und zwei Hinterflügel.",
+      "exp": "Ein Schmetterling besitzt zwei Vorderflügel und zwei Hinterflügel.",
       "source": "https://www.britannica.com/animal/butterfly-insect"
     },
     {
@@ -1935,7 +1935,7 @@
       "q": "Wie viele Beine hat ein Hummer?",
       "a": 10,
       "u": "Beine",
-      "exp": "Hummer gehören zu den Zehnfußkrebsen und haben fünf Beinpaare.",
+      "exp": "Hummer gehören zu den Zehnfußkrebsen und besitzen fünf Beinpaare.",
       "source": "https://www.fisheries.noaa.gov/species/american-lobster"
     },
     {
@@ -1944,7 +1944,7 @@
       "q": "Welche Geschwindigkeit kann ein Wanderfalke im Sturzflug ungefähr erreichen?",
       "a": 320,
       "u": "km/h",
-      "exp": "Wanderfalken erreichen im Sturzflug Geschwindigkeiten von über 300 km/h.",
+      "exp": "Wanderfalken erreichen im Sturzflug Geschwindigkeiten von mehr als 300 km/h.",
       "source": "https://www.britannica.com/animal/peregrine-falcon"
     },
     {
@@ -1959,16 +1959,16 @@
     {
       "id": "pf-220",
       "cat": "Gaming & Popkultur",
-      "q": "In welchem Jahr erschien das Arcade-Spiel Donkey Kong erstmals?",
+      "q": "In welchem Jahr erschien das Arcade-Spiel Donkey Kong?",
       "a": 1981,
       "u": "Jahr",
-      "exp": "Nintendo nennt 1981 als Jahr, in dem Donkey Kong veröffentlicht wurde.",
+      "exp": "Nintendo gibt 1981 als Veröffentlichungsjahr von Donkey Kong an.",
       "source": "https://press.nintendo.com/CompanyHistory"
     },
     {
       "id": "pf-221",
       "cat": "Gaming & Popkultur",
-      "q": "In welchem Jahr erschien das erste Spiel der The-Legend-of-Zelda-Reihe in Japan?",
+      "q": "In welchem Jahr erschien das erste Spiel der Reihe The Legend of Zelda in Japan?",
       "a": 1986,
       "u": "Jahr",
       "exp": "The Legend of Zelda erschien 1986 in Japan für das Famicom Disk System.",
@@ -1980,16 +1980,16 @@
       "q": "In welchem Jahr kam der Nintendo 64 in Nordamerika auf den Markt?",
       "a": 1996,
       "u": "Jahr",
-      "exp": "Nintendo führte den Nintendo 64 in Nordamerika am 29. September 1996 ein.",
+      "exp": "Nintendo brachte den Nintendo 64 am 29. September 1996 in Nordamerika auf den Markt.",
       "source": "https://press.nintendo.com/CompanyHistory"
     },
     {
       "id": "pf-223",
       "cat": "Gaming & Popkultur",
-      "q": "In welchem Jahr erschien die Nintendo GameCube-Konsole in den USA?",
+      "q": "In welchem Jahr erschien die Nintendo-GameCube-Konsole in den USA?",
       "a": 2001,
       "u": "Jahr",
-      "exp": "Der GameCube startete in den USA im November 2001.",
+      "exp": "Der GameCube kam im November 2001 in den USA auf den Markt.",
       "source": "https://press.nintendo.com/CompanyHistory"
     },
     {
@@ -1998,7 +1998,7 @@
       "q": "In welchem Jahr wurde der Game Boy in Japan eingeführt?",
       "a": 1989,
       "u": "Jahr",
-      "exp": "Nintendo brachte den Game Boy 1989 in Japan heraus.",
+      "exp": "Nintendo brachte den Game Boy 1989 in Japan auf den Markt.",
       "source": "https://www.nintendo.co.jp/corporate/en/history/index.html"
     },
     {
@@ -2007,7 +2007,7 @@
       "q": "In welchem Jahr erschien der Nintendo DS in den USA?",
       "a": 2004,
       "u": "Jahr",
-      "exp": "Nintendo nennt 2004 als Jahr der US-Einführung des Nintendo DS.",
+      "exp": "Der Nintendo DS kam 2004 in den USA auf den Markt.",
       "source": "https://press.nintendo.com/CompanyHistory"
     },
     {
@@ -2016,7 +2016,7 @@
       "q": "In welchem Jahr kam die Nintendo Wii auf den Markt?",
       "a": 2006,
       "u": "Jahr",
-      "exp": "Nintendo führte die Wii 2006 als Heimkonsole ein.",
+      "exp": "Nintendo brachte die Wii 2006 als Heimkonsole auf den Markt.",
       "source": "https://www.nintendo.co.jp/corporate/en/history/index.html"
     },
     {
@@ -2034,13 +2034,13 @@
       "q": "In welchem Jahr erschien Super Mario Galaxy für die Wii?",
       "a": 2007,
       "u": "Jahr",
-      "exp": "Nintendo führt Super Mario Galaxy in seiner Mario-Zeitleiste für 2007.",
+      "exp": "Super Mario Galaxy erschien laut Nintendos Mario-Zeitleiste im Jahr 2007.",
       "source": "https://www.nintendo.com/us/explore/characters/mario/history/"
     },
     {
       "id": "pf-229",
       "cat": "Gaming & Popkultur",
-      "q": "In welchem Jahr erschien das erste Super-Mario-Kart-Spiel?",
+      "q": "In welchem Jahr erschien das erste Spiel der Reihe Super Mario Kart?",
       "a": 1992,
       "u": "Jahr",
       "exp": "Super Mario Kart erschien 1992 für das Super Nintendo Entertainment System.",
@@ -2052,7 +2052,7 @@
       "q": "In welchem Jahr erschien Kirby's Dream Land, das erste Spiel mit Kirby?",
       "a": 1992,
       "u": "Jahr",
-      "exp": "Kirby debütierte 1992 im Spiel Kirby's Dream Land für den Game Boy.",
+      "exp": "Kirby hatte 1992 im Spiel Kirby's Dream Land für den Game Boy seinen ersten Auftritt.",
       "source": "https://careers.nintendo.com/our-history/"
     },
     {
@@ -2061,7 +2061,7 @@
       "q": "In welchem Jahr erschien die PlayStation 4 in Europa?",
       "a": 2013,
       "u": "Jahr",
-      "exp": "Sony nennt den 29. November 2013 als Europa-Start der PS4.",
+      "exp": "Sony gibt den 29. November 2013 als Europa-Start der PS4 an.",
       "source": "https://www.playstation.com/de-de/playstation-history/2013-ps4-ps-vr/"
     },
     {
@@ -2079,16 +2079,16 @@
       "q": "In welchem Jahr wurde Fortnite Battle Royale kostenlos veröffentlicht?",
       "a": 2017,
       "u": "Jahr",
-      "exp": "Epic Games kündigte den kostenlosen Start von Fortnite Battle Royale für den 26. September 2017 an.",
+      "exp": "Epic Games kündigte an, Fortnite Battle Royale ab dem 26. September 2017 kostenlos anzubieten.",
       "source": "https://www.fortnite.com/news/fortnite-battle-royale-goes-free?lang=de"
     },
     {
       "id": "pf-234",
       "cat": "Gaming & Popkultur",
-      "q": "Wie viele Spieler treten im klassischen Fortnite-Battle-Royale-Modus laut der ursprünglichen Ankündigung gegeneinander an?",
+      "q": "Wie viele Spieler können im klassischen Fortnite-Battle-Royale-Modus gleichzeitig gegeneinander antreten?",
       "a": 100,
       "u": "Spieler",
-      "exp": "Epic Games beschrieb den Modus 2017 als PvP-Spiel mit 100 Spielern.",
+      "exp": "Epic Games beschrieb den Modus in der ursprünglichen Ankündigung als Spiel für bis zu 100 Spieler.",
       "source": "https://www.fortnite.com/news/fortnite-battle-royale-goes-free?lang=de"
     },
     {
@@ -2106,7 +2106,7 @@
       "q": "In welchem Jahr erschien die PlayStation Portable (PSP) erstmals?",
       "a": 2004,
       "u": "Jahr",
-      "exp": "Sony brachte die PSP 2004 in Japan auf den Markt.",
+      "exp": "Sony brachte die PSP 2004 zunächst in Japan auf den Markt.",
       "source": "https://sonyinteractive.com/en/our-company/expanded-company-timeline/"
     },
     {
@@ -2124,7 +2124,7 @@
       "q": "In welchem Jahr erschien Pac-Man erstmals als Arcade-Spiel?",
       "a": 1980,
       "u": "Jahr",
-      "exp": "Pac-Man debütierte 1980 in Spielhallen.",
+      "exp": "Pac-Man erschien 1980 erstmals in Spielhallen.",
       "source": "https://www.britannica.com/topic/Pac-Man"
     },
     {
@@ -2133,7 +2133,7 @@
       "q": "In welchem Jahr wurde World of Warcraft veröffentlicht?",
       "a": 2004,
       "u": "Jahr",
-      "exp": "Blizzards Online-Rollenspiel World of Warcraft startete 2004.",
+      "exp": "Blizzards Online-Rollenspiel World of Warcraft erschien 2004.",
       "source": "https://worldofwarcraft.blizzard.com/"
     },
     {
@@ -2151,7 +2151,7 @@
       "q": "In welchem Jahr wurde League of Legends veröffentlicht?",
       "a": 2009,
       "u": "Jahr",
-      "exp": "League of Legends wurde 2009 veröffentlicht.",
+      "exp": "League of Legends erschien 2009.",
       "source": "https://www.leagueoflegends.com/"
     },
     {
@@ -2178,7 +2178,7 @@
       "q": "In welchem Jahr erschien Apex Legends?",
       "a": 2019,
       "u": "Jahr",
-      "exp": "Apex Legends wurde im Februar 2019 veröffentlicht.",
+      "exp": "Apex Legends erschien im Februar 2019.",
       "source": "https://www.ea.com/games/apex-legends"
     }
   ]
