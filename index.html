@@ -3447,7 +3447,8 @@
         if(response?.status==='pending'){PlayfinityPlayerPresence.renderBattleStatus(response.message||'Anfrage gesendet.');return;}
         outgoingJoinCode='';PlayfinityPlayerPresence.renderBattleStatus(response?.message||'Battle-Anfrage beendet.',response?.status==='rejected'||response?.status==='expired');
       }
-      return {init,render,reset,submitWordfinityGuess,isWordfinityRunning,retryStart,renderLobbies,handleJoinRequest,handleJoinResponse};
+      function handleJoinCancelled(message){if(incomingJoinRequest?.code===message?.code){incomingJoinRequest=null;el('join-request').hidden=true;PlayfinityPlayerPresence.renderBattleStatus(message.message||'Die Anfrage wurde zurückgezogen.');}}
+      return {init,render,reset,submitWordfinityGuess,isWordfinityRunning,retryStart,renderLobbies,handleJoinRequest,handleJoinResponse,handleJoinCancelled};
     })();
     /* PLAYDUKO – eigenes Spielmodul, nutzt den bestehenden TikTok-Nachrichtenfluss */
     const PlayDukoGame = (() => {
@@ -7212,6 +7213,7 @@
               if (message.type === 'streamer-list') this.renderStreamerList(message.streamers || []);
               if (message.type === 'battle-lobbies') BattleArena.renderLobbies(message.lobbies || []);
               if (message.type === 'battle-join-request') BattleArena.handleJoinRequest(message.request);
+              if (message.type === 'battle-join-cancelled') BattleArena.handleJoinCancelled(message);
               if (message.type === 'battle-join-response') BattleArena.handleJoinResponse(message);
               if (message.type === 'battle-state') BattleArena.render(message.battle);
               if (message.type === 'battle-error') { BattleArena.retryStart(); this.renderBattleStatus(message.message || 'Battle-Aktion fehlgeschlagen.', true); }
