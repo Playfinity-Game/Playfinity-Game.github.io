@@ -367,11 +367,12 @@ function attachTikTokListeners(session, connection) {
       }
       try {
         const payload = eventPayload(name, data);
-        const delivered = broadcast(session, payload);
         const followStatus = payload.user?.followStatus;
         const followerVerified = followStatus === 1 || followStatus === 2;
-        const allowStreamChat = !session.followersOnly || followerVerified;
-        const streamDelivered = name === "chat" && allowStreamChat ? broadcastToStreamSources(session.username, payload) : 0;
+        const allowChat = name !== "chat" || !session.followersOnly || followerVerified;
+        // Apply the follower gate before forwarding to either chat clients or stream sources.
+        const delivered = allowChat ? broadcast(session, payload) : 0;
+        const streamDelivered = name === "chat" && allowChat ? broadcastToStreamSources(session.username, payload) : 0;
         if (name === "chat" && session.followersOnly && !followerVerified) {
           console.log(`[TikTokFollowerGate] @${session.username}: Chat von nicht verifiziertem/unknown Follower-Status blockiert.`);
         }
