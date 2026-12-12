@@ -401,9 +401,20 @@ function attachTikTokListeners(session, connection) {
           }));
         }
         const payload = eventPayload(name, data);
+        // Only the TikTok account that owns this connected LIVE session gets the
+        // streamer exception. A display name is never used for identity matching.
+        const messageUsername = normalizeUsername(payload.user?.username || "");
+        const isStreamer = name === "chat" && Boolean(messageUsername) &&
+          messageUsername.toLowerCase() === session.username.toLowerCase();
+        if (payload.user && typeof payload.user === "object") payload.user.isStreamer = isStreamer;
         const followStatus = payload.user?.followStatus;
         const followerVerified = followStatus === 1 || followStatus === 2;
-        const allowChat = name !== "chat" || !session.followersOnly || followerVerified;
+        // Keep the follower gate fail-closed for viewers; only the connected
+        // channel owner may play without following their own account.
+        const allowChat = name !== "chat" || !session.followersOnly || isStreamer || followerVerified;
+        if (name === "chat" && session.followersOnly && isStreamer) {
+          console.log("[TikTokFollowerGate] @" + session.username + ": Eigene Streamer-Nachricht erkannt; Ausnahme erlaubt.");
+        }
         // Apply the follower gate before forwarding to either chat clients or stream sources.
         const delivered = allowChat ? broadcast(session, payload) : 0;
         const streamDelivered = name === "chat" && allowChat ? broadcastToStreamSources(session.username, payload) : 0;
