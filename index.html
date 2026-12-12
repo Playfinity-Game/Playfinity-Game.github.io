@@ -3428,14 +3428,15 @@
           if(PlayfinityRouter.currentScreen!=='wordfinity')PlayfinityRouter.go('wordfinity');
           PlayfinityPlayerPresence.sendPresence();
         }
-        if(battle.lastGuess?.word){
-          const guessKey=key+':'+battle.round+':'+battle.lastGuess.team+':'+battle.lastGuess.word;
+        const ownGuesses=Array.isArray(battle.myGuesses)?battle.myGuesses:[];
+        ownGuesses.forEach((guess,index)=>{
+          const guessKey=key+':'+battle.round+':'+index+':'+guess.word;
           if(!wordfinityBattleGuesses.some(item=>item.key===guessKey)){
-            const item={key:guessKey,word:battle.lastGuess.word,rank:battle.lastGuess.rank,player:battle.lastGuess.player||'LIVE-Chat',platform:'tiktok'};
-            wordfinityBattleGuesses.push(item);WordfinityGame.guesses.push(item);WordfinityGame.guesses.sort((a,b)=>a.rank-b.rank);WordfinityGame.renderGuesses();
-            document.getElementById('wordfinity-status').textContent=battle.lastGuess.correct?'🏆 '+(battle.lastGuess.player||'LIVE-Chat')+' hat das Zielwort gefunden!':'„'+item.word+'“ erreicht Rang '+item.rank+'.';
+            const item={key:guessKey,word:guess.word,rank:guess.rank,player:guess.player||'LIVE-Chat',platform:'tiktok'};
+            wordfinityBattleGuesses.push(item);WordfinityGame.guesses.push(item);
           }
-        }
+        });
+        if(ownGuesses.length){WordfinityGame.guesses.sort((a,b)=>a.rank-b.rank);WordfinityGame.renderGuesses();const latest=ownGuesses[ownGuesses.length-1];document.getElementById('wordfinity-status').textContent=latest.correct?'🏆 Du hast das Zielwort gefunden!':'Dein letzter Versuch „'+latest.word+'“ erreicht Rang '+latest.rank+'.';}
         let banner=document.getElementById('pf-battle-live-banner');
         if(!banner){banner=document.createElement('div');banner.id='pf-battle-live-banner';banner.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:250;display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid #22d3ee;border-radius:12px;background:rgba(7,18,40,.96);color:#e0f2fe;font:800 12px system-ui;box-shadow:0 6px 24px #0008';const label=document.createElement('span');label.dataset.battleLabel='true';const leave=document.createElement('button');leave.type='button';leave.textContent='Battle verlassen';leave.style.cssText='border:0;border-radius:8px;padding:6px 9px;background:#164e63;color:white;font-weight:800;cursor:pointer';leave.addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'leave'}));banner.append(label,leave);document.body.appendChild(banner);}
         const label=banner.querySelector('[data-battle-label]');if(label)label.textContent='⚔️ BATTLE ARENA · '+(battle.host?.username||'')+' '+(battle.score?.host||0)+':'+(battle.score?.guest||0)+' '+(battle.guest?.username||'');
@@ -3488,10 +3489,10 @@
         if(status){
           if(state.roundEnded&&battle.lastGuess?.winner)status.textContent='🏆 @'+(battle.lastGuess.team==='host'?battle.host?.username:battle.guest?.username)+' hat das Wort gelöst!';
           else if(state.roundEnded)status.textContent='Beide Teams haben das Wort nicht gelöst. Neue Runde startet …';
-          else if(state.lost)status.textContent='10 Fehlversuche – das gegnerische Team kann noch lösen!';
-          else if(battle.lastGuess?.word&&!battle.lastGuess.correct)status.textContent='„'+battle.lastGuess.word+'“ war leider nicht richtig.';
-          else if(battle.lastGuess?.letter)status.textContent='@'+(battle.lastGuess.team==='host'?battle.host?.username:battle.guest?.username)+' tippt '+battle.lastGuess.letter+'.';
-          else status.textContent='Euer LIVE-Chat errät das Wort. Jeder Buchstabe zählt!';
+          else if(state.lost)status.textContent='10 Fehlversuche – deine Runde ist beendet.';
+          else if(state.lastGuess?.word&&!state.lastGuess.correct)status.textContent='Dein Versuch „'+state.lastGuess.word+'“ war leider nicht richtig.';
+          else if(state.lastGuess?.letter)status.textContent='Dein LIVE-Chat hat '+state.lastGuess.letter+' getippt.';
+          else status.textContent='Dein LIVE-Chat errät das Wort. Jeder Buchstabe zählt!';
         }
         const reveal=document.getElementById('hangmann-reveal');
         if(reveal){
@@ -3501,7 +3502,7 @@
         let banner=document.getElementById('pf-battle-live-banner');
         if(!banner){banner=document.createElement('div');banner.id='pf-battle-live-banner';banner.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:250;display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid #22d3ee;border-radius:12px;background:rgba(7,18,40,.96);color:#e0f2fe;font:800 12px system-ui;box-shadow:0 6px 24px #0008';const label=document.createElement('span');label.dataset.battleLabel='true';const leave=document.createElement('button');leave.type='button';leave.textContent='Battle verlassen';leave.style.cssText='border:0;border-radius:8px;padding:6px 9px;background:#164e63;color:white;font-weight:800;cursor:pointer';leave.addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'leave'}));banner.append(label,leave);document.body.appendChild(banner);}
         const label=banner.querySelector('[data-battle-label]');if(label)label.textContent='⚔️ BATTLE ARENA · '+(battle.host?.username||'')+' '+(battle.score?.host||0)+':'+(battle.score?.guest||0)+' '+(battle.guest?.username||'');
-        PlayfinityPlayerPresence.renderBattleStatus('HANGMAN · Runde '+(battle.round||1)+' · Eure Fehler: '+state.errors+'/10 · Gegner: '+(state.opponent?.errors||0)+'/10 · Spielstand '+(battle.score?.host||0)+':'+(battle.score?.guest||0)+' · Erstes Team mit 5 Punkten gewinnt.');
+        PlayfinityPlayerPresence.renderBattleStatus('HANGMAN · Runde '+(battle.round||1)+' · Deine Fehler: '+state.errors+'/10 · Spielstand '+(battle.score?.host||0)+':'+(battle.score?.guest||0)+' · Erstes Team mit 5 Punkten gewinnt.');
         if(battle.status==='finished')PlayfinityPlayerPresence.renderBattleStatus('🏆 BATTLE BEENDET · '+(battle.score?.host||0)+':'+(battle.score?.guest||0));
       }
       function render(battle){
