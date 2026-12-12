@@ -291,7 +291,8 @@ const server = http.createServer(async (request, response) => {
         const snapshot = await upstream.json();
         return sendJson(response, 200, {
           connections: Array.isArray(snapshot.connections) ? snapshot.connections : [],
-          players: Array.isArray(snapshot.players) ? snapshot.players : []
+          players: Array.isArray(snapshot.players) ? snapshot.players : [],
+          battles: Array.isArray(snapshot.battles) ? snapshot.battles : []
         });
       } catch {
         return sendJson(response, 502, { error: "Verbindung zum Produktionsserver fehlgeschlagen." });
