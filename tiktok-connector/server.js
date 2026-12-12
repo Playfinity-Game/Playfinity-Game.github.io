@@ -19,6 +19,22 @@ const activePlayers = new Map();
 const PLAYER_GAMES = new Set(["menu","fivex","wordfinity","playduko","megasize","hangmann","guessmoji","guesswhat","lastchat"]);
 const PLAYER_TROLL_ACTIONS = new Set(["shake","confetti","glitch","fog","invert","pixel","spin","ice","static","googly","frog","skeleton","ghost","rocket","cat","dog","penguin","monkey","shark","banana","duck","pizza","ufo","robot","chicken","lightning","potato","koala","elite","fire","blackangel","washer"]);
 const STREAMER_TROLL_ACTIONS = new Set(["shake","confetti","glitch","fog","invert","pixel","spin","ice","static","googly","frog","skeleton","ghost","rocket","cat","dog","penguin","monkey","shark","banana","duck","pizza","ufo","robot","chicken","lightning","potato","koala","elite","fire","blackangel"]);
+const battleRooms = new Map();
+const playerBattle = new Map();
+const BATTLE_GAMES = new Set(["fivex","wordfinity","guesswhat","hangmann"]);
+function battleForPlayer(player) { const code=playerBattle.get(player.id); return code ? battleRooms.get(code) || null : null; }
+function battlePublic(room, player) { return { code:room.code, game:room.game, status:room.status, host:{username:room.host.username}, guest:room.guest?{username:room.guest.username}:null, ready:{host:room.host.ready,guest:!!room.guest?.ready}, you:player.streamerUsername?.toLowerCase()===room.host.username.toLowerCase()?"host":"guest" }; }
+function sendBattleState(room) { for (const member of [room.host,room.guest].filter(Boolean)) if(member.player.socket.readyState===WebSocket.OPEN) member.player.socket.send(JSON.stringify({type:"battle-state",battle:battlePublic(room,member.player)})); }
+function battleError(player,message){ if(player.socket.readyState===WebSocket.OPEN)player.socket.send(JSON.stringify({type:"battle-error",message})); }
+function removeBattlePlayer(player,notice="Battle verlassen.") { const room=battleForPlayer(player); if(!room)return; const isHost=room.host.player===player; if(isHost){battleRooms.delete(room.code);playerBattle.delete(player.id);if(room.guest){playerBattle.delete(room.guest.player.id);if(room.guest.player.socket.readyState===WebSocket.OPEN)room.guest.player.socket.send(JSON.stringify({type:"battle-left",message:"Der Gegner hat das Battle verlassen."}));}} else {playerBattle.delete(player.id);room.guest=null;room.status="waiting";room.host.ready=false;sendBattleState(room);} if(player.socket.readyState===WebSocket.OPEN)player.socket.send(JSON.stringify({type:"battle-left",message:notice})); }
+function handleBattleMessage(player,message) {
+ const action=String(message.action||""); const username=player.streamerUsername;
+ if(!username||!player.active||Date.now()-player.lastSeenAt>60000){battleError(player,"Du musst mit deinem LIVE-Streamer-Konto verbunden sein, um ein Battle zu starten.");return;}
+ if(action==="create"){ if(battleForPlayer(player)){battleError(player,"Du bist bereits in einem Battle.");return;} const game=String(message.game||"");if(!BATTLE_GAMES.has(game)){battleError(player,"Dieses Spiel wird in der Battle Arena nicht unterstützt.");return;} let code;do{code=randomBytes(4).toString("hex").slice(0,6).toUpperCase();}while(battleRooms.has(code)); const room={code,game,status:"waiting",host:{username,player,ready:false},guest:null,createdAt:Date.now()};battleRooms.set(code,room);playerBattle.set(player.id,code);sendBattleState(room);return;}
+ if(action==="join"){ if(battleForPlayer(player)){battleError(player,"Du bist bereits in einem Battle.");return;} const code=String(message.code||"").toUpperCase();const room=battleRooms.get(code);if(!room||room.status!=="waiting"){battleError(player,"Battle nicht gefunden oder nicht mehr verfügbar.");return;}if(room.host.username.toLowerCase()===username.toLowerCase()){battleError(player,"Du kannst deinem eigenen Battle nicht beitreten.");return;}room.guest={username,player,ready:false};playerBattle.set(player.id,code);sendBattleState(room);return;}
+ if(action==="ready"){const room=battleForPlayer(player);if(!room){battleError(player,"Du bist in keinem Battle.");return;}const member=room.host.player===player?room.host:room.guest?.player===player?room.guest:null;if(!member){battleError(player,"Du gehörst nicht zu diesem Battle.");return;}member.ready=message.ready===true;room.status=room.guest&&room.host.ready&&room.guest.ready?"ready":"waiting";sendBattleState(room);return;}
+ if(action==="leave"){removeBattlePlayer(player);return;}
+}
 function liveStreamerSnapshot() {
   const now = Date.now();
   const byStreamer = new Map();
@@ -1171,6 +1187,7 @@ websocketServer.on("player-connection", (websocket) => {
   websocket.on("message", raw => {
     if (Buffer.byteLength(raw) > 512) return;
     let message; try { message = JSON.parse(String(raw)); } catch { return; }
+    if (message.type === "battle") { handleBattleMessage(player,message); return; }
     if (message.type !== "presence") return;
     player.game = PLAYER_GAMES.has(message.game) ? message.game : "menu";
     player.platform = message.platform === "app" ? "app" : "browser";
@@ -1184,8 +1201,8 @@ websocketServer.on("player-connection", (websocket) => {
     activePlayers.set(id, player);
     broadcastStreamerList();
   });
-  websocket.on("close", () => { activePlayers.delete(id); broadcastStreamerList(); });
-  websocket.on("error", () => { activePlayers.delete(id); broadcastStreamerList(); });
+  websocket.on("close", () => { removeBattlePlayer(player,"Deine Verbindung wurde getrennt."); activePlayers.delete(id); broadcastStreamerList(); });
+  websocket.on("error", () => { removeBattlePlayer(player,"Deine Verbindung wurde getrennt."); activePlayers.delete(id); broadcastStreamerList(); });
 });
 
 function sourcesFor(username) {
