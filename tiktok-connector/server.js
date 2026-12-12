@@ -270,9 +270,9 @@ function userSummary(user = {}) {
 }
 
 function eventPayload(type, data = {}) {
-  // TikTokLiveConnection 2.5.0 flattens user attributes onto the event in some payloads.
-  // Support both the nested legacy shape and the current flattened shape.
-  const user = userSummary(data.user ?? data);
+  // TikTok payloads may contain identity fields in data.user while followRole/followInfo
+  // remain on the outer event. Merge both shapes so follower status is not discarded.
+  const user = userSummary({ ...data, ...(data.user && typeof data.user === "object" ? data.user : {}) });
   switch (type) {
     case "chat": {
       // Current TikTokLiveConnection payloads expose chat text as "content".
