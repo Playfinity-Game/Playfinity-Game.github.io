@@ -3404,6 +3404,7 @@
         const names={fivex:'FIVE-X',wordfinity:'WORDFINITY',guesswhat:'GUESSWHAT',hangmann:'HANGMAN'};
         if(battle.status==='running'&&battle.targetWord&&battle.game==='fivex'){applySharedPuzzle(battle);return;}
         if((battle.status==='running'||battle.status==='finished')&&battle.game==='wordfinity'){applyWordfinityBattle(battle);return;}
+        if(savedWordfinityState&&battle.game==='wordfinity'&&!battle.guest){restoreWordfinity();if(PlayfinityRouter.currentScreen==='wordfinity')PlayfinityRouter.go('battle');}
         if(savedWordleState)restoreWordle();
         const readyMessage=battle.game==='fivex'?'Beide Streamer sind READY. Gemeinsames FIVE-X-Rätsel startet gleich.':battle.game==='wordfinity'?'Beide Streamer sind READY. Das geheime gemeinsame WORDFINITY-Rätsel startet gleich.':'Das gemeinsame Spiel wird vorbereitet.';
         PlayfinityPlayerPresence.renderBattleStatus('Spiel: '+(names[battle.game]||battle.game)+' · '+(battle.status==='ready'?readyMessage:battle.guest?'Warte auf READY von beiden Streamern.':'Warte auf den zweiten Streamer.'));
