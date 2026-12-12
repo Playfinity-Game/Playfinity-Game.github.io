@@ -7067,7 +7067,7 @@
           const row=document.createElement('button'); row.type='button'; row.className='pf-live-streamer-row';
           const copy=document.createElement('span'); copy.textContent='@'+item.username;
           const meta=document.createElement('small'); meta.className='pf-live-streamer-meta';
-          const games={menu:'Noch kein Spiel aktiv',fivex:'Spielt FIVE-X',wordfinity:'Spielt WORDFINITY',hangmann:'Spielt HANGMAN',guesswhat:'Spielt GUESSWHAT',playduko:'Spielt PLAYDOKU',guessmoji:'Spielt GUESSMOJI',megasize:'Spielt MEGASIZE',lastchat:'Spielt LAST CHAT'};
+          const games={menu:'Noch kein Spiel aktiv',battle:'In der BATTLE ARENA',fivex:'Spielt FIVE-X',wordfinity:'Spielt WORDFINITY',hangmann:'Spielt HANGMAN',guesswhat:'Spielt GUESSWHAT',playduko:'Spielt PLAYDOKU',guessmoji:'Spielt GUESSMOJI',megasize:'Spielt MEGASIZE',lastchat:'Spielt LAST CHAT'};
           meta.textContent=games[item.game]||'Live verbunden'; copy.appendChild(meta);
           const state=document.createElement('span'); state.className='pf-live-streamer-state'; state.textContent='● LIVE';
           row.append(copy,state); row.addEventListener('click',()=>{list.querySelectorAll('.pf-live-streamer-row').forEach(el=>el.classList.remove('selected'));row.classList.add('selected');}); list.appendChild(row);
@@ -7091,7 +7091,7 @@
         this.socket.send(JSON.stringify({type:'presence', game:this.game, active:document.visibilityState==='visible', streamerUsername:this.streamerUsername, solution: typeof solution === 'string' ? solution : ''}));
       },
       setGame(game) {
-        this.game = ['menu','fivex','wordfinity','playduko','megasize','hangmann','guessmoji','guesswhat'].includes(game) ? game : 'menu';
+        this.game = ['menu','fivex','wordfinity','playduko','megasize','hangmann','guessmoji','guesswhat','battle'].includes(game) ? game : 'menu';
         this.sendPresence();
       },
       showEffect(action, prize = '') {
