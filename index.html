@@ -2480,6 +2480,14 @@
 }
 @media(prefers-reduced-motion:reduce){.pf-xmas-flyover{animation:none;display:none}.pf-xmas-card-lights{animation:none}}
 
+  /* Kleine Spiele-Menüoption; Startmenü und statische Deko bleiben unberührt. */
+  .pf-xmas-toggle-row{display:none;align-items:center;gap:8px;padding:8px 12px;color:var(--text-muted);font-size:.82rem;cursor:pointer}
+  .pf-xmas-toggle-row input{width:14px;height:14px;margin:0;accent-color:var(--neon-cyan)}
+  body.game-active .pf-xmas-toggle-row{display:flex}
+  body.game-active.pf-xmas-effects-off #pf-xmas-snow,
+  body.game-active.pf-xmas-effects-off #pf-xmas-tree-flyer,
+  body.game-active.pf-xmas-effects-off #pf-xmas-lottie-flyover{display:none!important}
+
 </style>
 </head>
 
@@ -2569,6 +2577,7 @@
     </div>
     <button data-menu-action="profile">👤 &nbsp; Streamer-Profil</button>
     <button data-menu-action="settings">⚙️ &nbsp; Einstellungen</button>
+    <label id="pf-xmas-toggle-row" class="pf-xmas-toggle-row"><input type="checkbox" id="pf-xmas-effects-toggle"> <span>Weihnachtseffekte aus</span></label>
     <button data-menu-action="help">❔ &nbsp; Hilfe & Chat-Befehle</button>
     <div class="menu-status" id="menu-connection-status"><span class="status-dot" id="ws-indicator"></span><span id="ws-label">TikFinity wird geprüft …</span></div>
   </nav>
@@ -3078,6 +3087,16 @@
 
         document.getElementById('pause-toggle').addEventListener('click',()=>PauseController.toggle());
         document.getElementById('pause-resume').addEventListener('click',()=>PauseController.setPaused(false));
+        const xmasToggle=document.getElementById('pf-xmas-effects-toggle');
+        const xmasDisabled=localStorage.getItem('playfinity_xmas_effects_off')==='true';
+        document.body.classList.toggle('pf-xmas-effects-off',xmasDisabled);
+        if(xmasToggle){
+          xmasToggle.checked=xmasDisabled;
+          xmasToggle.addEventListener('change',()=>{
+            document.body.classList.toggle('pf-xmas-effects-off',xmasToggle.checked);
+            localStorage.setItem('playfinity_xmas_effects_off',String(xmasToggle.checked));
+          });
+        }
         const menu = document.getElementById('app-menu');
         const toggle = document.getElementById('menu-toggle');
         this.menuHistoryEntry = false;
