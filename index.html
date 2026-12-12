@@ -5731,19 +5731,32 @@
       submitStreamerGuess() {
         if (PauseController.paused || PlayfinityRouter.currentScreen !== 'fivex') return;
         const input = document.getElementById('wordle-streamer-input');
-        const word = (input?.value || '').trim().toLocaleUpperCase('de-DE');
-        if (!/^[A-ZÄÖÜ]{5}$/.test(word)) {
+        // Die Spieltastatur schreibt in currentGuess und nicht in das separate Streamer-Eingabefeld.
+        // Für den Raten-Button haben die sichtbaren fünf Spielkästchen Vorrang.
+        const boardWord = String(this.currentGuess || '').trim().toLocaleUpperCase('de-DE');
+        const inputWord = String(input?.value || '').trim().toLocaleUpperCase('de-DE');
+        const useBoardWord = /^[A-ZÄÖÜẞ]{5}$/.test(boardWord);
+        const word = useBoardWord ? boardWord : inputWord;
+
+        if (!/^[A-ZÄÖÜẞ]{5}$/.test(word)) {
           if (input) {
             input.setCustomValidity('Bitte ein gültiges deutsches Wort mit genau 5 Buchstaben eingeben.');
-            input.reportValidity();
+            if (!boardWord && inputWord) input.reportValidity();
+            else input.setCustomValidity('');
           }
           return;
         }
+
         if (input) input.setCustomValidity('');
         const accepted = this.submitGuess(word, { id: 'streamer', name: 'Streamer' });
-        if (accepted && input) {
-          input.value = '';
-          input.blur();
+        if (accepted) {
+          if (useBoardWord) {
+            this.currentGuess = '';
+            this.renderBoard();
+          } else if (input) {
+            input.value = '';
+            input.blur();
+          }
         }
       },
 
