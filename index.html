@@ -3333,7 +3333,7 @@
         const guest=String(battle.guest?.username||'Streamer 2');
         const hostScore=Number(battle.score?.host||0),guestScore=Number(battle.score?.guest||0);
         const finished=battle.status==='finished',roundEnded=!!battle.roundEnded,nextReady=!!battle.nextReady?.host&&!!battle.nextReady?.guest;
-        if(!finished&&(!roundEnded||(nextReady&&!battle.nextRoundStarting))){if(panel)panel.hidden=true;return;}
+        if(!finished&&(!roundEnded||(nextReady&&!battle.nextRoundStarting))){if(panel){panel.hidden=true;panel.style.display='none';}return;}
         if(!panel){
           panel=document.createElement('div');panel.id='pf-battle-result-window';
           panel.style.cssText='position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,6,23,.82);backdrop-filter:blur(7px)';
@@ -3344,7 +3344,7 @@
           const answer=document.createElement('div');answer.dataset.resultAnswer='true';answer.style.cssText='margin-top:14px;font-size:clamp(18px,4vw,25px);font-weight:950;letter-spacing:.08em;color:#a7f3d0;overflow-wrap:anywhere';
           const nextButton=document.createElement('button');nextButton.type='button';nextButton.dataset.nextReady='true';nextButton.style.cssText='display:block;width:100%;margin-top:20px;padding:13px 16px;border:0;border-radius:12px;background:linear-gradient(90deg,#0891b2,#2563eb);color:#fff;font-size:16px;font-weight:950;cursor:pointer';nextButton.addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'next-ready'}));card.append(title,matchup,score,answer,nextButton);panel.appendChild(card);document.body.appendChild(panel);
         }
-        panel.hidden=false;
+        panel.hidden=false;panel.style.display='flex';
         const title=panel.querySelector('[data-result-title]'),matchup=panel.querySelector('[data-result-match]'),score=panel.querySelector('[data-result-score]'),answer=panel.querySelector('[data-result-answer]'),nextButton=panel.querySelector('[data-next-ready]');
         const winner=battle.lastGuess?.winner||null;
         if(finished){const winningTeam=hostScore>=5?'host':'guest';title.textContent=battle.you===winningTeam?'🏆 BATTLE GEWONNEN':'BATTLE VERLOREN';title.style.color=battle.you===winningTeam?'#86efac':'#fca5a5';nextButton.hidden=true;}
