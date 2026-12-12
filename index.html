@@ -3327,6 +3327,31 @@
         if(el('ready'))el('ready').textContent='✓ READY';
         PlayfinityPlayerPresence.renderBattleStatus(message);
       }
+      function renderBattleResult(battle){
+        let panel=document.getElementById('pf-battle-result-window');
+        const host=String(battle.host?.username||'Streamer 1');
+        const guest=String(battle.guest?.username||'Streamer 2');
+        const hostScore=Number(battle.score?.host||0),guestScore=Number(battle.score?.guest||0);
+        const finished=battle.status==='finished',roundEnded=!!battle.roundEnded;
+        if(!finished&&!roundEnded){if(panel)panel.hidden=true;return;}
+        if(!panel){
+          panel=document.createElement('div');panel.id='pf-battle-result-window';
+          panel.style.cssText='position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,6,23,.82);backdrop-filter:blur(7px)';
+          const card=document.createElement('div');card.style.cssText='width:min(520px,94vw);padding:26px 20px;border:2px solid #22d3ee;border-radius:22px;background:linear-gradient(145deg,#101b36,#071426);box-shadow:0 20px 70px #000b;text-align:center;color:#fff;font-family:system-ui,sans-serif';
+          const title=document.createElement('div');title.dataset.resultTitle='true';title.style.cssText='font-size:clamp(25px,6vw,42px);font-weight:1000;letter-spacing:.04em;margin-bottom:16px';
+          const matchup=document.createElement('div');matchup.dataset.resultMatch='true';matchup.style.cssText='font-size:clamp(17px,4vw,23px);font-weight:850;overflow-wrap:anywhere;margin-bottom:12px';
+          const score=document.createElement('div');score.dataset.resultScore='true';score.style.cssText='font-size:clamp(32px,8vw,52px);font-weight:1000;color:#67e8f9;font-variant-numeric:tabular-nums';
+          card.append(title,matchup,score);panel.appendChild(card);document.body.appendChild(panel);
+        }
+        panel.hidden=false;
+        const title=panel.querySelector('[data-result-title]'),matchup=panel.querySelector('[data-result-match]'),score=panel.querySelector('[data-result-score]');
+        const winner=battle.lastGuess?.winner||null;
+        if(finished){const winningTeam=hostScore>=5?'host':'guest';title.textContent=battle.you===winningTeam?'🏆 BATTLE GEWONNEN':'BATTLE VERLOREN';title.style.color=battle.you===winningTeam?'#86efac':'#fca5a5';}
+        else if(winner){title.textContent='⚡ PUNKT FÜR @'+(winner==='host'?host:guest);title.style.color='#fde68a';}
+        else{title.textContent='RUNDE BEENDET';title.style.color='#e2e8f0';}
+        matchup.textContent='@'+host+'  GEGEN  @'+guest;
+        score.textContent=hostScore+' : '+guestScore;
+      }
       async function applySharedPuzzle(battle){
         const key=String(battle.code||'')+':'+String(battle.targetWord||'');
         if(!battle.targetWord||battle.game!=='fivex'||appliedKey===key)return;
@@ -3373,6 +3398,7 @@
         }catch(error){startRequested=false;PlayfinityPlayerPresence.renderBattleStatus('FIVE-X konnte nicht vorbereitet werden: '+error.message,true);}
       }
       function applyWordfinityBattle(battle){
+        renderBattleResult(battle);
         const key=String(battle.code||'')+':'+String(battle.round||0);
         if(wordfinityBattleKey!==key){
           if(!savedWordfinityState)savedWordfinityState={puzzle:WordfinityGame.puzzle,guesses:WordfinityGame.guesses.map(item=>({...item})),extraWords:[...WordfinityGame.extraWords],won:WordfinityGame.won,lastChatGuess:WordfinityGame.lastChatGuess,status:document.getElementById('wordfinity-status')?.textContent||''};
@@ -3412,6 +3438,7 @@
       function isWordfinityRunning(){return !!(current&&current.game==='wordfinity'&&current.status==='running');}
       function retryStart(){startRequested=false;if(current?.status==='ready'&&current.you==='host')PlayfinityPlayerPresence.renderBattleStatus('Wordfinity konnte nicht starten. Du kannst es erneut versuchen.',true);}
       async function applyHangmannBattle(battle){
+        renderBattleResult(battle);
         const key=String(battle.code||'')+':'+String(battle.round||0);
         if(hangmannBattleKey!==key){
           await HangmannGame.init();
