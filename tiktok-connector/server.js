@@ -21,7 +21,7 @@ const PLAYER_TROLL_ACTIONS = new Set(["shake","confetti","glitch","fog","invert"
 const STREAMER_TROLL_ACTIONS = new Set(["shake","confetti","glitch","fog","invert","pixel","spin","ice","static","googly","frog","skeleton","ghost","rocket","cat","dog","penguin","monkey","shark","banana","duck","pizza","ufo","robot","chicken","lightning","potato","koala","elite","fire","blackangel"]);
 const battleRooms = new Map();
 const playerBattle = new Map();
-const BATTLE_GAMES = new Set(["fivex","wordfinity","guesswhat","hangmann"]);
+const BATTLE_GAMES = new Set(["fivex","wordfinity","hangmann"]);
 function battleForPlayer(player) { const code=playerBattle.get(player.id); return code ? battleRooms.get(code) || null : null; }
 function battlePublic(room, player) { return { code:room.code, game:room.game, status:room.status, targetWord:room.game==="fivex"&&room.status==="running"?room.targetWord:null, category:room.game==="wordfinity"?room.category||null:null, puzzleId:room.game==="wordfinity"?room.puzzleId||null:null, round:room.round||0, score:{host:room.score?.host||0,guest:room.score?.guest||0}, lastGuess:room.lastGuess||null, host:{username:room.host.username}, guest:room.guest?{username:room.guest.username}:null, ready:{host:room.host.ready,guest:!!room.guest?.ready}, you:player.streamerUsername?.toLowerCase()===room.host.username.toLowerCase()?"host":"guest" }; }
 function wordfinityNormalize(value){return String(value||"").normalize("NFC").replace(/[\s\u00a0]+/gu,"").toLocaleLowerCase("de-DE");}
