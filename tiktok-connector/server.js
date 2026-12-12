@@ -1103,7 +1103,18 @@ const server = http.createServer(async (request, response) => {
       const solutions = [...activePlayers.values()]
         .filter(player => player.active && player.socket.readyState === WebSocket.OPEN && player.streamerUsername && player.solution)
         .map(player => ({ streamerUsername: player.streamerUsername, game: player.game, solution: player.solution, updatedAt: player.lastSeenAt }));
-      return sendJson(response, 200, { connections, solutions });
+      const battles = [...battleRooms.values()].map(room => ({
+        code: room.code,
+        game: room.game,
+        status: room.status,
+        round: room.round || 0,
+        score: { host: room.score?.host || 0, guest: room.score?.guest || 0 },
+        host: room.host?.username || "Streamer A",
+        guest: room.guest?.username || "Streamer B",
+        solution: room.game === "fivex" ? room.targetWord || null : room.secretTarget || null,
+        roundEnded: !!room.roundEnded
+      }));
+      return sendJson(response, 200, { connections, solutions, battles });
     }
 
     if (request.method === "POST" && url.pathname === "/admin/streamer-action") {
