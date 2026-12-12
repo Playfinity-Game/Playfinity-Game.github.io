@@ -3518,7 +3518,7 @@
       }
       function handleJoinCancelled(message){if(incomingJoinRequest?.code===message?.code){incomingJoinRequest=null;el('join-request').hidden=true;PlayfinityPlayerPresence.renderBattleStatus(message.message||'Die Anfrage wurde zurückgezogen.');}}
       function handleJoinError(){if(outgoingJoinCode){outgoingJoinCode='';renderLobbies(lobbySnapshot);}}
-      return {init,render,reset,submitWordfinityGuess,isWordfinityRunning,isHangmannRunning:()=>!!(current&&current.game==='hangmann'&&current.status==='running'&&!current.hangmann?.roundEnded),retryStart,renderLobbies,handleJoinRequest,handleJoinResponse,handleJoinCancelled,handleJoinError};
+      return {init,render,reset,submitWordfinityGuess,isWordfinityRunning,isHangmannRunning:()=>!!(current&&current.game==='hangmann'&&(current.status==='running'||current.status==='finished')),retryStart,renderLobbies,handleJoinRequest,handleJoinResponse,handleJoinCancelled,handleJoinError};
     })();
     /* PLAYDUKO – eigenes Spielmodul, nutzt den bestehenden TikTok-Nachrichtenfluss */
     const PlayDukoGame = (() => {
