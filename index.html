@@ -3274,15 +3274,21 @@
       const el=id=>document.getElementById('pf-battle-'+id);
       function restoreWordle(){
         if(!savedWordleState)return;
-        Object.assign(WordleGame,savedWordleState);
+        const snapshot=savedWordleState;
+        WordleGame.targetWord=snapshot.targetWord;
+        WordleGame.currentGuess=snapshot.currentGuess;
+        WordleGame.guesses=snapshot.guesses;
+        WordleGame.roundLocked=snapshot.roundLocked;
+        WordleGame.solvedRounds=snapshot.solvedRounds;
         const result=document.getElementById('wordle-round-result');
-        if(result){result.innerHTML=savedWordleState.resultHtml||'';result.classList.toggle('visible',!!savedWordleState.resultVisible);}
+        if(result){result.innerHTML=snapshot.resultHtml||'';result.classList.toggle('visible',!!snapshot.resultVisible);}
         WordleGame.renderBoard();
         WordleGame.resetKeyboardColors();
         WordleGame.guesses.forEach(item=>WordleGame.updateKeyboardColors(item.word,item.result));
         savedWordleState=null;appliedKey='';
         const banner=document.getElementById('pf-battle-live-banner');if(banner)banner.remove();
         PlayfinityPlayerPresence.sendPresence();
+        if(!snapshot.wasInitialized)WordleGame.startNewGame();
       }
       function reset(message='Wähle ein Spiel und erstelle ein Battle oder tritt mit einem Code bei.'){
         restoreWordle();current=null;ready=false;startRequested=false;
@@ -3297,7 +3303,7 @@
         appliedKey=key;
         if(!savedWordleState){
           const result=document.getElementById('wordle-round-result');
-          savedWordleState={targetWord:WordleGame.targetWord,currentGuess:WordleGame.currentGuess,guesses:WordleGame.guesses.map(x=>({...x,result:[...x.result]})),roundLocked:WordleGame.roundLocked,solvedRounds:WordleGame.solvedRounds,resultHtml:result?.innerHTML||'',resultVisible:!!result?.classList.contains('visible')};
+          savedWordleState={wasInitialized:WordleGame.initialized,targetWord:WordleGame.targetWord,currentGuess:WordleGame.currentGuess,guesses:WordleGame.guesses.map(x=>({...x,result:[...x.result]})),roundLocked:WordleGame.roundLocked,solvedRounds:WordleGame.solvedRounds,resultHtml:result?.innerHTML||'',resultVisible:!!result?.classList.contains('visible')};
         }
         await WordleGame.loadWordPool();
         WordleGame.init();
