@@ -3352,7 +3352,8 @@
         const names={fivex:'FIVE-X',wordfinity:'WORDFINITY',guesswhat:'GUESSWHAT',hangmann:'HANGMAN'};
         if(battle.status==='running'&&battle.targetWord){applySharedPuzzle(battle);return;}
         if(savedWordleState)restoreWordle();
-        PlayfinityPlayerPresence.renderBattleStatus('Spiel: '+(names[battle.game]||battle.game)+' · '+(battle.status==='ready'?'Beide Streamer sind READY. Gemeinsames FIVE-X-Rätsel startet gleich.':battle.guest?'Warte auf READY von beiden Streamern.':'Warte auf den zweiten Streamer.'));
+        const readyMessage=battle.game==='fivex'?'Beide Streamer sind READY. Gemeinsames FIVE-X-Rätsel startet gleich.':'Beide Streamer sind READY. Das gemeinsame Rätsel wird als Nächstes für FIVE-X aktiviert.';
+        PlayfinityPlayerPresence.renderBattleStatus('Spiel: '+(names[battle.game]||battle.game)+' · '+(battle.status==='ready'?readyMessage:battle.guest?'Warte auf READY von beiden Streamern.':'Warte auf den zweiten Streamer.'));
         if(battle.status==='ready')startSharedPuzzle();
       }
       function init(){
