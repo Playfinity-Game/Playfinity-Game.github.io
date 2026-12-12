@@ -748,7 +748,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    #screen-wordfinity.pf-battle-active .kontexto-hint-controls{display:none!important}
+    #screen-wordfinity.pf-battle-active .kontexto-hint-controls{display:flex!important}
     /* Wordfinity: kompakte Hinweisleiste direkt über der Eingabe */
     #screen-wordfinity .kontexto-wrap{gap:12px}
     #screen-wordfinity .kontexto-hint-controls{display:flex;flex-direction:column;align-items:stretch;gap:9px;width:100%;margin:0}
@@ -3419,10 +3419,10 @@
           if(!savedWordfinityState)savedWordfinityState={puzzle:WordfinityGame.puzzle,guesses:WordfinityGame.guesses.map(item=>({...item})),extraWords:[...WordfinityGame.extraWords],won:WordfinityGame.won,lastChatGuess:WordfinityGame.lastChatGuess,status:document.getElementById('wordfinity-status')?.textContent||''};
           wordfinityBattleKey=key;wordfinityBattleGuesses=[];
           document.getElementById('screen-wordfinity')?.classList.add('pf-battle-active');
-          WordfinityGame.roundToken++;WordfinityGame.puzzle={woerter:[],kategorie:battle.category||'Gemeinsames Rätsel',id:battle.puzzleId,target:null};WordfinityGame.guesses=[];WordfinityGame.extraWords=[];WordfinityGame.won=false;
+          WordfinityGame.roundToken++;WordfinityGame.puzzle={woerter:[],kategorie:battle.myCategory||'Noch gesperrt',id:battle.puzzleId,target:null};WordfinityGame.guesses=[];WordfinityGame.extraWords=[];WordfinityGame.won=false;
           WordfinityGame.setControls(true);
-          const categoryButton=document.getElementById('wordfinity-category');if(categoryButton){categoryButton.disabled=true;categoryButton.classList.add('is-revealed');categoryButton.innerHTML='<small>Kategorie</small><strong>'+WordfinityGame.escape(battle.category||'Gemeinsames Rätsel')+'</strong>';}
-          const letterButton=document.getElementById('wordfinity-letter');if(letterButton)letterButton.disabled=true;
+          const categoryButton=document.getElementById('wordfinity-category');if(categoryButton){categoryButton.disabled=true;categoryButton.classList.remove('is-revealed');categoryButton.innerHTML='<small>Kategorie · ab #500</small><strong>🔒 Gesperrt</strong>';}
+          const letterButton=document.getElementById('wordfinity-letter');if(letterButton){letterButton.disabled=true;letterButton.classList.remove('is-revealed');letterButton.innerHTML='<small>Anfangsbuchstabe · ab #10</small><strong>🔒 Gesperrt</strong>';}
           const hintButton=document.getElementById('wordfinity-hint');if(hintButton)hintButton.disabled=true;
           document.getElementById('wordfinity-guesses').innerHTML='';
           document.getElementById('wordfinity-status').textContent='Gemeinsames WORDFINITY-Rätsel läuft. Euer LIVE-Chat sucht das Zielwort!';
@@ -3431,6 +3431,8 @@
           PlayfinityPlayerPresence.sendPresence();
         }
         const ownGuesses=Array.isArray(battle.myGuesses)?battle.myGuesses:[];
+        const categoryButton=document.getElementById('wordfinity-category');if(categoryButton){if(battle.myCategory){categoryButton.classList.add('is-revealed');categoryButton.innerHTML='<small>Kategorie</small><strong>'+WordfinityGame.escape(battle.myCategory)+'</strong>';}else{categoryButton.classList.remove('is-revealed');categoryButton.innerHTML='<small>Kategorie · ab #500</small><strong>🔒 Gesperrt</strong>';}}
+        const letterButton=document.getElementById('wordfinity-letter');if(letterButton){if(battle.myFirstLetter){letterButton.classList.add('is-revealed');letterButton.innerHTML='<small>Anfangsbuchstabe</small><strong>'+WordfinityGame.escape(battle.myFirstLetter)+'</strong>';}else{letterButton.classList.remove('is-revealed');letterButton.innerHTML='<small>Anfangsbuchstabe · ab #10</small><strong>🔒 Gesperrt</strong>';}}
         ownGuesses.forEach((guess,index)=>{
           const guessKey=key+':'+battle.round+':'+index+':'+guess.word;
           if(!wordfinityBattleGuesses.some(item=>item.key===guessKey)){
