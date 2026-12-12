@@ -121,7 +121,7 @@
     @media(max-width:380px){.pf-rank-categories{gap:8px}.pf-rank-category{min-height:124px;padding:10px}.pf-rank-category svg{width:58px;height:58px}}
     .pf-settings-intro{color:var(--text-muted);font-size:.84rem;margin:0 0 12px}.pf-settings-games{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pf-settings-games button{border:1px solid rgba(0,240,255,.22);border-radius:11px;background:linear-gradient(135deg,rgba(0,240,255,.07),rgba(255,42,133,.06));color:#fff;padding:14px 12px;text-align:left;font-weight:850;cursor:pointer}.pf-settings-games button span{float:right;color:var(--neon-cyan)}.pf-settings-title{color:var(--neon-cyan);margin:12px 0}.pf-settings-back{border:1px solid rgba(0,240,255,.25);background:rgba(0,240,255,.07);color:var(--neon-cyan);border-radius:8px;padding:8px 11px;cursor:pointer}.pf-setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.88rem}.pf-setting-row input[type=checkbox],.pf-settings-general input{width:19px;height:19px;accent-color:var(--neon-cyan)}.pf-setting-row select{max-width:145px;background:#0b0d20;color:#fff;border:1px solid rgba(176,38,255,.4);border-radius:8px;padding:7px}.pf-settings-general{display:grid;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:.86rem}.pf-settings-general label{display:flex;align-items:center;gap:9px}.pf-settings-general button{border:1px solid rgba(255,0,127,.35);background:rgba(255,0,127,.08);color:#ff9cbd;border-radius:8px;padding:9px;cursor:pointer}
     .app-menu{display:none;position:fixed;top:68px;right:14px;z-index:180;width:min(300px,calc(100vw - 28px));max-height:calc(100dvh - 82px);box-sizing:border-box;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-gutter:stable;padding:12px;background:rgba(10,12,28,.98);border:1px solid var(--border-glow);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);backdrop-filter:blur(16px);flex-direction:column;gap:6px}
-    .app-menu.open{display:flex}.app-menu button{width:100%;border:0;border-radius:9px;padding:12px;color:var(--text-main);background:rgba(255,255,255,.045);text-align:left;font:700 .9rem var(--font-main);cursor:pointer}.app-menu button:hover{background:rgba(0,240,255,.1);color:var(--neon-cyan)}.menu-status{color:var(--text-muted);font-size:.75rem;padding:8px 10px 4px;display:flex;align-items:center;gap:9px}.menu-status .status-dot{flex:none}
+    .pf-live-streamers{border:1px solid rgba(0,240,255,.2);border-radius:10px;background:rgba(0,240,255,.035);padding:8px}.pf-live-streamers>button{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 8px;background:transparent}.pf-live-streamer-list{display:none;flex-direction:column;gap:6px;padding:4px 2px 2px}.pf-live-streamers.open .pf-live-streamer-list{display:flex}.pf-live-streamer-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:rgba(255,255,255,.04);color:var(--text-main);text-align:left;cursor:pointer}.pf-live-streamer-row.selected{border-color:var(--neon-cyan);background:rgba(0,240,255,.1)}.pf-live-streamer-meta{display:block;color:var(--text-muted);font-size:.68rem;margin-top:3px}.pf-live-streamer-state{color:var(--neon-green);font-size:.62rem;font-weight:900;white-space:nowrap}.pf-live-streamer-empty{padding:8px;color:var(--text-muted);font-size:.75rem}.app-menu.open{display:flex}.app-menu button{width:100%;border:0;border-radius:9px;padding:12px;color:var(--text-main);background:rgba(255,255,255,.045);text-align:left;font:700 .9rem var(--font-main);cursor:pointer}.app-menu button:hover{background:rgba(0,240,255,.1);color:var(--neon-cyan)}.menu-status{color:var(--text-muted);font-size:.75rem;padding:8px 10px 4px;display:flex;align-items:center;gap:9px}.menu-status .status-dot{flex:none}
     .tiktok-connector-panel{padding:10px;border:1px solid rgba(0,240,255,.2);border-radius:10px;background:rgba(0,240,255,.045);display:flex;flex-direction:column;gap:8px}
     .tiktok-connector-panel[hidden]{display:none}
     .tiktok-connector-panel label{font-size:.78rem;font-weight:700;color:var(--text-muted)}
@@ -2572,6 +2572,10 @@
         <p id="twitch-connector-status" class="tiktok-connector-note" role="status" aria-live="polite">Noch nicht mit Twitch LIVE verbunden.</p>
       </section>
     </div>
+    <section class="pf-live-streamers" id="pf-live-streamers">
+      <button type="button" id="pf-live-streamers-toggle" aria-expanded="false"><span>🟢 &nbsp; LIVE STREAMER</span><span id="pf-live-streamers-count">0</span></button>
+      <div class="pf-live-streamer-list" id="pf-live-streamer-list"><div class="pf-live-streamer-empty">Lade Live-Streamer …</div></div>
+    </section>
     <button data-menu-action="profile">👤 &nbsp; Streamer-Profil</button>
     <button data-menu-action="settings">⚙️ &nbsp; Einstellungen</button>
     <button data-menu-action="help">❔ &nbsp; Hilfe & Chat-Befehle</button>
@@ -6997,6 +7001,7 @@
             try {
               const message = JSON.parse(event.data);
               if (message.type === 'registered') this.playerId = message.playerId;
+              if (message.type === 'streamer-list') this.renderStreamerList(message.streamers || []);
               if (message.type === 'admin_troll') this.showEffect(message.action, message.prize);
             } catch (_) {}
           };
@@ -7011,6 +7016,24 @@
           clearTimeout(this.reconnectTimer);
           this.reconnectTimer = setTimeout(() => this.connect(), 5000);
         }
+      },
+      renderStreamerList(streamers) {
+        const list = document.getElementById('pf-live-streamer-list');
+        const count = document.getElementById('pf-live-streamers-count');
+        if (!list || !count) return;
+        const valid = Array.isArray(streamers) ? streamers.filter(item => item && /^[a-z0-9._]{2,24}$/i.test(String(item.username || ''))) : [];
+        count.textContent = String(valid.length);
+        list.replaceChildren();
+        if (!valid.length) { const empty=document.createElement('div'); empty.className='pf-live-streamer-empty'; empty.textContent='Aktuell ist kein Streamer live und verbunden.'; list.appendChild(empty); return; }
+        valid.forEach(item => {
+          const row=document.createElement('button'); row.type='button'; row.className='pf-live-streamer-row';
+          const copy=document.createElement('span'); copy.textContent='@'+item.username;
+          const meta=document.createElement('small'); meta.className='pf-live-streamer-meta';
+          const games={menu:'Noch kein Spiel aktiv',fivex:'Spielt FIVE-X',wordfinity:'Spielt WORDFINITY',hangmann:'Spielt HANGMAN',guesswhat:'Spielt GUESSWHAT',playduko:'Spielt PLAYDOKU',guessmoji:'Spielt GUESSMOJI',megasize:'Spielt MEGASIZE',lastchat:'Spielt LAST CHAT'};
+          meta.textContent=games[item.game]||'Live verbunden'; copy.appendChild(meta);
+          const state=document.createElement('span'); state.className='pf-live-streamer-state'; state.textContent='● LIVE';
+          row.append(copy,state); row.addEventListener('click',()=>{list.querySelectorAll('.pf-live-streamer-row').forEach(el=>el.classList.remove('selected'));row.classList.add('selected');}); list.appendChild(row);
+        });
       },
       setStreamer(username) {
         const value = String(username || '').trim().replace(/^@/, '');
@@ -7379,6 +7402,8 @@
         if (event.source) event.source.postMessage({ type: 'pf-stream-applied', requestId: data.requestId || null, game: data.view.game || 'menu', ok }, event.origin);
       });
       PlayfinityRouter.init();
+      const liveStreamerToggle=document.getElementById('pf-live-streamers-toggle');
+      liveStreamerToggle?.addEventListener('click',()=>{const section=document.getElementById('pf-live-streamers');const open=section?.classList.toggle('open')===true;liveStreamerToggle.setAttribute('aria-expanded',String(open));});
       if (document.body.classList.contains('stream-mode')) TikFinity.pausedForTikTok = true;
       TikFinity.init();
       // In der Stream-Hülle verwaltet die äußere Stream-Seite den TikTok-Chat-Socket
