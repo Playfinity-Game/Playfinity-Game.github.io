@@ -3341,14 +3341,16 @@
           const title=document.createElement('div');title.dataset.resultTitle='true';title.style.cssText='font-size:clamp(25px,6vw,42px);font-weight:1000;letter-spacing:.04em;margin-bottom:16px';
           const matchup=document.createElement('div');matchup.dataset.resultMatch='true';matchup.style.cssText='font-size:clamp(17px,4vw,23px);font-weight:850;overflow-wrap:anywhere;margin-bottom:12px';
           const score=document.createElement('div');score.dataset.resultScore='true';score.style.cssText='font-size:clamp(32px,8vw,52px);font-weight:1000;color:#67e8f9;font-variant-numeric:tabular-nums';
-          card.append(title,matchup,score);panel.appendChild(card);document.body.appendChild(panel);
+          const nextButton=document.createElement('button');nextButton.type='button';nextButton.dataset.nextReady='true';nextButton.style.cssText='display:block;width:100%;margin-top:20px;padding:13px 16px;border:0;border-radius:12px;background:linear-gradient(90deg,#0891b2,#2563eb);color:#fff;font-size:16px;font-weight:950;cursor:pointer';nextButton.addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'next-ready'}));card.append(title,matchup,score,nextButton);panel.appendChild(card);document.body.appendChild(panel);
         }
         panel.hidden=false;
-        const title=panel.querySelector('[data-result-title]'),matchup=panel.querySelector('[data-result-match]'),score=panel.querySelector('[data-result-score]');
+        const title=panel.querySelector('[data-result-title]'),matchup=panel.querySelector('[data-result-match]'),score=panel.querySelector('[data-result-score]'),nextButton=panel.querySelector('[data-next-ready]');
         const winner=battle.lastGuess?.winner||null;
-        if(finished){const winningTeam=hostScore>=5?'host':'guest';title.textContent=battle.you===winningTeam?'🏆 BATTLE GEWONNEN':'BATTLE VERLOREN';title.style.color=battle.you===winningTeam?'#86efac':'#fca5a5';}
-        else if(winner){title.textContent='⚡ PUNKT FÜR @'+(winner==='host'?host:guest);title.style.color='#fde68a';}
-        else{title.textContent='RUNDE BEENDET';title.style.color='#e2e8f0';}
+        if(finished){const winningTeam=hostScore>=5?'host':'guest';title.textContent=battle.you===winningTeam?'🏆 BATTLE GEWONNEN':'BATTLE VERLOREN';title.style.color=battle.you===winningTeam?'#86efac':'#fca5a5';nextButton.hidden=true;}
+        else if(winner){title.textContent='⚡ PUNKT FÜR @'+(winner==='host'?host:guest);title.style.color='#fde68a';nextButton.hidden=false;}
+        else{title.textContent='RUNDE BEENDET';title.style.color='#e2e8f0';nextButton.hidden=false;}
+        const ownReady=!!battle.nextReady?.[battle.you],otherSide=battle.you==='host'?'guest':'host';
+        if(!finished){nextButton.disabled=ownReady;nextButton.textContent=ownReady?'✓ BEREIT – WARTE AUF GEGNER':'WEITER – BEREIT';nextButton.style.opacity=ownReady?'.7':'1';}
         matchup.textContent='@'+host+'  GEGEN  @'+guest;
         score.textContent=hostScore+' : '+guestScore;
       }
