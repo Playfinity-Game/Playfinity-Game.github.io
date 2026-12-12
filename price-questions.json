@@ -1501,8 +1501,8 @@
       "id": "pf-168",
       "cat": "Natur",
       "q": "Bei welcher Temperatur gefriert reines Wasser unter Normaldruck?",
-      "a": 21,
-      "u": "Prozent",
+      "a": 0,
+      "u": "°C",
       "exp": "Der Gefrierpunkt von reinem Wasser liegt unter Normaldruck bei 0 Grad Celsius.",
       "source": "https://www.noaa.gov/jetstream/atmosphere"
     },
@@ -1510,18 +1510,18 @@
       "id": "pf-169",
       "cat": "Natur",
       "q": "Welchen pH-Wert hat reines Wasser bei 25 Grad Celsius, wenn es neutral ist?",
-      "a": 0,
-      "u": "°C",
+      "a": 7,
+      "u": "pH",
       "exp": "Bei 25 Grad Celsius liegt der pH-Wert von neutralem Wasser ungefähr bei 7.",
       "source": "https://www.nist.gov/pml/owm/si-units-temperature"
     },
     {
       "id": "pf-170",
       "cat": "Natur",
-      "q": "Wie viele chemische Elemente sind derzeit offiziell anerkannt?",
+      "q": "Wie viele waagerechte Zeilen, sogenannte Perioden, hat das Periodensystem der Elemente?",
       "a": 7,
-      "u": "pH",
-      "exp": "Derzeit sind 118 chemische Elemente offiziell anerkannt.",
+      "u": "Perioden",
+      "exp": "Das Periodensystem der Elemente besteht aus sieben waagerechten Zeilen, die Perioden genannt werden.",
       "source": "https://www.usgs.gov/special-topics/water-science-school/science/ph-and-water"
     },
     {
