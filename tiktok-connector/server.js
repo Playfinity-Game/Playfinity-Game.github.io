@@ -261,7 +261,7 @@ function allowRequest(request) {
 }
 
 function userSummary(user = {}) {
-  const followStatus = user.followStatus ?? user.followInfo?.followStatus ?? null;
+  const followStatus = user.followStatus ?? user.followInfo?.followStatus ?? user.followRole ?? null;
   return {
     username: user.uniqueId || user.displayId || user.userId || user.id || null,
     nickname: user.nickname || user.displayName || null,
