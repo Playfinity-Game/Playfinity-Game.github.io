@@ -3420,7 +3420,7 @@
           el('ready').addEventListener('click',()=>{if(current)PlayfinityPlayerPresence.sendBattle({action:'ready',ready:!ready});});
           el('leave').addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'leave'}));
         }
-        if(current)render(current);else reset('Du kannst ein Battle erstellen oder einem Streamer per Code beitreten.');
+        if(current)render(current);else{if(el('room'))el('room').hidden=true;if(el('create-controls'))el('create-controls').hidden=false;if(incomingJoinRequest)handleJoinRequest(incomingJoinRequest);else PlayfinityPlayerPresence.renderBattleStatus('Erstelle eine offene Battle-Lobby oder tritt einer verfügbaren Lobby bei.');}
       }
       function renderLobbies(lobbies){
         const list=el('lobby-list');if(!list)return;list.replaceChildren();
