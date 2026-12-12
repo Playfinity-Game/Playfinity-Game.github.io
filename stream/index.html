@@ -152,7 +152,7 @@ body {
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" referrerpolicy="no-referrer"></script>
 <script>
 const API='https://playfinity-game-github-io.onrender.com',body=document.body,game=document.getElementById('game'),gameName=document.getElementById('gameName'),sourceDot=document.getElementById('sourceDot'),chatDot=document.getElementById('chatDot');let sourceSocket=null,latestView=null,latestRequestId=null,sourceRetry=null,chatStatusTimer=null;const streamParams=new URLSearchParams(location.search),isTestMode=streamParams.get('test')==='1'||!streamParams.get('streamer');const streamUsername=(streamParams.get('streamer')||'').trim().replace(/^@/,'').toLowerCase(),followersOnly=streamParams.get('followersOnly')==='1';game.src=isTestMode?'/test/?stream=1#menu':'/?stream=1'+(streamUsername?'&streamer='+encodeURIComponent(streamUsername):'')+'#menu';function setDot(dot,ok,label){if(!dot)return;dot.className='status-dot'+(ok?' ok':' error');dot.title=label;dot.setAttribute('aria-label',label)}function setSourceStatus(message,ok=false){const value=String(message||'');const connected=ok||/^STREAMQUELLE VERBUNDEN|^TEST-STREAM VERBUNDEN/.test(value);setDot(sourceDot,connected,connected?'Streamquelle verbunden':'Streamquelle getrennt')}function setChatStatus(connected){setDot(chatDot,!!connected,connected?'TikTok-Chat verbunden':'TikTok-Chat getrennt')}
-let chatConnectPromise=null,chatConnectedUsername='',streamChatClientId='';
+let chatConnectPromise=null,chatConnectedUsername='',streamChatClientId='',chatSocket=null,chatSocketUsername='';
 function getStreamChatClientId(){if(streamChatClientId)return streamChatClientId;try{streamChatClientId=sessionStorage.getItem('pf_stream_chat_client_id')||'';if(!/^[a-f0-9]{32}$/i.test(streamChatClientId)){const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);streamChatClientId=Array.from(bytes,v=>v.toString(16).padStart(2,'0')).join('');sessionStorage.setItem('pf_stream_chat_client_id',streamChatClientId)}}catch(_){streamChatClientId=Array.from({length:32},()=>Math.floor(Math.random()*16).toString(16)).join('')}return streamChatClientId}
 function publishChatStatus(connected=!!chatConnectedUsername){
   setChatStatus(connected);
@@ -162,16 +162,7 @@ function publishChatStatus(connected=!!chatConnectedUsername){
 async function connectTikTokForStream(username){
   const normalized=String(username||streamParams.get('streamer')||'').trim().replace(/^@/,'').toLowerCase();
   if(isTestMode||!/^[a-z0-9._]{2,24}$/.test(normalized))return false;
-  try {
-    const twitchStateResponse=await fetch(API+'/api/twitch/status?username='+encodeURIComponent(normalized));
-    const twitchState=await twitchStateResponse.json().catch(()=>({}));
-    if(twitchStateResponse.ok&&twitchState.connected){
-      chatConnectedUsername=normalized;publishChatStatus(true);
-      setSourceStatus('STREAMQUELLE + TWITCH-CHAT VERBUNDEN · WARTE AUF KOMMENTARE',true);
-      return true;
-    }
-  } catch(_) {}
-  if(chatConnectedUsername===normalized){publishChatStatus(true);return true}
+  if(chatSocket&&chatSocketUsername===normalized&&chatSocket.readyState===WebSocket.OPEN){chatConnectedUsername=normalized;publishChatStatus(true);return true}
   if(chatConnectPromise)return chatConnectPromise;
   chatConnectPromise=(async()=>{
     try{
@@ -181,14 +172,43 @@ async function connectTikTokForStream(username){
         body:JSON.stringify({username:normalized,clientId:getStreamChatClientId(),followersOnly:followersOnly&&normalized===streamUsername})
       });
       const data=await response.json().catch(()=>({}));
-      if(!response.ok||!data.ok)throw new Error(data.error||data.detail||'TikTok-LIVE-Verbindung konnte nicht gestartet werden.');
-      chatConnectedUsername=normalized;
-      publishChatStatus(true);
-      setSourceStatus('STREAMQUELLE + TIKTOK-CHAT VERBUNDEN · WARTE AUF KOMMENTARE',true);
+      if(!response.ok||!data.ok||!data.websocketPath)throw new Error(data.error||data.detail||'TikTok-LIVE-Verbindung konnte nicht gestartet werden.');
+      if(chatSocket&&chatSocket.readyState<WebSocket.CLOSING){try{chatSocket.close(1000,'TikTok-Chat wird neu verbunden')}catch(_){}}
+      const socket=new WebSocket(API.replace(/^https:/,'wss:')+data.websocketPath);
+      chatSocket=socket;chatSocketUsername=normalized;
+      await new Promise((resolve,reject)=>{
+        let settled=false;
+        const timeout=setTimeout(()=>{if(!settled){settled=true;try{socket.close()}catch(_){}reject(new Error('Zeitüberschreitung beim TikTok-Chat-WebSocket.'))}},12000);
+        socket.onopen=()=>{
+          if(settled)return;settled=true;clearTimeout(timeout);
+          chatConnectedUsername=normalized;publishChatStatus(true);
+          setSourceStatus('STREAMQUELLE + TIKTOK-CHAT VERBUNDEN · WARTE AUF KOMMENTARE',true);
+          resolve(true);
+        };
+        socket.onmessage=event=>{
+          let message;try{message=JSON.parse(event.data)}catch(_){return}
+          if(message.type==='chat'){
+            const user={id:String(message.user?.username||message.user?.nickname||'unknown'),name:String(message.user?.nickname||message.user?.username||'Zuschauer')};
+            game.contentWindow?.postMessage({type:'pf-stream-tiktok-chat',user,text:String(message.comment||'').trim()},'https://playfinity-game.github.io');
+          }else if(message.type==='connector_error'){
+            chatConnectedUsername='';publishChatStatus(false);
+            setSourceStatus('STREAMQUELLE VERBUNDEN · CHAT FEHLER: '+String(message.message||'TikTok-Verbindung fehlgeschlagen').slice(0,100),false);
+          }else if(message.type==='connector_reconnected'){
+            chatConnectedUsername=normalized;publishChatStatus(true);
+            setSourceStatus('STREAMQUELLE + TIKTOK-CHAT VERBUNDEN · WARTE AUF KOMMENTARE',true);
+          }
+        };
+        socket.onerror=()=>{
+          if(!settled){settled=true;clearTimeout(timeout);reject(new Error('WebSocket-Verbindung zum TikTok-Chat fehlgeschlagen.'))}
+        };
+        socket.onclose=()=>{
+          if(chatSocket===socket){chatSocket=null;chatSocketUsername='';chatConnectedUsername='';publishChatStatus(false)}
+          if(!isTestMode&&sourceSocket&&sourceSocket.readyState===WebSocket.OPEN)setTimeout(()=>connectTikTokForStream(streamParams.get('streamer')),5000);
+        };
+      });
       return true;
     }catch(error){
-      chatConnectedUsername='';
-      publishChatStatus(false);
+      chatConnectedUsername='';publishChatStatus(false);
       setSourceStatus('STREAMQUELLE VERBUNDEN · CHAT FEHLER: '+String(error.message||error).slice(0,100),false);
       console.warn('[PLAYFINITY TikTok Chat]',error);
       setTimeout(()=>connectTikTokForStream(normalized),5000);
