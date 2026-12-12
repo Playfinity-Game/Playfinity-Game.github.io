@@ -1381,10 +1381,9 @@
     @keyframes pfWinnerFade{from{opacity:0}to{opacity:1}} @keyframes pfWinnerPop{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
     @media(prefers-reduced-motion:reduce){#pf-winner-overlay.active,#pf-winner-card{animation:none}}
   .guessmoji-brand{ text-align:center; padding:2px 0 4px; }
-    .guessmoji-brand-timer{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;padding:2px 0 4px}
-    .guessmoji-brand-timer .guessmoji-title{flex:1;text-align:left;min-width:0}
-    .guessmoji-round-timer{flex:0 0 62px;width:62px;height:62px}
-    @media(max-width:480px){.guessmoji-round-timer{flex-basis:54px;width:54px;height:54px}.guessmoji-brand-timer{gap:8px}}
+    .guessmoji-top{padding:2px 100px 2px 62px;min-height:58px}
+    .guessmoji-round-timer{position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:2;width:54px;height:54px}
+    @media(max-width:480px){.guessmoji-top{padding-left:54px;padding-right:78px;min-height:54px}.guessmoji-round-timer{width:48px;height:48px}}
 
     .guessmoji-title{font-size:clamp(1.8rem,6vw,2.5rem);line-height:1.05;font-weight:1000;letter-spacing:.12em;}
     .guessmoji-title .guess{color:var(--neon-cyan);text-shadow:0 0 10px rgba(0,229,255,.45),0 0 26px rgba(0,229,255,.18)}
@@ -2857,8 +2856,10 @@
     </section>
     <section class="screen" id="screen-guessmoji">
       <div class="guessmoji-card">
-        <div class="guessmoji-brand guessmoji-brand-timer">
+        <div class="guessmoji-brand">
           <div class="guessmoji-title"><span class="guess">GUESS</span><span class="moji">MOJI</span></div>
+        </div>
+        <div class="guessmoji-top">
           <div class="guesswhat-timer guessmoji-round-timer" id="guessmoji-round-timer" role="timer" aria-label="Verbleibende Zeit">
             <svg class="guesswhat-timer-ring" viewBox="0 0 64 64" aria-hidden="true">
               <circle class="guesswhat-timer-track" cx="32" cy="32" r="27"></circle>
@@ -2866,8 +2867,6 @@
             </svg>
             <span class="guesswhat-timer-value" id="guessmoji-timer-value">20</span>
           </div>
-        </div>
-        <div class="guessmoji-top">
           <span class="guessmoji-category" id="guessmoji-category">Kategorie wird gezogen …</span>
           <span class="guessmoji-difficulty" id="guessmoji-difficulty"></span>
         </div>
