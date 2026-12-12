@@ -5059,6 +5059,33 @@
       followerModeKey(username) { return 'playfinity_tiktok_followers_only_v1_' + String(username || '').toLowerCase(); },
 
       savedUsernameKey: 'playfinity_tiktok_username_v1',
+      displayNameKey: 'playfinity_tiktok_display_name_v1',
+
+      getStreamerDisplayName() {
+        const storage = this.getUsernameStorage();
+        let username = '', displayName = '';
+        try {
+          username = (storage.getItem(this.savedUsernameKey) || '').trim().replace(/^@/, '');
+          displayName = (storage.getItem(this.displayNameKey) || '').trim();
+        } catch (_) {}
+        return displayName || (username ? '@' + username : 'Streamer');
+      },
+
+      rememberStreamerDisplayName(user) {
+        const storage = this.getUsernameStorage();
+        let username = '';
+        try { username = (storage.getItem(this.savedUsernameKey) || '').trim().replace(/^@/, '').toLowerCase(); } catch (_) {}
+        const senderId = String(user?.id || '').trim().replace(/^@/, '').toLowerCase();
+        if (!username || senderId !== username) return user;
+        const candidate = String(user?.name || '').trim();
+        if (candidate && !['streamer', 'zuschauer'].includes(candidate.toLowerCase())) {
+          try { storage.setItem(this.displayNameKey, candidate); } catch (_) {}
+        }
+        let savedName = '';
+        try { savedName = (storage.getItem(this.displayNameKey) || '').trim(); } catch (_) {}
+        if (savedName) user.name = savedName;
+        return user;
+      },
 
       // In Stream-Ansichten ist jeder Browser-Tab eine eigene Streamer-Instanz.
       // sessionStorage verhindert, dass Streamer-Namen verschiedener Browserquellen
@@ -5216,6 +5243,7 @@
                   id: String(message.user?.username || message.user?.uniqueId || message.user?.unique_id || message.user?.userId || message.user?.id || message.user?.nickname || 'unknown'),
                   name: String(message.user?.nickname || message.user?.displayName || message.user?.display_name || message.user?.name || message.user?.username || message.user?.uniqueId || message.user?.unique_id || 'Zuschauer')
                 };
+                TikTokConnector.rememberStreamerDisplayName(user);
                 TikFinity.lastUserName = user.name;
                 TikFinity.routeLiveChat(user, String(message.comment || '').trim(), 'tiktok');
               } else if (message.type === 'admin_action') {
@@ -5832,7 +5860,7 @@
         }
 
         if (input) input.setCustomValidity('');
-        const accepted = this.submitGuess(word, { id: 'streamer', name: 'Streamer' });
+        const accepted = this.submitGuess(word, { id: 'streamer', name: TikTokConnector.getStreamerDisplayName() });
         if (accepted) {
           if (useBoardWord) {
             this.currentGuess = '';
@@ -5983,7 +6011,7 @@
               input.select();
               return;
             }
-            const accepted=this.submitGuess(word,'Streamer',{source:'manual'});
+            const accepted=this.submitGuess(word,TikTokConnector.getStreamerDisplayName(),{source:'manual'});
             if(accepted){
               input.value='';
               input.focus();
