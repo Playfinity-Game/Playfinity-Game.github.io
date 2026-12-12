@@ -2547,6 +2547,7 @@
         <div class="live-provider-heading"><strong>🟣 TWITCH LIVE</strong></div>
         <button type="button" id="twitch-connect-button">Mit Twitch verbinden</button>
         <button type="button" id="twitch-disconnect-button" hidden>Verbindung trennen</button>
+        <label class="live-follower-mode" for="twitch-followers-only"><input type="checkbox" id="twitch-followers-only" disabled> <span>Follower-Modus</span></label>
         <p id="twitch-connector-status" class="tiktok-connector-note" role="status" aria-live="polite">Noch nicht mit Twitch LIVE verbunden.</p>
       </section>
     </div>
@@ -5336,13 +5337,37 @@
       statusNode: document.getElementById('twitch-connector-status'),
       connectButton: document.getElementById('twitch-connect-button'),
       disconnectButton: document.getElementById('twitch-disconnect-button'),
+      followersOnlyCheckbox: document.getElementById('twitch-followers-only'),
+      followerModeKey(username) { return 'playfinity_twitch_followers_only_v1_' + String(username || '').toLowerCase(); },
       setStatus(message) { if (this.statusNode) this.statusNode.textContent = message; },
+      async syncFollowerMode(username = this.username) {
+        if (!this.followersOnlyCheckbox || !username) return;
+        const enabled = this.followersOnlyCheckbox.checked;
+        try {
+          const response = await fetch(this.baseUrl + '/api/twitch/follower-mode', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, enabled })
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.ok) throw new Error(data.error || 'Follower-Modus konnte nicht gespeichert werden.');
+          try { localStorage.setItem(this.followerModeKey(username), enabled ? '1' : '0'); } catch (_) {}
+          this.followersOnlyCheckbox.disabled = false;
+          this.setStatus(enabled ? 'Twitch LIVE verbunden · Follower-Modus aktiv.' : 'Twitch LIVE verbunden: @' + username + ' · Chat bereit.');
+        } catch (error) {
+          this.followersOnlyCheckbox.checked = false;
+          this.followersOnlyCheckbox.disabled = true;
+          this.setStatus(String(error.message || error));
+        }
+      },
       init() {
         this.connectButton?.addEventListener('click', () => {
           this.setStatus('Weiterleitung zu Twitch …');
           window.location.href = this.baseUrl + '/api/twitch/auth';
         });
         this.disconnectButton?.addEventListener('click', () => this.disconnect());
+        this.followersOnlyCheckbox?.addEventListener('change', () => {
+          if (this.username && this.connected) this.syncFollowerMode(this.username);
+        });
         const params = new URLSearchParams(location.search);
         if (params.get('twitch') === 'connected') {
           const username = params.get('username') || '';
@@ -5382,6 +5407,11 @@
             if (this.ws !== socket) { socket.close(); return; }
             if (window.PlayfinityTikTokConnector?.connected) window.PlayfinityTikTokConnector.disconnect();
             this.connected = true; this.username = normalized;
+            if (this.followersOnlyCheckbox) {
+              try { this.followersOnlyCheckbox.checked = localStorage.getItem(this.followerModeKey(normalized)) === '1'; } catch (_) { this.followersOnlyCheckbox.checked = false; }
+              this.followersOnlyCheckbox.disabled = false;
+              this.syncFollowerMode(normalized);
+            }
             activeLiveSource = 'twitch';
             TikFinity.pausedForTikTok = true;
             clearTimeout(TikFinity.reconnectTimer);
@@ -5409,6 +5439,7 @@
             this.ws = null; this.connected = false;
             if (this.connectButton) this.connectButton.disabled = false;
             if (this.disconnectButton) this.disconnectButton.hidden = true;
+            if (this.followersOnlyCheckbox) this.followersOnlyCheckbox.disabled = true;
             this.setStatus('Twitch-Verbindung getrennt.');
           };
           socket.onerror = () => this.setStatus('Fehler bei der Twitch-Verbindung.');
@@ -5425,6 +5456,7 @@
         if (!TikTokConnector.connected && !TikFinity.connected) TikFinity.connect();
         if (this.connectButton) this.connectButton.disabled = false;
         if (this.disconnectButton) this.disconnectButton.hidden = true;
+        if (this.followersOnlyCheckbox) this.followersOnlyCheckbox.disabled = true;
         this.setStatus('Twitch getrennt. TikFinity ist wieder verfügbar.');
       }
     };
