@@ -247,7 +247,7 @@
     .pf-battle-screen{width:min(980px,100%);margin:0 auto;padding:18px 14px 40px}.pf-battle-panel{background:var(--bg-card);border:1px solid rgba(0,240,255,.28);border-radius:18px;padding:clamp(16px,3vw,26px);box-shadow:0 12px 36px rgba(0,0,0,.22)}
     .pf-battle-heading{text-align:center;margin-bottom:20px}.pf-battle-heading h1{font-size:clamp(1.5rem,5vw,2.4rem);font-weight:1000;letter-spacing:1px;background:linear-gradient(90deg,var(--neon-cyan),var(--neon-pink));background-clip:text;-webkit-background-clip:text;color:transparent}.pf-battle-heading p{color:var(--text-muted);font-size:.9rem}
     .pf-battle-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}.pf-battle-controls label{display:flex;flex-direction:column;gap:7px;color:var(--text-muted);font-size:.8rem}.pf-battle-controls select,.pf-battle-controls input{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--border-glow);background:var(--bg-dark);color:var(--text-main);padding:10px}
-    .pf-battle-btn{min-height:44px;border:1px solid var(--neon-cyan);border-radius:10px;background:rgba(0,240,255,.1);color:var(--text-main);font-weight:900;padding:10px 16px;cursor:pointer}.pf-battle-status{margin:14px 0;padding:12px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--text-muted);text-align:center;min-height:42px}.pf-battle-code{font-size:1.6rem;font-weight:1000;letter-spacing:5px;color:var(--neon-gold)}
+    .pf-battle-btn{min-height:44px;border:1px solid var(--neon-cyan);border-radius:10px;background:rgba(0,240,255,.1);color:var(--text-main);font-weight:900;padding:10px 16px;cursor:pointer}.pf-battle-join-request{margin:12px 0;padding:12px;border:1px solid rgba(255,208,0,.45);border-radius:12px;background:rgba(255,208,0,.08);display:grid;gap:10px}.pf-battle-join-request[hidden]{display:none}.pf-battle-lobbies{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}.pf-battle-lobbies h3{margin:0 0 9px;color:var(--neon-cyan);font-size:.9rem}.pf-battle-lobby-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0;padding:10px;border:1px solid rgba(0,240,255,.22);border-radius:10px;background:rgba(0,240,255,.045)}.pf-battle-lobby-row strong{display:block}.pf-battle-lobby-row small{display:block;color:var(--text-muted);font-size:.7rem;margin-top:3px}.pf-battle-lobby-row button{flex:none;border:1px solid rgba(0,240,255,.4);border-radius:8px;padding:8px 11px;background:rgba(0,240,255,.1);color:var(--neon-cyan);font-weight:800;cursor:pointer}.pf-battle-lobby-row button:disabled{opacity:.45;cursor:wait}.pf-battle-lobby-empty{padding:10px;color:var(--text-muted);font-size:.8rem;border:1px dashed rgba(255,255,255,.14);border-radius:9px}.pf-battle-status{margin:14px 0;padding:12px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--text-muted);text-align:center;min-height:42px}.pf-battle-code{font-size:1.6rem;font-weight:1000;letter-spacing:5px;color:var(--neon-gold)}
     .pf-battle-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.pf-battle-team{border:1px solid var(--border-glow);border-radius:12px;padding:14px;background:rgba(255,255,255,.035);min-width:0}.pf-battle-team strong{display:block;overflow-wrap:anywhere}.pf-battle-team small{color:var(--text-muted)}.pf-battle-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}.pf-battle-error{color:#ff879d}@media(max-width:520px){.pf-battle-teams{grid-template-columns:1fr}.pf-battle-screen{padding-inline:8px}}
     .arcade-grid {
       display: grid;
@@ -2697,11 +2697,12 @@
     <section class="screen" id="screen-battle"><div class="pf-battle-screen"><div class="pf-battle-panel">
       <div class="pf-battle-heading"><h1>PLAYFINITY BATTLE ARENA</h1></div>
       <div id="pf-battle-status" class="pf-battle-status" role="status" aria-live="polite">Verbinde mit der Battle Arena …</div>
+      <div id="pf-battle-join-request" class="pf-battle-join-request" hidden><strong id="pf-battle-join-request-text">Battle-Anfrage</strong><div class="pf-battle-actions"><button type="button" class="pf-battle-btn" id="pf-battle-accept">Annehmen</button><button type="button" class="pf-battle-btn" id="pf-battle-decline">Ablehnen</button></div></div>
       <div id="pf-battle-create-controls"><div class="pf-battle-controls">
         <label>Spiel auswählen<select id="pf-battle-game"><option value="fivex">FIVE-X</option><option value="wordfinity">WORDFINITY</option><option value="hangmann">HANGMAN</option></select></label>
-        <label>Battle-Code eingeben<input id="pf-battle-code-input" maxlength="6" placeholder="z. B. A7K9Q2" autocomplete="off" autocapitalize="characters"></label>
-      </div><div class="pf-battle-actions"><button type="button" class="pf-battle-btn" id="pf-battle-create">⚔️ Battle erstellen</button><button type="button" class="pf-battle-btn" id="pf-battle-join">Beitreten</button></div></div>
-      <div id="pf-battle-room" hidden><div style="text-align:center"><small>DEIN BATTLE-CODE</small><div class="pf-battle-code" id="pf-battle-code">------</div><small>Teile diesen Code mit dem gegnerischen Streamer.</small></div>
+      </div><div class="pf-battle-actions"><button type="button" class="pf-battle-btn" id="pf-battle-create">⚔️ Battle erstellen</button></div>
+      <div class="pf-battle-lobbies"><h3>Offene Battle-Lobbys</h3><div id="pf-battle-lobby-list"><div class="pf-live-streamer-empty">Lade aktive Lobbys …</div></div></div></div>
+      <div id="pf-battle-room" hidden>
         <div class="pf-battle-teams"><div class="pf-battle-team"><strong id="pf-battle-host-name">Streamer 1</strong><small id="pf-battle-host-ready">Wartet auf READY</small></div><div class="pf-battle-team"><strong id="pf-battle-guest-name">Streamer 2</strong><small id="pf-battle-guest-ready">Wartet auf Gegner</small></div></div>
         <div class="pf-battle-actions"><button type="button" class="pf-battle-btn" id="pf-battle-ready">✓ READY</button><button type="button" class="pf-battle-btn" id="pf-battle-leave">Battle verlassen</button></div></div>
     </div></div></section>
@@ -3269,7 +3270,7 @@
 
 
     const BattleArena = (() => {
-      let current=null,ready=false,initialized=false,startRequested=false,appliedKey='',savedWordleState=null,wordfinityBattleKey='',wordfinityBattleGuesses=[],savedWordfinityState=null;
+      let current=null,ready=false,initialized=false,startRequested=false,appliedKey='',savedWordleState=null,wordfinityBattleKey='',wordfinityBattleGuesses=[],savedWordfinityState=null,incomingJoinRequest=null,outgoingJoinCode='';
       const el=id=>document.getElementById('pf-battle-'+id);
       function restoreWordle(){
         if(!savedWordleState)return;
@@ -3305,6 +3306,8 @@
         const battleBanner=document.getElementById('pf-battle-live-banner');if(battleBanner)battleBanner.remove();
         if(el('room'))el('room').hidden=true;
         if(el('create-controls'))el('create-controls').hidden=false;
+        if(el('join-request'))el('join-request').hidden=true;
+        incomingJoinRequest=null;outgoingJoinCode='';
         if(el('ready'))el('ready').textContent='✓ READY';
         PlayfinityPlayerPresence.renderBattleStatus(message);
       }
@@ -3394,7 +3397,6 @@
       function render(battle){
         if(!battle)return;current=battle;ready=!!battle.ready?.[String(battle.you||'').toLowerCase()];
         el('create-controls').hidden=true;el('room').hidden=false;
-        el('code').textContent=battle.code||'------';
         el('host-name').textContent='@'+(battle.host?.username||'—');
         el('guest-name').textContent='@'+(battle.guest?.username||'Wartet auf Gegner');
         el('host-ready').textContent=battle.ready?.host?'✓ READY':'Wartet auf READY';
@@ -3412,14 +3414,40 @@
       function init(){
         if(!initialized){
           initialized=true;
-          el('create').addEventListener('click',()=>{PlayfinityPlayerPresence.sendBattle({action:'create',game:el('game').value});PlayfinityPlayerPresence.renderBattleStatus('Battle wird erstellt …');});
-          el('join').addEventListener('click',()=>{const code=el('code-input').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code)){PlayfinityPlayerPresence.renderBattleStatus('Bitte einen gültigen 6-stelligen Battle-Code eingeben.',true);return;}PlayfinityPlayerPresence.sendBattle({action:'join',code});PlayfinityPlayerPresence.renderBattleStatus('Battle wird gesucht …');});
+          el('create').addEventListener('click',()=>{PlayfinityPlayerPresence.sendBattle({action:'create',game:el('game').value});PlayfinityPlayerPresence.renderBattleStatus('Battle-Lobby wird geöffnet …');});
+          el('accept').addEventListener('click',()=>{if(incomingJoinRequest)PlayfinityPlayerPresence.sendBattle({action:'respond-join',code:incomingJoinRequest.code,accept:true});el('join-request').hidden=true;});
+          el('decline').addEventListener('click',()=>{if(incomingJoinRequest)PlayfinityPlayerPresence.sendBattle({action:'respond-join',code:incomingJoinRequest.code,accept:false});el('join-request').hidden=true;incomingJoinRequest=null;});
           el('ready').addEventListener('click',()=>{if(current)PlayfinityPlayerPresence.sendBattle({action:'ready',ready:!ready});});
           el('leave').addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'leave'}));
         }
         if(current)render(current);else reset('Du kannst ein Battle erstellen oder einem Streamer per Code beitreten.');
       }
-      return {init,render,reset,submitWordfinityGuess,isWordfinityRunning,retryStart};
+      function renderLobbies(lobbies){
+        const list=el('lobby-list');if(!list)return;list.replaceChildren();
+        const own=String(PlayfinityPlayerPresence.streamerUsername||'').toLowerCase();
+        const valid=(Array.isArray(lobbies)?lobbies:[]).filter(item=>item&&item.code&&item.username&&String(item.username).toLowerCase()!==own);
+        if(!valid.length){const empty=document.createElement('div');empty.className='pf-battle-lobby-empty';empty.textContent='Aktuell gibt es keine offenen Battle-Lobbys. Erstelle eine eigene Lobby!';list.appendChild(empty);return;}
+        const games={fivex:'FIVE-X',wordfinity:'WORDFINITY',hangmann:'HANGMAN'};
+        valid.forEach(item=>{
+          const row=document.createElement('div');row.className='pf-battle-lobby-row';
+          const info=document.createElement('div');const name=document.createElement('strong');name.textContent='@'+item.username;
+          const meta=document.createElement('small');meta.textContent=(games[item.game]||item.game)+' · wartet auf Gegner';info.append(name,meta);
+          const join=document.createElement('button');join.type='button';join.textContent=outgoingJoinCode===item.code?'Anfrage gesendet':'Beitreten';join.disabled=!!outgoingJoinCode||!!current;
+          join.addEventListener('click',()=>{outgoingJoinCode=item.code;PlayfinityPlayerPresence.sendBattle({action:'request-join',code:item.code});join.textContent='Anfrage gesendet';join.disabled=true;PlayfinityPlayerPresence.renderBattleStatus('Beitrittsanfrage an @'+item.username+' gesendet. Warte auf Bestätigung.');});
+          row.append(info,join);list.appendChild(row);
+        });
+      }
+      function handleJoinRequest(request){
+        if(!request||!request.code)return;incomingJoinRequest=request;
+        el('join-request-text').textContent='@'+request.username+' möchte deiner Battle-Lobby beitreten.';
+        el('join-request').hidden=false;PlayfinityPlayerPresence.renderBattleStatus('Neue Battle-Beitrittsanfrage von @'+request.username+'.');
+      }
+      function handleJoinResponse(response){
+        if(response?.status==='accepted'){outgoingJoinCode='';PlayfinityPlayerPresence.renderBattleStatus(response.message||'Beitritt bestätigt.');return;}
+        if(response?.status==='pending'){PlayfinityPlayerPresence.renderBattleStatus(response.message||'Anfrage gesendet.');return;}
+        outgoingJoinCode='';PlayfinityPlayerPresence.renderBattleStatus(response?.message||'Battle-Anfrage beendet.',response?.status==='rejected'||response?.status==='expired');
+      }
+      return {init,render,reset,submitWordfinityGuess,isWordfinityRunning,retryStart,renderLobbies,handleJoinRequest,handleJoinResponse};
     })();
     /* PLAYDUKO – eigenes Spielmodul, nutzt den bestehenden TikTok-Nachrichtenfluss */
     const PlayDukoGame = (() => {
@@ -7182,6 +7210,9 @@
               const message = JSON.parse(event.data);
               if (message.type === 'registered') this.playerId = message.playerId;
               if (message.type === 'streamer-list') this.renderStreamerList(message.streamers || []);
+              if (message.type === 'battle-lobbies') BattleArena.renderLobbies(message.lobbies || []);
+              if (message.type === 'battle-join-request') BattleArena.handleJoinRequest(message.request);
+              if (message.type === 'battle-join-response') BattleArena.handleJoinResponse(message);
               if (message.type === 'battle-state') BattleArena.render(message.battle);
               if (message.type === 'battle-error') { BattleArena.retryStart(); this.renderBattleStatus(message.message || 'Battle-Aktion fehlgeschlagen.', true); }
               if (message.type === 'battle-left') BattleArena.reset(message.message || 'Du hast das Battle verlassen.');
