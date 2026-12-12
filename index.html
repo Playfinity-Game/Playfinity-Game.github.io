@@ -2682,7 +2682,7 @@
         </div>
         <div class="wordle-grid" id="wordle-board"></div>
         <div class="keyboard" id="wordle-keyboard"></div>
-        <form class="wordle-streamer-entry" id="wordle-streamer-entry" autocomplete="off">
+        <form class="wordle-streamer-entry" id="wordle-streamer-entry" autocomplete="off" novalidate>
           <input id="wordle-streamer-input" type="text" maxlength="5" minlength="5" pattern="[A-Za-zÄÖÜäöüßẞ]{5}" enterkeyhint="done" placeholder="Dein Wort (5)" aria-label="Eigenes FIVE-X-Wort" autocomplete="off" autocapitalize="characters" spellcheck="false">
           <button id="wordle-streamer-submit" type="submit">Raten</button>
         </form>
@@ -5741,8 +5741,7 @@
         if (!/^[A-ZÄÖÜẞ]{5}$/.test(word)) {
           if (input) {
             input.setCustomValidity('Bitte ein gültiges deutsches Wort mit genau 5 Buchstaben eingeben.');
-            if (!boardWord && inputWord) input.reportValidity();
-            else input.setCustomValidity('');
+            input.reportValidity();
           }
           return;
         }
