@@ -261,11 +261,19 @@ function allowRequest(request) {
 }
 
 function userSummary(user = {}) {
-  const followStatus = user.followStatus ?? user.followInfo?.followStatus ?? user.followRole ?? null;
+  // Current connector User payloads can expose explicit booleans as well as
+  // the legacy numeric/string follow status fields.
+  const explicitFollower = user.isFollower ?? user.isFollowing;
+  const rawFollowStatus = typeof explicitFollower === "boolean"
+    ? (explicitFollower ? 1 : 0)
+    : (user.followStatus ?? user.followInfo?.followStatus ?? user.followRole ?? null);
+  const followStatus = rawFollowStatus === 0 || rawFollowStatus === 1 || rawFollowStatus === 2 || rawFollowStatus === "0" || rawFollowStatus === "1" || rawFollowStatus === "2"
+    ? Number(rawFollowStatus)
+    : null;
   return {
     username: user.uniqueId || user.displayId || user.userId || user.id || null,
     nickname: user.nickname || user.displayName || null,
-    followStatus: followStatus === 0 || followStatus === 1 || followStatus === 2 || followStatus === "0" || followStatus === "1" || followStatus === "2" ? Number(followStatus) : null
+    followStatus
   };
 }
 
