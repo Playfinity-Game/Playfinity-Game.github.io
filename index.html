@@ -3353,6 +3353,7 @@
         score.textContent=hostScore+' : '+guestScore;
       }
       async function applySharedPuzzle(battle){
+        renderBattleResult(battle);
         const key=String(battle.code||'')+':'+String(battle.targetWord||'');
         if(!battle.targetWord||battle.game!=='fivex'||appliedKey===key)return;
         appliedKey=key;
@@ -3435,6 +3436,8 @@
         WordfinityGame.triggerChatWordEffect(word);
         return PlayfinityPlayerPresence.sendBattle({action:'guess',word,playerName:String(playerName||'LIVE-Chat').slice(0,40)});
       }
+      function submitFiveXGuess(value,playerName){if(!current||current.game!=='fivex'||current.status!=='running'||current.roundEnded)return false;const word=String(value||'').replace(/ß/g,'ẞ').toLocaleUpperCase('de-DE');if(!/^[A-ZÄÖÜẞ]{5}$/.test(word))return false;return PlayfinityPlayerPresence.sendBattle({action:'guess-fivex',word,playerName:String(playerName||'LIVE-Chat').slice(0,40)});}
+      function isFiveXRunning(){return !!(current&&current.game==='fivex'&&current.status==='running');}
       function isWordfinityRunning(){return !!(current&&current.game==='wordfinity'&&current.status==='running');}
       function retryStart(){startRequested=false;if(current?.status==='ready'&&current.you==='host')PlayfinityPlayerPresence.renderBattleStatus('Wordfinity konnte nicht starten. Du kannst es erneut versuchen.',true);}
       async function applyHangmannBattle(battle){
@@ -3489,7 +3492,7 @@
         if(battle.status==='finished')PlayfinityPlayerPresence.renderBattleStatus('🏆 BATTLE BEENDET · '+(battle.score?.host||0)+':'+(battle.score?.guest||0));
       }
       function render(battle){
-        if(!battle)return;current=battle;ready=!!battle.ready?.[String(battle.you||'').toLowerCase()];
+        if(!battle)return;renderBattleResult(battle);current=battle;ready=!!battle.ready?.[String(battle.you||'').toLowerCase()];
         el('create-controls').hidden=true;el('room').hidden=false;
         el('host-name').textContent='@'+(battle.host?.username||'—');
         el('guest-name').textContent='@'+(battle.guest?.username||'Wartet auf Gegner');
@@ -3545,7 +3548,7 @@
       }
       function handleJoinCancelled(message){if(incomingJoinRequest?.code===message?.code){incomingJoinRequest=null;el('join-request').hidden=true;PlayfinityPlayerPresence.renderBattleStatus(message.message||'Die Anfrage wurde zurückgezogen.');}}
       function handleJoinError(){if(outgoingJoinCode){outgoingJoinCode='';renderLobbies(lobbySnapshot);}}
-      return {init,render,reset,submitWordfinityGuess,isWordfinityRunning,isHangmannRunning:()=>!!(current&&current.game==='hangmann'&&(current.status==='running'||current.status==='finished')),retryStart,renderLobbies,handleJoinRequest,handleJoinResponse,handleJoinCancelled,handleJoinError};
+      return {init,render,reset,submitWordfinityGuess,submitFiveXGuess,isFiveXRunning,isWordfinityRunning,isHangmannRunning:()=>!!(current&&current.game==='hangmann'&&(current.status==='running'||current.status==='finished')),retryStart,renderLobbies,handleJoinRequest,handleJoinResponse,handleJoinCancelled,handleJoinError};
     })();
     /* PLAYDUKO – eigenes Spielmodul, nutzt den bestehenden TikTok-Nachrichtenfluss */
     const PlayDukoGame = (() => {
@@ -5360,7 +5363,7 @@
           GuessmojiGame.submitGuess(text, chatUser, {source:'chat'});
         } else if (screen === 'fivex' && /^[A-Za-zÄÖÜäöüß]{5}$/u.test(text)) {
           // ß bleibt beim Großschreiben ein einzelner Buchstabe (ẞ), statt zu "SS" zu expandieren.
-          WordleGame.submitGuess(text.replace(/ß/g, 'ẞ').toLocaleUpperCase('de-DE'), chatUser);
+          if (BattleArena.isFiveXRunning()) BattleArena.submitFiveXGuess(text.replace(/ß/g, 'ẞ').toLocaleUpperCase('de-DE'), chatUser?.name); else WordleGame.submitGuess(text.replace(/ß/g, 'ẞ').toLocaleUpperCase('de-DE'), chatUser);
         } else if (screen === 'wordfinity' && /^\p{L}+$/u.test(text) && !text.startsWith('!')) {
           WordfinityGame.submitGuess(text, chatUser, {source:'chat'});
         } else if (screen === 'guesswhat' && /^-?\d+(?:[.,]\d+)?$/.test(text)) {
