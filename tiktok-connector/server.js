@@ -103,7 +103,7 @@ function handleBattleMessage(player,message) {
   const pending={username,player,createdAt:Date.now()};room.pendingGuest=pending;
   if(room.host.player.socket.readyState===WebSocket.OPEN)room.host.player.socket.send(JSON.stringify({type:"battle-join-request",request:{code,username}}));
   if(player.socket.readyState===WebSocket.OPEN)player.socket.send(JSON.stringify({type:"battle-join-response",status:"pending",message:"Anfrage gesendet. Warte auf die Bestätigung des Streamers."}));
-  const expiry=setTimeout(()=>{if(room.pendingGuest===pending){room.pendingGuest=null;battleJoinResponse(player,"expired","Die Beitrittsanfrage ist abgelaufen.");broadcastBattleLobbies();}},45000);expiry.unref?.();
+  const expiry=setTimeout(()=>{if(room.pendingGuest===pending){room.pendingGuest=null;battleJoinResponse(player,"expired","Die Beitrittsanfrage ist abgelaufen.");if(room.host.player.socket.readyState===WebSocket.OPEN)room.host.player.socket.send(JSON.stringify({type:"battle-join-cancelled",code:room.code,message:"Die Beitrittsanfrage ist abgelaufen."}));broadcastBattleLobbies();}},45000);expiry.unref?.();
   broadcastBattleLobbies();return;
  }
  if(action==="respond-join"){
