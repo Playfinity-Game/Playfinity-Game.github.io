@@ -3332,8 +3332,8 @@
         const host=String(battle.host?.username||'Streamer 1');
         const guest=String(battle.guest?.username||'Streamer 2');
         const hostScore=Number(battle.score?.host||0),guestScore=Number(battle.score?.guest||0);
-        const finished=battle.status==='finished',roundEnded=!!battle.roundEnded;
-        if(!finished&&!roundEnded){if(panel)panel.hidden=true;return;}
+        const finished=battle.status==='finished',roundEnded=!!battle.roundEnded,nextReady=!!battle.nextReady?.host&&!!battle.nextReady?.guest;
+        if(!finished&&(!roundEnded||nextReady)){if(panel)panel.hidden=true;return;}
         if(!panel){
           panel=document.createElement('div');panel.id='pf-battle-result-window';
           panel.style.cssText='position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,6,23,.82);backdrop-filter:blur(7px)';
