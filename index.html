@@ -5365,7 +5365,7 @@
         if (screen === 'guessmoji' && text.trim()) {
           // GUESSMOJI wertet den vollständigen Antworttext einschließlich Mehrwort-Antworten aus.
           GuessmojiGame.submitGuess(text, chatUser, {source:'chat'});
-        } else if (screen === 'fivex' && /^[A-Za-zÄÖÜäöüß]{5}$/u.test(text)) {
+        } else if ((screen === 'fivex' || BattleArena.isFiveXRunning()) && /^[A-Za-zÄÖÜäöüß]{5}$/u.test(text)) {
           // ß bleibt beim Großschreiben ein einzelner Buchstabe (ẞ), statt zu "SS" zu expandieren.
           if (BattleArena.isFiveXRunning()) BattleArena.submitFiveXGuess(text.replace(/ß/g, 'ẞ').toLocaleUpperCase('de-DE'), chatUser?.name); else WordleGame.submitGuess(text.replace(/ß/g, 'ẞ').toLocaleUpperCase('de-DE'), chatUser);
         } else if (screen === 'wordfinity' && /^\p{L}+$/u.test(text) && !text.startsWith('!')) {
