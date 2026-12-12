@@ -70,7 +70,7 @@ async function loadBattleHangmannPuzzle(room){
  const response=await fetch("https://playfinity-game.github.io/data/hangmann-nouns.json",{cache:"no-store"});
  if(!response.ok)throw new Error("Hangman-Wortliste nicht erreichbar.");
  const payload=await response.json();
- const words=Array.isArray(payload?.words)?payload.words.filter(item=>item&&typeof item.word==="string"&&typeof item.category==="string" /^$/.test("")&&/^\\p{L}+$/u.test(item.word)): [];
+ const words=Array.isArray(payload?.words)?payload.words.filter(item=>item&&typeof item.word==="string"&&typeof item.category==="string"&&/^\\p{L}+$/u.test(item.word)): [];
  if(!words.length)throw new Error("Hangman-Wortliste enthält keine gültigen Wörter.");
  const chosen=words[Math.floor(Math.random()*words.length)];
  room.secretTarget=hangmannNormalize(chosen.word);room.category=chosen.category;room.round=(room.round||0)+1;room.roundEnded=false;room.lastGuess=null;room.hangmannTeams={host:{guessed:[],errors:0,lost:false,solved:false,categoryShown:false},guest:{guessed:[],errors:0,lost:false,solved:false,categoryShown:false}};room.status="running";
