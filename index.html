@@ -3270,11 +3270,95 @@
 
 
     const BattleArena = (() => {
-      let current=null,ready=false,initialized=false;
+      let current=null,ready=false,initialized=false,startRequested=false,appliedKey='',savedWordleState=null;
       const el=id=>document.getElementById('pf-battle-'+id);
-      function reset(message='Wähle ein Spiel und erstelle ein Battle oder tritt mit einem Code bei.'){current=null;ready=false;if(el('room'))el('room').hidden=true;if(el('create-controls'))el('create-controls').hidden=false;if(el('ready'))el('ready').textContent='✓ READY';PlayfinityPlayerPresence.renderBattleStatus(message);}
-      function render(battle){if(!battle)return;current=battle;ready=!!battle.ready?.[String(battle.you||'').toLowerCase()];el('create-controls').hidden=true;el('room').hidden=false;el('code').textContent=battle.code||'------';el('host-name').textContent='@'+(battle.host?.username||'—');el('guest-name').textContent='@'+(battle.guest?.username||'Wartet auf Gegner');el('host-ready').textContent=battle.ready?.host?'✓ READY':'Wartet auf READY';el('guest-ready').textContent=battle.guest?(battle.ready?.guest?'✓ READY':'Wartet auf READY'):'Noch kein Gegner beigetreten';el('ready').textContent=ready?'✓ BEREIT':'✓ READY';const names={fivex:'FIVE-X',wordfinity:'WORDFINITY',guesswhat:'GUESSWHAT',hangmann:'HANGMAN'};PlayfinityPlayerPresence.renderBattleStatus('Spiel: '+(names[battle.game]||battle.game)+' · '+(battle.status==='ready'?'Beide Streamer sind READY. Die Lobby ist startklar.':battle.guest?'Warte auf READY von beiden Streamern.':'Warte auf den zweiten Streamer.'));}
-      function init(){if(!initialized){initialized=true;el('create').addEventListener('click',()=>{PlayfinityPlayerPresence.sendBattle({action:'create',game:el('game').value});PlayfinityPlayerPresence.renderBattleStatus('Battle wird erstellt …');});el('join').addEventListener('click',()=>{const code=el('code-input').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code)){PlayfinityPlayerPresence.renderBattleStatus('Bitte einen gültigen 6-stelligen Battle-Code eingeben.',true);return;}PlayfinityPlayerPresence.sendBattle({action:'join',code});PlayfinityPlayerPresence.renderBattleStatus('Battle wird gesucht …');});el('ready').addEventListener('click',()=>{if(current)PlayfinityPlayerPresence.sendBattle({action:'ready',ready:!ready});});el('leave').addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'leave'}));}if(current)render(current);else reset('Du kannst ein Battle erstellen oder einem Streamer per Code beitreten.');}
+      function restoreWordle(){
+        if(!savedWordleState)return;
+        Object.assign(WordleGame,savedWordleState);
+        const result=document.getElementById('wordle-round-result');
+        if(result){result.innerHTML=savedWordleState.resultHtml||'';result.classList.toggle('visible',!!savedWordleState.resultVisible);}
+        WordleGame.renderBoard();
+        WordleGame.resetKeyboardColors();
+        WordleGame.guesses.forEach(item=>WordleGame.updateKeyboardColors(item.word,item.result));
+        savedWordleState=null;appliedKey='';
+        const banner=document.getElementById('pf-battle-live-banner');if(banner)banner.remove();
+        PlayfinityPlayerPresence.sendPresence();
+      }
+      function reset(message='Wähle ein Spiel und erstelle ein Battle oder tritt mit einem Code bei.'){
+        restoreWordle();current=null;ready=false;startRequested=false;
+        if(el('room'))el('room').hidden=true;
+        if(el('create-controls'))el('create-controls').hidden=false;
+        if(el('ready'))el('ready').textContent='✓ READY';
+        PlayfinityPlayerPresence.renderBattleStatus(message);
+      }
+      async function applySharedPuzzle(battle){
+        const key=String(battle.code||'')+':'+String(battle.targetWord||'');
+        if(!battle.targetWord||battle.game!=='fivex'||appliedKey===key)return;
+        appliedKey=key;
+        if(!savedWordleState){
+          const result=document.getElementById('wordle-round-result');
+          savedWordleState={targetWord:WordleGame.targetWord,currentGuess:WordleGame.currentGuess,guesses:WordleGame.guesses.map(x=>({...x,result:[...x.result]})),roundLocked:WordleGame.roundLocked,solvedRounds:WordleGame.solvedRounds,resultHtml:result?.innerHTML||'',resultVisible:!!result?.classList.contains('visible')};
+        }
+        await WordleGame.loadWordPool();
+        WordleGame.init();
+        WordleGame.targetWord=battle.targetWord;
+        WordleGame.currentGuess='';
+        WordleGame.guesses=[];
+        WordleGame.roundLocked=false;
+        PauseController.clear('wordle','roundTimer');
+        const result=document.getElementById('wordle-round-result');
+        if(result){result.classList.remove('visible');result.innerHTML='';}
+        WordleGame.renderBoard();WordleGame.resetKeyboardColors();
+        if(PlayfinityRouter.currentScreen!=='fivex')PlayfinityRouter.go('fivex');
+        PlayfinityPlayerPresence.sendPresence();
+        let banner=document.getElementById('pf-battle-live-banner');
+        if(!banner){
+          banner=document.createElement('div');banner.id='pf-battle-live-banner';
+          banner.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:250;display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid #22d3ee;border-radius:12px;background:rgba(7,18,40,.96);color:#e0f2fe;font:800 12px system-ui;box-shadow:0 6px 24px #0008';
+          const label=document.createElement('span');label.textContent='⚔️ PLAYFINITY BATTLE ARENA · GEMEINSAMES FIVE-X-RÄTSEL';
+          const leave=document.createElement('button');leave.type='button';leave.textContent='Battle verlassen';leave.style.cssText='border:0;border-radius:8px;padding:6px 9px;background:#164e63;color:white;font-weight:800;cursor:pointer';
+          leave.addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'leave'}));
+          banner.append(label,leave);document.body.appendChild(banner);
+        }
+        PlayfinityPlayerPresence.renderBattleStatus('Gemeinsames FIVE-X-Rätsel gestartet. Beide LIVE-Chats spielen dasselbe Wort.');
+      }
+      async function startSharedPuzzle(){
+        if(startRequested||!current||current.you!=='host'||current.status!=='ready'||current.game!=='fivex')return;
+        startRequested=true;
+        try{
+          await WordleGame.loadWordPool();
+          const pool=WordleGame.wordPool.filter(word=>/^[A-ZÄÖÜẞ]{5}$/.test(word));
+          if(!pool.length)throw new Error('Die FIVE-X-Wortliste ist leer.');
+          const targetWord=pool[Math.floor(Math.random()*pool.length)];
+          PlayfinityPlayerPresence.sendBattle({action:'start',targetWord});
+          PlayfinityPlayerPresence.renderBattleStatus('Gemeinsames FIVE-X-Rätsel wird vorbereitet …');
+        }catch(error){startRequested=false;PlayfinityPlayerPresence.renderBattleStatus('FIVE-X konnte nicht vorbereitet werden: '+error.message,true);}
+      }
+      function render(battle){
+        if(!battle)return;current=battle;ready=!!battle.ready?.[String(battle.you||'').toLowerCase()];
+        el('create-controls').hidden=true;el('room').hidden=false;
+        el('code').textContent=battle.code||'------';
+        el('host-name').textContent='@'+(battle.host?.username||'—');
+        el('guest-name').textContent='@'+(battle.guest?.username||'Wartet auf Gegner');
+        el('host-ready').textContent=battle.ready?.host?'✓ READY':'Wartet auf READY';
+        el('guest-ready').textContent=battle.guest?(battle.ready?.guest?'✓ READY':'Wartet auf READY'):'Noch kein Gegner beigetreten';
+        el('ready').textContent=ready?'✓ BEREIT':'✓ READY';
+        const names={fivex:'FIVE-X',wordfinity:'WORDFINITY',guesswhat:'GUESSWHAT',hangmann:'HANGMAN'};
+        if(battle.status==='running'&&battle.targetWord){applySharedPuzzle(battle);return;}
+        if(savedWordleState)restoreWordle();
+        PlayfinityPlayerPresence.renderBattleStatus('Spiel: '+(names[battle.game]||battle.game)+' · '+(battle.status==='ready'?'Beide Streamer sind READY. Gemeinsames FIVE-X-Rätsel startet gleich.':battle.guest?'Warte auf READY von beiden Streamern.':'Warte auf den zweiten Streamer.'));
+        if(battle.status==='ready')startSharedPuzzle();
+      }
+      function init(){
+        if(!initialized){
+          initialized=true;
+          el('create').addEventListener('click',()=>{PlayfinityPlayerPresence.sendBattle({action:'create',game:el('game').value});PlayfinityPlayerPresence.renderBattleStatus('Battle wird erstellt …');});
+          el('join').addEventListener('click',()=>{const code=el('code-input').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code)){PlayfinityPlayerPresence.renderBattleStatus('Bitte einen gültigen 6-stelligen Battle-Code eingeben.',true);return;}PlayfinityPlayerPresence.sendBattle({action:'join',code});PlayfinityPlayerPresence.renderBattleStatus('Battle wird gesucht …');});
+          el('ready').addEventListener('click',()=>{if(current)PlayfinityPlayerPresence.sendBattle({action:'ready',ready:!ready});});
+          el('leave').addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'leave'}));
+        }
+        if(current)render(current);else reset('Du kannst ein Battle erstellen oder einem Streamer per Code beitreten.');
+      }
       return {init,render,reset};
     })();
     /* PLAYDUKO – eigenes Spielmodul, nutzt den bestehenden TikTok-Nachrichtenfluss */
