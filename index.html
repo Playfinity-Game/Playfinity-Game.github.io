@@ -2541,6 +2541,7 @@
         <button type="button" id="tiktok-connect-button">Mit TikTok LIVE verbinden</button>
         <button type="button" id="tiktok-reconnect-button" hidden disabled>↻ Reconnect</button>
         <button type="button" id="tiktok-disconnect-button" hidden>Verbindung trennen</button>
+        <label class="live-follower-mode" for="tiktok-followers-only"><input type="checkbox" id="tiktok-followers-only"> <span>Follower-Modus</span></label>
         <p id="tiktok-connector-status" role="status" aria-live="polite">Noch nicht mit TikTok LIVE verbunden.</p>
       </section>
       <section class="live-provider-card live-provider-twitch" aria-label="Twitch LIVE Verbindung">
@@ -5054,6 +5055,8 @@
       connecting: false,
       reconnectTimer: null,
       reconnectAttempts: 0,
+      followersOnlyCheckbox: document.getElementById('tiktok-followers-only'),
+      followerModeKey(username) { return 'playfinity_tiktok_followers_only_v1_' + String(username || '').toLowerCase(); },
 
       savedUsernameKey: 'playfinity_tiktok_username_v1',
 
@@ -5095,6 +5098,14 @@
           savedUsername = storage.getItem(this.savedUsernameKey) || '';
         } catch (error) {}
         if (input && savedUsername) input.value = savedUsername;
+        if (this.followersOnlyCheckbox) {
+          try { this.followersOnlyCheckbox.checked = localStorage.getItem(this.followerModeKey(savedUsername)) === '1'; } catch (_) {}
+          this.followersOnlyCheckbox.addEventListener('change', () => {
+            const username = (document.getElementById('tiktok-username')?.value || savedUsername || '').trim().replace(/^@/, '');
+            try { localStorage.setItem(this.followerModeKey(username), this.followersOnlyCheckbox.checked ? '1' : '0'); } catch (_) {}
+            if (this.connected) this.connect(true);
+          });
+        }
         this.connectButton?.addEventListener('click', () => this.connect());
         this.disconnectButton?.addEventListener('click', () => this.disconnect());
         this.reconnectButton?.addEventListener('click', () => this.reconnect());
@@ -5162,7 +5173,7 @@
           const response = await fetch(this.baseUrl + '/api/connect', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username, clientId: this.getClientId() })
+            body: JSON.stringify({ username, clientId: this.getClientId(), followersOnly: this.followersOnlyCheckbox?.checked === true })
           });
           const data = await response.json().catch(() => ({}));
           if (!response.ok || !data.websocketPath) {
