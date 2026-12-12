@@ -3270,7 +3270,7 @@
 
 
     const BattleArena = (() => {
-      let current=null,ready=false,initialized=false,startRequested=false,appliedKey='',savedWordleState=null,wordfinityBattleKey='',wordfinityBattleGuesses=[];
+      let current=null,ready=false,initialized=false,startRequested=false,appliedKey='',savedWordleState=null,wordfinityBattleKey='',wordfinityBattleGuesses=[],savedWordfinityState=null;
       const el=id=>document.getElementById('pf-battle-'+id);
       function restoreWordle(){
         if(!savedWordleState)return;
@@ -3290,8 +3290,20 @@
         PlayfinityPlayerPresence.sendPresence();
         if(!snapshot.wasInitialized)WordleGame.startNewGame();
       }
+      function restoreWordfinity(){
+        if(!savedWordfinityState)return;
+        const snapshot=savedWordfinityState;WordfinityGame.puzzle=snapshot.puzzle;WordfinityGame.guesses=snapshot.guesses;WordfinityGame.extraWords=snapshot.extraWords;WordfinityGame.won=snapshot.won;WordfinityGame.lastChatGuess=snapshot.lastChatGuess;WordfinityGame.setControls(!!snapshot.puzzle&&!snapshot.won);WordfinityGame.renderGuesses();
+        const status=document.getElementById('wordfinity-status');if(status)status.textContent=snapshot.status||'';
+        savedWordfinityState=null;wordfinityBattleKey='';wordfinityBattleGuesses=[];
+        const category=document.getElementById('wordfinity-category');if(category){category.disabled=false;category.classList.remove('is-revealed');category.innerHTML='Kategorie anzeigen';}
+        const letter=document.getElementById('wordfinity-letter');if(letter)letter.disabled=false;
+        const hint=document.getElementById('wordfinity-hint');if(hint)hint.disabled=false;
+        PlayfinityPlayerPresence.sendPresence();
+        if(!snapshot.puzzle&&PlayfinityRouter.currentScreen==='wordfinity')WordfinityGame.newRound();
+      }
       function reset(message='Wähle ein Spiel und erstelle ein Battle oder tritt mit einem Code bei.'){
-        restoreWordle();current=null;ready=false;startRequested=false;
+        restoreWordle();restoreWordfinity();current=null;ready=false;startRequested=false;
+        const battleBanner=document.getElementById('pf-battle-live-banner');if(battleBanner)battleBanner.remove();
         if(el('room'))el('room').hidden=true;
         if(el('create-controls'))el('create-controls').hidden=false;
         if(el('ready'))el('ready').textContent='✓ READY';
@@ -3344,6 +3356,7 @@
       function applyWordfinityBattle(battle){
         const key=String(battle.code||'')+':'+String(battle.round||0);
         if(wordfinityBattleKey!==key){
+          if(!savedWordfinityState)savedWordfinityState={puzzle:WordfinityGame.puzzle,guesses:WordfinityGame.guesses.map(item=>({...item})),extraWords:[...WordfinityGame.extraWords],won:WordfinityGame.won,lastChatGuess:WordfinityGame.lastChatGuess,status:document.getElementById('wordfinity-status')?.textContent||''};
           wordfinityBattleKey=key;wordfinityBattleGuesses=[];
           WordfinityGame.roundToken++;WordfinityGame.puzzle={woerter:[],kategorie:battle.category||'Gemeinsames Rätsel',id:battle.puzzleId,target:null};WordfinityGame.guesses=[];WordfinityGame.extraWords=[];WordfinityGame.won=false;
           WordfinityGame.setControls(true);
@@ -3373,7 +3386,8 @@
       function submitWordfinityGuess(value,playerName){
         if(!current||current.game!=='wordfinity'||current.status!=='running')return false;
         const word=WordfinityGame.normalize(value);
-        if(!word||!/^[\p{L}]+$/u.test(word))return false;
+        if(!word||!/^[\p{L}]+$/u.test(word)||WordfinityGame.guesses.some(item=>item.word===word))return false;
+        WordfinityGame.triggerChatWordEffect(word);
         return PlayfinityPlayerPresence.sendBattle({action:'guess',word,playerName:String(playerName||'LIVE-Chat').slice(0,40)});
       }
       function isWordfinityRunning(){return !!(current&&current.game==='wordfinity'&&current.status==='running');}
