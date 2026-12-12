@@ -244,6 +244,11 @@
       margin-top: 6px;
     }
 
+    .pf-battle-screen{width:min(980px,100%);margin:0 auto;padding:18px 14px 40px}.pf-battle-panel{background:var(--bg-card);border:1px solid rgba(0,240,255,.28);border-radius:18px;padding:clamp(16px,3vw,26px);box-shadow:0 12px 36px rgba(0,0,0,.22)}
+    .pf-battle-heading{text-align:center;margin-bottom:20px}.pf-battle-heading h1{font-size:clamp(1.5rem,5vw,2.4rem);font-weight:1000;letter-spacing:1px;background:linear-gradient(90deg,var(--neon-cyan),var(--neon-pink));background-clip:text;-webkit-background-clip:text;color:transparent}.pf-battle-heading p{color:var(--text-muted);font-size:.9rem}
+    .pf-battle-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}.pf-battle-controls label{display:flex;flex-direction:column;gap:7px;color:var(--text-muted);font-size:.8rem}.pf-battle-controls select,.pf-battle-controls input{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--border-glow);background:var(--bg-dark);color:var(--text-main);padding:10px}
+    .pf-battle-btn{min-height:44px;border:1px solid var(--neon-cyan);border-radius:10px;background:rgba(0,240,255,.1);color:var(--text-main);font-weight:900;padding:10px 16px;cursor:pointer}.pf-battle-status{margin:14px 0;padding:12px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--text-muted);text-align:center;min-height:42px}.pf-battle-code{font-size:1.6rem;font-weight:1000;letter-spacing:5px;color:var(--neon-gold)}
+    .pf-battle-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.pf-battle-team{border:1px solid var(--border-glow);border-radius:12px;padding:14px;background:rgba(255,255,255,.035);min-width:0}.pf-battle-team strong{display:block;overflow-wrap:anywhere}.pf-battle-team small{color:var(--text-muted)}.pf-battle-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}.pf-battle-error{color:#ff879d}@media(max-width:520px){.pf-battle-teams{grid-template-columns:1fr}.pf-battle-screen{padding-inline:8px}}
     .arcade-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -2645,6 +2650,12 @@
             <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-gold)">Starten ›</span></div>
           </div>
         
+          <div class="game-card card-gold" onclick="PlayfinityRouter.go('battle')">
+            <div><div class="card-badge" style="color:var(--neon-cyan)">STREAMER VS. STREAMER</div>
+              <div class="card-title"><span style="color:var(--neon-cyan)">PLAYFINITY</span><br><span style="color:var(--neon-pink)">BATTLE ARENA</span></div>
+              <div class="card-desc">Zwei Streamer und ihre LIVE-Chats treten in vier Spielen gegeneinander an. Erstes Team mit 5 Punkten gewinnt!</div></div>
+            <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-cyan)">Arena öffnen ›</span></div>
+          </div>
           <div class="game-card card-purple" onclick="PlayfinityRouter.go('lastchat')">
             <div>
               <div class="card-badge" style="color:var(--neon-purple)">QUIZSHOW · SOLO &amp; MEHRSPIELER</div>
@@ -2682,6 +2693,19 @@
     </section>
 
 
+    <!-- SCREEN: PLAYFINITY BATTLE ARENA -->
+    <section class="screen" id="screen-battle"><div class="pf-battle-screen"><div class="pf-battle-panel">
+      <div class="pf-battle-heading"><h1>PLAYFINITY BATTLE ARENA</h1><p>Streamer + LIVE-Chat gegen Streamer + LIVE-Chat · First to 5</p></div>
+      <div id="pf-battle-status" class="pf-battle-status" role="status" aria-live="polite">Verbinde mit der Battle Arena …</div>
+      <div id="pf-battle-create-controls"><div class="pf-battle-controls">
+        <label>Spiel auswählen<select id="pf-battle-game"><option value="fivex">FIVE-X</option><option value="wordfinity">WORDFINITY</option><option value="guesswhat">GUESSWHAT</option><option value="hangmann">HANGMAN</option></select></label>
+        <label>Battle-Code eingeben<input id="pf-battle-code-input" maxlength="6" placeholder="z. B. A7K9Q2" autocomplete="off" autocapitalize="characters"></label>
+      </div><div class="pf-battle-actions"><button type="button" class="pf-battle-btn" id="pf-battle-create">⚔️ Battle erstellen</button><button type="button" class="pf-battle-btn" id="pf-battle-join">Beitreten</button></div></div>
+      <div id="pf-battle-room" hidden><div style="text-align:center"><small>DEIN BATTLE-CODE</small><div class="pf-battle-code" id="pf-battle-code">------</div><small>Teile diesen Code mit dem gegnerischen Streamer.</small></div>
+        <div class="pf-battle-teams"><div class="pf-battle-team"><strong id="pf-battle-host-name">Streamer 1</strong><small id="pf-battle-host-ready">Wartet auf READY</small></div><div class="pf-battle-team"><strong id="pf-battle-guest-name">Streamer 2</strong><small id="pf-battle-guest-ready">Wartet auf Gegner</small></div></div>
+        <div class="pf-battle-actions"><button type="button" class="pf-battle-btn" id="pf-battle-ready">✓ READY</button><button type="button" class="pf-battle-btn" id="pf-battle-leave">Battle verlassen</button></div></div>
+      <p style="text-align:center;color:var(--text-muted);font-size:.76rem;margin-top:18px">Unterstützte Spiele: FIVE-X · WORDFINITY · GUESSWHAT · HANGMAN</p>
+    </div></div></section>
     <!-- SCREEN: PLAYDUKO -->
     <section class="screen" id="screen-playduko">
       <div class="pd-wrap">
@@ -3230,6 +3254,7 @@
       },
 
       onEnterGame(screenId) {
+        if (screenId === 'battle') BattleArena.init();
         if (screenId === 'lastchat') LastChatStanding.init();
         if (screenId === 'guessmoji') GuessmojiGame.init();
         if (screenId === 'fivex' && !WordleGame.initialized) WordleGame.startNewGame();
@@ -3244,6 +3269,14 @@
 
 
 
+    const BattleArena = (() => {
+      let current=null,ready=false,initialized=false;
+      const el=id=>document.getElementById('pf-battle-'+id);
+      function reset(message='Wähle ein Spiel und erstelle ein Battle oder tritt mit einem Code bei.'){current=null;ready=false;if(el('room'))el('room').hidden=true;if(el('create-controls'))el('create-controls').hidden=false;if(el('ready'))el('ready').textContent='✓ READY';PlayfinityPlayerPresence.renderBattleStatus(message);}
+      function render(battle){if(!battle)return;current=battle;ready=!!battle.ready?.[String(battle.you||'').toLowerCase()];el('create-controls').hidden=true;el('room').hidden=false;el('code').textContent=battle.code||'------';el('host-name').textContent='@'+(battle.host?.username||'—');el('guest-name').textContent='@'+(battle.guest?.username||'Wartet auf Gegner');el('host-ready').textContent=battle.ready?.host?'✓ READY':'Wartet auf READY';el('guest-ready').textContent=battle.guest?(battle.ready?.guest?'✓ READY':'Wartet auf READY'):'Noch kein Gegner beigetreten';el('ready').textContent=ready?'✓ BEREIT':'✓ READY';const names={fivex:'FIVE-X',wordfinity:'WORDFINITY',guesswhat:'GUESSWHAT',hangmann:'HANGMAN'};PlayfinityPlayerPresence.renderBattleStatus('Spiel: '+(names[battle.game]||battle.game)+' · '+(battle.status==='ready'?'Beide Streamer sind READY. Die Lobby ist startklar.':battle.guest?'Warte auf READY von beiden Streamern.':'Warte auf den zweiten Streamer.'));}
+      function init(){if(!initialized){initialized=true;el('create').addEventListener('click',()=>{PlayfinityPlayerPresence.sendBattle({action:'create',game:el('game').value});PlayfinityPlayerPresence.renderBattleStatus('Battle wird erstellt …');});el('join').addEventListener('click',()=>{const code=el('code-input').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(code)){PlayfinityPlayerPresence.renderBattleStatus('Bitte einen gültigen 6-stelligen Battle-Code eingeben.',true);return;}PlayfinityPlayerPresence.sendBattle({action:'join',code});PlayfinityPlayerPresence.renderBattleStatus('Battle wird gesucht …');});el('ready').addEventListener('click',()=>{if(current)PlayfinityPlayerPresence.sendBattle({action:'ready',ready:!ready});});el('leave').addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'leave'}));}if(current)render(current);else reset('Du kannst ein Battle erstellen oder einem Streamer per Code beitreten.');}
+      return {init,render,reset};
+    })();
     /* PLAYDUKO – eigenes Spielmodul, nutzt den bestehenden TikTok-Nachrichtenfluss */
     const PlayDukoGame = (() => {
       let currentPuzzle=null,grid=[],selected=-1,lastPuzzle="",hintedIndex=-1,checked=false,pendingNumber=null,initialized=false,roundWon=false,roundStartedAt=0,lastChatPlayer="",errorCount=0;
@@ -7004,6 +7037,9 @@
               const message = JSON.parse(event.data);
               if (message.type === 'registered') this.playerId = message.playerId;
               if (message.type === 'streamer-list') this.renderStreamerList(message.streamers || []);
+              if (message.type === 'battle-state') BattleArena.render(message.battle);
+              if (message.type === 'battle-error') this.renderBattleStatus(message.message || 'Battle-Aktion fehlgeschlagen.', true);
+              if (message.type === 'battle-left') BattleArena.reset(message.message || 'Du hast das Battle verlassen.');
               if (message.type === 'admin_troll') this.showEffect(message.action, message.prize);
             } catch (_) {}
           };
@@ -7041,6 +7077,13 @@
         const value = String(username || '').trim().replace(/^@/, '');
         this.streamerUsername = /^[A-Za-z0-9._]{2,24}$/.test(value) ? value : '';
         this.sendPresence();
+      },
+      sendBattle(message) {
+        if (!this.socket || this.socket.readyState !== WebSocket.OPEN) { this.renderBattleStatus('Keine Serververbindung. Bitte kurz warten und erneut versuchen.', true); return false; }
+        this.socket.send(JSON.stringify({type:'battle', ...message})); return true;
+      },
+      renderBattleStatus(message, error=false) {
+        const el=document.getElementById('pf-battle-status'); if(!el)return; el.textContent=message; el.classList.toggle('pf-battle-error',!!error);
       },
       sendPresence() {
         if (!this.socket || this.socket.readyState !== WebSocket.OPEN) return;
