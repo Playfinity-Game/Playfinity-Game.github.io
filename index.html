@@ -5022,8 +5022,9 @@
           if (streamUsername === 'elite_1964') {
             const command = eliteCommand[1].toLowerCase();
             const actions = {koala:'koalaElite',elite2:'elite2',elite:'elite',albo:'albo',pinky:'pinky',peterle:'peterle',mel:'mel',motte:'motte'};
+            // Den Effekt auslösen, aber die Nachricht danach zusätzlich an das aktive
+            // Wortspiel weitergeben (z. B. ELITE/PINKY in FIVE-X oder WORDFINITY).
             PlayfinityPlayerPresence.showEffect(actions[command]);
-            return;
           }
         }
         // Blacky-Bild-Trigger: Jeder Zuschauer darf im Live von @blackangel16051983 "blacky" schreiben.
