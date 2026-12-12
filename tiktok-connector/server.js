@@ -67,7 +67,7 @@ function handleBattleGuess(player,message){
 }
 function hangmannNormalize(value){return String(value||"").normalize("NFC").replace(/ß/g,"ẞ").toLocaleUpperCase("de-DE");}
 async function loadBattleHangmannPuzzle(room){
- const response=await fetch("https://playfinity-game.github.io/data/hangmann-nouns.json",{cache:"no-store"});
+ const response=await fetch("https://raw.githubusercontent.com/Playfinity-Game/Playfinity-Game.github.io/main/data/hangmann-nouns.json",{cache:"no-store"});
  if(!response.ok)throw new Error("Hangman-Wortliste nicht erreichbar.");
  const payload=await response.json();
  const words=Array.isArray(payload?.words)?payload.words.filter(item=>item&&typeof item.word==="string"&&typeof item.category==="string"&&/^\p{L}+$/u.test(item.word)): [];
