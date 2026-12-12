@@ -2481,9 +2481,6 @@
 @media(prefers-reduced-motion:reduce){.pf-xmas-flyover{animation:none;display:none}.pf-xmas-card-lights{animation:none}}
 
   /* Kleine Spiele-Menüoption; Startmenü und statische Deko bleiben unberührt. */
-  .pf-xmas-toggle-row{display:none;align-items:center;gap:8px;padding:8px 12px;color:var(--text-muted);font-size:.82rem;cursor:pointer}
-  .pf-xmas-toggle-row input{width:14px;height:14px;margin:0;accent-color:var(--neon-cyan)}
-  body.game-active .pf-xmas-toggle-row{display:flex}
   body.game-active.pf-xmas-effects-off #pf-xmas-snow,
   body.game-active.pf-xmas-effects-off #pf-xmas-tree-flyer,
   body.game-active.pf-xmas-effects-off #pf-xmas-lottie-flyover{display:none!important}
@@ -2577,7 +2574,6 @@
     </div>
     <button data-menu-action="profile">👤 &nbsp; Streamer-Profil</button>
     <button data-menu-action="settings">⚙️ &nbsp; Einstellungen</button>
-    <label id="pf-xmas-toggle-row" class="pf-xmas-toggle-row"><input type="checkbox" id="pf-xmas-effects-toggle"> <span>Weihnachtseffekte aus</span></label>
     <button data-menu-action="help">❔ &nbsp; Hilfe & Chat-Befehle</button>
     <div class="menu-status" id="menu-connection-status"><span class="status-dot" id="ws-indicator"></span><span id="ws-label">TikFinity wird geprüft …</span></div>
   </nav>
@@ -3087,16 +3083,7 @@
 
         document.getElementById('pause-toggle').addEventListener('click',()=>PauseController.toggle());
         document.getElementById('pause-resume').addEventListener('click',()=>PauseController.setPaused(false));
-        const xmasToggle=document.getElementById('pf-xmas-effects-toggle');
-        const xmasDisabled=localStorage.getItem('playfinity_xmas_effects_off')==='true';
-        document.body.classList.toggle('pf-xmas-effects-off',xmasDisabled);
-        if(xmasToggle){
-          xmasToggle.checked=xmasDisabled;
-          xmasToggle.addEventListener('change',()=>{
-            document.body.classList.toggle('pf-xmas-effects-off',xmasToggle.checked);
-            localStorage.setItem('playfinity_xmas_effects_off',String(xmasToggle.checked));
-          });
-        }
+        document.body.classList.toggle('pf-xmas-effects-off',localStorage.getItem('playfinity_xmas_effects_off')==='true');
         const menu = document.getElementById('app-menu');
         const toggle = document.getElementById('menu-toggle');
         this.menuHistoryEntry = false;
@@ -3155,7 +3142,7 @@
               fivex:{title:'🔠 FIVE-X',items:[['Automatisch weiter','playfinity_wordle_auto_next',true],['Weiter nach','playfinity_fivex_next_delay',7000,'select',[['3000','3 Sekunden'],['5000','5 Sekunden'],['7000','7 Sekunden'],['10000','10 Sekunden']]]]}
             };
             const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-            const renderHome=()=>'<div class="pf-settings-intro">Wähle ein Spiel, um seine Einstellungen zu ändern.</div><div class="pf-settings-games">'+Object.entries(gameSettings).map(([key,g])=>'<button type="button" data-settings-game="'+key+'">'+g.title+' <span>›</span></button>').join('')+'</div><div class="pf-settings-general"><b>Allgemein</b><label><input type="checkbox" data-setting-key="playfinity_sound_enabled" '+(localStorage.getItem('playfinity_sound_enabled')!=='false'?'checked':'')+'> Soundeffekte</label><label><input type="checkbox" data-setting-key="playfinity_animations_enabled" '+(localStorage.getItem('playfinity_animations_enabled')!=='false'?'checked':'')+'> Animationen</label><button type="button" data-settings-apply>✓ Einstellungen übernehmen</button><button type="button" data-settings-reset>Alle Einstellungen zurücksetzen</button></div>';
+            const renderHome=()=>'<div class="pf-settings-intro">Wähle ein Spiel, um seine Einstellungen zu ändern.</div><div class="pf-settings-games">'+Object.entries(gameSettings).map(([key,g])=>'<button type="button" data-settings-game="'+key+'">'+g.title+' <span>›</span></button>').join('')+'</div><div class="pf-settings-general"><b>Allgemein</b><label><input type="checkbox" data-setting-key="playfinity_sound_enabled" '+(localStorage.getItem('playfinity_sound_enabled')!=='false'?'checked':'')+'> Soundeffekte</label><label><input type="checkbox" data-setting-key="playfinity_animations_enabled" '+(localStorage.getItem('playfinity_animations_enabled')!=='false'?'checked':'')+'> Animationen</label><label><input type="checkbox" data-setting-key="playfinity_xmas_effects_off" '+(localStorage.getItem('playfinity_xmas_effects_off')==='true'?'checked':'')+'> Weihnachtseffekte aus</label><button type="button" data-settings-apply>✓ Einstellungen übernehmen</button><button type="button" data-settings-reset>Alle Einstellungen zurücksetzen</button></div>';
             const renderGame=key=>{const g=gameSettings[key];return '<button type="button" class="pf-settings-back" data-settings-home>‹ Alle Spiele</button><h3 class="pf-settings-title">'+g.title+'</h3>'+g.items.map(([label,store,def,type,options])=>{const value=localStorage.getItem(store);const current=value===null?def:(type==='select'?value:value==='true');if(type==='select')return '<label class="pf-setting-row"><span>'+label+'</span><select data-setting-key="'+store+'">'+options.map(([v,t])=>'<option value="'+v+'" '+(String(current)===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>';return '<label class="pf-setting-row"><span>'+label+'</span><input type="checkbox" data-setting-key="'+store+'" '+(current?'checked':'')+'></label>';}).join('')+'<button type="button" data-settings-apply>✓ Einstellungen übernehmen</button>';};
             showModal('⚙️ Spieleinstellungen',renderHome());
             document.getElementById('modal-btn-action').textContent='Zurück zum Spiel';
@@ -3172,6 +3159,7 @@
             const applySettings=()=>{
               const controls=[...content.querySelectorAll('[data-setting-key]')];
               controls.forEach(el=>localStorage.setItem(el.dataset.settingKey,el.type==='checkbox'?String(el.checked):el.value));
+              document.body.classList.toggle('pf-xmas-effects-off',localStorage.getItem('playfinity_xmas_effects_off')==='true');
               // GUESSMOJI: neue Zeit sofort in der Leiste anzeigen und einen laufenden Timer neu setzen.
               const duration=Number(localStorage.getItem('playfinity_guessmoji_duration')||20);
               if([10,15,20,30,45,60].includes(duration)){
@@ -3202,7 +3190,7 @@
               if(game)content.innerHTML=renderGame(game);
               if(event.target.closest('[data-settings-home]'))content.innerHTML=renderHome();
               if(event.target.closest('[data-settings-apply]'))applySettings();
-              if(event.target.closest('[data-settings-reset]')){Object.values(gameSettings).flatMap(g=>g.items.map(x=>x[1])).concat(['playfinity_sound_enabled','playfinity_animations_enabled']).forEach(k=>localStorage.removeItem(k));content.innerHTML=renderHome();}
+              if(event.target.closest('[data-settings-reset]')){Object.values(gameSettings).flatMap(g=>g.items.map(x=>x[1])).concat(['playfinity_sound_enabled','playfinity_animations_enabled','playfinity_xmas_effects_off']).forEach(k=>localStorage.removeItem(k));document.body.classList.remove('pf-xmas-effects-off');content.innerHTML=renderHome();}
             });
           }
           if (action === 'help') showModal('Hilfe & Chat-Befehle', '<b>So spielst du</b><br><b>Hangman:</b> Buchstaben oder ganzes Wort raten. Richtiger Buchstabe: +1, gelöstes Wort: +10 Punkte.<br><b>FIVE-X:</b> Deutsches Wort mit genau 5 Buchstaben eingeben. Lösung: +5 Punkte.<br><b>Wordfinity:</b> Passende Wörter einzeln in den Chat schreiben. Lösung: +10 Punkte, Helfer: +1 Punkt.<br><b>GUESSWHAT:</b> Zahl schätzen und als Zahl senden. Erster Volltreffer: +10, jeder weitere Volltreffer: +5 Punkte. Trifft niemand exakt, erhält die nächste Schätzung +10.<br><b>GUESSMOJI:</b> Emoji-Rätsel lösen und Antwort schreiben. Erste richtige Antwort: +10, weitere richtige Spieler: +5 Punkte.<br><b>Playdoku:</b> Feld und Zahl senden, z. B. <b>A1 5</b>. Jede passende Zahl: +1 Punkt.<br><br><b>Chat</b><br>Verbinde Playfinity mit deinem LIVE-Chat. Während eines Spiels werden passende Nachrichten automatisch als Tipps gewertet. Keine Extra-Befehle nötig.');
