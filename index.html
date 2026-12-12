@@ -3373,7 +3373,7 @@
       function submitWordfinityGuess(value,playerName){
         if(!current||current.game!=='wordfinity'||current.status!=='running')return false;
         const word=WordfinityGame.normalize(value);
-        if(!word||!/^[\\p{L}]+$/u.test(word))return false;
+        if(!word||!/^[\p{L}]+$/u.test(word))return false;
         return PlayfinityPlayerPresence.sendBattle({action:'guess',word,playerName:String(playerName||'LIVE-Chat').slice(0,40)});
       }
       function isWordfinityRunning(){return !!(current&&current.game==='wordfinity'&&current.status==='running');}
