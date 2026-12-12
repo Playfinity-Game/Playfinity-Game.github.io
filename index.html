@@ -748,6 +748,7 @@
       font-variant-numeric: tabular-nums;
     }
 
+    #screen-wordfinity.pf-battle-active .kontexto-hint-controls{display:none!important}
     /* Wordfinity: kompakte Hinweisleiste direkt über der Eingabe */
     #screen-wordfinity .kontexto-wrap{gap:12px}
     #screen-wordfinity .kontexto-hint-controls{display:flex;flex-direction:column;align-items:stretch;gap:9px;width:100%;margin:0}
@@ -3301,7 +3302,7 @@
       }
       function restoreWordfinity(){
         if(!savedWordfinityState)return;
-        const snapshot=savedWordfinityState;WordfinityGame.puzzle=snapshot.puzzle;WordfinityGame.guesses=snapshot.guesses;WordfinityGame.extraWords=snapshot.extraWords;WordfinityGame.won=snapshot.won;WordfinityGame.lastChatGuess=snapshot.lastChatGuess;WordfinityGame.setControls(!!snapshot.puzzle&&!snapshot.won);WordfinityGame.renderGuesses();
+        const snapshot=savedWordfinityState;document.getElementById('screen-wordfinity')?.classList.remove('pf-battle-active');WordfinityGame.puzzle=snapshot.puzzle;WordfinityGame.guesses=snapshot.guesses;WordfinityGame.extraWords=snapshot.extraWords;WordfinityGame.won=snapshot.won;WordfinityGame.lastChatGuess=snapshot.lastChatGuess;WordfinityGame.setControls(!!snapshot.puzzle&&!snapshot.won);WordfinityGame.renderGuesses();
         const status=document.getElementById('wordfinity-status');if(status)status.textContent=snapshot.status||'';
         savedWordfinityState=null;wordfinityBattleKey='';wordfinityBattleGuesses=[];
         const category=document.getElementById('wordfinity-category');if(category){category.disabled=false;category.classList.remove('is-revealed');category.innerHTML='Kategorie anzeigen';}
@@ -3417,6 +3418,7 @@
         if(wordfinityBattleKey!==key){
           if(!savedWordfinityState)savedWordfinityState={puzzle:WordfinityGame.puzzle,guesses:WordfinityGame.guesses.map(item=>({...item})),extraWords:[...WordfinityGame.extraWords],won:WordfinityGame.won,lastChatGuess:WordfinityGame.lastChatGuess,status:document.getElementById('wordfinity-status')?.textContent||''};
           wordfinityBattleKey=key;wordfinityBattleGuesses=[];
+          document.getElementById('screen-wordfinity')?.classList.add('pf-battle-active');
           WordfinityGame.roundToken++;WordfinityGame.puzzle={woerter:[],kategorie:battle.category||'Gemeinsames Rätsel',id:battle.puzzleId,target:null};WordfinityGame.guesses=[];WordfinityGame.extraWords=[];WordfinityGame.won=false;
           WordfinityGame.setControls(true);
           const categoryButton=document.getElementById('wordfinity-category');if(categoryButton){categoryButton.disabled=true;categoryButton.classList.add('is-revealed');categoryButton.innerHTML='<small>Kategorie</small><strong>'+WordfinityGame.escape(battle.category||'Gemeinsames Rätsel')+'</strong>';}
@@ -3436,7 +3438,7 @@
             wordfinityBattleGuesses.push(item);WordfinityGame.guesses.push(item);
           }
         });
-        if(ownGuesses.length){WordfinityGame.guesses.sort((a,b)=>a.rank-b.rank);WordfinityGame.renderGuesses();const latest=ownGuesses[ownGuesses.length-1];document.getElementById('wordfinity-status').textContent=latest.correct?'🏆 Du hast das Zielwort gefunden!':'Dein letzter Versuch „'+latest.word+'“ erreicht Rang '+latest.rank+'.';}
+        const opponentRankText=Number.isFinite(Number(battle.opponentBestRank))&&battle.opponentBestRank!==null?' · Gegner-Bestwert: #'+battle.opponentBestRank:' · Gegner hat noch keinen Rang';if(ownGuesses.length){WordfinityGame.guesses.sort((a,b)=>a.rank-b.rank);WordfinityGame.renderGuesses();const latest=ownGuesses[ownGuesses.length-1];document.getElementById('wordfinity-status').textContent=(latest.correct?'🏆 Du hast das Zielwort gefunden!':'Dein letzter Versuch „'+latest.word+'“ erreicht Rang '+latest.rank+'.')+opponentRankText;}else{document.getElementById('wordfinity-status').textContent='WORDFINITY-Battle läuft'+opponentRankText+'.';}
         let banner=document.getElementById('pf-battle-live-banner');
         if(!banner){banner=document.createElement('div');banner.id='pf-battle-live-banner';banner.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:250;display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid #22d3ee;border-radius:12px;background:rgba(7,18,40,.96);color:#e0f2fe;font:800 12px system-ui;box-shadow:0 6px 24px #0008';const label=document.createElement('span');label.dataset.battleLabel='true';const leave=document.createElement('button');leave.type='button';leave.textContent='Battle verlassen';leave.style.cssText='border:0;border-radius:8px;padding:6px 9px;background:#164e63;color:white;font-weight:800;cursor:pointer';leave.addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'leave'}));banner.append(label,leave);document.body.appendChild(banner);}
         const label=banner.querySelector('[data-battle-label]');if(label)label.textContent='⚔️ BATTLE ARENA · '+(battle.host?.username||'')+' '+(battle.score?.host||0)+':'+(battle.score?.guest||0)+' '+(battle.guest?.username||'');
