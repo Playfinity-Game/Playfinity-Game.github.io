@@ -6854,7 +6854,7 @@
       content.innerHTML = text;
       content.scrollTop = 0;
       const btn = document.getElementById('modal-btn-action');
-      btn.textContent = 'Neues Spiel';
+      btn.textContent = callback ? 'Neues Spiel' : 'Zurück zum Spiel';
       btn.onclick = () => {
         modal.classList.remove('active');
         document.body.classList.remove('modal-open');
