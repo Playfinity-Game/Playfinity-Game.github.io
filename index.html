@@ -1248,9 +1248,24 @@
     #pf-admin-effect.peterle{background:radial-gradient(ellipse at 50% 50%,rgba(255,160,60,.2),rgba(70,35,10,.18) 45%,#080711ee 100%)}
     #pf-admin-effect.mel{background:radial-gradient(ellipse at 50% 50%,rgba(90,160,255,.2),rgba(5,12,35,.18) 55%,#030714dd 100%)}
     #pf-admin-effect .pf-mel-gif{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(88vw,960px);max-height:76vh;object-fit:contain;filter:drop-shadow(0 0 24px rgba(120,190,255,.55));border-radius:12px}
-    #pf-admin-effect .pf-peterle-rig{position:absolute;left:0;top:43%;display:flex;flex-direction:column;align-items:center;gap:8px;animation:pf-peterle-run 5s ease-in-out forwards;filter:drop-shadow(0 8px 12px #0009)}
-    #pf-admin-effect .pf-peterle-fox{font-size:clamp(5rem,16vw,11rem);line-height:1}
-    #pf-admin-effect .pf-peterle-name{font-family:var(--font-main);font-size:clamp(1.7rem,5vw,3.8rem);font-weight:1000;letter-spacing:.12em;color:#fff;text-shadow:0 0 8px #ff9a35,0 0 20px #ff6a00,3px 4px 0 #5c2c0a;white-space:nowrap}
+    #pf-admin-effect .pf-peterle-rig{position:absolute;left:50%;top:48%;display:flex;flex-direction:column;align-items:center;gap:0;width:min(78vw,440px);transform:translate(-50%,-50%);animation:pf-peterle-entrance 6.5s cubic-bezier(.22,.7,.25,1) forwards;filter:drop-shadow(0 12px 18px #0009);z-index:2}
+    #pf-admin-effect .pf-peterle-fox{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 8px #3a1608aa)}
+    #pf-admin-effect .pf-peterle-fox .fox-tail{transform-origin:285px 126px;animation:pf-peterle-tail .55s ease-in-out infinite alternate}
+    #pf-admin-effect .pf-peterle-fox .fox-ear{transform-origin:center bottom;animation:pf-peterle-ear 1.4s ease-in-out infinite}
+    #pf-admin-effect .pf-peterle-fox .fox-leg-a{transform-origin:145px 151px;animation:pf-peterle-step .34s ease-in-out infinite alternate}
+    #pf-admin-effect .pf-peterle-fox .fox-leg-b{transform-origin:220px 151px;animation:pf-peterle-step .34s .17s ease-in-out infinite alternate-reverse}
+    #pf-admin-effect .pf-peterle-name{font-family:var(--font-main);font-size:clamp(2rem,6vw,4.4rem);font-weight:1000;letter-spacing:.16em;line-height:1;margin-top:-3px;color:#fff8e8;-webkit-text-stroke:1px #a84b17;text-shadow:0 0 7px #ffbd62,0 0 18px #ff7b20,0 0 34px #ff6a00,3px 4px 0 #57250d;white-space:nowrap;opacity:0;animation:pf-peterle-title 6.5s ease both}
+    #pf-admin-effect .pf-peterle-hearts{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;animation:pf-peterle-sparkle 6.5s ease both}
+    #pf-admin-effect .pf-peterle-hearts:before,#pf-admin-effect .pf-peterle-hearts:after{content:"♥  ✦  ♥";position:absolute;color:#ffd6a0;font-size:clamp(1.3rem,3vw,2.4rem);letter-spacing:.65em;text-shadow:0 0 12px #ff8a32;animation:pf-peterle-float 1.5s ease-in-out infinite alternate}
+    #pf-admin-effect .pf-peterle-hearts:before{left:12%;top:24%}
+    #pf-admin-effect .pf-peterle-hearts:after{right:10%;bottom:22%;animation-delay:.4s}
+    @keyframes pf-peterle-entrance{0%{transform:translate(-90vw,-45%) scale(.72);opacity:0}12%{opacity:1}34%{transform:translate(-50%,-50%) scale(1)}60%{transform:translate(-50%,-50%) scale(1)}78%{transform:translate(-50%,-50%) scale(1.04)}100%{transform:translate(100vw,-48%) scale(.82);opacity:0}}
+    @keyframes pf-peterle-title{0%,24%{opacity:0;transform:translateY(16px) scale(.8)}34%,70%{opacity:1;transform:translateY(0) scale(1)}84%,100%{opacity:0;transform:translateY(-8px) scale(.92)}}
+    @keyframes pf-peterle-sparkle{0%,25%,82%,100%{opacity:0}36%,72%{opacity:1}}
+    @keyframes pf-peterle-tail{from{transform:rotate(-9deg)}to{transform:rotate(12deg)}}
+    @keyframes pf-peterle-ear{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+    @keyframes pf-peterle-step{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+    @keyframes pf-peterle-float{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-13px) rotate(5deg)}}
     @keyframes pf-pinky-pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}70%{transform:translate(-50%,-50%) scale(1.12);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
     @keyframes pf-pinky-float{from{transform:translateY(-8px)}to{transform:translateY(12px)}}
     @keyframes pf-pinky-heart{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}65%{transform:translate(-50%,-50%) scale(1.12);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
@@ -7010,7 +7025,7 @@
         root.className = '';
         root.innerHTML = '<div class="pf-effect-label"></div>';
         const labels = {blacky:'🖤 BLACKY!',shake:'👀 Erwischt! Bildschirm-Wackler',confetti:'🎉 Konfetti-Explosion!',glitch:'🌀 Glitch-Modus!',fog:'🌫️ Nebel-Alarm!',invert:'🙃 Alles steht Kopf!',pixel:'🟪 Pixel-Chaos!',spin:'🌀 DREHWURM!',ice:'🧊 EISZEIT!',static:'📺 Kein Signal?!',googly:'👀 Wer glotzt denn da?!',frog:'🐸 Frosch-Alarm!',skeleton:'💀 Das Skelett kommt!',ghost:'👻 Ein Geist!',rocket:'🚀 Raketenstart!',cat:'🐱 MIAU! Die Katze kommt!',dog:'🐶 Wuff! Der Hund kommt!',penguin:'🐧 Pinguin auf Abwegen!',monkey:'🐒 Affen-Alarm!',shark:'🦈 Hai-Alarm!',banana:'🍌 Banane im Anflug!',duck:'🦆 Quak! Die Ente kommt!',pizza:'🍕 Pizza-Lieferung!',ufo:'🛸 UFO im Anflug!',robot:'🤖 Roboter aktiviert!',chicken:'🐔 Hühner-Alarm!',lightning:'⚡ Blitzeinschlag!',potato:'🥔 Kanoffel-Rakete!',koala:'🐨 Lianen-Koala im Anflug!',koalaClassic:'🐨 KOALA-KARATE! Blätterwirbel!',koalaElite:'🐨 KOALAKID – EUKALYPTUS-ZEIT!',elite:'⭐ ELITE – HALLOOOO?!',albo:'👑 ALBOOOO!',pinky:'💗 PINKY × 3!',peterle:'🦊 PETERLE!',mel:'🦌 MEL!',motte:'✨ MOTTE – GOLDENE SIGNATUR!',elite2:'🧩 ELITE SUDOKU!',blackangel:'👑 ALBO – TROLL-ALARM!',fire:'🔥 Feuer frei!',washer:'🏆 WASCHMASCHINE GEWONNEN!'};
-        const durations = {blacky:5000,shake:1800,confetti:6200,glitch:1400,fog:5000,invert:2500,pixel:4200,spin:2400,ice:4200,static:3600,googly:4200,frog:4400,skeleton:3900,ghost:4200,rocket:2700,cat:4200,dog:4200,penguin:4400,monkey:3900,shark:3600,banana:3300,duck:4200,pizza:3600,ufo:3400,robot:3900,chicken:4000,lightning:1800,potato:3600,koala:5600,koalaClassic:5000,koalaElite:6000,elite:4800,albo:7000,pinky:5200,peterle:5000,mel:3600,motte:7000,elite2:8400,blackangel:5000,fire:3200,washer:7000};
+        const durations = {blacky:5000,shake:1800,confetti:6200,glitch:1400,fog:5000,invert:2500,pixel:4200,spin:2400,ice:4200,static:3600,googly:4200,frog:4400,skeleton:3900,ghost:4200,rocket:2700,cat:4200,dog:4200,penguin:4400,monkey:3900,shark:3600,banana:3300,duck:4200,pizza:3600,ufo:3400,robot:3900,chicken:4000,lightning:1800,potato:3600,koala:5600,koalaClassic:5000,koalaElite:6000,elite:4800,albo:7000,pinky:5200,peterle:6500,mel:3600,motte:7000,elite2:8400,blackangel:5000,fire:3200,washer:7000};
         if (action === 'washer') {
           // Gewinn-Troll: dasselbe echte Gewinnerfenster, ohne Punkte zu vergeben.
           const screen = PlayfinityRouter.currentScreen;
@@ -7047,7 +7062,45 @@
         else if (action === 'elite') { root.classList.add('elite'); const title=document.createElement('div');title.className='pf-elite-title';title.textContent='ELITE';const subtitle=document.createElement('div');subtitle.className='pf-elite-subtitle';subtitle.textContent='HALLOOOO?!';root.append(title,subtitle); }
         else if (action === 'albo') { root.classList.add('albo'); const crown=document.createElement('div');crown.className='pf-albo-crown';crown.textContent='👑';const brand=document.createElement('div');brand.className='pf-albo-brand';brand.textContent='PLAYFINITY';const title=document.createElement('div');title.className='pf-albo-title';title.textContent='ALBOOO';const subtitle=document.createElement('div');subtitle.className='pf-albo-subtitle';subtitle.textContent='FOUNDER OF PLAYFINITY';root.append(crown,brand,title,subtitle); }
         else if (action === 'pinky') { root.classList.add('pinky'); const hearts=document.createElement('div');hearts.className='pf-pinky-hearts';const heart=document.createElement('div');heart.className='pf-pinky-main-heart';heart.textContent='💗';const butterfly=document.createElement('div');butterfly.className='pf-pinky-butterfly';butterfly.textContent='🦋';const title=document.createElement('div');title.className='pf-pinky-title';title.textContent='PINKY';root.append(hearts,heart,butterfly,title); }
-        else if (action === 'peterle') { root.classList.add('peterle'); const rig=document.createElement('div');rig.className='pf-peterle-rig';const fox=document.createElement('div');fox.className='pf-peterle-fox';fox.textContent='🦊';const name=document.createElement('div');name.className='pf-peterle-name';name.textContent='PETERLE';rig.append(fox,name);root.appendChild(rig); }
+        else if (action === 'peterle') {
+          root.classList.add('peterle');
+          const rig = document.createElement('div');
+          rig.className = 'pf-peterle-rig';
+          const fox = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          fox.setAttribute('class', 'pf-peterle-fox');
+          fox.setAttribute('viewBox', '0 0 380 230');
+          fox.setAttribute('role', 'img');
+          fox.setAttribute('aria-label', 'Peterle, ein niedlicher orangefarbener Fuchs');
+          fox.innerHTML = `
+            <defs>
+              <linearGradient id="pfFoxFur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffbd62"/><stop offset=".48" stop-color="#ed7627"/><stop offset="1" stop-color="#a83c18"/></linearGradient>
+              <linearGradient id="pfFoxLight" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1d7"/><stop offset="1" stop-color="#e9c7a0"/></linearGradient>
+              <linearGradient id="pfFoxTail" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb24e"/><stop offset=".72" stop-color="#d95b20"/><stop offset="1" stop-color="#fff0d9"/></linearGradient>
+            </defs>
+            <g class="fox-tail"><path d="M253 133 Q302 91 340 119 Q369 139 350 174 Q335 203 303 183 Q282 168 260 164Z" fill="url(#pfFoxTail)" stroke="#9e421b" stroke-width="4"/><path d="M337 153 Q357 154 350 174 Q342 193 322 190 Q338 176 337 153Z" fill="#fff1df"/></g>
+            <ellipse cx="187" cy="145" rx="91" ry="48" fill="url(#pfFoxFur)" stroke="#a8491d" stroke-width="4"/>
+            <path d="M128 153 Q170 183 225 158 Q211 198 166 193 Q139 188 128 153Z" fill="url(#pfFoxLight)"/>
+            <g class="fox-leg-a"><path d="M130 160 Q119 188 128 204 Q140 211 148 201 L151 166Z" fill="#d95f20" stroke="#9e421b" stroke-width="3"/><path d="M125 202 Q137 196 150 203 L151 211 L121 211Z" fill="#fff0df"/></g>
+            <g class="fox-leg-b"><path d="M211 160 Q205 185 214 204 Q226 211 234 201 L235 163Z" fill="#c94f1c" stroke="#9e421b" stroke-width="3"/><path d="M211 202 Q224 197 236 203 L238 211 L208 211Z" fill="#fff0df"/></g>
+            <path d="M105 111 L92 45 Q91 30 108 42 L145 75Z" fill="#e87528" stroke="#9e421b" stroke-width="4"/><path d="M108 68 L104 48 L126 75Z" fill="#f7c0a1"/>
+            <g class="fox-ear"><path d="M174 82 L183 28 Q188 13 199 31 L218 86Z" fill="#ed842e" stroke="#9e421b" stroke-width="4"/><path d="M188 68 L192 40 L205 72Z" fill="#f6b49a"/></g>
+            <path d="M102 121 Q104 65 163 66 Q220 62 247 112 Q251 154 209 168 Q164 181 121 153Z" fill="url(#pfFoxFur)" stroke="#9e421b" stroke-width="4"/>
+            <path d="M115 137 Q139 151 159 137 Q179 122 199 140 Q216 158 242 139 Q236 172 202 179 Q151 186 115 158Z" fill="url(#pfFoxLight)"/>
+            <path d="M119 130 Q134 114 154 126 Q148 143 130 143Z" fill="#fff7eb"/>
+            <ellipse cx="151" cy="113" rx="7" ry="10" fill="#3a2118"/><circle cx="153" cy="110" r="2.5" fill="#fff"/>
+            <ellipse cx="203" cy="111" rx="7" ry="10" fill="#3a2118"/><circle cx="205" cy="108" r="2.5" fill="#fff"/>
+            <path d="M171 133 Q182 125 193 133 Q183 144 171 133Z" fill="#392019"/><path d="M181 143 Q187 151 195 143" fill="none" stroke="#8d3c27" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M119 150 Q106 147 99 139" fill="none" stroke="#fff1df" stroke-width="5" stroke-linecap="round"/>
+            <path d="M143 91 Q151 84 160 91 M194 88 Q203 81 212 89" fill="none" stroke="#9e421b" stroke-width="3" stroke-linecap="round"/>
+          `;
+          const name = document.createElement('div');
+          name.className = 'pf-peterle-name';
+          name.textContent = 'PETERLE';
+          const hearts = document.createElement('div');
+          hearts.className = 'pf-peterle-hearts';
+          rig.append(fox, name);
+          root.append(hearts, rig);
+        }
         else if (action === 'mel') { root.classList.add('mel'); const gif=document.createElement('img');gif.className='pf-mel-gif';gif.src='https://playfinity-game.github.io/assets/elite_1964/Mel.gif';gif.alt='Mel';gif.decoding='async';root.appendChild(gif); }
         else if (action === 'motte') { const img=document.createElement('img');img.src='https://playfinity-game.github.io/assets/elite_1964/motte.svg';img.alt='Goldene Motte-Signatur mit flatterndem Nachtfalter';img.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,1000px);max-height:70vh;object-fit:contain;filter:drop-shadow(0 0 24px rgba(245,190,65,.72));';img.onerror=()=>{img.remove();root.querySelector('.pf-effect-label').textContent='Motte-Animation konnte nicht geladen werden';};root.appendChild(img); }
         else if (action === 'elite2') {
