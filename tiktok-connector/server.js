@@ -48,13 +48,30 @@ async function loadBattleWordfinityPuzzle(room){
  }
  throw new Error("Es konnte kein gültiges gemeinsames Wordfinity-Rätsel geladen werden.");
 }
+function scheduleNextBattleRound(room){
+ if(room.nextRoundTimer)clearTimeout(room.nextRoundTimer);
+ room.nextRoundTimer=setTimeout(async()=>{
+  room.nextRoundTimer=null;
+  if(battleRooms.get(room.code)!==room||room.status==="finished"||!room.guest)return;
+  try{
+   if(room.game==="fivex")await loadBattleFiveXPuzzle(room);
+   else if(room.game==="wordfinity")await loadBattleWordfinityPuzzle(room);
+   else if(room.game==="hangmann")await loadBattleHangmannPuzzle(room);
+   else throw new Error("Unbekanntes Battle-Spiel.");
+  }catch(error){
+   const message="Nächste Runde fehlgeschlagen: "+error.message;
+   battleError(room.host.player,message);
+   battleError(room.guest.player,message);
+  }
+ },10000);
+}
 function finishBattleRound(room, winner){
  if(room.status!=="running"||room.roundEnded)return;
  room.roundEnded=true;room.score[winner]++;
  room.lastGuess={...(room.lastGuess||{}),winner,correct:true,rank:1};
  sendBattleState(room);
  if(room.score[winner]>=5){room.status="finished";sendBattleState(room);return;}
- setTimeout(async()=>{if(!battleRooms.has(room.code)||!room.guest)return;try{await loadBattleWordfinityPuzzle(room);}catch(error){battleError(room.host.player,"Nächste Wordfinity-Runde fehlgeschlagen: "+error.message);battleError(room.guest.player,"Nächste Wordfinity-Runde fehlgeschlagen: "+error.message);}},10000);
+ scheduleNextBattleRound(room);
 }
 async function loadBattleFiveXPuzzle(room){
  const response=await fetch("https://raw.githubusercontent.com/Playfinity-Game/Playfinity-Game.github.io/main/data/fivex-words.json",{cache:"no-store"});
@@ -78,7 +95,7 @@ function handleFiveXBattleGuess(player,message){
  room.lastGuess={word,team:member,player:playerName,winner:member,correct:true};
  sendBattleState(room);
  if(room.score[member]>=5){room.status="finished";sendBattleState(room);return;}
- setTimeout(()=>{if(!battleRooms.has(room.code)||!room.guest)return;loadBattleFiveXPuzzle(room).catch(error=>{battleError(room.host.player,"Nächste FIVE-X-Runde fehlgeschlagen: "+error.message);battleError(room.guest.player,"Nächste FIVE-X-Runde fehlgeschlagen: "+error.message);});},10000);
+ scheduleNextBattleRound(room);
 }
 function handleBattleGuess(player,message){
  const room=battleForPlayer(player);if(!room||room.game!=="wordfinity"||room.status!=="running"||room.roundEnded)return;
@@ -102,7 +119,7 @@ async function loadBattleHangmannPuzzle(room){
 }
 function scheduleNextHangmannRound(room){
  if(room.score.host>=5||room.score.guest>=5){room.status="finished";sendBattleState(room);return;}
- setTimeout(()=>{if(!battleRooms.has(room.code)||!room.guest)return;loadBattleHangmannPuzzle(room).catch(error=>{battleError(room.host.player,"Nächste Hangman-Runde fehlgeschlagen: "+error.message);battleError(room.guest.player,"Nächste Hangman-Runde fehlgeschlagen: "+error.message);});},10000);
+ scheduleNextBattleRound(room);
 }
 function finishHangmannBattleRound(room,winner,playerName){
  if(room.roundEnded)return;room.roundEnded=true;
