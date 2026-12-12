@@ -23,7 +23,7 @@ const battleRooms = new Map();
 const playerBattle = new Map();
 const BATTLE_GAMES = new Set(["fivex","wordfinity","hangmann"]);
 function battleForPlayer(player) { const code=playerBattle.get(player.id); return code ? battleRooms.get(code) || null : null; }
-function battlePublic(room, player) { const you=player.streamerUsername?.toLowerCase()===room.host.username.toLowerCase()?"host":"guest";const own=room.hangmannTeams?.[you];const other=room.hangmannTeams?.[you==="host"?"guest":"host"];const secret=room.secretTarget||"";return { code:room.code, game:room.game, status:room.status, targetWord:room.game==="fivex"&&room.status==="running"?room.targetWord:null, revealWord:room.roundEnded?(room.game==="fivex"?room.targetWord:room.secretTarget)||null:null, nextRoundStarting:!!room.nextRoundStarting, category:room.game==="wordfinity"?room.category||null:null, puzzleId:room.game==="wordfinity"?room.puzzleId||null:null, hangmann:room.game==="hangmann"&&own?{pattern:Array.from(secret).map(ch=>room.roundEnded||own.guessed.includes(ch)?ch:"_").join(""),guessed:own.guessed,errors:own.errors,lost:own.lost,solved:own.solved,category:own.categoryShown?room.category:null,categoryShown:own.categoryShown,opponent:{errors:other?.errors||0,lost:!!other?.lost,solved:!!other?.solved},roundEnded:!!room.roundEnded,revealWord:room.roundEnded?secret:null}:null, round:room.round||0, score:{host:room.score?.host||0,guest:room.score?.guest||0}, lastGuess:room.lastGuess||null, roundEnded:!!room.roundEnded, nextReady:{host:!!room.nextReady?.host,guest:!!room.nextReady?.guest}, host:{username:room.host.username}, guest:room.guest?{username:room.guest.username}:null, ready:{host:room.host.ready,guest:!!room.guest?.ready}, you }; }
+function battlePublic(room, player) { const you=player.streamerUsername?.toLowerCase()===room.host.username.toLowerCase()?"host":"guest";const own=room.hangmannTeams?.[you];const secret=room.secretTarget||"";const ownProgress=room.playerStates?.[you]||null;return { code:room.code, game:room.game, status:room.status, targetWord:room.game==="fivex"&&room.status==="running"?room.targetWord:null, revealWord:room.roundEnded?(room.game==="fivex"?room.targetWord:room.secretTarget)||null:null, nextRoundStarting:!!room.nextRoundStarting, category:room.game==="wordfinity"?room.category||null:null, puzzleId:room.game==="wordfinity"?room.puzzleId||null:null, myGuesses:room.game==="wordfinity"?(ownProgress?.guesses||[]):[], hangmann:room.game==="hangmann"&&own?{pattern:Array.from(secret).map(ch=>room.roundEnded||own.guessed.includes(ch)?ch:"_").join(""),guessed:own.guessed,errors:own.errors,lost:own.lost,solved:own.solved,category:own.categoryShown?room.category:null,categoryShown:own.categoryShown,lastGuess:own.lastGuess||null,roundEnded:!!room.roundEnded,revealWord:room.roundEnded?secret:null}:null, round:room.round||0, score:{host:room.score?.host||0,guest:room.score?.guest||0}, lastGuess:room.roundEnded?(room.lastGuess||null):(own?.lastGuess||ownProgress?.lastGuess||null), roundEnded:!!room.roundEnded, nextReady:{host:!!room.nextReady?.host,guest:!!room.nextReady?.guest}, host:{username:room.host.username}, guest:room.guest?{username:room.guest.username}:null, ready:{host:room.host.ready,guest:!!room.guest?.ready}, you }; }
 function wordfinityNormalize(value){return String(value||"").normalize("NFC").replace(/[\s\u00a0]+/gu,"").toLocaleLowerCase("de-DE");}
 async function loadBattleWordfinityPuzzle(room){
  const manifestResponse=await fetch("https://dinaj-1992.github.io/wordfinity-daten/puzzle-index.json",{cache:"no-store"});
@@ -42,7 +42,7 @@ async function loadBattleWordfinityPuzzle(room){
   const target=wordfinityNormalize(data.woerter[0]);
   if(target!==wordfinityNormalize(entry.zielwort)||data.kategorie!==entry.kategorie)continue;
   const ranks=new Map();data.woerter.forEach(word=>{const normalized=wordfinityNormalize(word);if(normalized&&!ranks.has(normalized))ranks.set(normalized,ranks.size+1);});
-  room.secretTarget=target;room.wordRanks=ranks;room.extraRanks=new Map();room.category=data.kategorie;room.puzzleId=Number(data.id);room.round=(room.round||0)+1;room.lastGuess=null;room.roundEnded=false;room.nextReady={host:false,guest:false};room.nextRoundStarting=false;room.status="running";
+  room.secretTarget=target;room.wordRanks=ranks;room.extraRanks=new Map();room.playerStates={host:{guesses:[],lastGuess:null},guest:{guesses:[],lastGuess:null}};room.category=data.kategorie;room.puzzleId=Number(data.id);room.round=(room.round||0)+1;room.lastGuess=null;room.roundEnded=false;room.nextReady={host:false,guest:false};room.nextRoundStarting=false;room.status="running";
   sendBattleState(room);
   return;
  }
@@ -96,7 +96,7 @@ async function loadBattleFiveXPuzzle(room){
  const words=await response.json();
  const pool=Array.isArray(words)?words.filter(word=>typeof word==="string"&&/^[A-ZÄÖÜẞ]{5}$/.test(word)):[];
  if(!pool.length)throw new Error("FIVE-X-Wortliste enthält keine gültigen Wörter.");
- room.targetWord=pool[Math.floor(Math.random()*pool.length)];
+ room.targetWord=pool[Math.floor(Math.random()*pool.length)];room.playerStates={host:{guesses:[],lastGuess:null},guest:{guesses:[],lastGuess:null}};
  room.round=(room.round||0)+1;room.roundEnded=false;room.nextReady={host:false,guest:false};room.nextRoundStarting=false;room.lastGuess=null;room.status="running";
  sendBattleState(room);
 }
@@ -106,7 +106,7 @@ function handleFiveXBattleGuess(player,message){
  const word=String(message.word||"").replace(/ß/g,"ẞ").toLocaleUpperCase("de-DE");
  if(!/^[A-ZÄÖÜẞ]{5}$/.test(word))return;
  const playerName=String(message.playerName||player.streamerUsername||player.name||"LIVE-Chat").slice(0,40);
- room.lastGuess={word,team:member,player:playerName,correct:word===room.targetWord};
+ const guess={word,team:member,player:playerName,correct:word===room.targetWord};room.playerStates||={host:{guesses:[],lastGuess:null},guest:{guesses:[],lastGuess:null}};room.playerStates[member].lastGuess=guess;room.lastGuess=guess;
  if(word!==room.targetWord){sendBattleState(room);return;}
  room.roundEnded=true;room.score[member]++;
  room.lastGuess={word,team:member,player:playerName,winner:member,correct:true};
@@ -119,7 +119,8 @@ function handleBattleGuess(player,message){
  const member=room.host.player===player?"host":room.guest?.player===player?"guest":null;if(!member)return;
  const word=wordfinityNormalize(message.word);if(!word||!/^\p{L}+$/u.test(word))return;
  let rank=room.wordRanks?.get(word);if(!rank){if(!room.extraRanks.has(word))room.extraRanks.set(word,room.wordRanks.size+room.extraRanks.size+1);rank=room.extraRanks.get(word);}
- room.lastGuess={word,rank,team:member,player:String(message.playerName||player.streamerUsername||player.name).slice(0,40),correct:rank===1};
+ const guess={word,rank,team:member,player:String(message.playerName||player.streamerUsername||player.name).slice(0,40),correct:rank===1};
+ room.playerStates||={host:{guesses:[],lastGuess:null},guest:{guesses:[],lastGuess:null}};const own=room.playerStates[member];own.guesses.push(guess);own.lastGuess=guess;room.lastGuess=guess;
  if(rank===1){finishBattleRound(room,member);return;}
  sendBattleState(room);
 }
@@ -131,7 +132,7 @@ async function loadBattleHangmannPuzzle(room){
  const words=Array.isArray(payload?.words)?payload.words.filter(item=>item&&typeof item.word==="string"&&typeof item.category==="string"&&/^\p{L}+$/u.test(item.word)): [];
  if(!words.length)throw new Error("Hangman-Wortliste enthält keine gültigen Wörter.");
  const chosen=words[Math.floor(Math.random()*words.length)];
- room.secretTarget=hangmannNormalize(chosen.word);room.category=chosen.category;room.round=(room.round||0)+1;room.roundEnded=false;room.nextReady={host:false,guest:false};room.nextRoundStarting=false;room.lastGuess=null;room.hangmannTeams={host:{guessed:[],errors:0,lost:false,solved:false,categoryShown:false},guest:{guessed:[],errors:0,lost:false,solved:false,categoryShown:false}};room.status="running";
+ room.secretTarget=hangmannNormalize(chosen.word);room.category=chosen.category;room.round=(room.round||0)+1;room.roundEnded=false;room.nextReady={host:false,guest:false};room.nextRoundStarting=false;room.lastGuess=null;room.hangmannTeams={host:{guessed:[],errors:0,lost:false,solved:false,categoryShown:false,lastGuess:null},guest:{guessed:[],errors:0,lost:false,solved:false,categoryShown:false,lastGuess:null}};room.status="running";
  sendBattleState(room);
 }
 function scheduleNextHangmannRound(room){
@@ -149,11 +150,11 @@ function handleHangmannBattleGuess(player,message){
  const member=room.host.player===player?"host":room.guest?.player===player?"guest":null;if(!member)return;
  const team=room.hangmannTeams?.[member];if(!team||team.lost||team.solved)return;
  const playerName=String(message.playerName||player.streamerUsername||player.name||"LIVE-Chat").slice(0,40);
- if(message.action==="hangmann-hint"){team.categoryShown=true;sendBattleState(room);return;}
+ if(message.action==="hangmann-hint"){team.categoryShown=true;team.lastGuess={hint:true};sendBattleState(room);return;}
  if(message.action==="hangmann-word"){
   const word=hangmannNormalize(message.word);if(!word||!/^\p{L}+$/u.test(word))return;
   if(word===room.secretTarget){team.solved=true;finishHangmannBattleRound(room,member,playerName);return;}
-  room.lastGuess={team:member,player:playerName,word,correct:false};sendBattleState(room);return;
+  team.lastGuess={team:member,player:playerName,word,correct:false};room.lastGuess=team.lastGuess;sendBattleState(room);return;
  }
  const letter=hangmannNormalize(message.letter);if(!/^\p{L}$/u.test(letter)||team.guessed.includes(letter))return;
  team.guessed.push(letter);
@@ -164,7 +165,7 @@ function handleHangmannBattleGuess(player,message){
   team.errors++;if(team.errors>=10)team.lost=true;
  }
  if(room.hangmannTeams.host.lost&&room.hangmannTeams.guest.lost){finishHangmannBattleRound(room,null,"");return;}
- room.lastGuess={team:member,player:playerName,letter,correct:room.secretTarget.includes(letter)};sendBattleState(room);
+ team.lastGuess={team:member,player:playerName,letter,correct:room.secretTarget.includes(letter)};room.lastGuess=team.lastGuess;sendBattleState(room);
 }
 function broadcastBattleLobbies() {
  const now=Date.now();
