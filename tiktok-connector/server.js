@@ -263,10 +263,13 @@ function allowRequest(request) {
 function userSummary(user = {}) {
   // Current connector User payloads can expose explicit booleans as well as
   // the legacy numeric/string follow status fields.
-  const explicitFollower = user.isFollower ?? user.isFollowing;
-  const rawFollowStatus = typeof explicitFollower === "boolean"
-    ? (explicitFollower ? 1 : 0)
-    : (user.followStatus ?? user.followInfo?.followStatus ?? user.followRole ?? null);
+  const explicitFollower = user.isFollower === true || user.isFollowing === true;
+  const explicitNonFollower = user.isFollower === false || user.isFollowing === false;
+  // Prefer a positive boolean signal; otherwise use the numeric relationship
+  // fields before treating a default false boolean as a confirmed non-follower.
+  const rawFollowStatus = explicitFollower
+    ? 1
+    : (user.followStatus ?? user.followInfo?.followStatus ?? user.followRole ?? (explicitNonFollower ? 0 : null));
   const followStatus = rawFollowStatus === 0 || rawFollowStatus === 1 || rawFollowStatus === 2 || rawFollowStatus === "0" || rawFollowStatus === "1" || rawFollowStatus === "2"
     ? Number(rawFollowStatus)
     : null;
