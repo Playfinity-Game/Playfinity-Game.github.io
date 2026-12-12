@@ -5078,12 +5078,13 @@
         const senderId = String(user?.id || '').trim().replace(/^@/, '').toLowerCase();
         if (!username || senderId !== username) return user;
         const candidate = String(user?.name || '').trim();
-        if (candidate && !['streamer', 'zuschauer'].includes(candidate.toLowerCase())) {
+        const candidateKey = candidate.replace(/^@/, '').toLowerCase();
+        if (candidate && candidateKey !== username && !['streamer', 'zuschauer'].includes(candidateKey)) {
           try { storage.setItem(this.displayNameKey, candidate); } catch (_) {}
         }
         let savedName = '';
         try { savedName = (storage.getItem(this.displayNameKey) || '').trim(); } catch (_) {}
-        if (savedName) user.name = savedName;
+        user.name = savedName || (candidate && candidateKey !== 'streamer' && candidateKey !== 'zuschauer' ? candidate : '@' + username);
         return user;
       },
 
