@@ -41,7 +41,7 @@ async function loadBattleWordfinityPuzzle(room){
   if(Number(data?.id)!==Number(entry.id)||!Array.isArray(data.woerter)||data.woerter.length<10000||typeof data.woerter[0]!=="string"||!data.woerter.every(w=>typeof w==="string"&&/^\p{L}+$/u.test(w)))continue;
   const target=wordfinityNormalize(data.woerter[0]);
   if(target!==wordfinityNormalize(entry.zielwort)||data.kategorie!==entry.kategorie)continue;
-  const ranks=new Map();data.woerter.forEach((word,index)=>{const normalized=wordfinityNormalize(word);if(normalized&&!ranks.has(normalized))ranks.set(normalized,index+1);});
+  const ranks=new Map();data.woerter.forEach(word=>{const normalized=wordfinityNormalize(word);if(normalized&&!ranks.has(normalized))ranks.set(normalized,ranks.size+1);});
   room.secretTarget=target;room.wordRanks=ranks;room.extraRanks=new Map();room.category=data.kategorie;room.puzzleId=Number(data.id);room.round=(room.round||0)+1;room.lastGuess=null;room.roundEnded=false;room.status="running";
   sendBattleState(room);
   return;
