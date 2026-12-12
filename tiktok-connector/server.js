@@ -70,7 +70,7 @@ async function loadBattleHangmannPuzzle(room){
  const response=await fetch("https://playfinity-game.github.io/data/hangmann-nouns.json",{cache:"no-store"});
  if(!response.ok)throw new Error("Hangman-Wortliste nicht erreichbar.");
  const payload=await response.json();
- const words=Array.isArray(payload?.words)?payload.words.filter(item=>item&&typeof item.word==="string"&&typeof item.category==="string"&&/^\\p{L}+$/u.test(item.word)): [];
+ const words=Array.isArray(payload?.words)?payload.words.filter(item=>item&&typeof item.word==="string"&&typeof item.category==="string"&&/^\p{L}+$/u.test(item.word)): [];
  if(!words.length)throw new Error("Hangman-Wortliste enthält keine gültigen Wörter.");
  const chosen=words[Math.floor(Math.random()*words.length)];
  room.secretTarget=hangmannNormalize(chosen.word);room.category=chosen.category;room.round=(room.round||0)+1;room.roundEnded=false;room.lastGuess=null;room.hangmannTeams={host:{guessed:[],errors:0,lost:false,solved:false,categoryShown:false},guest:{guessed:[],errors:0,lost:false,solved:false,categoryShown:false}};room.status="running";
@@ -93,11 +93,11 @@ function handleHangmannBattleGuess(player,message){
  const playerName=String(message.playerName||player.streamerUsername||player.name||"LIVE-Chat").slice(0,40);
  if(message.action==="hangmann-hint"){team.categoryShown=true;sendBattleState(room);return;}
  if(message.action==="hangmann-word"){
-  const word=hangmannNormalize(message.word);if(!word||!/^\\p{L}+$/u.test(word))return;
+  const word=hangmannNormalize(message.word);if(!word||!/^\p{L}+$/u.test(word))return;
   if(word===room.secretTarget){team.solved=true;finishHangmannBattleRound(room,member,playerName);return;}
   room.lastGuess={team:member,player:playerName,word,correct:false};sendBattleState(room);return;
  }
- const letter=hangmannNormalize(message.letter);if(!/^\\p{L}$/u.test(letter)||team.guessed.includes(letter))return;
+ const letter=hangmannNormalize(message.letter);if(!/^\p{L}$/u.test(letter)||team.guessed.includes(letter))return;
  team.guessed.push(letter);
  if(room.secretTarget.includes(letter)){
   const unique=[...new Set(Array.from(room.secretTarget))];
