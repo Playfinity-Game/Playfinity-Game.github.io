@@ -24,7 +24,7 @@ const playerBattle = new Map();
 const BATTLE_GAMES = new Set(["fivex","wordfinity","guesswhat","hangmann"]);
 function battleForPlayer(player) { const code=playerBattle.get(player.id); return code ? battleRooms.get(code) || null : null; }
 function battlePublic(room, player) { return { code:room.code, game:room.game, status:room.status, targetWord:room.game==="fivex"&&room.status==="running"?room.targetWord:null, category:room.game==="wordfinity"?room.category||null:null, puzzleId:room.game==="wordfinity"?room.puzzleId||null:null, round:room.round||0, score:{host:room.score?.host||0,guest:room.score?.guest||0}, lastGuess:room.lastGuess||null, host:{username:room.host.username}, guest:room.guest?{username:room.guest.username}:null, ready:{host:room.host.ready,guest:!!room.guest?.ready}, you:player.streamerUsername?.toLowerCase()===room.host.username.toLowerCase()?"host":"guest" }; }
-function wordfinityNormalize(value){return String(value||"").normalize("NFC").replace(/[\\s\\u00a0]+/gu,"").toLocaleLowerCase("de-DE");}
+function wordfinityNormalize(value){return String(value||"").normalize("NFC").replace(/[\s\u00a0]+/gu,"").toLocaleLowerCase("de-DE");}
 async function loadBattleWordfinityPuzzle(room){
  const manifestResponse=await fetch("https://dinaj-1992.github.io/wordfinity-daten/puzzle-index.json",{cache:"no-store"});
  if(!manifestResponse.ok)throw new Error("Wordfinity-Rätselindex nicht erreichbar.");
@@ -38,7 +38,7 @@ async function loadBattleWordfinityPuzzle(room){
   const response=await fetch(url,{cache:"no-store"});
   if(!response.ok)continue;
   const data=await response.json();
-  if(Number(data?.id)!==Number(entry.id)||!Array.isArray(data.woerter)||data.woerter.length<10000||typeof data.woerter[0]!=="string"||!data.woerter.every(w=>typeof w==="string"&&/^\\p{L}+$/u.test(w)))continue;
+  if(Number(data?.id)!==Number(entry.id)||!Array.isArray(data.woerter)||data.woerter.length<10000||typeof data.woerter[0]!=="string"||!data.woerter.every(w=>typeof w==="string"&&/^\p{L}+$/u.test(w)))continue;
   const target=wordfinityNormalize(data.woerter[0]);
   if(target!==wordfinityNormalize(entry.zielwort)||data.kategorie!==entry.kategorie)continue;
   const ranks=new Map();data.woerter.forEach((word,index)=>{const normalized=wordfinityNormalize(word);if(normalized&&!ranks.has(normalized))ranks.set(normalized,index+1);});
@@ -59,7 +59,7 @@ function finishBattleRound(room, winner){
 function handleBattleGuess(player,message){
  const room=battleForPlayer(player);if(!room||room.game!=="wordfinity"||room.status!=="running"||room.roundEnded)return;
  const member=room.host.player===player?"host":room.guest?.player===player?"guest":null;if(!member)return;
- const word=wordfinityNormalize(message.word);if(!word||!/^\\p{L}+$/u.test(word))return;
+ const word=wordfinityNormalize(message.word);if(!word||!/^\p{L}+$/u.test(word))return;
  let rank=room.wordRanks?.get(word);if(!rank){if(!room.extraRanks.has(word))room.extraRanks.set(word,room.wordRanks.size+room.extraRanks.size+1);rank=room.extraRanks.get(word);}
  room.lastGuess={word,rank,team:member,player:String(message.playerName||player.streamerUsername||player.name).slice(0,40),correct:rank===1};
  if(rank===1){finishBattleRound(room,member);return;}
