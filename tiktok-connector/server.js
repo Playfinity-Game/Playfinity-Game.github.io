@@ -237,9 +237,11 @@ function allowRequest(request) {
 }
 
 function userSummary(user = {}) {
+  const followStatus = user.followStatus ?? user.followInfo?.followStatus ?? null;
   return {
     username: user.uniqueId || user.displayId || user.userId || user.id || null,
-    nickname: user.nickname || user.displayName || null
+    nickname: user.nickname || user.displayName || null,
+    followStatus: followStatus === 0 || followStatus === 1 || followStatus === 2 || followStatus === "0" || followStatus === "1" || followStatus === "2" ? Number(followStatus) : null
   };
 }
 
@@ -342,7 +344,13 @@ function attachTikTokListeners(session, connection) {
       try {
         const payload = eventPayload(name, data);
         const delivered = broadcast(session, payload);
-        const streamDelivered = name === "chat" ? broadcastToStreamSources(session.username, payload) : 0;
+        const followStatus = payload.user?.followStatus;
+        const followerVerified = followStatus === 1 || followStatus === 2;
+        const allowStreamChat = !session.followersOnly || followerVerified;
+        const streamDelivered = name === "chat" && allowStreamChat ? broadcastToStreamSources(session.username, payload) : 0;
+        if (name === "chat" && session.followersOnly && !followerVerified) {
+          console.log(`[TikTokFollowerGate] @${session.username}: Chat von nicht verifiziertem/unknown Follower-Status blockiert.`);
+        }
         if (name === "chat") {
           if (delivered > 0 || streamDelivered > 0) {
             session.chatEventsForwarded += 1;
@@ -406,11 +414,11 @@ function stopSession(session) {
   session.connection.disconnect().catch(() => {});
 }
 
-async function startSession(username, clientId = "default") {
+async function startSession(username, clientId = "default", followersOnly = false) {
   const sessionKey = sessionKeyFor(username, clientId);
   const existingToken = sessionsByUsername.get(sessionKey);
   const existing = existingToken && sessions.get(existingToken);
-  if (existing && !existing.stopped) return existing;
+  if (existing && !existing.stopped) { existing.followersOnly = followersOnly === true; return existing; }
 
   const token = randomBytes(32).toString("hex");
   const connection = new TikTokLiveConnection(username, {
@@ -422,6 +430,7 @@ async function startSession(username, clientId = "default") {
     token,
     username,
     clientId,
+    followersOnly: followersOnly === true,
     sessionKey,
     connection,
     clients: new Set(),
@@ -934,7 +943,7 @@ const server = http.createServer(async (request, response) => {
     if (!clientId) return sendJson(response, 400, { error: "Ungültige Client-Sitzung." });
 
     try {
-      const session = await startSession(username, clientId);
+      const session = await startSession(username, clientId, body.followersOnly === true);
       return sendJson(response, 200, {
         ok: true,
         username: session.username,
