@@ -270,7 +270,9 @@ function userSummary(user = {}) {
 }
 
 function eventPayload(type, data = {}) {
-  const user = userSummary(data.user);
+  // TikTokLiveConnection 2.5.0 flattens user attributes onto the event in some payloads.
+  // Support both the nested legacy shape and the current flattened shape.
+  const user = userSummary(data.user ?? data);
   switch (type) {
     case "chat": {
       // Current TikTokLiveConnection payloads expose chat text as "content".
