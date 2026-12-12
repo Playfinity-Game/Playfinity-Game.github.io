@@ -3223,12 +3223,21 @@
           }
           if (action === 'help') showModal('Hilfe & Chat-Befehle', '<b>So spielst du</b><br><b>Hangman:</b> Buchstaben oder ganzes Wort raten. Richtiger Buchstabe: +1, gelöstes Wort: +10 Punkte.<br><b>FIVE-X:</b> Deutsches Wort mit genau 5 Buchstaben eingeben. Lösung: +5 Punkte.<br><b>Wordfinity:</b> Passende Wörter einzeln in den Chat schreiben. Lösung: +10 Punkte, Helfer: +1 Punkt.<br><b>GUESSWHAT:</b> Zahl schätzen und als Zahl senden. Erster Volltreffer: +10, jeder weitere Volltreffer: +5 Punkte. Trifft niemand exakt, erhält die nächste Schätzung +10.<br><b>GUESSMOJI:</b> Emoji-Rätsel lösen und Antwort schreiben. Erste richtige Antwort: +10, weitere richtige Spieler: +5 Punkte.<br><b>Playdoku:</b> Feld und Zahl senden, z. B. <b>A1 5</b>. Jede passende Zahl: +1 Punkt.<br><br><b>Chat</b><br>Verbinde Playfinity mit deinem LIVE-Chat. Während eines Spiels werden passende Nachrichten automatisch als Tipps gewertet. Keine Extra-Befehle nötig.');
         });
-        history.replaceState({ screen: 'menu' }, '', '#menu');
+        const requestedHash = location.hash.replace(/^#/, '').toLowerCase();
+        const initialScreen = requestedHash === 'playdoku' ? 'playduko' : requestedHash;
+        if (initialScreen && document.getElementById('screen-' + initialScreen)) {
+          const canonicalHash = initialScreen === 'playduko' ? 'playdoku' : initialScreen;
+          history.replaceState({ screen: initialScreen }, '', '#' + canonicalHash);
+          this.renderScreen(initialScreen, false);
+        } else {
+          history.replaceState({ screen: 'menu' }, '', '#menu');
+        }
       },
 
       go(screenId) {
         if (screenId === this.currentScreen) return;
-        history.pushState({ screen: screenId }, '', '#' + screenId);
+        const addressHash = screenId === 'playduko' ? 'playdoku' : screenId;
+        history.pushState({ screen: screenId }, '', '#' + addressHash);
         this.renderScreen(screenId, true);
       },
 
