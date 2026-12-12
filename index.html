@@ -5103,7 +5103,7 @@
           this.followersOnlyCheckbox.addEventListener('change', () => {
             const username = (document.getElementById('tiktok-username')?.value || savedUsername || '').trim().replace(/^@/, '');
             try { localStorage.setItem(this.followerModeKey(username), this.followersOnlyCheckbox.checked ? '1' : '0'); } catch (_) {}
-            if (this.connected) this.connect(true);
+            if (this.connected) this.setStatus('Follower-Modus gespeichert. Bitte TikTok trennen und erneut verbinden, damit die Änderung aktiv wird.', 'connected');
           });
         }
         this.connectButton?.addEventListener('click', () => this.connect());
