@@ -379,6 +379,27 @@ function attachTikTokListeners(session, connection) {
         session.lastChatAt = eventAt;
       }
       try {
+        if (name === "chat" && session.followersOnly) {
+          const rawUser = data?.user && typeof data.user === "object" ? data.user : {};
+          const pick = (obj, key) => {
+            const value = obj?.[key];
+            return value === undefined ? "(missing)" : value === null ? null : (typeof value === "string" || typeof value === "number" || typeof value === "boolean" ? value : "[object]");
+          };
+          console.log("[TikTokFollowerDiagnostic] @" + session.username + ": " + JSON.stringify({
+            topLevelKeys: Object.keys(data || {}),
+            nestedUserKeys: Object.keys(rawUser),
+            followRole: pick(data, "followRole"),
+            followStatus: pick(data, "followStatus"),
+            followInfoStatus: pick(data?.followInfo, "followStatus"),
+            nestedFollowRole: pick(rawUser, "followRole"),
+            nestedFollowStatus: pick(rawUser, "followStatus"),
+            nestedFollowInfoStatus: pick(rawUser?.followInfo, "followStatus"),
+            isFollower: pick(data, "isFollower"),
+            isFollowing: pick(data, "isFollowing"),
+            nestedIsFollower: pick(rawUser, "isFollower"),
+            nestedIsFollowing: pick(rawUser, "isFollowing")
+          }));
+        }
         const payload = eventPayload(name, data);
         const followStatus = payload.user?.followStatus;
         const followerVerified = followStatus === 1 || followStatus === 2;
@@ -398,7 +419,7 @@ function attachTikTokListeners(session, connection) {
           const commentLength = payload.comment.length;
           const logLine = `[TikTokChat] @${session.username}: Chat-Nachricht empfangen (Textlänge: ${commentLength}, Chat-Clients: ${session.clients.size}, Streamquellen: ${streamDelivered}, Chat-Clients beliefert: ${delivered}).`;
           if (!commentLength) console.warn(logLine + " WARNUNG: Nachrichtentext leer oder unbekanntes TikTok-Payload-Format.");
-          else if (!delivered && !streamDelivered) console.warn(logLine + " FEHLER: Kein verbundener Chat-Client und keine Streamquelle zum Weiterleiten.");
+          else if (!delivered && !streamDelivered) console.warn(logLine + (allowChat ? " FEHLER: Kein verbundener Chat-Client und keine Streamquelle zum Weiterleiten." : " INFO: Durch Follower-Schutz blockiert; keine Zustellung erwartet."));
           else console.log(logLine);
         }
       } catch (error) {
