@@ -42,7 +42,7 @@ async function loadBattleWordfinityPuzzle(room){
   const target=wordfinityNormalize(data.woerter[0]);
   if(target!==wordfinityNormalize(entry.zielwort)||data.kategorie!==entry.kategorie)continue;
   const ranks=new Map();data.woerter.forEach((word,index)=>{const normalized=wordfinityNormalize(word);if(normalized&&!ranks.has(normalized))ranks.set(normalized,index+1);});
-  room.secretTarget=target;room.wordRanks=ranks;room.category=data.kategorie;room.puzzleId=Number(data.id);room.round=(room.round||0)+1;room.lastGuess=null;room.roundEnded=false;room.status="running";
+  room.secretTarget=target;room.wordRanks=ranks;room.extraRanks=new Map();room.category=data.kategorie;room.puzzleId=Number(data.id);room.round=(room.round||0)+1;room.lastGuess=null;room.roundEnded=false;room.status="running";
   sendBattleState(room);
   return;
  }
@@ -51,7 +51,7 @@ async function loadBattleWordfinityPuzzle(room){
 function finishBattleRound(room, winner){
  if(room.status!=="running"||room.roundEnded)return;
  room.roundEnded=true;room.score[winner]++;
- room.lastGuess={winner,correct:true,word:"",rank:1};
+ room.lastGuess={...(room.lastGuess||{}),winner,correct:true,rank:1};
  sendBattleState(room);
  if(room.score[winner]>=5){room.status="finished";sendBattleState(room);return;}
  setTimeout(async()=>{if(!battleRooms.has(room.code)||!room.guest)return;try{await loadBattleWordfinityPuzzle(room);}catch(error){battleError(room.host.player,"Nächste Wordfinity-Runde fehlgeschlagen: "+error.message);battleError(room.guest.player,"Nächste Wordfinity-Runde fehlgeschlagen: "+error.message);}},3500);
@@ -60,8 +60,8 @@ function handleBattleGuess(player,message){
  const room=battleForPlayer(player);if(!room||room.game!=="wordfinity"||room.status!=="running"||room.roundEnded)return;
  const member=room.host.player===player?"host":room.guest?.player===player?"guest":null;if(!member)return;
  const word=wordfinityNormalize(message.word);if(!word||!/^\\p{L}+$/u.test(word))return;
- const rank=room.wordRanks?.get(word);if(!rank)return;
- room.lastGuess={word,rank,team:member,player:player.streamerUsername||player.name,correct:rank===1};
+ let rank=room.wordRanks?.get(word);if(!rank){if(!room.extraRanks.has(word))room.extraRanks.set(word,room.wordRanks.size+room.extraRanks.size+1);rank=room.extraRanks.get(word);}
+ room.lastGuess={word,rank,team:member,player:String(message.playerName||player.streamerUsername||player.name).slice(0,40),correct:rank===1};
  if(rank===1){finishBattleRound(room,member);return;}
  sendBattleState(room);
 }
