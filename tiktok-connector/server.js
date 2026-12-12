@@ -19,6 +19,23 @@ const activePlayers = new Map();
 const PLAYER_GAMES = new Set(["menu","fivex","wordfinity","playduko","megasize","hangmann","guessmoji","guesswhat","lastchat"]);
 const PLAYER_TROLL_ACTIONS = new Set(["shake","confetti","glitch","fog","invert","pixel","spin","ice","static","googly","frog","skeleton","ghost","rocket","cat","dog","penguin","monkey","shark","banana","duck","pizza","ufo","robot","chicken","lightning","potato","koala","elite","fire","blackangel","washer"]);
 const STREAMER_TROLL_ACTIONS = new Set(["shake","confetti","glitch","fog","invert","pixel","spin","ice","static","googly","frog","skeleton","ghost","rocket","cat","dog","penguin","monkey","shark","banana","duck","pizza","ufo","robot","chicken","lightning","potato","koala","elite","fire","blackangel"]);
+function liveStreamerSnapshot() {
+  const now = Date.now();
+  const byStreamer = new Map();
+  for (const [id, player] of activePlayers) {
+    if (player.socket.readyState !== WebSocket.OPEN || now - player.lastSeenAt > 60_000) { activePlayers.delete(id); continue; }
+    if (!player.active || !player.streamerUsername) continue;
+    const key = player.streamerUsername.toLowerCase();
+    const previous = byStreamer.get(key);
+    if (!previous || (player.game !== "menu" && previous.game === "menu") || player.lastSeenAt > previous.lastSeenAt) byStreamer.set(key, { username: player.streamerUsername, game: player.game, lastSeenAt: player.lastSeenAt });
+  }
+  return [...byStreamer.values()].sort((a,b)=>a.username.localeCompare(b.username));
+}
+function broadcastStreamerList() {
+  const payload = JSON.stringify({ type: "streamer-list", streamers: liveStreamerSnapshot() });
+  for (const client of websocketServer.clients) if (client.readyState === WebSocket.OPEN) client.send(payload);
+}
+
 function playerSnapshot() {
   const now = Date.now();
   for (const [id, player] of activePlayers) {
@@ -1150,6 +1167,7 @@ websocketServer.on("player-connection", (websocket) => {
   const player = { id, name:fallbackName, fallbackName, streamerUsername:null, game:"menu", platform:"browser", solution:"", active:true, connectedAt:new Date().toISOString(), lastSeenAt:Date.now(), socket:websocket };
   activePlayers.set(id, player);
   websocket.send(JSON.stringify({type:"registered",playerId:id,name:player.name}));
+  websocket.send(JSON.stringify({type:"streamer-list",streamers:liveStreamerSnapshot()}));
   websocket.on("message", raw => {
     if (Buffer.byteLength(raw) > 512) return;
     let message; try { message = JSON.parse(String(raw)); } catch { return; }
@@ -1164,9 +1182,10 @@ websocketServer.on("player-connection", (websocket) => {
     player.solution = player.active && player.game !== "menu" && /^[A-Za-zÄÖÜäöüßẞ -]{1,80}$/.test(solution) ? solution : "";
     player.lastSeenAt = Date.now();
     activePlayers.set(id, player);
+    broadcastStreamerList();
   });
-  websocket.on("close", () => activePlayers.delete(id));
-  websocket.on("error", () => activePlayers.delete(id));
+  websocket.on("close", () => { activePlayers.delete(id); broadcastStreamerList(); });
+  websocket.on("error", () => { activePlayers.delete(id); broadcastStreamerList(); });
 });
 
 function sourcesFor(username) {
