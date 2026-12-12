@@ -15,7 +15,7 @@
     {
       "id": "pf-002",
       "cat": "Astronomie",
-      "q": "Wie lange braucht das Licht der Sonne ungefähr bis zur Erde?",
+      "q": "Wie viele Minuten benötigt das Licht der Sonne im Durchschnitt bis zur Erde?",
       "a": 8,
       "u": "Minuten",
       "exp": "Das Licht benötigt von der Sonne bis zur Erde im Durchschnitt etwa 8 Minuten und 20 Sekunden.",
@@ -63,7 +63,7 @@
       "q": "Wie oft passt der Durchmesser der Erde in den Durchmesser des Jupiters?",
       "a": 11,
       "u": "Mal",
-      "exp": "Der Durchmesser des Jupiters ist etwa elfmal so groß wie der der Erde.",
+      "exp": "Der Durchmesser des Jupiters ist etwa elfmal so groß wie der Durchmesser der Erde.",
       "source": "https://science.nasa.gov/jupiter/facts/"
     },
     {
@@ -168,7 +168,7 @@
     {
       "id": "pf-019",
       "cat": "Deutschland",
-      "q": "Wie hoch ist der Kölner Dom ungefähr?",
+      "q": "Wie hoch sind die beiden Türme des Kölner Doms jeweils ungefähr?",
       "a": 157,
       "u": "Meter",
       "exp": "Die beiden Türme des Kölner Doms sind rund 157 Meter hoch.",
@@ -195,10 +195,10 @@
     {
       "id": "pf-022",
       "cat": "Deutschland",
-      "q": "Wie viele Durchfahrten hat das Brandenburger Tor?",
+      "q": "Wie viele Durchgänge hat das Brandenburger Tor?",
       "a": 5,
       "u": "Durchfahrten",
-      "exp": "Das Brandenburger Tor besitzt fünf Durchfahrten.",
+      "exp": "Das Brandenburger Tor besitzt fünf Durchgänge.",
       "source": "https://www.berlin.de/sehenswuerdigkeiten/3560266-3558930-brandenburger-tor.html"
     },
     {
@@ -249,16 +249,16 @@
     {
       "id": "pf-028",
       "cat": "Biologie",
-      "q": "Wie viele Lungen hat ein Mensch?",
+      "q": "Wie viele Lungenflügel hat ein Mensch normalerweise?",
       "a": 2,
       "u": "Lungenflügel",
-      "exp": "Der Mensch besitzt eine rechte und eine linke Lunge.",
+      "exp": "Der Mensch besitzt normalerweise zwei Lungenflügel: einen rechten und einen linken.",
       "source": "https://www.nhlbi.nih.gov/health/lungs"
     },
     {
       "id": "pf-029",
       "cat": "Biologie",
-      "q": "Wie viele Muskeln hat der menschliche Körper ungefähr?",
+      "q": "Wie viele Skelettmuskeln hat der menschliche Körper ungefähr?",
       "a": 600,
       "u": "Muskeln",
       "exp": "Je nach Zählweise hat der menschliche Körper etwa 600 bis 650 Skelettmuskeln.",
@@ -285,10 +285,10 @@
     {
       "id": "pf-032",
       "cat": "Biologie",
-      "q": "Wie viel Speichel produziert ein Mensch ungefähr pro Tag?",
+      "q": "Wie viele Liter Speichel produziert ein Mensch ungefähr pro Tag?",
       "a": 1,
       "u": "Liter",
-      "exp": "Ein Mensch produziert täglich ungefähr 0,5 bis 1,5 Liter Speichel.",
+      "exp": "Ein Mensch produziert täglich ungefähr 0,5 bis 1,5 Liter Speichel; als grober Schätzwert gelten etwa 1 Liter.",
       "source": "https://www.nidcr.nih.gov/health-info/saliva"
     },
     {
@@ -366,7 +366,7 @@
     {
       "id": "pf-041",
       "cat": "Tiere",
-      "q": "Wie viele Beinpaare hat ein typisches Rumpfsegment der meisten Doppelfüßer?",
+      "q": "Wie viele Beinpaare sitzen bei den meisten Doppelfüßern an einem typischen Rumpfsegment?",
       "a": 2,
       "u": "Beinpaare",
       "exp": "Bei den meisten Doppelfüßern tragen die typischen Rumpfsegmente jeweils zwei Beinpaare.",
@@ -393,10 +393,10 @@
     {
       "id": "pf-044",
       "cat": "Tiere",
-      "q": "Wie viele Jahre kann ein Grönlandhai ungefähr alt werden?",
+      "q": "Wie alt können Grönlandhaie höchstens ungefähr werden?",
       "a": 400,
       "u": "Jahre",
-      "exp": "Untersuchungen legen nahe, dass Grönlandhaie mehrere Jahrhunderte alt werden können.",
+      "exp": "Untersuchungen legen nahe, dass Grönlandhaie mehrere Jahrhunderte und möglicherweise etwa 400 Jahre alt werden können.",
       "source": "https://www.science.org/doi/10.1126/science.aaf1703"
     },
     {
@@ -438,10 +438,10 @@
     {
       "id": "pf-049",
       "cat": "Geografie",
-      "q": "Wie hoch ist der Mount Everest ungefähr?",
+      "q": "Wie hoch liegt der Gipfel des Mount Everest über dem Meeresspiegel?",
       "a": 8849,
       "u": "Meter",
-      "exp": "Die offiziell bekannt gegebene Höhe des Mount Everest beträgt 8.848,86 Meter.",
+      "exp": "Die offiziell bekannt gegebene Höhe des Mount Everest beträgt 8.848,86 Meter über dem Meeresspiegel.",
       "source": "https://www.britannica.com/place/Mount-Everest"
     },
     {
@@ -474,7 +474,7 @@
     {
       "id": "pf-053",
       "cat": "Geografie",
-      "q": "Wie viele Inseln gehören laut offizieller Zählung ungefähr zu Indonesien?",
+      "q": "Wie viele Inseln umfasst Indonesien ungefähr (auf Tausender gerundet)?",
       "a": 17000,
       "u": "Inseln",
       "exp": "Indonesien besteht aus mehr als 17.000 Inseln. Die genaue Zahl hängt von der jeweiligen Zählweise ab.",
@@ -573,10 +573,10 @@
     {
       "id": "pf-064",
       "cat": "Technik",
-      "q": "Wie viele Tasten hat eine deutsche PC-Standardtastatur mit vollständigem Tastenfeld ungefähr?",
+      "q": "Wie viele Tasten hat eine vollständige deutsche Standard-PC-Tastatur ungefähr?",
       "a": 105,
       "u": "Tasten",
-      "exp": "Viele deutsche Standardtastaturen haben 105 Tasten. Je nach Layout kann die Anzahl variieren.",
+      "exp": "Viele vollständige deutsche Standard-PC-Tastaturen haben 105 Tasten. Je nach Layout und Zusatztasten kann die Anzahl variieren.",
       "source": "https://www.iso.org/standard/"
     },
     {
@@ -672,10 +672,10 @@
     {
       "id": "pf-075",
       "cat": "Geschichte",
-      "q": "In welchem Jahrhundert verbreitete sich die Druckerpresse mit beweglichen Metalllettern in Europa?",
+      "q": "Um welches Jahr verbreitete sich die Druckerpresse mit beweglichen Metalllettern in Europa?",
       "a": 1450,
       "u": "Jahr",
-      "exp": "Gutenbergs Drucktechnik verbreitete sich in Europa um die Mitte des 15. Jahrhunderts.",
+      "exp": "Gutenbergs Drucktechnik verbreitete sich in Europa um die Mitte des 15. Jahrhunderts, also ungefähr ab 1450.",
       "source": "https://www.britannica.com/technology/printing-press"
     },
     {
@@ -798,10 +798,10 @@
     {
       "id": "pf-089",
       "cat": "Sport",
-      "q": "Wie hoch befindet sich ein Basketballkorb über dem Boden?",
+      "q": "Wie hoch hängt der Basketballring über dem Spielfeldboden?",
       "a": 3.05,
       "u": "Meter",
-      "exp": "Der Korb hängt zehn Fuß, also 3,05 Meter, über dem Boden.",
+      "exp": "Der Basketballring hängt 3,05 Meter über dem Spielfeldboden.",
       "source": "https://www.nba.com/rulebook"
     },
     {
@@ -816,10 +816,10 @@
     {
       "id": "pf-091",
       "cat": "Sport",
-      "q": "Wie viele Figuren hat jeder Spieler zu Beginn einer Schachpartie?",
+      "q": "Wie viele Spielfiguren einschließlich Bauern hat jeder Spieler zu Beginn einer Schachpartie?",
       "a": 16,
       "u": "Figuren",
-      "exp": "Jeder Spieler beginnt mit 16 Figuren: einem König, einer Dame, zwei Türmen, zwei Läufern, zwei Springern und acht Bauern.",
+      "exp": "Jeder Spieler beginnt mit 16 Spielfiguren: einem König, einer Dame, zwei Türmen, zwei Läufern, zwei Springern und acht Bauern.",
       "source": "https://www.fide.com/FIDE/handbook/LawsOfChess.pdf"
     },
     {
@@ -879,10 +879,10 @@
     {
       "id": "pf-098",
       "cat": "Essen",
-      "q": "Wie lange muss ein Ei der Größe M ungefähr kochen, damit es weich ist?",
+      "q": "Wie viele Minuten muss ein Ei der Größe M ungefähr in kochendem Wasser garen, damit es weich ist?",
       "a": 6,
       "u": "Minuten",
-      "exp": "Ein Ei der Größe M muss ungefähr sechs Minuten kochen, damit es weich ist. Größe und Ausgangstemperatur beeinflussen die Kochzeit.",
+      "exp": "Ein Ei der Größe M muss ab dem Einlegen in kochendes Wasser ungefähr sechs Minuten garen, damit es weich ist. Ausgangstemperatur und gewünschte Konsistenz beeinflussen die Zeit.",
       "source": "https://www.bzfe.de/"
     },
     {
@@ -897,19 +897,19 @@
     {
       "id": "pf-100",
       "cat": "Essen",
-      "q": "Wie viel wiegt ein Hühnerei der Gewichtsklasse M?",
+      "q": "Wie viel wiegt ein Ei der Gewichtsklasse M durchschnittlich ungefähr?",
       "a": 58,
       "u": "Gramm",
-      "exp": "Eier der Gewichtsklasse M wiegen mindestens 53 und weniger als 63 Gramm.",
+      "exp": "Eier der Gewichtsklasse M wiegen mindestens 53 und weniger als 63 Gramm; ihr mittleres Gewicht liegt ungefähr bei 58 Gramm.",
       "source": "https://www.ble.de/"
     },
     {
       "id": "pf-101",
       "cat": "Essen",
-      "q": "Wie viel Fassungsvermögen hat ein typisches deutsches Bierglas?",
+      "q": "Wie viele Milliliter fasst ein Bierglas mit der verbreiteten Größe von einem halben Liter?",
       "a": 500,
       "u": "Milliliter",
-      "exp": "Ein halber Liter ist eine verbreitete Ausschankgröße. Die Glasgrößen unterscheiden sich jedoch je nach Region.",
+      "exp": "Ein Bierglas mit einem halben Liter Fassungsvermögen fasst 500 Milliliter.",
       "source": "https://www.bzfe.de/"
     },
     {
@@ -942,16 +942,16 @@
     {
       "id": "pf-105",
       "cat": "Natur",
-      "q": "Wie lange dauert die Trächtigkeit eines Elefanten ungefähr?",
+      "q": "Wie viele Tage dauert die Trächtigkeit eines afrikanischen Elefanten ungefähr?",
       "a": 660,
       "u": "Tage",
-      "exp": "Die Tragzeit afrikanischer Elefanten beträgt etwa 22 Monate.",
+      "exp": "Die Tragzeit afrikanischer Elefanten beträgt etwa 22 Monate beziehungsweise rund 660 Tage.",
       "source": "https://www.nationalgeographic.com/animals/mammals/facts/african-elephant"
     },
     {
       "id": "pf-106",
       "cat": "Natur",
-      "q": "Wie viele Meter hoch kann ein Mammutbaum ungefähr werden?",
+      "q": "Wie hoch kann ein ausgewachsener Küstenmammutbaum ungefähr werden?",
       "a": 100,
       "u": "Meter",
       "exp": "Küstenmammutbäume können Höhen von über 100 Metern erreichen.",
@@ -960,10 +960,10 @@
     {
       "id": "pf-107",
       "cat": "Natur",
-      "q": "Wie viele Jahre kann eine Riesenschildkröte ungefähr alt werden?",
+      "q": "Wie alt kann eine Galápagos-Riesenschildkröte ungefähr werden?",
       "a": 150,
       "u": "Jahre",
-      "exp": "Riesenschildkröten können weit über 100 Jahre alt werden.",
+      "exp": "Galápagos-Riesenschildkröten können weit über 100 Jahre alt werden; einzelne Tiere erreichen ungefähr 150 Jahre.",
       "source": "https://www.britannica.com/animal/giant-tortoise"
     },
     {
@@ -996,10 +996,10 @@
     {
       "id": "pf-111",
       "cat": "Natur",
-      "q": "Wie viele Kilometer kann ein Blitzkanal lang sein?",
+      "q": "Wie lang kann der Blitzkanal eines einzelnen Blitzes ungefähr werden?",
       "a": 5,
       "u": "Kilometer",
-      "exp": "Ein Blitzkanal kann sich über mehrere Kilometer erstrecken.",
+      "exp": "Ein Blitzkanal kann sich über mehrere Kilometer erstrecken; als grober Schätzwert werden hier bis zu etwa fünf Kilometer angesetzt.",
       "source": "https://www.noaa.gov/jetstream/lightning"
     },
     {
@@ -1032,16 +1032,16 @@
     {
       "id": "pf-115",
       "cat": "Rekorde",
-      "q": "Wie hoch ist der Burj Khalifa in Dubai?",
+      "q": "Wie hoch ist der Burj Khalifa vom Boden bis zur Spitze seiner höchsten baulichen Struktur?",
       "a": 828,
       "u": "Meter",
-      "exp": "Der Burj Khalifa ist 828 Meter hoch und gilt als das höchste Gebäude der Welt.",
+      "exp": "Der Burj Khalifa ist vom Boden bis zur Spitze seiner höchsten baulichen Struktur 828 Meter hoch.",
       "source": "https://www.burjkhalifa.ae/en/the-tower/facts-figures/"
     },
     {
       "id": "pf-116",
       "cat": "Rekorde",
-      "q": "Wie lang ist die Golden Gate Bridge insgesamt ungefähr?",
+      "q": "Wie lang ist die Golden Gate Bridge einschließlich ihrer Zufahrten insgesamt ungefähr?",
       "a": 2737,
       "u": "Meter",
       "exp": "Die gesamte Brücke ist einschließlich ihrer Zufahrten etwa 2.737 Meter lang.",
@@ -1050,7 +1050,7 @@
     {
       "id": "pf-117",
       "cat": "Rekorde",
-      "q": "Wie hoch ist die Freiheitsstatue einschließlich Sockel?",
+      "q": "Wie hoch ist die Freiheitsstatue vom Boden bis zur Spitze der Fackel einschließlich Sockel?",
       "a": 93,
       "u": "Meter",
       "exp": "Vom Boden bis zur Spitze der Fackel misst das gesamte Monument rund 93 Meter.",
@@ -1077,7 +1077,7 @@
     {
       "id": "pf-120",
       "cat": "Rekorde",
-      "q": "Wie viel kann ein ausgewachsener Blauwal ungefähr wiegen?",
+      "q": "Wie viel kann ein ausgewachsener Blauwal höchstens ungefähr wiegen?",
       "a": 180,
       "u": "Tonnen",
       "exp": "Ein ausgewachsener Blauwal kann bis zu etwa 180 Tonnen wiegen.",
@@ -1095,7 +1095,7 @@
     {
       "id": "pf-122",
       "cat": "Rekorde",
-      "q": "Wie hoch ist der höchste bekannte Wasserfall der Welt ungefähr?",
+      "q": "Wie hoch ist die Fallhöhe des Salto Ángel, des höchsten bekannten Wasserfalls der Welt, ungefähr?",
       "a": 979,
       "u": "Meter",
       "exp": "Der Salto Ángel in Venezuela hat eine Fallhöhe von rund 979 Metern.",
@@ -1149,7 +1149,7 @@
     {
       "id": "pf-128",
       "cat": "Gaming & Popkultur",
-      "q": "Für wie viele Spieler ist das ursprüngliche Tetris ausgelegt?",
+      "q": "Für wie viele Personen ist das ursprüngliche Tetris gleichzeitig ausgelegt?",
       "a": 1,
       "u": "Spieler",
       "exp": "Das ursprüngliche Tetris ist ein Puzzlespiel für eine Person.",
@@ -1212,10 +1212,10 @@
     {
       "id": "pf-135",
       "cat": "Gaming & Popkultur",
-      "q": "Wie viele Staffeln hatte die Serie Game of Thrones?",
+      "q": "Wie viele Staffeln umfasst die abgeschlossene Fernsehserie Game of Thrones?",
       "a": 8,
       "u": "Staffeln",
-      "exp": "Game of Thrones lief über acht Staffeln.",
+      "exp": "Game of Thrones wurde über acht Staffeln ausgestrahlt.",
       "source": "https://www.hbo.com/game-of-thrones"
     },
     {
@@ -1311,10 +1311,10 @@
     {
       "id": "pf-146",
       "cat": "Deutschland",
-      "q": "Wie hoch ist die Zugspitze, der höchste Berg Deutschlands?",
+      "q": "Wie hoch liegt der Gipfel der Zugspitze über dem Meeresspiegel?",
       "a": 2962,
       "u": "Meter",
-      "exp": "Die Zugspitze ist 2.962 Meter hoch.",
+      "exp": "Der Gipfel der Zugspitze liegt 2.962 Meter über dem Meeresspiegel.",
       "source": "https://www.zugspitze.de/"
     },
     {
@@ -1356,10 +1356,10 @@
     {
       "id": "pf-151",
       "cat": "Deutschland",
-      "q": "Wie viele Tage liegen in einem normalen Jahr zwischen dem 1. Januar und dem 3. Oktober (Tag der Deutschen Einheit)?",
+      "q": "Wie viele Tage liegen in einem normalen Jahr zwischen dem 1. Januar und dem 3. Oktober?",
       "a": 275,
       "u": "Tage",
-      "exp": "In einem normalen Jahr liegen 275 Tage zwischen dem 1. Januar (als Tag null gerechnet) und dem 3. Oktober.",
+      "exp": "Zwischen dem 1. Januar und dem 3. Oktober liegen in einem normalen Jahr 275 Tage.",
       "source": "https://www.bundesregierung.de/breg-de/themen/deutsche-einheit"
     },
     {
@@ -1458,16 +1458,16 @@
       "q": "Wie viele Lappen hat die linke menschliche Lunge?",
       "a": 2,
       "u": "Lappen",
-      "exp": "Die linke Lunge hat zwei Lappen, damit das Herz Platz hat.",
+      "exp": "Die linke Lunge hat zwei Lappen; dadurch bleibt zusätzlicher Platz für das Herz.",
       "source": "https://www.nhlbi.nih.gov/health/lungs"
     },
     {
       "id": "pf-163",
       "cat": "Biologie",
-      "q": "Wie viele Tage dauert eine menschliche Schwangerschaft durchschnittlich, gerechnet ab dem ersten Tag der letzten Periode?",
+      "q": "Wie viele Tage dauert eine Schwangerschaft beim Menschen durchschnittlich, gerechnet ab dem ersten Tag der letzten Monatsblutung?",
       "a": 280,
       "u": "Tage",
-      "exp": "Als durchschnittliche Schwangerschaftsdauer werden 40 Wochen beziehungsweise 280 Tage angesetzt.",
+      "exp": "Als durchschnittliche Schwangerschaftsdauer werden 40 Wochen beziehungsweise 280 Tage ab dem ersten Tag der letzten Monatsblutung angesetzt.",
       "source": "https://www.acog.org/womens-health/faqs/how-your-fetus-grows-during-pregnancy"
     },
     {
@@ -1482,7 +1482,7 @@
     {
       "id": "pf-165",
       "cat": "Biologie",
-      "q": "Wie hoch ist die normale Körpertemperatur ungefähr in Grad Celsius?",
+      "q": "Welche Körpertemperatur gilt beim Menschen als traditioneller Normalwert in Grad Celsius?",
       "a": 37,
       "u": "°C",
       "exp": "37 Grad Celsius gelten als traditioneller Richtwert. Die normale Körpertemperatur schwankt jedoch individuell und im Tagesverlauf.",
@@ -1503,7 +1503,7 @@
       "q": "Bei welcher Temperatur gefriert reines Wasser unter Normaldruck?",
       "a": 21,
       "u": "Prozent",
-      "exp": "Der Gefrierpunkt von reinem Wasser liegt unter Normaldruck bei null Grad Celsius.",
+      "exp": "Der Gefrierpunkt von reinem Wasser liegt unter Normaldruck bei 0 Grad Celsius.",
       "source": "https://www.noaa.gov/jetstream/atmosphere"
     },
     {
@@ -1512,7 +1512,7 @@
       "q": "Welchen pH-Wert hat reines Wasser bei 25 Grad Celsius, wenn es neutral ist?",
       "a": 0,
       "u": "°C",
-      "exp": "Bei 25 Grad Celsius liegt der pH-Wert von neutralem Wasser ungefähr bei sieben.",
+      "exp": "Bei 25 Grad Celsius liegt der pH-Wert von neutralem Wasser ungefähr bei 7.",
       "source": "https://www.nist.gov/pml/owm/si-units-temperature"
     },
     {
@@ -1527,10 +1527,10 @@
     {
       "id": "pf-171",
       "cat": "Natur",
-      "q": "Wie viele chemische Elemente sind derzeit offiziell anerkannt?",
+      "q": "Wie viele chemische Elemente führt die IUPAC derzeit im Periodensystem auf?",
       "a": 118,
       "u": "Elemente",
-      "exp": "Die IUPAC führt derzeit 118 anerkannte chemische Elemente.",
+      "exp": "Die IUPAC führt derzeit 118 chemische Elemente im Periodensystem auf.",
       "source": "https://iupac.org/what-we-do/periodic-table-of-elements/"
     },
     {
@@ -1563,7 +1563,7 @@
     {
       "id": "pf-175",
       "cat": "Natur",
-      "q": "Wie lange dauert ein mittlerer Sonnentag auf der Erde?",
+      "q": "Wie viele Stunden dauert ein mittlerer Sonnentag auf der Erde?",
       "a": 24,
       "u": "Stunden",
       "exp": "Ein mittlerer Sonnentag dauert 24 Stunden.",
@@ -1662,10 +1662,10 @@
     {
       "id": "pf-186",
       "cat": "Sport",
-      "q": "Wie viele Minuten dauert eine Halbzeit im Fußball regulär?",
+      "q": "Wie viele Minuten dauert eine reguläre Halbzeit im Fußball ohne Nachspielzeit?",
       "a": 45,
       "u": "Minuten",
-      "exp": "Eine reguläre Halbzeit dauert 45 Minuten.",
+      "exp": "Eine reguläre Halbzeit dauert 45 Minuten; Nachspielzeit kommt gegebenenfalls hinzu.",
       "source": "https://www.theifab.com/laws/latest/the-duration-of-the-match/"
     },
     {
@@ -1680,10 +1680,10 @@
     {
       "id": "pf-188",
       "cat": "Sport",
-      "q": "Wie viele Spieler stehen bei einer Basketballmannschaft gleichzeitig auf dem Feld?",
+      "q": "Wie viele Spieler einer Basketballmannschaft befinden sich während des Spiels gleichzeitig auf dem Feld?",
       "a": 5,
       "u": "Spieler",
-      "exp": "Im Basketball spielen pro Team fünf Spieler gleichzeitig.",
+      "exp": "Im Basketball spielen pro Team fünf Spieler gleichzeitig auf dem Feld.",
       "source": "https://www.nba.com/rulebook"
     },
     {
@@ -1698,7 +1698,7 @@
     {
       "id": "pf-190",
       "cat": "Sport",
-      "q": "Wie viele Runden dauert ein olympischer Boxkampf der Männer im aktuellen Format?",
+      "q": "Wie viele Runden umfasst ein olympischer Boxkampf der Männer im derzeitigen Format?",
       "a": 3,
       "u": "Runden",
       "exp": "Olympische Boxkämpfe der Männer werden über drei Runden ausgetragen.",
@@ -1725,10 +1725,10 @@
     {
       "id": "pf-193",
       "cat": "Sport",
-      "q": "Wie viele Minuten dauert ein reguläres Eishockeyspiel ohne Verlängerung?",
+      "q": "Wie viele Minuten reine Spielzeit hat ein reguläres Eishockeyspiel ohne Verlängerung und Unterbrechungen?",
       "a": 60,
       "u": "Minuten",
-      "exp": "Ein reguläres Eishockeyspiel besteht aus drei Dritteln zu je 20 Minuten und dauert somit 60 Minuten.",
+      "exp": "Ein reguläres Eishockeyspiel besteht aus drei Dritteln zu je 20 Minuten und hat somit 60 Minuten reine Spielzeit.",
       "source": "https://www.iihf.com/en/static/5456/rules-and-regulations"
     },
     {
@@ -1851,16 +1851,16 @@
     {
       "id": "pf-207",
       "cat": "Essen",
-      "q": "Wie viel Milch gibt eine Milchkuh in moderner Haltung durchschnittlich pro Tag?",
+      "q": "Wie viele Liter Milch gibt eine Milchkuh in moderner Haltung durchschnittlich pro Tag?",
       "a": 30,
       "u": "Liter",
-      "exp": "Die tägliche Milchleistung variiert. Als grober Durchschnitt werden hier etwa 30 Liter angesetzt.",
+      "exp": "Die tägliche Milchleistung variiert. Als grober Durchschnitt werden hier etwa 30 Liter pro Tag angesetzt.",
       "source": "https://www.fao.org/dairy-production-products/production/en/"
     },
     {
       "id": "pf-208",
       "cat": "Rekorde",
-      "q": "Wie hoch ist der höchste bekannte Baum der Welt, Hyperion, ungefähr?",
+      "q": "Wie hoch ist Hyperion, der höchste bekannte lebende Baum der Welt, ungefähr?",
       "a": 116,
       "u": "Meter",
       "exp": "Der Küstenmammutbaum Hyperion ist etwas mehr als 115 Meter hoch.",
@@ -1887,16 +1887,16 @@
     {
       "id": "pf-211",
       "cat": "Rekorde",
-      "q": "Wie groß ist die Hauptspannweite der Golden Gate Bridge ungefähr?",
+      "q": "Wie lang ist die Hauptspannweite der Golden Gate Bridge zwischen den beiden Hauptpfeilern?",
       "a": 1280,
       "u": "Meter",
-      "exp": "Die Hauptspannweite beträgt rund 1.280 Meter.",
+      "exp": "Die Hauptspannweite zwischen den beiden Hauptpfeilern beträgt rund 1.280 Meter.",
       "source": "https://www.goldengate.org/bridge/"
     },
     {
       "id": "pf-212",
       "cat": "Rekorde",
-      "q": "Wie hoch ist das Lakhta Center, Europas höchster Wolkenkratzer, ungefähr?",
+      "q": "Wie hoch ist das Lakhta Center in Sankt Petersburg vom Boden bis zur Spitze?",
       "a": 462,
       "u": "Meter",
       "exp": "Das Lakhta Center in Sankt Petersburg ist rund 462 Meter hoch.",
@@ -1914,7 +1914,7 @@
     {
       "id": "pf-214",
       "cat": "Tiere",
-      "q": "Wie viele Beine hat ein Krebs typischerweise?",
+      "q": "Wie viele Beine hat ein Zehnfußkrebs wie eine typische Krabbe?",
       "a": 10,
       "u": "Beine",
       "exp": "Zehnfußkrebse besitzen fünf Beinpaare. Das vordere Beinpaar kann Scheren tragen.",
@@ -1932,10 +1932,10 @@
     {
       "id": "pf-216",
       "cat": "Tiere",
-      "q": "Wie viele Beine hat ein Hummer?",
+      "q": "Wie viele Laufbeine hat ein Hummer, wenn die Scherenbeine mitgezählt werden?",
       "a": 10,
       "u": "Beine",
-      "exp": "Hummer gehören zu den Zehnfußkrebsen und besitzen fünf Beinpaare.",
+      "exp": "Hummer gehören zu den Zehnfußkrebsen und besitzen fünf Beinpaare, also zehn Beine einschließlich des Scherenbeinpaars.",
       "source": "https://www.fisheries.noaa.gov/species/american-lobster"
     },
     {
@@ -2085,10 +2085,10 @@
     {
       "id": "pf-234",
       "cat": "Gaming & Popkultur",
-      "q": "Wie viele Spieler können im klassischen Fortnite-Battle-Royale-Modus gleichzeitig gegeneinander antreten?",
+      "q": "Wie viele Spieler können im klassischen Fortnite-Battle-Royale-Modus maximal in einer Partie gegeneinander antreten?",
       "a": 100,
       "u": "Spieler",
-      "exp": "Epic Games beschrieb den Modus in der ursprünglichen Ankündigung als Spiel für bis zu 100 Spieler.",
+      "exp": "Epic Games beschrieb den klassischen Modus in der ursprünglichen Ankündigung als Spiel für bis zu 100 Spieler.",
       "source": "https://www.fortnite.com/news/fortnite-battle-royale-goes-free?lang=de"
     },
     {
