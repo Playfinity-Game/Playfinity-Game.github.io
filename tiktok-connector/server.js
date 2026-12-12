@@ -987,7 +987,14 @@ const server = http.createServer(async (request, response) => {
       lastConnectorError: session.lastConnectorError ?? null,
       lastConnectorErrorAt: session.lastConnectorErrorAt ?? null
     }));
-    return sendJson(response, 200, { connections, players: playerSnapshot() });
+    const battles = [...battleRooms.values()].map(room => ({
+      code: room.code, game: room.game, status: room.status, round: room.round || 0,
+      score: { host: room.score?.host || 0, guest: room.score?.guest || 0 },
+      host: room.host?.username || null, guest: room.guest?.username || null,
+      solution: room.game === "fivex" ? room.targetWord || null : room.secretTarget || null,
+      roundEnded: !!room.roundEnded
+    }));
+    return sendJson(response, 200, { connections, players: playerSnapshot(), battles });
   }
 
   if (url.pathname === "/internal/admin-streamer-action" && request.method === "POST") {
