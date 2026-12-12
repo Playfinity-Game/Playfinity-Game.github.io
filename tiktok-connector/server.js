@@ -55,6 +55,18 @@ async function twitchApi(path, account, body) {
   if (!response.ok) throw new Error("Twitch API " + response.status + ": " + (data.message || "Anfrage fehlgeschlagen"));
   return data;
 }
+async function twitchViewerFollowsChannel(account, viewerId) {
+  if (!account.followersOnly) return true;
+  if (!viewerId || !account.scopes?.includes("moderator:read:followers")) return false;
+  const now = Date.now();
+  const cached = account.followerCache.get(viewerId);
+  if (cached && cached.expiresAt > now) return cached.isFollower;
+  const query = new URLSearchParams({ broadcaster_id: account.userId, user_id: viewerId });
+  const data = await twitchApi("channels/followers?" + query.toString(), account);
+  const isFollower = Array.isArray(data.data) && data.data.some(item => String(item.user_id) === String(viewerId));
+  account.followerCache.set(viewerId, { isFollower, expiresAt: now + 60_000 });
+  return isFollower;
+}
 async function subscribeTwitchChat(account, sessionId) {
   await twitchApi("eventsub/subscriptions", account, {
     type: "channel.chat.message", version: "1",
@@ -116,6 +128,18 @@ function startTwitchEventSocket(account, reconnectUrl = "wss://eventsub.wss.twit
     }
     if (type === "notification" && message.payload?.subscription?.type === "channel.chat.message") {
       const event = message.payload.event || {};
+      if (account.followersOnly) {
+        try {
+          const isFollower = await twitchViewerFollowsChannel(account, event.chatter_user_id);
+          if (!isFollower) {
+            console.log("[TwitchFollowerGate] @" + account.username + ": Chat von nicht bestätigtem Follower blockiert.");
+            return;
+          }
+        } catch (error) {
+          console.warn("[TwitchFollowerGate] @" + account.username + ": Follow-Status konnte nicht geprüft werden; Nachricht wird blockiert:", error.message);
+          return;
+        }
+      }
       const payload = {
         type: "chat",
         user: { username: event.chatter_user_login, nickname: event.chatter_user_name }
@@ -593,7 +617,7 @@ const server = http.createServer(async (request, response) => {
     twitchOAuthStates.set(state, Date.now());
     for (const [key, created] of twitchOAuthStates) if (Date.now() - created > 10 * 60_000) twitchOAuthStates.delete(key);
     const redirectUri = process.env.TWITCH_REDIRECT_URI || "https://playfinity-game-github-io.onrender.com/api/twitch/callback";
-    const params = new URLSearchParams({ client_id: process.env.TWITCH_CLIENT_ID, redirect_uri: redirectUri, response_type: "code", scope: "user:read:chat", state });
+    const params = new URLSearchParams({ client_id: process.env.TWITCH_CLIENT_ID, redirect_uri: redirectUri, response_type: "code", scope: "user:read:chat moderator:read:followers", state });
     response.writeHead(302, { Location: "https://id.twitch.tv/oauth2/authorize?" + params.toString(), "cache-control": "no-store" });
     return response.end();
   }
@@ -615,7 +639,7 @@ const server = http.createServer(async (request, response) => {
       const user = profile.data[0], username = String(user.login || "").toLowerCase();
       const previous = twitchAccounts.get(username);
       if (previous) { clearTimeout(previous.refreshTimer); try { previous.eventSocket?.close(); } catch {} }
-      const account = { username, userId: user.id, displayName: String(user.display_name || user.login || username), profileImageUrl: String(user.profile_image_url || ''), accessToken: token.access_token, refreshToken: token.refresh_token, expiresAt: Date.now() + Number(token.expires_in || 14400) * 1000, clients: new Map(), eventSocket: null, eventSessionId: null, subscribed: false, refreshTimer: null };
+      const account = { username, userId: user.id, displayName: String(user.display_name || user.login || username), profileImageUrl: String(user.profile_image_url || ''), accessToken: token.access_token, refreshToken: token.refresh_token, scopes: Array.isArray(token.scope) ? token.scope : [], followersOnly: false, followerCache: new Map(), expiresAt: Date.now() + Number(token.expires_in || 14400) * 1000, clients: new Map(), eventSocket: null, eventSessionId: null, subscribed: false, refreshTimer: null };
       twitchAccounts.set(username, account);
       startTwitchEventSocket(account);
       scheduleTwitchRefresh(account);
@@ -639,6 +663,22 @@ const server = http.createServer(async (request, response) => {
       broadcastToStreamSources(username, { type: "chat-status", connected: false, platform: "twitch" });
     }
     return sendJson(response, 200, { ok: true }, { "access-control-allow-origin": request.headers.origin, vary: "Origin" });
+  }
+  if (request.method === "POST" && url.pathname === "/api/twitch/follower-mode") {
+    if (!originAllowed(request)) return sendJson(response, 403, { error: "Origin nicht erlaubt." });
+    let raw = "";
+    for await (const chunk of request) { raw += chunk; if (Buffer.byteLength(raw, "utf8") > 2048) return sendJson(response, 413, { error: "Anfrage zu groß." }); }
+    let body; try { body = JSON.parse(raw || "{}"); } catch { return sendJson(response, 400, { error: "Ungültige Anfrage." }); }
+    const username = normalizeStreamKey(body.username);
+    if (!username || typeof body.enabled !== "boolean") return sendJson(response, 400, { error: "Ungültiger Twitch-Account oder Modus." });
+    const account = twitchAccountFor(username);
+    if (!account) return sendJson(response, 409, { error: "Twitch ist nicht verbunden. Bitte erneut verbinden." });
+    if (body.enabled && !account.scopes?.includes("moderator:read:followers")) {
+      return sendJson(response, 403, { error: "Die Follower-Berechtigung fehlt. Bitte Twitch trennen und erneut verbinden, damit die neue Berechtigung erteilt werden kann." });
+    }
+    account.followersOnly = body.enabled;
+    account.followerCache.clear();
+    return sendJson(response, 200, { ok: true, followersOnly: account.followersOnly }, { "access-control-allow-origin": request.headers.origin, vary: "Origin" });
   }
   if (request.method === "GET" && url.pathname === "/api/twitch/status") {
     if (!originAllowed(request)) return sendJson(response, 403, { error: "Origin nicht erlaubt." });
