@@ -3270,7 +3270,7 @@
 
 
     const BattleArena = (() => {
-      let current=null,ready=false,initialized=false,startRequested=false,appliedKey='',savedWordleState=null,wordfinityBattleKey='',wordfinityBattleGuesses=[],savedWordfinityState=null,incomingJoinRequest=null,outgoingJoinCode='';
+      let current=null,ready=false,initialized=false,startRequested=false,appliedKey='',savedWordleState=null,wordfinityBattleKey='',wordfinityBattleGuesses=[],savedWordfinityState=null,incomingJoinRequest=null,outgoingJoinCode='',lobbySnapshot=[];
       const el=id=>document.getElementById('pf-battle-'+id);
       function restoreWordle(){
         if(!savedWordleState)return;
@@ -3423,9 +3423,10 @@
         if(current)render(current);else{if(el('room'))el('room').hidden=true;if(el('create-controls'))el('create-controls').hidden=false;if(incomingJoinRequest)handleJoinRequest(incomingJoinRequest);else PlayfinityPlayerPresence.renderBattleStatus('Erstelle eine offene Battle-Lobby oder tritt einer verfügbaren Lobby bei.');}
       }
       function renderLobbies(lobbies){
+        lobbySnapshot=Array.isArray(lobbies)?lobbies:[];
         const list=el('lobby-list');if(!list)return;list.replaceChildren();
         const own=String(PlayfinityPlayerPresence.streamerUsername||'').toLowerCase();
-        const valid=(Array.isArray(lobbies)?lobbies:[]).filter(item=>item&&item.code&&item.username&&String(item.username).toLowerCase()!==own);
+        const valid=lobbySnapshot.filter(item=>item&&item.code&&item.username&&String(item.username).toLowerCase()!==own);
         if(!valid.length){const empty=document.createElement('div');empty.className='pf-battle-lobby-empty';empty.textContent='Aktuell gibt es keine offenen Battle-Lobbys. Erstelle eine eigene Lobby!';list.appendChild(empty);return;}
         const games={fivex:'FIVE-X',wordfinity:'WORDFINITY',hangmann:'HANGMAN'};
         valid.forEach(item=>{
@@ -3448,7 +3449,8 @@
         outgoingJoinCode='';PlayfinityPlayerPresence.renderBattleStatus(response?.message||'Battle-Anfrage beendet.',response?.status==='rejected'||response?.status==='expired');
       }
       function handleJoinCancelled(message){if(incomingJoinRequest?.code===message?.code){incomingJoinRequest=null;el('join-request').hidden=true;PlayfinityPlayerPresence.renderBattleStatus(message.message||'Die Anfrage wurde zurückgezogen.');}}
-      return {init,render,reset,submitWordfinityGuess,isWordfinityRunning,retryStart,renderLobbies,handleJoinRequest,handleJoinResponse,handleJoinCancelled};
+      function handleJoinError(){if(outgoingJoinCode){outgoingJoinCode='';renderLobbies(lobbySnapshot);}}
+      return {init,render,reset,submitWordfinityGuess,isWordfinityRunning,retryStart,renderLobbies,handleJoinRequest,handleJoinResponse,handleJoinCancelled,handleJoinError};
     })();
     /* PLAYDUKO – eigenes Spielmodul, nutzt den bestehenden TikTok-Nachrichtenfluss */
     const PlayDukoGame = (() => {
@@ -7216,7 +7218,7 @@
               if (message.type === 'battle-join-cancelled') BattleArena.handleJoinCancelled(message);
               if (message.type === 'battle-join-response') BattleArena.handleJoinResponse(message);
               if (message.type === 'battle-state') BattleArena.render(message.battle);
-              if (message.type === 'battle-error') { BattleArena.retryStart(); this.renderBattleStatus(message.message || 'Battle-Aktion fehlgeschlagen.', true); }
+              if (message.type === 'battle-error') { BattleArena.retryStart(); BattleArena.handleJoinError(); this.renderBattleStatus(message.message || 'Battle-Aktion fehlgeschlagen.', true); }
               if (message.type === 'battle-left') BattleArena.reset(message.message || 'Du hast das Battle verlassen.');
               if (message.type === 'admin_troll') this.showEffect(message.action, message.prize);
             } catch (_) {}
