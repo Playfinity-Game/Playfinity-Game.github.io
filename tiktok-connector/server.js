@@ -78,7 +78,7 @@ function battleError(player,message){ if(player.socket.readyState===WebSocket.OP
 function battleJoinResponse(player,status,message){if(player?.socket?.readyState===WebSocket.OPEN)player.socket.send(JSON.stringify({type:"battle-join-response",status,message}));}
 function removeBattlePlayer(player,notice="Battle verlassen.") {
  const room=battleForPlayer(player);if(!room)return;const isHost=room.host.player===player;
- if(isHost){battleRooms.delete(room.code);playerBattle.delete(player.id);if(room.pendingGuest)battleJoinResponse(room.pendingGuest.player,"cancelled","Die Battle-Lobby wurde geschlossen.");if(room.guest){playerBattle.delete(room.guest.player.id);if(room.guest.player.socket.readyState===WebSocket.OPEN)room.guest.player.socket.send(JSON.stringify({type:"battle-left",message:"Der Gegner hat das Battle verlassen."}));}}
+ if(isHost){const pendingGuest=room.pendingGuest;room.pendingGuest=null;battleRooms.delete(room.code);playerBattle.delete(player.id);if(pendingGuest)battleJoinResponse(pendingGuest.player,"cancelled","Die Battle-Lobby wurde geschlossen.");if(room.guest){playerBattle.delete(room.guest.player.id);if(room.guest.player.socket.readyState===WebSocket.OPEN)room.guest.player.socket.send(JSON.stringify({type:"battle-left",message:"Der Gegner hat das Battle verlassen."}));}}
  else {playerBattle.delete(player.id);room.guest=null;room.status="waiting";room.host.ready=false;sendBattleState(room);}
  if(player.socket.readyState===WebSocket.OPEN)player.socket.send(JSON.stringify({type:"battle-left",message:notice}));broadcastBattleLobbies();
 }
