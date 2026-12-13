@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-03",
+  "updated": "2026-12-13",
   "description": "PLAYFINITY Price Is Right question pool. Each question includes a source URL.",
   "questions": [
     {
@@ -2180,6 +2180,456 @@
       "u": "Jahr",
       "exp": "Apex Legends erschien im Februar 2019.",
       "source": "https://www.ea.com/games/apex-legends"
+    },
+    {
+      "id": "pf-245",
+      "cat": "Bauwerke",
+      "q": "Wie hoch ist der Eiffelturm einschließlich seiner Antenne in Metern ungefähr?",
+      "a": 330,
+      "u": "Meter",
+      "exp": "Der Eiffelturm erreicht einschließlich seiner Antenne eine Höhe von ungefähr 330 Metern.",
+      "source": "https://www.toureiffel.paris/en/the-monument/key-figures"
+    },
+    {
+      "id": "pf-246",
+      "cat": "Bauwerke",
+      "q": "Wie hoch ist die Freiheitsstatue einschließlich ihres Sockels in Metern ungefähr?",
+      "a": 93,
+      "u": "Meter",
+      "exp": "Vom Boden bis zur Spitze der Fackel misst die Freiheitsstatue einschließlich Sockel ungefähr 93 Meter.",
+      "source": "https://www.nps.gov/stli/learn/historyculture/statue-of-liberty-faq.htm"
+    },
+    {
+      "id": "pf-247",
+      "cat": "Bauwerke",
+      "q": "Wie hoch ist der Burj Khalifa in Dubai in Metern?",
+      "a": 828,
+      "u": "Meter",
+      "exp": "Der Burj Khalifa ist 828 Meter hoch.",
+      "source": "https://www.burjkhalifa.ae/en/the-tower/facts-figures/"
+    },
+    {
+      "id": "pf-248",
+      "cat": "Bauwerke",
+      "q": "Wie hoch ist das Empire State Building einschließlich seiner Antenne in Metern ungefähr?",
+      "a": 443,
+      "u": "Meter",
+      "exp": "Mit Antenne erreicht das Empire State Building eine Höhe von ungefähr 443 Metern.",
+      "source": "https://www.esbnyc.com/about/facts-figures"
+    },
+    {
+      "id": "pf-249",
+      "cat": "Sport",
+      "q": "Wie viele Kilometer lang ist ein offizieller Marathon?",
+      "a": 42.195,
+      "u": "Kilometer",
+      "exp": "Die offizielle Marathondistanz beträgt 42,195 Kilometer.",
+      "source": "https://olympics.com/en/sports/athletics/"
+    },
+    {
+      "id": "pf-250",
+      "cat": "Sport",
+      "q": "Wie breit ist ein Fußballtor nach den internationalen Fußballregeln in Metern?",
+      "a": 7.32,
+      "u": "Meter",
+      "exp": "Ein reguläres Fußballtor ist 7,32 Meter breit.",
+      "source": "https://www.theifab.com/laws/latest/the-field-of-play/"
+    },
+    {
+      "id": "pf-251",
+      "cat": "Sport",
+      "q": "Wie hoch hängt ein Basketballkorb nach den offiziellen Regeln in Metern über dem Boden?",
+      "a": 3.05,
+      "u": "Meter",
+      "exp": "Die Oberkante des Basketballrings befindet sich 3,05 Meter über dem Boden.",
+      "source": "https://www.fiba.basketball/documents/official-basketball-rules"
+    },
+    {
+      "id": "pf-252",
+      "cat": "Sport",
+      "q": "Wie lang ist ein Tennisplatz im Einzel in Metern?",
+      "a": 23.77,
+      "u": "Meter",
+      "exp": "Ein Tennisplatz ist im Einzel 23,77 Meter lang.",
+      "source": "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/"
+    },
+    {
+      "id": "pf-253",
+      "cat": "Sport",
+      "q": "Wie lang ist ein olympisches Schwimmbecken in Metern?",
+      "a": 50,
+      "u": "Meter",
+      "exp": "Ein olympisches Schwimmbecken hat eine Länge von 50 Metern.",
+      "source": "https://www.worldaquatics.com/"
+    },
+    {
+      "id": "pf-254",
+      "cat": "Sport",
+      "q": "Wie viele Spieler einer Volleyballmannschaft stehen gleichzeitig auf dem Feld?",
+      "a": 6,
+      "u": "Spieler",
+      "exp": "Bei Hallenvolleyball stehen pro Mannschaft sechs Spieler gleichzeitig auf dem Feld.",
+      "source": "https://www.fivb.com/"
+    },
+    {
+      "id": "pf-255",
+      "cat": "Sport",
+      "q": "Wie viele Spieler hat eine Rugby-Union-Mannschaft während des regulären Spiels auf dem Feld?",
+      "a": 15,
+      "u": "Spieler",
+      "exp": "Eine Mannschaft im Rugby Union besteht während des regulären Spiels aus 15 Spielern.",
+      "source": "https://www.world.rugby/the-game/laws"
+    },
+    {
+      "id": "pf-256",
+      "cat": "Sport",
+      "q": "Wie viele Golfbahnen (Löcher) umfasst eine vollständige Golfrunde üblicherweise?",
+      "a": 18,
+      "u": "Löcher",
+      "exp": "Eine reguläre Golfrunde wird üblicherweise über 18 Löcher gespielt.",
+      "source": "https://www.randa.org/en/rog/the-rules-of-golf"
+    },
+    {
+      "id": "pf-257",
+      "cat": "Sport",
+      "q": "Welchen Durchmesser hat ein Tischtennisball nach den offiziellen Regeln in Millimetern?",
+      "a": 40,
+      "u": "Millimeter",
+      "exp": "Ein regulärer Tischtennisball hat einen Durchmesser von 40 Millimetern.",
+      "source": "https://www.ittf.com/handbook/"
+    },
+    {
+      "id": "pf-258",
+      "cat": "Alltag",
+      "q": "Wie viele Millimeter ist ein Blatt Papier im Format DIN A4 breit?",
+      "a": 210,
+      "u": "Millimeter",
+      "exp": "Ein Blatt im Format DIN A4 ist 210 Millimeter breit und 297 Millimeter hoch.",
+      "source": "https://www.din.de/de/ueber-normen-und-standards/din-formate"
+    },
+    {
+      "id": "pf-259",
+      "cat": "Alltag",
+      "q": "Wie viele Millimeter ist eine Kreditkarte nach dem ISO-Standard ungefähr breit?",
+      "a": 85.6,
+      "u": "Millimeter",
+      "exp": "Eine standardisierte Kreditkarte ist ungefähr 85,6 Millimeter breit.",
+      "source": "https://www.iso.org/standard/70483.html"
+    },
+    {
+      "id": "pf-260",
+      "cat": "Deutschland",
+      "q": "Aus wie vielen Ziffern besteht eine deutsche Postleitzahl?",
+      "a": 5,
+      "u": "Ziffern",
+      "exp": "Deutsche Postleitzahlen bestehen aus fünf Ziffern.",
+      "source": "https://www.deutschepost.de/de/p/postleitzahl.html"
+    },
+    {
+      "id": "pf-261",
+      "cat": "Alltag",
+      "q": "Welche dreistellige Notrufnummer gilt europaweit für Feuerwehr und Rettungsdienst?",
+      "a": 112,
+      "u": "",
+      "exp": "Die europaweite Notrufnummer für Feuerwehr und Rettungsdienst lautet 112.",
+      "source": "https://digital-strategy.ec.europa.eu/en/policies/112"
+    },
+    {
+      "id": "pf-262",
+      "cat": "Astronomie",
+      "q": "Wie groß ist der Durchmesser der Erde am Äquator in Kilometern ungefähr?",
+      "a": 12756,
+      "u": "Kilometer",
+      "exp": "Der Äquatordurchmesser der Erde beträgt ungefähr 12.756 Kilometer.",
+      "source": "https://science.nasa.gov/earth/facts/"
+    },
+    {
+      "id": "pf-263",
+      "cat": "Astronomie",
+      "q": "Wie groß ist der Durchmesser des Mondes in Kilometern ungefähr?",
+      "a": 3475,
+      "u": "Kilometer",
+      "exp": "Der mittlere Durchmesser des Mondes beträgt ungefähr 3.475 Kilometer.",
+      "source": "https://science.nasa.gov/moon/facts/"
+    },
+    {
+      "id": "pf-264",
+      "cat": "Astronomie",
+      "q": "Wie groß ist der Durchmesser der Sonne in Kilometern ungefähr?",
+      "a": 1390000,
+      "u": "Kilometer",
+      "exp": "Der Durchmesser der Sonne beträgt ungefähr 1,39 Millionen Kilometer.",
+      "source": "https://science.nasa.gov/sun/facts/"
+    },
+    {
+      "id": "pf-265",
+      "cat": "Naturwissenschaft",
+      "q": "Wie viele Kilometer pro Sekunde legt Licht im Vakuum ungefähr zurück?",
+      "a": 299792,
+      "u": "Kilometer pro Sekunde",
+      "exp": "Die Lichtgeschwindigkeit im Vakuum beträgt exakt 299.792,458 Kilometer pro Sekunde.",
+      "source": "https://physics.nist.gov/cgi-bin/cuu/Value?c"
+    },
+    {
+      "id": "pf-266",
+      "cat": "Naturwissenschaft",
+      "q": "Wie viele Meter pro Sekunde beträgt die Schallgeschwindigkeit in trockener Luft bei 20 Grad Celsius ungefähr?",
+      "a": 343,
+      "u": "Meter pro Sekunde",
+      "exp": "Bei 20 Grad Celsius beträgt die Schallgeschwindigkeit in trockener Luft ungefähr 343 Meter pro Sekunde.",
+      "source": "https://www.britannica.com/science/sound-physics"
+    },
+    {
+      "id": "pf-267",
+      "cat": "Naturwissenschaft",
+      "q": "Bei welcher Temperatur in Grad Celsius gefriert reines Wasser unter normalem Luftdruck?",
+      "a": 0,
+      "u": "Grad Celsius",
+      "exp": "Reines Wasser gefriert unter normalem Luftdruck bei 0 Grad Celsius.",
+      "source": "https://www.nist.gov/pml/owm/si-units-temperature"
+    },
+    {
+      "id": "pf-268",
+      "cat": "Naturwissenschaft",
+      "q": "Bei welcher Temperatur in Grad Celsius siedet reines Wasser auf Meereshöhe ungefähr?",
+      "a": 100,
+      "u": "Grad Celsius",
+      "exp": "Auf Meereshöhe siedet reines Wasser bei normalem Luftdruck ungefähr bei 100 Grad Celsius.",
+      "source": "https://www.nist.gov/pml/owm/si-units-temperature"
+    },
+    {
+      "id": "pf-269",
+      "cat": "Naturwissenschaft",
+      "q": "Bei welcher Temperatur in Grad Celsius schmilzt reines Gold ungefähr?",
+      "a": 1064,
+      "u": "Grad Celsius",
+      "exp": "Der Schmelzpunkt von Gold liegt bei ungefähr 1.064 Grad Celsius.",
+      "source": "https://www.rsc.org/periodic-table/element/79/gold"
+    },
+    {
+      "id": "pf-270",
+      "cat": "Alltag",
+      "q": "Wie viele Quadratmeter hat ein Hektar?",
+      "a": 10000,
+      "u": "Quadratmeter",
+      "exp": "Ein Hektar entspricht 10.000 Quadratmetern.",
+      "source": "https://www.nist.gov/pml/owm/metric-si/si-units"
+    },
+    {
+      "id": "pf-271",
+      "cat": "Alltag",
+      "q": "Wie viele Kilometer entspricht eine internationale Seemeile?",
+      "a": 1.852,
+      "u": "Kilometer",
+      "exp": "Eine internationale Seemeile entspricht genau 1,852 Kilometern.",
+      "source": "https://www.nist.gov/pml/owm/si-units-length"
+    },
+    {
+      "id": "pf-272",
+      "cat": "Alltag",
+      "q": "Wie viele Zentimeter sind ein Zoll?",
+      "a": 2.54,
+      "u": "Zentimeter",
+      "exp": "Ein Zoll entspricht exakt 2,54 Zentimetern.",
+      "source": "https://www.nist.gov/pml/owm/si-units-length"
+    },
+    {
+      "id": "pf-273",
+      "cat": "Alltag",
+      "q": "Wie viele Zentimeter sind ein internationaler Fuß?",
+      "a": 30.48,
+      "u": "Zentimeter",
+      "exp": "Ein internationaler Fuß entspricht exakt 30,48 Zentimetern.",
+      "source": "https://www.nist.gov/pml/owm/si-units-length"
+    },
+    {
+      "id": "pf-274",
+      "cat": "Alltag",
+      "q": "Wie viele Kilometer sind eine internationale Meile?",
+      "a": 1.609344,
+      "u": "Kilometer",
+      "exp": "Eine internationale Meile entspricht exakt 1,609344 Kilometern.",
+      "source": "https://www.nist.gov/pml/owm/si-units-length"
+    },
+    {
+      "id": "pf-275",
+      "cat": "Technik",
+      "q": "Wie viele Bits umfasst ein Byte nach der heute üblichen Definition?",
+      "a": 8,
+      "u": "Bits",
+      "exp": "Ein Byte besteht nach der üblichen Definition aus acht Bits.",
+      "source": "https://www.nist.gov/pml/owm"
+    },
+    {
+      "id": "pf-276",
+      "cat": "Technik",
+      "q": "Wie viele Bits umfasst eine IPv4-Adresse?",
+      "a": 32,
+      "u": "Bits",
+      "exp": "Eine IPv4-Adresse besteht aus 32 Bits.",
+      "source": "https://www.rfc-editor.org/rfc/rfc791"
+    },
+    {
+      "id": "pf-277",
+      "cat": "Astronomie",
+      "q": "Wie viele Tage dauert ein tropisches Jahr ungefähr?",
+      "a": 365.2422,
+      "u": "Tage",
+      "exp": "Ein tropisches Jahr dauert im Mittel ungefähr 365,2422 Tage.",
+      "source": "https://aa.usno.navy.mil/faq/asa"
+    },
+    {
+      "id": "pf-278",
+      "cat": "Astronomie",
+      "q": "Wie viele Tage dauert ein siderischer Umlauf des Mondes um die Erde ungefähr?",
+      "a": 27.3,
+      "u": "Tage",
+      "exp": "Für einen Umlauf relativ zu den Fixsternen benötigt der Mond ungefähr 27,3 Tage.",
+      "source": "https://science.nasa.gov/moon/moon-phases/"
+    },
+    {
+      "id": "pf-279",
+      "cat": "Astronomie",
+      "q": "Wie viele Erdentage dauert ein Umlauf der Venus um die Sonne ungefähr?",
+      "a": 225,
+      "u": "Tage",
+      "exp": "Die Venus benötigt für einen Umlauf um die Sonne ungefähr 225 Erdentage.",
+      "source": "https://science.nasa.gov/venus/venus-facts/"
+    },
+    {
+      "id": "pf-280",
+      "cat": "Astronomie",
+      "q": "Wie viele Erdentage dauert ein Umlauf des Merkur um die Sonne ungefähr?",
+      "a": 88,
+      "u": "Tage",
+      "exp": "Der Merkur umrundet die Sonne in ungefähr 88 Erdentagen.",
+      "source": "https://science.nasa.gov/mercury/mercury-facts/"
+    },
+    {
+      "id": "pf-281",
+      "cat": "Astronomie",
+      "q": "Wie viele Stunden benötigt Jupiter ungefähr für eine vollständige Drehung um die eigene Achse?",
+      "a": 10,
+      "u": "Stunden",
+      "exp": "Jupiter rotiert sehr schnell und benötigt für eine Drehung ungefähr zehn Stunden.",
+      "source": "https://science.nasa.gov/jupiter/jupiter-facts/"
+    },
+    {
+      "id": "pf-282",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsener Blauwal in Metern ungefähr werden?",
+      "a": 30,
+      "u": "Meter",
+      "exp": "Ausgewachsene Blauwale können ungefähr 30 Meter lang werden.",
+      "source": "https://www.fisheries.noaa.gov/species/blue-whale"
+    },
+    {
+      "id": "pf-283",
+      "cat": "Tiere",
+      "q": "Welche Höchstgeschwindigkeit kann ein Gepard auf kurzen Strecken in Kilometern pro Stunde ungefähr erreichen?",
+      "a": 100,
+      "u": "Kilometer pro Stunde",
+      "exp": "Geparden können auf kurzen Strecken Geschwindigkeiten von ungefähr 100 Kilometern pro Stunde erreichen.",
+      "source": "https://www.nationalgeographic.com/animals/mammals/facts/cheetah"
+    },
+    {
+      "id": "pf-284",
+      "cat": "Tiere",
+      "q": "Wie schnell kann ein Strauß in Kilometern pro Stunde ungefähr laufen?",
+      "a": 70,
+      "u": "Kilometer pro Stunde",
+      "exp": "Ein Strauß kann kurzzeitig ungefähr 70 Kilometer pro Stunde schnell laufen.",
+      "source": "https://animals.sandiegozoo.org/animals/ostrich"
+    },
+    {
+      "id": "pf-285",
+      "cat": "Tiere",
+      "q": "Wie viele Kilogramm Bambus frisst ein Großer Panda täglich ungefähr?",
+      "a": 12,
+      "u": "Kilogramm",
+      "exp": "Ein Großer Panda frisst je nach Nahrung und Aktivität ungefähr 12 Kilogramm Bambus am Tag.",
+      "source": "https://www.worldwildlife.org/species/giant-panda"
+    },
+    {
+      "id": "pf-286",
+      "cat": "Tiere",
+      "q": "Wie viel kann ein ausgewachsener Afrikanischer Elefant in Kilogramm ungefähr wiegen?",
+      "a": 6000,
+      "u": "Kilogramm",
+      "exp": "Große ausgewachsene Afrikanische Elefanten können ungefähr 6.000 Kilogramm wiegen.",
+      "source": "https://www.worldwildlife.org/species/african-elephant"
+    },
+    {
+      "id": "pf-287",
+      "cat": "Tiere",
+      "q": "Wie alt können Riesenschildkröten in Jahren ungefähr werden?",
+      "a": 100,
+      "u": "Jahre",
+      "exp": "Riesenschildkröten können sehr alt werden und ein Alter von etwa 100 Jahren oder mehr erreichen.",
+      "source": "https://www.nationalgeographic.com/animals/reptiles/facts/giant-tortoise"
+    },
+    {
+      "id": "pf-288",
+      "cat": "Sport",
+      "q": "Wie viele Minuten dauert ein reguläres Fußballspiel ohne Nachspielzeit und Verlängerung?",
+      "a": 90,
+      "u": "Minuten",
+      "exp": "Ein reguläres Fußballspiel dauert zweimal 45 Minuten, also insgesamt 90 Minuten.",
+      "source": "https://www.theifab.com/laws/latest/the-duration-of-the-match/"
+    },
+    {
+      "id": "pf-289",
+      "cat": "Sport",
+      "q": "Wie viele Minuten reine Spielzeit hat ein NBA-Spiel ohne Verlängerung?",
+      "a": 48,
+      "u": "Minuten",
+      "exp": "Ein NBA-Spiel besteht aus vier Vierteln zu je zwölf Minuten und hat somit 48 Minuten reine Spielzeit.",
+      "source": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+    },
+    {
+      "id": "pf-290",
+      "cat": "Sport",
+      "q": "Wie viele Ringe enthält das olympische Symbol?",
+      "a": 5,
+      "u": "Ringe",
+      "exp": "Das olympische Symbol besteht aus fünf miteinander verbundenen Ringen.",
+      "source": "https://olympics.com/ioc/olympic-rings"
+    },
+    {
+      "id": "pf-291",
+      "cat": "Freizeit",
+      "q": "Wie viele Pins stehen zu Beginn eines klassischen Bowlingwurfs auf der Bahn?",
+      "a": 10,
+      "u": "Pins",
+      "exp": "Beim klassischen Zehn-Pin-Bowling stehen zu Beginn eines Frames zehn Pins auf der Bahn.",
+      "source": "https://www.bowl.com/"
+    },
+    {
+      "id": "pf-292",
+      "cat": "Freizeit",
+      "q": "Wie viele nummerierte Segmente hat eine reguläre Dartscheibe?",
+      "a": 20,
+      "u": "Segmente",
+      "exp": "Eine reguläre Dartscheibe hat 20 nummerierte Segmente am äußeren Zahlenring.",
+      "source": "https://www.pdc.tv/"
+    },
+    {
+      "id": "pf-293",
+      "cat": "Freizeit",
+      "q": "Wie viele Karten hat ein französisches Kartenspiel ohne Joker?",
+      "a": 52,
+      "u": "Karten",
+      "exp": "Ein französisches Kartenspiel ohne Joker besteht aus 52 Karten in vier Farben mit je 13 Karten.",
+      "source": "https://www.britannica.com/topic/playing-card"
+    },
+    {
+      "id": "pf-294",
+      "cat": "Freizeit",
+      "q": "Wie viele Steine enthält ein vollständiger Dominosteinsatz mit Zahlen von null bis sechs?",
+      "a": 28,
+      "u": "Steine",
+      "exp": "Ein vollständiger Doppel-Sechs-Dominosteinsatz besteht aus 28 unterschiedlichen Steinen.",
+      "source": "https://www.britannica.com/topic/dominoes"
     }
   ]
 }
