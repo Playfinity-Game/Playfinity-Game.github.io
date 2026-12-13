@@ -1797,6 +1797,9 @@
     .lcs-round-list{display:flex;flex-direction:column;gap:7px;max-height:30vh;overflow:auto;text-align:left}
     .lcs-round-player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid rgba(244,63,94,.25);border-radius:10px;background:rgba(244,63,94,.07);color:#fff;font-size:.86rem;font-weight:800;overflow-wrap:anywhere}
     .lcs-round-player small{flex:none;color:#fda4af;font-size:.65rem;font-weight:900;letter-spacing:.04em}
+    .lcs-round-alive-list .lcs-round-player{border-color:rgba(45,212,191,.28);background:rgba(45,212,191,.07)}
+    .lcs-round-alive-list .lcs-round-player small{color:#5eead4}
+    .lcs-round-in-heading{color:#5eead4}
     .lcs-round-empty{padding:15px 10px;border:1px dashed rgba(45,212,191,.28);border-radius:10px;color:#99f6e4;font-size:.82rem}
     .lcs-round-countdown{margin:15px 0 0;color:#a5b4fc;font-size:.78rem;font-weight:800}
     #lcs-round-continue{width:100%;margin-top:14px;padding:12px 15px;border:1px solid #22d3ee;border-radius:11px;background:linear-gradient(100deg,#07516a,#34205f);color:#fff;font:950 .9rem var(--font-main);letter-spacing:.06em;cursor:pointer}
@@ -2998,8 +3001,10 @@
       <div class="lcs-round-brand">PLAYFINITY · LAST CHAT STANDING</div>
       <h2 class="lcs-round-heading" id="lcs-round-heading">RUNDE AUSGEWERTET</h2>
       <div class="lcs-round-survivors" id="lcs-round-survivors">0 SPIELER ÜBRIG</div>
-      <div class="lcs-round-section" id="lcs-round-section">AUSGESCHIEDEN</div>
+      <div class="lcs-round-section lcs-round-out-heading" id="lcs-round-section">AUSGESCHIEDEN</div>
       <div class="lcs-round-list" id="lcs-round-list"></div>
+      <div class="lcs-round-section lcs-round-in-heading" id="lcs-round-in-section">NOCH DABEI</div>
+      <div class="lcs-round-list lcs-round-alive-list" id="lcs-round-alive-list"></div>
       <div class="lcs-round-countdown" id="lcs-round-countdown"></div>
       <button type="button" id="lcs-round-continue" hidden>WEITER ›</button>
     </div>
@@ -5111,22 +5116,43 @@
         const survivors=document.getElementById('lcs-round-survivors');
         const section=document.getElementById('lcs-round-section');
         const list=document.getElementById('lcs-round-list');
+        const aliveSection=document.getElementById('lcs-round-in-section');
+        const aliveList=document.getElementById('lcs-round-alive-list');
         const countdown=document.getElementById('lcs-round-countdown');
         const next=document.getElementById('lcs-round-continue');
-        if(!overlay||!survivors||!section||!list||!countdown||!next)return;
-        survivors.textContent=this.players.size+' SPIELER ÜBRIG';
-        section.textContent=this.roundEliminated.length?'AUSGESCHIEDEN':'DIESE RUNDE BLEIBEN ALLE DABEI';
-        list.innerHTML='';
-        if(!this.roundEliminated.length){
-          const empty=document.createElement('div');empty.className='lcs-round-empty';
-          empty.textContent='ALLE HABEN RICHTIG GEANTWORTET! Alle Teilnehmer bleiben im Spiel.';
-          list.appendChild(empty);
-        }else this.roundEliminated.forEach(player=>{
+        if(!overlay||!survivors||!section||!list||!aliveSection||!aliveList||!countdown||!next)return;
+        const eliminated=this.roundEliminated||[];
+        const stillIn=[...this.players.values()];
+        survivors.textContent=stillIn.length+' SPIELER NOCH DABEI';
+        section.textContent='AUSGESCHIEDEN · '+eliminated.length;
+        aliveSection.textContent='NOCH DABEI · '+stillIn.length;
+        list.replaceChildren();
+        aliveList.replaceChildren();
+        const makePlayerRow=(player,isAlive)=>{
           const row=document.createElement('div');row.className='lcs-round-player';
-          const name=document.createElement('span');name.textContent=player.name||'Zuschauer';if(player.platform==='twitch'||player.platform==='tiktok'){const icon=document.createElement('img');icon.src=player.platform==='twitch'?'https://cdn.simpleicons.org/twitch/9146FF':'https://cdn.simpleicons.org/tiktok/111111';icon.alt=player.platform==='twitch'?'Twitch':'TikTok';icon.width=15;icon.height=15;icon.style.cssText='vertical-align:middle;margin-left:6px';name.prepend(icon);}
-          const reason=document.createElement('small');reason.textContent=player.reason==='Falsch'?'FALSCHE ANTWORT':'KEINE ANTWORT';
-          row.append(name,reason);list.appendChild(row);
-        });
+          const name=document.createElement('span');name.textContent=player.name||'Zuschauer';
+          if(player.platform==='twitch'||player.platform==='tiktok'){
+            const icon=document.createElement('img');
+            icon.src=player.platform==='twitch'?'https://cdn.simpleicons.org/twitch/9146FF':'https://cdn.simpleicons.org/tiktok/111111';
+            icon.alt=player.platform==='twitch'?'Twitch':'TikTok';icon.width=15;icon.height=15;
+            icon.style.cssText='vertical-align:middle;margin-left:6px';name.prepend(icon);
+          }
+          const status=document.createElement('small');
+          status.textContent=isAlive?'IM SPIEL':(player.reason==='Falsch'?'FALSCHE ANTWORT':'KEINE ANTWORT');
+          row.append(name,status);return row;
+        };
+        if(eliminated.length) eliminated.forEach(player=>list.appendChild(makePlayerRow(player,false)));
+        else {
+          const empty=document.createElement('div');empty.className='lcs-round-empty';
+          empty.textContent='Niemand ist in dieser Runde ausgeschieden.';
+          list.appendChild(empty);
+        }
+        if(stillIn.length) stillIn.forEach(player=>aliveList.appendChild(makePlayerRow(player,true)));
+        else {
+          const empty=document.createElement('div');empty.className='lcs-round-empty';
+          empty.textContent='Leider ist niemand mehr im Spiel.';
+          aliveList.appendChild(empty);
+        }
         next.hidden=!manual;next.onclick=()=>{this.closeRoundResults();this.command('next');};
         countdown.textContent=manual?'Der Streamer kann die nächste Frage manuell starten.':'Nächste Frage in 6 Sekunden …';
         overlay.hidden=false;
