@@ -3387,22 +3387,12 @@
         PauseController.clear('wordle','roundTimer');
         const result=document.getElementById('wordle-round-result');
         if(result){result.classList.remove('visible');result.innerHTML='';}
-        WordleGame.renderBoard();WordleGame.resetKeyboardColors();
-        // Temporäre Diagnose: FIVE-X-Maße vor und nach dem Sichtbarwerden erfassen.
-        // Diese Messung verändert weder Styles noch Spiellogik.
-        const logFiveXBattleLayout=(phase)=>{
-          const screen=document.getElementById('screen-fivex');
-          const container=screen?.querySelector('.wordle-container');
-          const board=document.getElementById('wordle-board');
-          const keyboard=document.getElementById('wordle-keyboard');
-          const entry=document.querySelector('#screen-fivex .wordle-streamer-entry');
-          const rect=element=>{if(!element)return null;const r=element.getBoundingClientRect();return {top:Math.round(r.top),bottom:Math.round(r.bottom),height:Math.round(r.height),width:Math.round(r.width)};};
-          const css=element=>{if(!element)return null;const s=getComputedStyle(element);return {display:s.display,position:s.position,flex:s.flex,minHeight:s.minHeight,height:s.height,marginTop:s.marginTop,gap:s.gap,overflow:s.overflow};};
-          console.info('[FIVE-X Battle layout]',{phase,viewport:{width:window.innerWidth,height:window.innerHeight,devicePixelRatio:window.devicePixelRatio},screen:{active:!!screen?.classList.contains('active'),rect:rect(screen),css:css(screen)},container:{rect:rect(container),css:css(container)},board:{rect:rect(board),inlineHeight:board?.style.height,css:css(board)},keyboard:{rect:rect(keyboard),css:css(keyboard)},entry:{rect:rect(entry),css:css(entry)}});
-        };
-        logFiveXBattleLayout('before-screen-switch');
         if(PlayfinityRouter.currentScreen!=='fivex')PlayfinityRouter.go('fivex');
-        requestAnimationFrame(()=>requestAnimationFrame(()=>logFiveXBattleLayout('after-screen-switch-2frames')));
+        // Erst nach dem Aktivieren des Screens rendern: zuvor ist die Board-Höhe 0.
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          WordleGame.renderBoard();
+          WordleGame.resetKeyboardColors();
+        }));
         PlayfinityPlayerPresence.sendPresence();
         let banner=document.getElementById('pf-battle-live-banner');
         if(!banner){
