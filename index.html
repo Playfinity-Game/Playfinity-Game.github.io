@@ -3419,6 +3419,12 @@
         if(winner){if(last.correct&&winningName){const teamName=winningTeam==='host'?host:winningTeam==='guest'?guest:'';winner.textContent='🏆 ERRATEN VON: '+winningName+(teamName?' · TEAM @'+teamName:'');winner.hidden=false;}else if(battle.roundEnded){winner.textContent=last.allTeamsFailed?'NIEMAND HAT DAS WORT ERRATEN':'IN DIESER RUNDE KEINER ERFOLGREICH';winner.hidden=false;}else{winner.textContent='';winner.hidden=true;}}
         const revealed=String(battle.revealWord||battle.hangmann?.revealWord||'').trim();answer.textContent=revealed?'LÖSUNG DES RÄTSELS: '+revealed:'';answer.hidden=!revealed;
       }
+      function ensureBattleArenaButton(banner){
+        if(!banner||banner.querySelector('[data-battle-arena-back]'))return;
+        const back=document.createElement('button');back.type='button';back.dataset.battleArenaBack='true';back.textContent='Battle Arena';back.style.cssText='border:0;border-radius:8px;padding:6px 9px;background:#1d4ed8;color:white;font-weight:800;cursor:pointer';
+        back.addEventListener('click',()=>PlayfinityRouter.go('battle'));
+        banner.appendChild(back);
+      }
       async function applySharedPuzzle(battle){
         renderBattleResult(battle);
         const key=String(battle.code||'')+':'+String(battle.round||0);
@@ -3449,6 +3455,7 @@
           leave.addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'leave'}));
           banner.append(label,leave);document.body.appendChild(banner);
         }
+        ensureBattleArenaButton(banner);
         PlayfinityPlayerPresence.renderBattleStatus('Gemeinsames FIVE-X-Rätsel gestartet. Beide LIVE-Chats spielen dasselbe Wort.');
       }
       async function startSharedPuzzle(){
@@ -3492,6 +3499,7 @@
             const item={key:guessKey,word:guess.word,rank:guess.rank,player:guess.player||'LIVE-Chat',platform:'tiktok'};
             wordfinityBattleGuesses.push(item);WordfinityGame.guesses.push(item);
           }
+        ensureBattleArenaButton(banner);
         });
         const opponentRankText=Number.isFinite(Number(battle.opponentBestRank))&&battle.opponentBestRank!==null?' · Gegner-Bestwert: #'+battle.opponentBestRank:' · Gegner hat noch keinen Rang';if(ownGuesses.length){WordfinityGame.guesses.sort((a,b)=>a.rank-b.rank);WordfinityGame.renderGuesses();const latest=ownGuesses[ownGuesses.length-1];document.getElementById('wordfinity-status').textContent=(latest.correct?'🏆 Du hast das Zielwort gefunden!':'Dein letzter Versuch „'+latest.word+'“ erreicht Rang '+latest.rank+'.')+opponentRankText;}else{document.getElementById('wordfinity-status').textContent='WORDFINITY-Battle läuft'+opponentRankText+'.';}
         let banner=document.getElementById('pf-battle-live-banner');
@@ -3556,6 +3564,7 @@
           if(state.roundEnded&&state.revealWord){reveal.textContent='Das Wort war: '+state.revealWord;reveal.classList.add('visible');}
           else{reveal.textContent='';reveal.classList.remove('visible');}
         }
+        ensureBattleArenaButton(banner);
         let banner=document.getElementById('pf-battle-live-banner');
         if(!banner){banner=document.createElement('div');banner.id='pf-battle-live-banner';banner.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:250;display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid #22d3ee;border-radius:12px;background:rgba(7,18,40,.96);color:#e0f2fe;font:800 12px system-ui;box-shadow:0 6px 24px #0008';const label=document.createElement('span');label.dataset.battleLabel='true';const leave=document.createElement('button');leave.type='button';leave.textContent='Battle verlassen';leave.style.cssText='border:0;border-radius:8px;padding:6px 9px;background:#164e63;color:white;font-weight:800;cursor:pointer';leave.addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'leave'}));banner.append(label,leave);document.body.appendChild(banner);}
         const label=banner.querySelector('[data-battle-label]');if(label)label.textContent='⚔️ BATTLE ARENA · '+(battle.host?.username||'')+' '+(battle.score?.host||0)+':'+(battle.score?.guest||0)+' '+(battle.guest?.username||'');
@@ -3563,7 +3572,9 @@
         if(battle.status==='finished')PlayfinityPlayerPresence.renderBattleStatus('🏆 BATTLE BEENDET · '+(battle.score?.host||0)+':'+(battle.score?.guest||0));
       }
       function render(battle){
-        if(!battle)return;renderBattleResult(battle);current=battle;ready=!!battle.ready?.[String(battle.you||'').toLowerCase()];
+        if(!battle)return;
+        if(current?.status==='finished'&&battle.status==='waiting'){startRequested=false;appliedKey='';wordfinityBattleKey='';hangmannBattleKey='';}
+        renderBattleResult(battle);current=battle;ready=!!battle.ready?.[String(battle.you||'').toLowerCase()];
         el('create-controls').hidden=true;el('room').hidden=false;
         el('host-name').textContent='@'+(battle.host?.username||'—');
         el('guest-name').textContent='@'+(battle.guest?.username||'Wartet auf Gegner');
