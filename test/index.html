@@ -1365,6 +1365,12 @@
         .game-card.card-guessmoji:hover{border-color:var(--neon-purple);box-shadow:0 10px 25px rgba(176,38,255,.25)}
     .game-card.card-guessmoji::before{background:linear-gradient(90deg,transparent,var(--neon-purple),transparent)}
     @media(max-width:420px){.guessmoji-card{padding:16px}.guessmoji-entry button{padding:0 12px}}
+    /* Isolierte Ergebnisfenster-Testseite: nur eine Testkarte im Menü. */
+    #screen-menu .category-section:not(.pf-result-test-category){display:none!important}
+    #screen-menu .pf-result-test-category{display:block!important}
+    #screen-resulttest .launcher-heading{margin-top:12px}
+    #pf-winner-overlay.pf-demo-loss #pf-winner-name{color:#fb7185}
+    #pf-winner-overlay.pf-demo-score #pf-winner-name{color:#67e8f9}
     /* Einheitliches PLAYFINITY-Gewinnerfenster (Bigsize bleibt ausgeschlossen) */
     #pf-winner-overlay{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,7,16,.82);backdrop-filter:blur(7px)}
     #pf-winner-overlay.active{display:flex;animation:pfWinnerFade .22s ease-out}
@@ -1822,6 +1828,17 @@
         <h1 class="launcher-title">PLAYFINITY</h1>
         <div class="launcher-line"></div>
       </div>
+      <section class="category-section pf-result-test-category" data-category="test">
+        <div class="category-header"><h2 class="category-title">DESIGN-TEST</h2></div>
+        <div class="row-track" aria-label="Design-Test">
+          <div class="game-card" onclick="PlayfinityRouter.go('resulttest')">
+            <div><div class="card-badge" style="color:var(--neon-cyan)">Fenster-Vorschau</div>
+              <div class="card-title"><span style="color:var(--neon-cyan)">ERGEBNIS</span><span style="color:var(--neon-pink)"> TEST</span></div>
+              <div class="card-desc">Punktestand, Gewinn und Niederlage im Playfinity-Design ansehen.</div></div>
+            <div class="card-footer"><span class="btn-play-card">Test starten ›</span></div>
+          </div>
+        </div><div class="dots" aria-label="Kartenposition"></div>
+      </section>
       <section class="category-section" data-category="wortraetsel">
         <div class="category-header">
           <h2 class="category-title">WORTRÄTSEL</h2>
@@ -2183,6 +2200,17 @@
         </section>
         <div class="lcs-result" id="lcs-result" hidden></div>
         <button type="button" class="lcs-next-question" id="lcs-next-question">NÄCHSTE RUNDE ›</button>
+      </div>
+    </section>
+    <section class="screen" id="screen-resulttest">
+      <div class="launcher-heading"><h1 class="launcher-title">ERGEBNISFENSTER</h1><div class="launcher-line"></div></div>
+      <div class="lcs-shell" style="max-width:560px;margin:0 auto;text-align:center">
+        <p style="color:var(--text-muted);margin:0 0 18px">Du siehst nacheinander alle drei Fenster im bestehenden Playfinity-Ergebnisdesign.</p>
+        <div id="pf-result-test-step" style="padding:18px;border:1px solid var(--border-glow);border-radius:16px;background:rgba(14,20,44,.82);margin-bottom:16px">
+          <strong style="color:var(--neon-cyan)">BEREIT ZUM TESTEN</strong>
+          <p style="color:var(--text-muted);margin-top:8px">Starte mit dem Punktestand-Fenster.</p>
+        </div>
+        <button type="button" class="btn-action btn-block" id="pf-result-test-start">Weiter ›</button>
       </div>
     </section>
   </main>
@@ -5048,6 +5076,43 @@
       LastChatStanding.init();
     });
   
+    // Ergebnisfenster-Test: Punktestand, Gewinn und Niederlage nacheinander zeigen.
+    (() => {
+      const overlay=document.getElementById('pf-winner-overlay');
+      const start=document.getElementById('pf-result-test-start');
+      const stepLabel=document.getElementById('pf-result-test-step');
+      if(!overlay||!start||!stepLabel)return;
+      const stages=[
+        {brand:'PLAYFINITY • PUNKTSTAND',crown:'★',name:'DEIN PUNKTSTAND',answer:'',meta:'Du hast in dieser Runde 120 Punkte gesammelt.',className:'pf-demo-score'},
+        {brand:'PLAYFINITY • GEWONNEN',crown:'♛',name:'DU HAST GEWONNEN!',answer:'🏆 SIEG!',meta:'Starke Leistung! Du hast die Runde erfolgreich abgeschlossen.',className:''},
+        {brand:'PLAYFINITY • VERLOREN',crown:'✦',name:'DIE RUNDE IST VERLOREN',answer:'',meta:'Diesmal hat es nicht gereicht. Versuch es gleich noch einmal!',className:'pf-demo-loss'}
+      ];
+      let index=-1;
+      function showStage(){
+        const item=stages[index];
+        overlay.classList.remove('pf-demo-loss','pf-demo-score');
+        if(item.className)overlay.classList.add(item.className);
+        document.getElementById('pf-winner-brand').textContent=item.brand;
+        document.getElementById('pf-winner-crown').textContent=item.crown;
+        document.getElementById('pf-winner-name').textContent=item.name;
+        const answer=document.getElementById('pf-winner-answer');
+        answer.textContent=item.answer;answer.style.display=item.answer?'block':'none';
+        document.getElementById('pf-winner-meta').textContent=item.meta;
+        document.getElementById('pf-winner-helpers').style.display='none';
+        const next=document.getElementById('pf-winner-next');
+        next.textContent=index===stages.length-1?'Zurück zum Test':'Weiter ›';
+        next.onclick=()=>{
+          overlay.classList.remove('active');
+          if(index<stages.length-1){index++;showStage();}
+          else{index=-1;stepLabel.innerHTML='<strong style="color:var(--neon-green)">ALLE 3 FENSTER ANGESEHEN</strong><p style="color:var(--text-muted);margin-top:8px">Du kannst den Test erneut starten.</p>';start.textContent='Erneut ansehen ↻';}
+        };
+        stepLabel.innerHTML='<strong style="color:var(--neon-cyan)">FENSTER '+(index+1)+' VON 3</strong><p style="color:var(--text-muted);margin-top:8px">'+item.brand+'</p>';
+        overlay.classList.add('active');
+      }
+      start.addEventListener('click',()=>{index=0;showStage();});
+      window.addEventListener('pageshow',()=>{overlay.classList.remove('active','pf-demo-loss','pf-demo-score');});
+    })();
+
     // Launcher-Reihen: aktive Karte folgt Auswahl und Scrollposition.
     document.querySelectorAll('#screen-menu .category-section').forEach((section) => {
       const track = section.querySelector('.row-track');
