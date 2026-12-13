@@ -2395,6 +2395,20 @@
     }
   }
 
+
+    /* Playfinity Millionär: eigenes Zeitlimit-Fenster nach Auswahl des Solo-Modus. */
+    #lcs-solo-time-overlay[hidden]{display:none!important}
+    #lcs-solo-time-overlay{position:fixed;inset:0;z-index:10020;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,5,18,.82);backdrop-filter:blur(10px)}
+    .lcs-solo-time-card{width:min(440px,100%);padding:clamp(20px,5vw,30px);border:1px solid rgba(0,240,255,.55);border-radius:20px;background:linear-gradient(145deg,rgba(13,25,54,.98),rgba(28,12,48,.98));box-shadow:0 0 28px rgba(0,240,255,.16),0 20px 70px #000c;text-align:center}
+    .lcs-solo-time-brand{color:var(--neon-cyan);font-size:.72rem;font-weight:950;letter-spacing:.16em}
+    .lcs-solo-time-card h2{margin:12px 0 7px;color:#fff;font-size:1.35rem;font-weight:1000;letter-spacing:.07em}
+    .lcs-solo-time-card p{margin:0 0 20px;color:var(--text-muted);font-size:.86rem}
+    .lcs-solo-time-card label{display:block;margin-bottom:7px;color:#c4b5fd;text-align:left;font-size:.72rem;font-weight:900;letter-spacing:.1em}
+    .lcs-solo-time-card select{width:100%;min-height:48px;padding:11px 13px;border:1px solid rgba(176,38,255,.6);border-radius:10px;background:#0b1027;color:#fff;font:800 .95rem var(--font-main)}
+    .lcs-solo-time-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;margin-top:20px}
+    .lcs-solo-time-actions button{min-height:46px;padding:10px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.06);color:#dbeafe;font:900 .78rem var(--font-main);letter-spacing:.04em;cursor:pointer}
+    .lcs-solo-time-actions button:last-child{border-color:var(--neon-cyan);background:linear-gradient(100deg,#06445a,#39205c);color:#fff;box-shadow:0 0 16px rgba(0,240,255,.16)}
+
 </style>
 
 
@@ -2962,10 +2976,6 @@
               <button type="button" data-lcs-mode="solo"><strong>PLAYFINITY MILLIONÄR</strong><small>SOLO</small></button>
               <button type="button" data-lcs-mode="live"><strong>LAST CHAT STANDING</strong><small>MEHRSPIELER</small></button>
             </div>
-            <div class="lcs-solo-settings">
-              <label for="lcs-solo-time">Zeitlimit für Solo</label>
-              <select id="lcs-solo-time"><option value="30">30 Sekunden</option><option value="60">60 Sekunden</option><option value="90">90 Sekunden</option><option value="0">Ohne Zeitlimit</option></select>
-            </div>
             <div class="lcs-mode-note" id="lcs-mode-note">Wähle einen Spielmodus.</div>
           </div>
         </div>
@@ -2992,6 +3002,20 @@
       <div class="lcs-round-list" id="lcs-round-list"></div>
       <div class="lcs-round-countdown" id="lcs-round-countdown"></div>
       <button type="button" id="lcs-round-continue" hidden>WEITER ›</button>
+    </div>
+  </div>
+
+  <div id="lcs-solo-time-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="lcs-solo-time-heading">
+    <div class="lcs-solo-time-card">
+      <div class="lcs-solo-time-brand">PLAYFINITY · MILLIONÄR</div>
+      <h2 id="lcs-solo-time-heading">DEIN ZEITLIMIT</h2>
+      <p>Wie viel Zeit möchtest du pro Frage haben?</p>
+      <label for="lcs-solo-time">ZEIT PRO FRAGE</label>
+      <select id="lcs-solo-time"><option value="30">30 Sekunden</option><option value="60">60 Sekunden</option><option value="90">90 Sekunden</option><option value="0">Ohne Zeitlimit</option></select>
+      <div class="lcs-solo-time-actions">
+        <button type="button" id="lcs-solo-time-cancel">ZURÜCK</button>
+        <button type="button" id="lcs-solo-time-confirm">SOLO STARTEN ›</button>
+      </div>
     </div>
   </div>
 
@@ -4827,15 +4851,30 @@
         document.getElementById('lcs-phone-close')?.addEventListener('click',()=>this.closePhoneJoker());
         document.querySelectorAll('[data-phone-person]').forEach(button=>button.addEventListener('click',()=>this.callPhoneJoker(button.dataset.phonePerson)));
         document.getElementById('lcs-phone-overlay')?.addEventListener('click',event=>{if(event.target.id==='lcs-phone-overlay')this.closePhoneJoker();});
+        const soloTimeOverlay=document.getElementById('lcs-solo-time-overlay');
         document.querySelectorAll('[data-lcs-mode]').forEach(button=>button.addEventListener('click',()=>{
           const solo=button.dataset.lcsMode==='solo';
-          if(solo){const chosen=Number(document.getElementById('lcs-solo-time')?.value||30);this.timerEnabled=chosen>0;this.timerDuration=chosen>0?chosen:30;this.seconds=this.timerDuration;}
-          else {
-            this.chatEnabled=true;
-            this.optionsVisible=true;
+          modeModal.hidden=true;
+          if(solo){
+            if(soloTimeOverlay) soloTimeOverlay.hidden=false;
+            return;
           }
-          modeModal.hidden=true;this.command(solo?'mode-solo':'mode-live');
+          this.chatEnabled=true;
+          this.optionsVisible=true;
+          this.command('mode-live');
         }));
+        document.getElementById('lcs-solo-time-cancel')?.addEventListener('click',()=>{
+          if(soloTimeOverlay) soloTimeOverlay.hidden=true;
+          modeModal.hidden=false;
+        });
+        document.getElementById('lcs-solo-time-confirm')?.addEventListener('click',()=>{
+          const chosen=Number(document.getElementById('lcs-solo-time')?.value||30);
+          this.timerEnabled=chosen>0;
+          this.timerDuration=chosen>0?chosen:30;
+          this.seconds=this.timerDuration;
+          if(soloTimeOverlay) soloTimeOverlay.hidden=true;
+          this.command('mode-solo');
+        });
         this.render();
       },
       updateGameTitle(){
