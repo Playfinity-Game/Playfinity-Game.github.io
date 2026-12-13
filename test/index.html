@@ -1369,6 +1369,10 @@
     #screen-resulttest .launcher-heading{margin-top:12px}
     #pf-winner-overlay.pf-demo-loss #pf-winner-name{color:#fb7185}
     #pf-winner-overlay.pf-demo-score #pf-winner-name{color:#67e8f9}
+    #pf-winner-overlay.pf-demo-score #pf-winner-crown{font-size:clamp(3.2rem,14vw,4.4rem);font-weight:1000;letter-spacing:.03em;color:#fff;filter:drop-shadow(0 0 12px #38bdf888)}
+    #pf-winner-overlay.pf-demo-score #pf-winner-name{font-size:1.05rem;letter-spacing:.12em;color:#67e8f9;margin:0 0 10px}
+    #pf-winner-overlay.pf-demo-score #pf-winner-answer{display:block!important;background:transparent;border:0;padding:2px 0;color:#d1d5db;font-size:.88rem;margin-bottom:8px}
+    #pf-winner-overlay.pf-demo-score #pf-winner-meta{color:#5eead4;font-size:.78rem;font-weight:900;letter-spacing:.08em;margin-top:4px}
     /* Einheitliches PLAYFINITY-Gewinnerfenster (Bigsize bleibt ausgeschlossen) */
     #pf-winner-overlay{position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,7,16,.82);backdrop-filter:blur(7px)}
     #pf-winner-overlay.active{display:flex;animation:pfWinnerFade .22s ease-out}
@@ -5081,9 +5085,9 @@
       const stepLabel=document.getElementById('pf-result-test-step');
       if(!overlay||!start||!stepLabel)return;
       const stages=[
-        {brand:'PLAYFINITY • BATTLE ARENA',crown:'1:0',name:'STREAMERNAME',answer:'',meta:'',className:'pf-demo-score'},
-        {brand:'PLAYFINITY • GEWONNEN',crown:'♛',name:'DU HAST GEWONNEN!',answer:'🏆 SIEG!',meta:'Starke Leistung! Du hast die Runde erfolgreich abgeschlossen.',className:''},
-        {brand:'PLAYFINITY • VERLOREN',crown:'✦',name:'DIE RUNDE IST VERLOREN',answer:'',meta:'Diesmal hat es nicht gereicht. Versuch es gleich noch einmal!',className:'pf-demo-loss'}
+        {brand:'PLAYFINITY • BATTLE ARENA',crown:'1:0',name:'PUNKTSTAND',answer:'BUELOFIT VS BLACKANGEL',meta:'LÖSUNG DES RÄTSELS',className:'pf-demo-score'},
+        {brand:'PLAYFINITY • BATTLE ARENA',crown:'♛',name:'DU HAST GEWONNEN!',answer:'🏆 SIEG!',meta:'Starke Leistung! Du hast die Runde erfolgreich abgeschlossen.',className:''},
+        {brand:'PLAYFINITY • BATTLE ARENA',crown:'✦',name:'DIE RUNDE IST VERLOREN',answer:'',meta:'Diesmal hat es nicht gereicht. Versuch es gleich noch einmal!',className:'pf-demo-loss'}
       ];
       let index=-1;
       function showStage(){
