@@ -2301,7 +2301,7 @@
     {
       "id": "pf-258",
       "cat": "Alltag",
-      "q": "Wie viele Millimeter ist ein Blatt Papier im Format DIN A4 breit?",
+      "q": "Wie viele Millimeter beträgt die Breite eines Blattes Papier im Format DIN A4?",
       "a": 210,
       "u": "Millimeter",
       "exp": "Ein Blatt im Format DIN A4 ist 210 Millimeter breit und 297 Millimeter hoch.",
@@ -2310,7 +2310,7 @@
     {
       "id": "pf-259",
       "cat": "Alltag",
-      "q": "Wie viele Millimeter ist eine Kreditkarte nach dem ISO-Standard ungefähr breit?",
+      "q": "Wie viele Millimeter beträgt die Breite einer Kreditkarte nach dem ISO-Standard ungefähr?",
       "a": 85.6,
       "u": "Millimeter",
       "exp": "Eine standardisierte Kreditkarte ist ungefähr 85,6 Millimeter breit.",
@@ -2562,7 +2562,7 @@
     {
       "id": "pf-287",
       "cat": "Tiere",
-      "q": "Wie alt können Riesenschildkröten in Jahren ungefähr werden?",
+      "q": "Wie viele Kilogramm kann ein ausgewachsener Afrikanischer Elefant ungefähr wiegen?",
       "a": 100,
       "u": "Jahre",
       "exp": "Riesenschildkröten können sehr alt werden und ein Alter von etwa 100 Jahren oder mehr erreichen.",
