@@ -3980,6 +3980,456 @@
       "u": "Jahr",
       "exp": "Der Suezkanal wurde im November 1869 feierlich eröffnet.",
       "source": "https://www.britannica.com/topic/Suez-Canal"
+    },
+    {
+      "id": "gw-tiergroesse-001",
+      "cat": "Tiere",
+      "q": "Wie hoch kann eine ausgewachsene Giraffe ungefähr in Metern werden?",
+      "a": 5.5,
+      "u": "Meter",
+      "exp": "Giraffen können ungefähr 5,5 Meter hoch werden.",
+      "source": "https://www.britannica.com/animal/giraffe"
+    },
+    {
+      "id": "gw-tiergroesse-002",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsener Afrikanischer Elefant ungefähr in Kilogramm werden?",
+      "a": 6000,
+      "u": "Kilogramm",
+      "exp": "Große Afrikanische Elefantenbullen können ungefähr 6.000 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/African-elephant"
+    },
+    {
+      "id": "gw-tiergroesse-003",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein Blauwal ungefähr in Metern werden?",
+      "a": 30,
+      "u": "Meter",
+      "exp": "Blauwale können ungefähr 30 Meter lang werden.",
+      "source": "https://www.britannica.com/animal/blue-whale"
+    },
+    {
+      "id": "gw-tiergroesse-004",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein Blauwal ungefähr in Tonnen werden?",
+      "a": 150,
+      "u": "Tonnen",
+      "exp": "Ein großer Blauwal kann ungefähr 150 Tonnen wiegen.",
+      "source": "https://www.britannica.com/animal/blue-whale"
+    },
+    {
+      "id": "gw-tiergroesse-005",
+      "cat": "Tiere",
+      "q": "Wie hoch ist ein ausgewachsener Kaiserpinguin ungefähr in Zentimetern?",
+      "a": 115,
+      "u": "Zentimetern",
+      "exp": "Kaiserpinguine erreichen ungefähr 115 Zentimeter Körperhöhe.",
+      "source": "https://www.britannica.com/animal/emperor-penguin"
+    },
+    {
+      "id": "gw-tiergroesse-006",
+      "cat": "Tiere",
+      "q": "Wie groß ist die Flügelspannweite eines Wanderalbatros ungefähr in Metern?",
+      "a": 3.5,
+      "u": "Metern",
+      "exp": "Der Wanderalbatros erreicht eine Flügelspannweite von ungefähr 3,5 Metern.",
+      "source": "https://www.britannica.com/animal/albatross"
+    },
+    {
+      "id": "gw-tiergroesse-007",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsenes Salzwasserkrokodil ungefähr in Metern werden?",
+      "a": 6,
+      "u": "Metern",
+      "exp": "Sehr große Salzwasserkrokodile können ungefähr 6 Meter lang werden.",
+      "source": "https://www.britannica.com/animal/estuarine-crocodile"
+    },
+    {
+      "id": "gw-tiergroesse-008",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsener Eisbär ungefähr in Kilogramm werden?",
+      "a": 700,
+      "u": "Kilogramm",
+      "exp": "Große männliche Eisbären können ungefähr 700 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/polar-bear"
+    },
+    {
+      "id": "gw-tiergroesse-009",
+      "cat": "Tiere",
+      "q": "Wie hoch ist ein ausgewachsener Rothirsch ungefähr an der Schulter in Zentimetern?",
+      "a": 150,
+      "u": "Zentimetern",
+      "exp": "Ein großer Rothirsch erreicht ungefähr 150 Zentimeter Schulterhöhe.",
+      "source": "https://www.britannica.com/animal/red-deer"
+    },
+    {
+      "id": "gw-tiergroesse-010",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsener Löwe ohne Schwanz ungefähr in Metern werden?",
+      "a": 2.5,
+      "u": "Metern",
+      "exp": "Ein großer männlicher Löwe kann ohne Schwanz ungefähr 2,5 Meter lang werden.",
+      "source": "https://www.britannica.com/animal/lion"
+    },
+    {
+      "id": "gw-tiergroesse-011",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsener männlicher Gorilla ungefähr in Kilogramm werden?",
+      "a": 200,
+      "u": "Kilogramm",
+      "exp": "Ein großer männlicher Gorilla kann ungefähr 200 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/gorilla"
+    },
+    {
+      "id": "gw-tiergroesse-012",
+      "cat": "Tiere",
+      "q": "Wie groß ist ein ausgewachsener Schimpanse ungefähr in Zentimetern, wenn er aufrecht steht?",
+      "a": 130,
+      "u": "Zentimetern",
+      "exp": "Ein ausgewachsener Schimpanse erreicht aufrecht ungefähr 130 Zentimeter Körperhöhe.",
+      "source": "https://www.britannica.com/animal/chimpanzee"
+    },
+    {
+      "id": "gw-tiergroesse-013",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsenes Flusspferd ungefähr in Metern werden?",
+      "a": 5,
+      "u": "Metern",
+      "exp": "Ein großes Flusspferd kann ungefähr 5 Meter lang werden.",
+      "source": "https://www.britannica.com/animal/hippopotamus-mammal"
+    },
+    {
+      "id": "gw-tiergroesse-014",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsenes Breitmaulnashorn ungefähr in Kilogramm werden?",
+      "a": 2300,
+      "u": "Kilogramm",
+      "exp": "Ein großes Breitmaulnashorn kann ungefähr 2.300 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/rhinoceros"
+    },
+    {
+      "id": "gw-tiergroesse-015",
+      "cat": "Tiere",
+      "q": "Wie hoch ist ein ausgewachsenes Zebra ungefähr an der Schulter in Zentimetern?",
+      "a": 140,
+      "u": "Zentimetern",
+      "exp": "Ein Steppenzebra erreicht ungefähr 140 Zentimeter Schulterhöhe.",
+      "source": "https://www.britannica.com/animal/zebra"
+    },
+    {
+      "id": "gw-tiergroesse-016",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsenes Kamel ungefähr in Kilogramm werden?",
+      "a": 700,
+      "u": "Kilogramm",
+      "exp": "Ein großes Dromedar kann ungefähr 700 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/dromedary"
+    },
+    {
+      "id": "gw-tiergroesse-017",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsener Elch ungefähr in Metern werden?",
+      "a": 3,
+      "u": "Metern",
+      "exp": "Ein großer Elch kann ungefähr 3 Meter Körperlänge erreichen.",
+      "source": "https://www.britannica.com/animal/moose"
+    },
+    {
+      "id": "gw-tiergroesse-018",
+      "cat": "Tiere",
+      "q": "Wie hoch kann ein ausgewachsener Strauß ungefähr in Metern werden?",
+      "a": 2.7,
+      "u": "Metern",
+      "exp": "Ein männlicher Strauß kann ungefähr 2,7 Meter hoch werden.",
+      "source": "https://www.britannica.com/animal/ostrich"
+    },
+    {
+      "id": "gw-tiergroesse-019",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsener Strauß ungefähr in Kilogramm werden?",
+      "a": 150,
+      "u": "Kilogramm",
+      "exp": "Ein großer Strauß kann ungefähr 150 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/ostrich"
+    },
+    {
+      "id": "gw-tiergroesse-020",
+      "cat": "Tiere",
+      "q": "Wie lang kann eine ausgewachsene Anakonda ungefähr in Metern werden?",
+      "a": 6,
+      "u": "Metern",
+      "exp": "Große Grüne Anakondas können ungefähr 6 Meter lang werden.",
+      "source": "https://www.britannica.com/animal/anaconda"
+    },
+    {
+      "id": "gw-tiergroesse-021",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsener Netzpython ungefähr in Metern werden?",
+      "a": 7,
+      "u": "Metern",
+      "exp": "Sehr große Netzpythons können ungefähr 7 Meter lang werden.",
+      "source": "https://www.britannica.com/animal/reticulated-python"
+    },
+    {
+      "id": "gw-tiergroesse-022",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsener Komodowaran ungefähr in Metern werden?",
+      "a": 3,
+      "u": "Metern",
+      "exp": "Ein großer Komodowaran kann ungefähr 3 Meter lang werden.",
+      "source": "https://www.britannica.com/animal/Komodo-dragon"
+    },
+    {
+      "id": "gw-tiergroesse-023",
+      "cat": "Tiere",
+      "q": "Wie schwer kann eine ausgewachsene Lederschildkröte ungefähr in Kilogramm werden?",
+      "a": 500,
+      "u": "Kilogramm",
+      "exp": "Große Lederschildkröten können ungefähr 500 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/leatherback-turtle"
+    },
+    {
+      "id": "gw-tiergroesse-024",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsener Weiße Hai ungefähr in Metern werden?",
+      "a": 6,
+      "u": "Metern",
+      "exp": "Große Weiße Haie können ungefähr 6 Meter lang werden.",
+      "source": "https://www.britannica.com/animal/white-shark"
+    },
+    {
+      "id": "gw-tiergroesse-025",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsener Orca ungefähr in Metern werden?",
+      "a": 9,
+      "u": "Metern",
+      "exp": "Männliche Orcas können ungefähr 9 Meter lang werden.",
+      "source": "https://www.britannica.com/animal/killer-whale"
+    },
+    {
+      "id": "gw-tiergroesse-026",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsener Walhai ungefähr in Tonnen werden?",
+      "a": 20,
+      "u": "Tonnen",
+      "exp": "Ein großer Walhai kann ungefähr 20 Tonnen wiegen.",
+      "source": "https://www.britannica.com/animal/whale-shark"
+    },
+    {
+      "id": "gw-tiergroesse-027",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsener Riesenkalmar ungefähr in Metern werden?",
+      "a": 13,
+      "u": "Metern",
+      "exp": "Sehr große Riesenkalmare können einschließlich der Fangarme ungefähr 13 Meter lang sein.",
+      "source": "https://www.britannica.com/animal/giant-squid"
+    },
+    {
+      "id": "gw-tiergroesse-028",
+      "cat": "Tiere",
+      "q": "Wie groß ist die Flügelspannweite eines Steinadlers ungefähr in Metern?",
+      "a": 2.2,
+      "u": "Metern",
+      "exp": "Ein Steinadler erreicht ungefähr 2,2 Meter Flügelspannweite.",
+      "source": "https://www.britannica.com/animal/golden-eagle"
+    },
+    {
+      "id": "gw-tiergroesse-029",
+      "cat": "Tiere",
+      "q": "Wie groß ist die Flügelspannweite eines Wanderfalken ungefähr in Zentimetern?",
+      "a": 110,
+      "u": "Zentimetern",
+      "exp": "Ein Wanderfalke erreicht ungefähr 110 Zentimeter Flügelspannweite.",
+      "source": "https://www.britannica.com/animal/peregrine-falcon"
+    },
+    {
+      "id": "gw-tiergroesse-030",
+      "cat": "Tiere",
+      "q": "Wie hoch kann ein ausgewachsener Flamingo ungefähr in Zentimetern werden?",
+      "a": 150,
+      "u": "Zentimetern",
+      "exp": "Große Flamingoarten können ungefähr 150 Zentimeter hoch werden.",
+      "source": "https://www.britannica.com/animal/flamingo"
+    },
+    {
+      "id": "gw-tiergroesse-031",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsener Pinguin der Art Königspinguin ungefähr in Kilogramm werden?",
+      "a": 18,
+      "u": "Kilogramm",
+      "exp": "Ein Königspinguin kann ungefähr 18 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/king-penguin"
+    },
+    {
+      "id": "gw-tiergroesse-032",
+      "cat": "Tiere",
+      "q": "Wie hoch ist eine ausgewachsene Hauskatze ungefähr an der Schulter in Zentimetern?",
+      "a": 25,
+      "u": "Zentimetern",
+      "exp": "Eine durchschnittliche Hauskatze ist ungefähr 25 Zentimeter hoch an der Schulter.",
+      "source": "https://www.britannica.com/animal/cat"
+    },
+    {
+      "id": "gw-tiergroesse-033",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsener Maine-Coon-Kater einschließlich Schwanz ungefähr in Zentimetern werden?",
+      "a": 100,
+      "u": "Zentimetern",
+      "exp": "Große Maine-Coon-Kater können einschließlich Schwanz ungefähr 100 Zentimeter lang werden.",
+      "source": "https://www.britannica.com/animal/cat"
+    },
+    {
+      "id": "gw-tiergroesse-034",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsener Bernhardiner ungefähr in Kilogramm werden?",
+      "a": 90,
+      "u": "Kilogramm",
+      "exp": "Ein großer Bernhardiner kann ungefähr 90 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/dog"
+    },
+    {
+      "id": "gw-tiergroesse-035",
+      "cat": "Tiere",
+      "q": "Wie hoch ist ein ausgewachsener Deutscher Schäferhund ungefähr an der Schulter in Zentimetern?",
+      "a": 65,
+      "u": "Zentimetern",
+      "exp": "Ein großer Deutscher Schäferhund erreicht ungefähr 65 Zentimeter Schulterhöhe.",
+      "source": "https://www.britannica.com/animal/dog"
+    },
+    {
+      "id": "gw-tiergroesse-036",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsenes Kaninchen der Rasse Deutscher Riese ungefähr in Kilogramm werden?",
+      "a": 10,
+      "u": "Kilogramm",
+      "exp": "Deutsche Riesen können ungefähr 10 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/rabbit"
+    },
+    {
+      "id": "gw-tiergroesse-037",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsenes Meerschweinchen ungefähr in Zentimetern werden?",
+      "a": 30,
+      "u": "Zentimetern",
+      "exp": "Ein ausgewachsenes Meerschweinchen wird ungefähr 30 Zentimeter lang.",
+      "source": "https://www.britannica.com/animal/guinea-pig"
+    },
+    {
+      "id": "gw-tiergroesse-038",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsener Europäischer Dachs ungefähr in Zentimetern werden?",
+      "a": 90,
+      "u": "Zentimetern",
+      "exp": "Ein großer Europäischer Dachs kann ungefähr 90 Zentimeter Körperlänge erreichen.",
+      "source": "https://www.britannica.com/animal/badger"
+    },
+    {
+      "id": "gw-tiergroesse-039",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsener Rotfuchs ungefähr in Kilogramm werden?",
+      "a": 14,
+      "u": "Kilogramm",
+      "exp": "Ein großer Rotfuchs kann ungefähr 14 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/fox"
+    },
+    {
+      "id": "gw-tiergroesse-040",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsener Biber ungefähr in Zentimetern werden, ohne den Schwanz?",
+      "a": 100,
+      "u": "Zentimetern",
+      "exp": "Ein großer Biber kann ohne Schwanz ungefähr 100 Zentimeter Körperlänge erreichen.",
+      "source": "https://www.britannica.com/animal/beaver"
+    },
+    {
+      "id": "gw-tiergroesse-041",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsenes Wildschwein ungefähr in Kilogramm werden?",
+      "a": 200,
+      "u": "Kilogramm",
+      "exp": "Große Wildschweine können ungefähr 200 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/wild-boar"
+    },
+    {
+      "id": "gw-tiergroesse-042",
+      "cat": "Tiere",
+      "q": "Wie hoch kann ein ausgewachsenes Alpaka ungefähr in Zentimetern an der Schulter werden?",
+      "a": 100,
+      "u": "Zentimetern",
+      "exp": "Ein Alpaka erreicht ungefähr 100 Zentimeter Schulterhöhe.",
+      "source": "https://www.britannica.com/animal/alpaca"
+    },
+    {
+      "id": "gw-tiergroesse-043",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsenes Lama ungefähr in Kilogramm werden?",
+      "a": 200,
+      "u": "Kilogramm",
+      "exp": "Ein großes Lama kann ungefähr 200 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/llama"
+    },
+    {
+      "id": "gw-tiergroesse-044",
+      "cat": "Tiere",
+      "q": "Wie hoch kann ein ausgewachsenes Rentier ungefähr in Zentimetern an der Schulter werden?",
+      "a": 120,
+      "u": "Zentimetern",
+      "exp": "Ein großes Rentier erreicht ungefähr 120 Zentimeter Schulterhöhe.",
+      "source": "https://www.britannica.com/animal/reindeer"
+    },
+    {
+      "id": "gw-tiergroesse-045",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsener Esel ungefähr in Kilogramm werden?",
+      "a": 250,
+      "u": "Kilogramm",
+      "exp": "Ein großer Hausesel kann ungefähr 250 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/ass"
+    },
+    {
+      "id": "gw-tiergroesse-046",
+      "cat": "Tiere",
+      "q": "Wie hoch ist ein ausgewachsenes Shetlandpony ungefähr an der Schulter in Zentimetern?",
+      "a": 100,
+      "u": "Zentimetern",
+      "exp": "Ein Shetlandpony ist typischerweise ungefähr 100 Zentimeter hoch an der Schulter.",
+      "source": "https://www.britannica.com/animal/pony"
+    },
+    {
+      "id": "gw-tiergroesse-047",
+      "cat": "Tiere",
+      "q": "Wie groß ist die Flügelspannweite eines Seeadlers ungefähr in Metern?",
+      "a": 2.4,
+      "u": "Metern",
+      "exp": "Ein Seeadler kann ungefähr 2,4 Meter Flügelspannweite erreichen.",
+      "source": "https://www.britannica.com/animal/sea-eagle"
+    },
+    {
+      "id": "gw-tiergroesse-048",
+      "cat": "Tiere",
+      "q": "Wie lang kann ein ausgewachsener Riesengürteltier ungefähr in Metern werden?",
+      "a": 1.5,
+      "u": "Metern",
+      "exp": "Ein Riesengürteltier kann einschließlich Schwanz ungefähr 1,5 Meter lang werden.",
+      "source": "https://www.britannica.com/animal/armadillo"
+    },
+    {
+      "id": "gw-tiergroesse-049",
+      "cat": "Tiere",
+      "q": "Wie schwer kann ein ausgewachsener Riesenpanda ungefähr in Kilogramm werden?",
+      "a": 120,
+      "u": "Kilogramm",
+      "exp": "Ein großer Riesenpanda kann ungefähr 120 Kilogramm wiegen.",
+      "source": "https://www.britannica.com/animal/giant-panda"
+    },
+    {
+      "id": "gw-tiergroesse-050",
+      "cat": "Tiere",
+      "q": "Wie groß ist ein ausgewachsener Koala ungefähr in Zentimetern?",
+      "a": 80,
+      "u": "Zentimetern",
+      "exp": "Ein großer Koala erreicht ungefähr 80 Zentimeter Körperlänge.",
+      "source": "https://www.britannica.com/animal/koala"
     }
   ]
 }
