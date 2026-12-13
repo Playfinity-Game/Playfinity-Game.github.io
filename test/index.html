@@ -81,12 +81,25 @@
       white-space: nowrap;
     }
 
-    .brand-controller {
+    /* Crop zeigt ausschließlich den Controller aus dem kombinierten GIF. */
+    .brand-controller-crop {
+      position: relative;
       display: block;
       width: 42px;
-      height: 34px;
-      object-fit: contain;
-      flex: 0 0 auto;
+      height: 42px;
+      flex: 0 0 42px;
+      overflow: hidden;
+    }
+    .brand-controller {
+      position: absolute;
+      display: block;
+      width: 144px;
+      height: 256px;
+      max-width: none;
+      left: -13px;
+      top: -110px;
+      object-fit: fill;
+      mix-blend-mode: screen;
       filter: drop-shadow(0 0 4px rgba(0,245,212,.55)) drop-shadow(0 0 8px rgba(241,91,181,.35));
       animation: pfControllerShimmer 3.8s ease-in-out infinite;
     }
@@ -373,6 +386,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .brand-controller { animation: none !important; }
       .game-card,
       .game-card::before,
       .game-card::after {
@@ -1808,7 +1822,8 @@
   <!-- STICKY HEADER -->
   <header>
     <div class="brand" id="brand-home">
-      <img class="brand-controller" src="/assets/1795789070700.gif" alt="Controller" aria-hidden="true"><div class="logo-text">PLAYFINITY</div>
+      <span class="brand-controller-crop" aria-hidden="true"><img class="brand-controller" src="/assets/1795789070700.gif" alt=""></span>
+      <div class="logo-text">PLAYFINITY</div>
     </div>
     <button class="btn-nav-back" id="btn-back">
       <span>‹ Zurück zum Hub</span>
