@@ -3530,6 +3530,456 @@
       "u": "Meter",
       "exp": "Licht legt im Vakuum in einer Sekunde exakt 299.792.458 Meter zurück.",
       "source": "https://www.nist.gov/si-redefinition/meter"
+    },
+    {
+      "id": "gw-allgemein-001",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr begann der Bau der Berliner Mauer?",
+      "a": 1961,
+      "u": "Jahr",
+      "exp": "Der Mauerbau begann im August 1961.",
+      "source": "https://www.chronik-der-mauer.de/"
+    },
+    {
+      "id": "gw-allgemein-002",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr endete der Zweite Weltkrieg mit der Kapitulation Japans?",
+      "a": 1945,
+      "u": "Jahr",
+      "exp": "Japan kapitulierte 1945; die formelle Unterzeichnung erfolgte im September.",
+      "source": "https://www.nationalww2museum.org/"
+    },
+    {
+      "id": "gw-allgemein-003",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr wurde Napoleon zum Kaiser der Franzosen gekrönt?",
+      "a": 1804,
+      "u": "Jahr",
+      "exp": "Napoleon wurde im Dezember 1804 zum Kaiser gekrönt.",
+      "source": "https://www.britannica.com/biography/Napoleon-I"
+    },
+    {
+      "id": "gw-allgemein-004",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr wurde die Verfassung der Vereinigten Staaten unterzeichnet?",
+      "a": 1787,
+      "u": "Jahr",
+      "exp": "Die US-Verfassung wurde im September 1787 unterzeichnet.",
+      "source": "https://www.archives.gov/founding-docs/constitution"
+    },
+    {
+      "id": "gw-allgemein-005",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr wurde der erste iPod von Apple vorgestellt?",
+      "a": 2001,
+      "u": "Jahr",
+      "exp": "Apple stellte den ersten iPod im Oktober 2001 vor.",
+      "source": "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/"
+    },
+    {
+      "id": "gw-allgemein-006",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr stellte IBM seinen ersten Personal Computer vor?",
+      "a": 1981,
+      "u": "Jahr",
+      "exp": "Der IBM Personal Computer 5150 wurde 1981 vorgestellt.",
+      "source": "https://www.ibm.com/history/personal-computer"
+    },
+    {
+      "id": "gw-allgemein-007",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr wurde die erste E-Mail über ein Netzwerk verschickt?",
+      "a": 1971,
+      "u": "Jahr",
+      "exp": "Ray Tomlinson verschickte 1971 die erste Netzwerk-E-Mail.",
+      "source": "https://www.internethalloffame.org/"
+    },
+    {
+      "id": "gw-allgemein-008",
+      "cat": "Technik & Erfindungen",
+      "q": "In welchem Jahr kam die erste Audio-CD auf den Markt?",
+      "a": 1982,
+      "u": "Jahr",
+      "exp": "Die ersten Audio-CDs wurden 1982 in Japan kommerziell veröffentlicht.",
+      "source": "https://www.sony.com/en/SonyInfo/"
+    },
+    {
+      "id": "gw-allgemein-009",
+      "cat": "Kultur & Unterhaltung",
+      "q": "In welchem Jahr erschien das erste Asterix-Comicabenteuer?",
+      "a": 1959,
+      "u": "Jahr",
+      "exp": "Asterix erschien erstmals 1959 in der Zeitschrift Pilote.",
+      "source": "https://www.asterix.com/"
+    },
+    {
+      "id": "gw-allgemein-010",
+      "cat": "Sport",
+      "q": "In welchem Jahr gewann Deutschland erstmals die Fußball-Weltmeisterschaft der Männer?",
+      "a": 1954,
+      "u": "Jahr",
+      "exp": "Deutschland gewann 1954 in Bern erstmals die Fußball-Weltmeisterschaft.",
+      "source": "https://www.fifa.com/tournaments/mens/worldcup/1954switzerland"
+    },
+    {
+      "id": "gw-allgemein-011",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr begann der Erste Weltkrieg?",
+      "a": 1914,
+      "u": "Jahr",
+      "exp": "Der Erste Weltkrieg begann im Sommer 1914.",
+      "source": "https://www.dhm.de/lemo/"
+    },
+    {
+      "id": "gw-allgemein-012",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr sank die Titanic?",
+      "a": 1912,
+      "u": "Jahr",
+      "exp": "Die Titanic sank im April 1912.",
+      "source": "https://www.britannica.com/topic/Titanic"
+    },
+    {
+      "id": "gw-allgemein-013",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr veröffentlichte Martin Luther seine 95 Thesen?",
+      "a": 1517,
+      "u": "Jahr",
+      "exp": "Martin Luther veröffentlichte seine 95 Thesen 1517.",
+      "source": "https://www.britannica.com/event/Reformation"
+    },
+    {
+      "id": "gw-allgemein-014",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr wurde die Organisation der Vereinten Nationen gegründet?",
+      "a": 1945,
+      "u": "Jahr",
+      "exp": "Die UN-Charta trat 1945 in Kraft.",
+      "source": "https://www.un.org/en/about-us/history-of-the-un"
+    },
+    {
+      "id": "gw-allgemein-015",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr wurde die NATO gegründet?",
+      "a": 1949,
+      "u": "Jahr",
+      "exp": "Der Nordatlantikvertrag wurde 1949 unterzeichnet.",
+      "source": "https://www.nato.int/cps/en/natohq/declassified_139339.htm"
+    },
+    {
+      "id": "gw-allgemein-016",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr wurde die Europäische Union offiziell gegründet?",
+      "a": 1993,
+      "u": "Jahr",
+      "exp": "Der Vertrag von Maastricht trat 1993 in Kraft.",
+      "source": "https://european-union.europa.eu/principles-countries-history/history-eu/1990-99_en"
+    },
+    {
+      "id": "gw-allgemein-017",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr wurde der Euro als Bargeld eingeführt?",
+      "a": 2002,
+      "u": "Jahr",
+      "exp": "Euro-Banknoten und -Münzen wurden 2002 eingeführt.",
+      "source": "https://economy-finance.ec.europa.eu/euro/benefits-euro/euro-cash_en"
+    },
+    {
+      "id": "gw-allgemein-018",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr erhielten Frauen in Deutschland das aktive und passive Wahlrecht?",
+      "a": 1918,
+      "u": "Jahr",
+      "exp": "Frauen erhielten in Deutschland 1918 das Wahlrecht.",
+      "source": "https://www.bundestag.de/"
+    },
+    {
+      "id": "gw-allgemein-019",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr wurde Indien unabhängig von Großbritannien?",
+      "a": 1947,
+      "u": "Jahr",
+      "exp": "Indien erlangte am 15. August 1947 seine Unabhängigkeit.",
+      "source": "https://www.britannica.com/place/India"
+    },
+    {
+      "id": "gw-allgemein-020",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr wurde die Volksrepublik China gegründet?",
+      "a": 1949,
+      "u": "Jahr",
+      "exp": "Die Volksrepublik China wurde am 1. Oktober 1949 ausgerufen.",
+      "source": "https://www.britannica.com/place/China"
+    },
+    {
+      "id": "gw-allgemein-021",
+      "cat": "Wissenschaft",
+      "q": "In welchem Jahr gelang den Brüdern Wright der erste kontrollierte Motorflug?",
+      "a": 1903,
+      "u": "Jahr",
+      "exp": "Die Brüder Wright führten 1903 den ersten erfolgreichen Motorflug durch.",
+      "source": "https://www.nps.gov/wrbr/learn/historyculture/the-wright-brothers.htm"
+    },
+    {
+      "id": "gw-allgemein-022",
+      "cat": "Wissenschaft",
+      "q": "In welchem Jahr entdeckte Alexander Fleming das Penicillin?",
+      "a": 1928,
+      "u": "Jahr",
+      "exp": "Fleming entdeckte die antibakterielle Wirkung des Penicillins 1928.",
+      "source": "https://www.nobelprize.org/prizes/medicine/1945/fleming/facts/"
+    },
+    {
+      "id": "gw-allgemein-023",
+      "cat": "Wissenschaft",
+      "q": "In welchem Jahr beschrieben Watson und Crick die Doppelhelix-Struktur der DNA?",
+      "a": 1953,
+      "u": "Jahr",
+      "exp": "Watson und Crick veröffentlichten ihre Beschreibung der DNA-Doppelhelix 1953.",
+      "source": "https://www.nature.com/articles/171737a0"
+    },
+    {
+      "id": "gw-allgemein-024",
+      "cat": "Wissenschaft",
+      "q": "In welchem Jahr fand die erste erfolgreiche Herztransplantation an einem Menschen statt?",
+      "a": 1967,
+      "u": "Jahr",
+      "exp": "Christiaan Barnard führte die erste erfolgreiche menschliche Herztransplantation 1967 durch.",
+      "source": "https://www.britannica.com/science/heart-transplant"
+    },
+    {
+      "id": "gw-allgemein-025",
+      "cat": "Wissenschaft",
+      "q": "In welchem Jahr erreichte der Mensch erstmals den Mond?",
+      "a": 1969,
+      "u": "Jahr",
+      "exp": "Apollo 11 brachte 1969 erstmals Menschen auf die Mondoberfläche.",
+      "source": "https://www.nasa.gov/mission/apollo-11/"
+    },
+    {
+      "id": "gw-allgemein-026",
+      "cat": "Wissenschaft",
+      "q": "In welchem Jahr wurde der erste künstliche Erdsatellit Sputnik 1 gestartet?",
+      "a": 1957,
+      "u": "Jahr",
+      "exp": "Die Sowjetunion startete Sputnik 1 im Oktober 1957.",
+      "source": "https://www.nasa.gov/history/sputnik/"
+    },
+    {
+      "id": "gw-allgemein-027",
+      "cat": "Wissenschaft",
+      "q": "In welchem Jahr wurde das Schaf Dolly geboren?",
+      "a": 1996,
+      "u": "Jahr",
+      "exp": "Dolly wurde 1996 geboren; die erfolgreiche Klonung wurde 1997 bekanntgegeben.",
+      "source": "https://www.nature.com/articles/385810a0"
+    },
+    {
+      "id": "gw-allgemein-028",
+      "cat": "Wissenschaft",
+      "q": "In welchem Jahr wurde das erste Bild eines Schwarzen Lochs veröffentlicht?",
+      "a": 2019,
+      "u": "Jahr",
+      "exp": "Die Event Horizon Telescope Collaboration veröffentlichte das Bild 2019.",
+      "source": "https://eventhorizontelescope.org/"
+    },
+    {
+      "id": "gw-allgemein-029",
+      "cat": "Wissenschaft",
+      "q": "In welchem Jahr wurde der Nobelpreis erstmals verliehen?",
+      "a": 1901,
+      "u": "Jahr",
+      "exp": "Die ersten Nobelpreise wurden 1901 vergeben.",
+      "source": "https://www.nobelprize.org/alfred-nobel/alfred-nobels-will/"
+    },
+    {
+      "id": "gw-allgemein-030",
+      "cat": "Wissenschaft",
+      "q": "In welchem Jahr wurde der Mount Everest erstmals erfolgreich bestiegen?",
+      "a": 1953,
+      "u": "Jahr",
+      "exp": "Hillary und Norgay erreichten 1953 erstmals nachweislich den Gipfel.",
+      "source": "https://www.rgs.org/"
+    },
+    {
+      "id": "gw-allgemein-031",
+      "cat": "Technik & Erfindungen",
+      "q": "In welchem Jahr wurde Google gegründet?",
+      "a": 1998,
+      "u": "Jahr",
+      "exp": "Google wurde 1998 gegründet.",
+      "source": "https://about.google/our-story/"
+    },
+    {
+      "id": "gw-allgemein-032",
+      "cat": "Technik & Erfindungen",
+      "q": "In welchem Jahr wurde Instagram veröffentlicht?",
+      "a": 2010,
+      "u": "Jahr",
+      "exp": "Instagram wurde im Oktober 2010 veröffentlicht.",
+      "source": "https://about.instagram.com/"
+    },
+    {
+      "id": "gw-allgemein-033",
+      "cat": "Technik & Erfindungen",
+      "q": "In welchem Jahr startete Netflix seinen Streamingdienst?",
+      "a": 2007,
+      "u": "Jahr",
+      "exp": "Netflix startete seinen Streamingdienst 2007.",
+      "source": "https://about.netflix.com/"
+    },
+    {
+      "id": "gw-allgemein-034",
+      "cat": "Technik & Erfindungen",
+      "q": "In welchem Jahr wurde Spotify gestartet?",
+      "a": 2008,
+      "u": "Jahr",
+      "exp": "Spotify startete 2008 in Schweden.",
+      "source": "https://newsroom.spotify.com/company-info/"
+    },
+    {
+      "id": "gw-allgemein-035",
+      "cat": "Kultur & Unterhaltung",
+      "q": "In welchem Jahr kam der erste Star-Wars-Kinofilm in die Kinos?",
+      "a": 1977,
+      "u": "Jahr",
+      "exp": "Der erste Star-Wars-Film erschien 1977.",
+      "source": "https://www.starwars.com/films/star-wars-episode-iv-a-new-hope"
+    },
+    {
+      "id": "gw-allgemein-036",
+      "cat": "Kultur & Unterhaltung",
+      "q": "In welchem Jahr kam der erste Teil der Filmtrilogie Der Herr der Ringe ins Kino?",
+      "a": 2001,
+      "u": "Jahr",
+      "exp": "Die Gefährten erschien 2001.",
+      "source": "https://www.warnerbros.com/movies/lord-rings-fellowship-ring"
+    },
+    {
+      "id": "gw-allgemein-037",
+      "cat": "Kultur & Unterhaltung",
+      "q": "In welchem Jahr erschien der Film Jurassic Park?",
+      "a": 1993,
+      "u": "Jahr",
+      "exp": "Jurassic Park kam 1993 in die Kinos.",
+      "source": "https://www.universalpictures.com/"
+    },
+    {
+      "id": "gw-allgemein-038",
+      "cat": "Kultur & Unterhaltung",
+      "q": "In welchem Jahr kam Toy Story als erster vollständig computeranimierter Spielfilm in die Kinos?",
+      "a": 1995,
+      "u": "Jahr",
+      "exp": "Pixars Toy Story erschien 1995.",
+      "source": "https://www.pixar.com/feature-films/toy-story"
+    },
+    {
+      "id": "gw-allgemein-039",
+      "cat": "Kultur & Unterhaltung",
+      "q": "In welchem Jahr wurde das Videospiel Tetris erfunden?",
+      "a": 1984,
+      "u": "Jahr",
+      "exp": "Alexei Paschitnow entwickelte Tetris 1984.",
+      "source": "https://tetris.com/about-us"
+    },
+    {
+      "id": "gw-allgemein-040",
+      "cat": "Kultur & Unterhaltung",
+      "q": "In welchem Jahr erschien das erste Super-Mario-Bros.-Spiel?",
+      "a": 1985,
+      "u": "Jahr",
+      "exp": "Super Mario Bros. erschien 1985 in Japan.",
+      "source": "https://www.nintendo.com/"
+    },
+    {
+      "id": "gw-allgemein-041",
+      "cat": "Sport",
+      "q": "In welchem Jahr fanden die ersten Olympischen Sommerspiele der Neuzeit statt?",
+      "a": 1896,
+      "u": "Jahr",
+      "exp": "Die ersten Olympischen Sommerspiele der Neuzeit fanden 1896 in Athen statt.",
+      "source": "https://olympics.com/ioc/ancient-olympic-games"
+    },
+    {
+      "id": "gw-allgemein-042",
+      "cat": "Sport",
+      "q": "In welchem Jahr wurde die Tour de France erstmals veranstaltet?",
+      "a": 1903,
+      "u": "Jahr",
+      "exp": "Die erste Tour de France fand 1903 statt.",
+      "source": "https://www.letour.fr/en/history"
+    },
+    {
+      "id": "gw-allgemein-043",
+      "cat": "Sport",
+      "q": "In welchem Jahr fanden die Olympischen Sommerspiele erstmals in Deutschland statt?",
+      "a": 1936,
+      "u": "Jahr",
+      "exp": "Die Olympischen Sommerspiele 1936 wurden in Berlin ausgetragen.",
+      "source": "https://olympics.com/en/olympic-games/berlin-1936"
+    },
+    {
+      "id": "gw-allgemein-044",
+      "cat": "Bauwerke & Orte",
+      "q": "In welchem Jahr wurde der Eiffelturm eröffnet?",
+      "a": 1889,
+      "u": "Jahr",
+      "exp": "Der Eiffelturm wurde 1889 in Paris eröffnet.",
+      "source": "https://www.toureiffel.paris/en/the-monument/history"
+    },
+    {
+      "id": "gw-allgemein-045",
+      "cat": "Bauwerke & Orte",
+      "q": "In welchem Jahr wurde die Freiheitsstatue in New York eingeweiht?",
+      "a": 1886,
+      "u": "Jahr",
+      "exp": "Die Freiheitsstatue wurde 1886 eingeweiht.",
+      "source": "https://www.nps.gov/stli/learn/historyculture/index.htm"
+    },
+    {
+      "id": "gw-allgemein-046",
+      "cat": "Bauwerke & Orte",
+      "q": "In welchem Jahr wurde der Panamakanal offiziell eröffnet?",
+      "a": 1914,
+      "u": "Jahr",
+      "exp": "Der Panamakanal wurde im August 1914 eröffnet.",
+      "source": "https://pancanal.com/en/history-of-the-panama-canal/"
+    },
+    {
+      "id": "gw-allgemein-047",
+      "cat": "Bauwerke & Orte",
+      "q": "In welchem Jahr wurde die erste U-Bahn der Welt in London eröffnet?",
+      "a": 1863,
+      "u": "Jahr",
+      "exp": "Die Metropolitan Railway nahm 1863 den Betrieb auf.",
+      "source": "https://www.ltmuseum.co.uk/collections/stories/transport/metropolitan-railway"
+    },
+    {
+      "id": "gw-allgemein-048",
+      "cat": "Ereignisse",
+      "q": "In welchem Jahr ereignete sich die Reaktorkatastrophe von Tschernobyl?",
+      "a": 1986,
+      "u": "Jahr",
+      "exp": "Der Reaktorunfall von Tschernobyl ereignete sich im April 1986.",
+      "source": "https://www.iaea.org/newscenter/focus/chernobyl"
+    },
+    {
+      "id": "gw-allgemein-049",
+      "cat": "Ereignisse",
+      "q": "In welchem Jahr stufte die WHO COVID-19 als Pandemie ein?",
+      "a": 2020,
+      "u": "Jahr",
+      "exp": "Die WHO charakterisierte COVID-19 im März 2020 als Pandemie.",
+      "source": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+    },
+    {
+      "id": "gw-allgemein-050",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr wurde der Suezkanal eröffnet?",
+      "a": 1869,
+      "u": "Jahr",
+      "exp": "Der Suezkanal wurde im November 1869 feierlich eröffnet.",
+      "source": "https://www.britannica.com/topic/Suez-Canal"
     }
   ]
 }
