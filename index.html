@@ -1860,6 +1860,8 @@
     #screen-lastchat .lcs-title{text-shadow:0 3px 18px #000,0 0 20px #000}
 
     .lcs-shell{width:100%;max-width:820px;margin:0 auto;text-align:center;padding:8px 0 14px;font-family:var(--font-main)}
+    /* Desktop: nur die aktive Spielansicht auf die Standardbreite der anderen Spiele bringen. Startansicht und Mobile bleiben unverändert. */
+    @media (min-width:601px){#screen-lastchat .lcs-shell:not(.intro){max-width:900px}}
     .lcs-shell.intro .lcs-timer-row,.lcs-shell.intro .lcs-stats,.lcs-shell.intro .lcs-status{display:none}
     .lcs-shell.result-view .lcs-timer-row,.lcs-shell.result-view .lcs-status,.lcs-shell.result-view #lcs-options{display:none!important}
     .lcs-shell.result-view.solo-answer-reveal #lcs-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
