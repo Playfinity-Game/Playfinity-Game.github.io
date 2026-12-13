@@ -31,7 +31,7 @@ async function loadBattleWordfinityPuzzle(room){
  const manifest=await manifestResponse.json();
  const entries=Array.isArray(manifest)?manifest:manifest?.entries;
  if(!Array.isArray(entries)||!entries.length)throw new Error("Wordfinity-Rätselindex ist ungültig.");
- const candidates=entries.filter(e=>Number.isInteger(Number(e?.id))&&Number(e.id)>0&&typeof e.datei==="string"&&e.datei.startsWith("raetsel/")&&typeof e.zielwort==="string"&&typeof e.kategorie==="string");
+ const candidates=entries.filter(e=>e?.zielwort_entfernt!==true&&Number.isInteger(Number(e?.id))&&Number(e.id)>0&&typeof e.datei==="string"&&e.datei.startsWith("raetsel/")&&typeof e.zielwort==="string"&&typeof e.kategorie==="string");
  for(let attempt=0;attempt<Math.min(12,candidates.length);attempt++){
   const entry=candidates[Math.floor(Math.random()*candidates.length)];
   const url="https://dinaj-1992.github.io/wordfinity-daten/"+entry.datei.split("/").map(encodeURIComponent).join("/");
