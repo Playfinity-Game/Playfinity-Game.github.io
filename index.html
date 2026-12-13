@@ -3387,16 +3387,25 @@
           const title=document.createElement('div');title.dataset.resultTitle='true';title.style.cssText='font-size:clamp(20px,5vw,30px);font-weight:1000;letter-spacing:.08em;margin:8px 0 12px;text-transform:uppercase';
           const matchup=document.createElement('div');matchup.dataset.resultMatch='true';matchup.style.cssText='font-size:clamp(13px,3vw,17px);font-weight:850;letter-spacing:.08em;overflow-wrap:anywhere;margin:8px 0 12px;color:#cbd5e1;text-transform:uppercase';
           const answer=document.createElement('div');answer.dataset.resultAnswer='true';answer.style.cssText='margin-top:16px;font-size:clamp(14px,3.5vw,20px);font-weight:950;letter-spacing:.08em;color:#a7f3d0;overflow-wrap:anywhere;text-transform:uppercase';
-          const nextButton=document.createElement('button');nextButton.type='button';nextButton.dataset.nextReady='true';nextButton.style.cssText='display:block;width:100%;margin-top:20px;padding:13px 16px;border:0;border-radius:12px;background:linear-gradient(90deg,#0891b2,#2563eb);color:#fff;font-size:16px;font-weight:950;cursor:pointer';nextButton.addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'next-ready'}));card.append(brand,score,title,matchup,answer,nextButton);panel.appendChild(card);document.body.appendChild(panel);
+          const winner=document.createElement('div');winner.dataset.resultWinner='true';winner.style.cssText='margin-top:12px;padding:11px 12px;border:1px solid rgba(52,211,153,.35);border-radius:11px;background:rgba(16,185,129,.09);color:#a7f3d0;font-size:clamp(13px,3vw,16px);font-weight:900;line-height:1.45;overflow-wrap:anywhere';
+          const nextButton=document.createElement('button');nextButton.type='button';nextButton.dataset.nextReady='true';nextButton.style.cssText='display:block;width:100%;margin-top:20px;padding:13px 16px;border:0;border-radius:12px;background:linear-gradient(90deg,#0891b2,#2563eb);color:#fff;font-size:16px;font-weight:950;cursor:pointer';nextButton.addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'next-ready'}));
+          const rematchButton=document.createElement('button');rematchButton.type='button';rematchButton.dataset.rematchReady='true';rematchButton.style.cssText='display:block;width:100%;margin-top:10px;padding:13px 16px;border:1px solid rgba(192,132,252,.75);border-radius:12px;background:linear-gradient(90deg,#6d28d9,#9333ea);color:#fff;font-size:16px;font-weight:950;cursor:pointer';rematchButton.addEventListener('click',()=>PlayfinityPlayerPresence.sendBattle({action:'rematch-ready'}));
+          card.append(brand,score,title,matchup,winner,answer,nextButton,rematchButton);panel.appendChild(card);document.body.appendChild(panel);
         }
         panel.hidden=false;panel.style.display='flex';
-        const title=panel.querySelector('[data-result-title]'),matchup=panel.querySelector('[data-result-match]'),score=panel.querySelector('[data-result-score]'),answer=panel.querySelector('[data-result-answer]'),nextButton=panel.querySelector('[data-next-ready]');
-        if(finished){const winningTeam=hostScore>=5?'host':'guest';title.textContent=battle.you===winningTeam?'DU HAST GEWONNEN!':'DIE RUNDE IST VERLOREN';title.style.color=battle.you===winningTeam?'#86efac':'#fca5a5';nextButton.hidden=true;}
-        else{title.textContent='PUNKTSTAND';title.style.color='#67e8f9';nextButton.hidden=false;}
+        const title=panel.querySelector('[data-result-title]'),matchup=panel.querySelector('[data-result-match]'),score=panel.querySelector('[data-result-score]'),answer=panel.querySelector('[data-result-answer]'),winner=panel.querySelector('[data-result-winner]'),nextButton=panel.querySelector('[data-next-ready]'),rematchButton=panel.querySelector('[data-rematch-ready]');
+        if(finished){const winningTeam=hostScore>=5?'host':'guest';title.textContent=battle.you===winningTeam?'DU HAST GEWONNEN!':'DIE RUNDE IST VERLOREN';title.style.color=battle.you===winningTeam?'#86efac':'#fca5a5';nextButton.hidden=true;rematchButton.hidden=false;}
+        else{title.textContent='PUNKTSTAND';title.style.color='#67e8f9';nextButton.hidden=false;rematchButton.hidden=true;}
         const ownReady=!!battle.nextReady?.[battle.you];
         if(!finished){const loading=!!battle.nextRoundStarting;nextButton.disabled=ownReady||loading;nextButton.textContent=loading?'⏳ NÄCHSTE RUNDE WIRD GELADEN …':ownReady?'✓ BEREIT – WARTE AUF GEGNER':'WEITER – BEREIT';nextButton.style.opacity=ownReady||loading?'.7':'1';}
+        const ownRematchReady=!!battle.rematchReady?.[battle.you];
+        if(finished){rematchButton.disabled=ownRematchReady;rematchButton.textContent=ownRematchReady?'✓ REVANCHE ANGEFRAGT – WARTE AUF GEGNER':'↻ REVANCHE – NEUES MATCH';rematchButton.style.opacity=ownRematchReady?'.72':'1';}
         matchup.textContent='@'+host+' VS @'+guest;
         score.textContent=hostScore+' : '+guestScore;
+        const last=battle.lastGuess||{};
+        const winningName=String(last.player||'').trim();
+        const winningTeam=last.winner||last.team;
+        if(winner){if(last.correct&&winningName){const teamName=winningTeam==='host'?host:winningTeam==='guest'?guest:'';winner.textContent='🏆 ERRATEN VON: '+winningName+(teamName?' · TEAM @'+teamName:'');winner.hidden=false;}else if(battle.roundEnded){winner.textContent=last.allTeamsFailed?'NIEMAND HAT DAS WORT ERRATEN':'IN DIESER RUNDE KEINER ERFOLGREICH';winner.hidden=false;}else{winner.textContent='';winner.hidden=true;}}
         const revealed=String(battle.revealWord||battle.hangmann?.revealWord||'').trim();answer.textContent=revealed?'LÖSUNG DES RÄTSELS: '+revealed:'';answer.hidden=!revealed;
       }
       async function applySharedPuzzle(battle){
