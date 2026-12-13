@@ -3080,6 +3080,456 @@
       "u": "Kilometern pro Stunde",
       "exp": "In Deutschland dürfen Elektrokleinstfahrzeuge bauartbedingt höchstens 20 Kilometer pro Stunde fahren.",
       "source": "https://www.gesetze-im-internet.de/ekfv/"
+    },
+    {
+      "id": "gw-modern-051",
+      "cat": "Apps & Social Media",
+      "q": "In welchem Jahr startete Meta die Plattform Threads?",
+      "a": 2023,
+      "u": "Jahr",
+      "exp": "Meta startete Threads im Juli 2023.",
+      "source": "https://about.fb.com/news/2023/07/introducing-threads-new-app-text-sharing/"
+    },
+    {
+      "id": "gw-modern-052",
+      "cat": "Apps & Social Media",
+      "q": "In welchem Jahr wurde Bluesky für die Öffentlichkeit geöffnet?",
+      "a": 2024,
+      "u": "Jahr",
+      "exp": "Bluesky öffnete seinen Dienst im Februar 2024 für die Öffentlichkeit.",
+      "source": "https://bsky.social/about/blog"
+    },
+    {
+      "id": "gw-modern-053",
+      "cat": "Apps & Social Media",
+      "q": "In welchem Jahr wurde BeReal erstmals veröffentlicht?",
+      "a": 2020,
+      "u": "Jahr",
+      "exp": "BeReal wurde im Jahr 2020 veröffentlicht.",
+      "source": "https://bereal.com/"
+    },
+    {
+      "id": "gw-modern-054",
+      "cat": "Apps & Social Media",
+      "q": "In welchem Jahr wurde Telegram gestartet?",
+      "a": 2013,
+      "u": "Jahr",
+      "exp": "Telegram wurde im August 2013 gestartet.",
+      "source": "https://telegram.org/"
+    },
+    {
+      "id": "gw-modern-055",
+      "cat": "Apps & Social Media",
+      "q": "In welchem Jahr wurde Mastodon veröffentlicht?",
+      "a": 2016,
+      "u": "Jahr",
+      "exp": "Mastodon wurde im Jahr 2016 veröffentlicht.",
+      "source": "https://joinmastodon.org/"
+    },
+    {
+      "id": "gw-modern-056",
+      "cat": "Künstliche Intelligenz",
+      "q": "In welchem Jahr stellte Google Gemini erstmals als KI-Modell vor?",
+      "a": 2023,
+      "u": "Jahr",
+      "exp": "Google stellte Gemini im Dezember 2023 erstmals vor.",
+      "source": "https://blog.google/technology/google-deepmind/google-gemini-ai/"
+    },
+    {
+      "id": "gw-modern-057",
+      "cat": "Künstliche Intelligenz",
+      "q": "In welchem Jahr wurde Microsoft Copilot erstmals als Bing Chat vorgestellt?",
+      "a": 2023,
+      "u": "Jahr",
+      "exp": "Microsoft stellte Bing Chat im Februar 2023 vor; später wurde der Assistent in Copilot umbenannt.",
+      "source": "https://blogs.microsoft.com/blog/2023/02/07/reinventing-search-with-a-new-ai-powered-microsoft-bing-and-edge/"
+    },
+    {
+      "id": "gw-modern-058",
+      "cat": "Künstliche Intelligenz",
+      "q": "In welchem Jahr veröffentlichte OpenAI die erste Version des Bildgenerators DALL·E?",
+      "a": 2021,
+      "u": "Jahr",
+      "exp": "OpenAI stellte DALL·E im Januar 2021 vor.",
+      "source": "https://openai.com/index/dall-e/"
+    },
+    {
+      "id": "gw-modern-059",
+      "cat": "Künstliche Intelligenz",
+      "q": "In welchem Jahr wurde GitHub Copilot allgemein verfügbar?",
+      "a": 2022,
+      "u": "Jahr",
+      "exp": "GitHub Copilot wurde im Juni 2022 allgemein verfügbar.",
+      "source": "https://github.blog/news-insights/product-news/github-copilot-is-generally-available-to-all-developers/"
+    },
+    {
+      "id": "gw-modern-060",
+      "cat": "Technik",
+      "q": "In welchem Jahr veröffentlichte Microsoft Windows 11?",
+      "a": 2021,
+      "u": "Jahr",
+      "exp": "Microsoft veröffentlichte Windows 11 im Oktober 2021.",
+      "source": "https://blogs.windows.com/windowsexperience/2021/10/04/windows-11-is-now-available/"
+    },
+    {
+      "id": "gw-modern-061",
+      "cat": "Technik",
+      "q": "In welchem Jahr stellte Apple den M1-Chip vor?",
+      "a": 2020,
+      "u": "Jahr",
+      "exp": "Apple stellte den M1-Chip im November 2020 vor.",
+      "source": "https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/"
+    },
+    {
+      "id": "gw-modern-062",
+      "cat": "Technik",
+      "q": "In welchem Jahr kam der Raspberry Pi erstmals auf den Markt?",
+      "a": 2012,
+      "u": "Jahr",
+      "exp": "Der erste Raspberry Pi kam im Februar 2012 auf den Markt.",
+      "source": "https://www.raspberrypi.com/news/ten-years-of-raspberry-pi/"
+    },
+    {
+      "id": "gw-modern-063",
+      "cat": "Technik",
+      "q": "In welchem Jahr wurde Wi-Fi 6E erstmals zertifiziert?",
+      "a": 2021,
+      "u": "Jahr",
+      "exp": "Die Wi-Fi Alliance startete die Wi-Fi-6E-Zertifizierung im Januar 2021.",
+      "source": "https://www.wi-fi.org/news-events/newsroom/wi-fi-certified-6e"
+    },
+    {
+      "id": "gw-modern-064",
+      "cat": "Technik",
+      "q": "In welchem Jahr startete der kommerzielle 5G-Betrieb in Deutschland?",
+      "a": 2019,
+      "u": "Jahr",
+      "exp": "In Deutschland starteten Mobilfunkanbieter 2019 erste kommerzielle 5G-Angebote.",
+      "source": "https://www.bundesnetzagentur.de/"
+    },
+    {
+      "id": "gw-modern-065",
+      "cat": "Technik",
+      "q": "Wie viele Megapixel hat die Hauptkamera des iPhone 15?",
+      "a": 48,
+      "u": "Megapixel",
+      "exp": "Die Hauptkamera des iPhone 15 hat eine Auflösung von 48 Megapixeln.",
+      "source": "https://www.apple.com/iphone-15/specs/"
+    },
+    {
+      "id": "gw-modern-066",
+      "cat": "Technik",
+      "q": "Wie viele Megapixel hat die Hauptkamera des iPhone 16?",
+      "a": 48,
+      "u": "Megapixel",
+      "exp": "Die Hauptkamera des iPhone 16 hat eine Auflösung von 48 Megapixeln.",
+      "source": "https://www.apple.com/iphone-16/specs/"
+    },
+    {
+      "id": "gw-modern-067",
+      "cat": "Technik",
+      "q": "Wie viele Zoll misst das Display des iPhone 16 in der Diagonale?",
+      "a": 6.1,
+      "u": "Zoll",
+      "exp": "Das Display des iPhone 16 misst diagonal 6,1 Zoll.",
+      "source": "https://www.apple.com/iphone-16/specs/"
+    },
+    {
+      "id": "gw-modern-068",
+      "cat": "Technik",
+      "q": "Wie viele Gigabyte Arbeitsspeicher besitzt das Basismodell der PlayStation 5?",
+      "a": 16,
+      "u": "Gigabyte",
+      "exp": "Das Basismodell der PlayStation 5 verfügt über 16 Gigabyte GDDR6-Arbeitsspeicher.",
+      "source": "https://www.playstation.com/ps5/"
+    },
+    {
+      "id": "gw-modern-069",
+      "cat": "Technik",
+      "q": "Wie viele Terabyte Speicherplatz bietet die Standard-SSD der PlayStation 5 Slim ungefähr?",
+      "a": 1,
+      "u": "Terabyte",
+      "exp": "Die PS5 Slim ist mit einer SSD mit rund 1 Terabyte Speicherplatz ausgestattet.",
+      "source": "https://www.playstation.com/ps5/"
+    },
+    {
+      "id": "gw-modern-070",
+      "cat": "Technik",
+      "q": "Wie viele Gigabyte internen Speicher hat das Standardmodell des Steam Deck LCD?",
+      "a": 256,
+      "u": "Gigabyte",
+      "exp": "Das ursprüngliche Standardmodell des Steam Deck LCD wurde mit 256 Gigabyte SSD-Speicher angeboten.",
+      "source": "https://www.steamdeck.com/en/"
+    },
+    {
+      "id": "gw-modern-071",
+      "cat": "Gaming",
+      "q": "In welchem Jahr erschien das Steam Deck erstmals?",
+      "a": 2022,
+      "u": "Jahr",
+      "exp": "Valve brachte das Steam Deck im Februar 2022 auf den Markt.",
+      "source": "https://www.steamdeck.com/en/"
+    },
+    {
+      "id": "gw-modern-072",
+      "cat": "Gaming",
+      "q": "In welchem Jahr erschien die PlayStation VR2?",
+      "a": 2023,
+      "u": "Jahr",
+      "exp": "Sony veröffentlichte PlayStation VR2 im Februar 2023.",
+      "source": "https://blog.playstation.com/2023/02/22/playstation-vr2-launches-today/"
+    },
+    {
+      "id": "gw-modern-073",
+      "cat": "Gaming",
+      "q": "In welchem Jahr erschien das Rollenspiel Baldur’s Gate 3 vollständig?",
+      "a": 2023,
+      "u": "Jahr",
+      "exp": "Baldur’s Gate 3 verließ im August 2023 den Early Access.",
+      "source": "https://baldursgate3.game/"
+    },
+    {
+      "id": "gw-modern-074",
+      "cat": "Gaming",
+      "q": "In welchem Jahr wurde Valorant offiziell veröffentlicht?",
+      "a": 2020,
+      "u": "Jahr",
+      "exp": "Riot Games veröffentlichte Valorant im Juni 2020.",
+      "source": "https://playvalorant.com/"
+    },
+    {
+      "id": "gw-modern-075",
+      "cat": "Gaming",
+      "q": "In welchem Jahr erschien Genshin Impact?",
+      "a": 2020,
+      "u": "Jahr",
+      "exp": "Genshin Impact wurde im September 2020 veröffentlicht.",
+      "source": "https://genshin.hoyoverse.com/"
+    },
+    {
+      "id": "gw-modern-076",
+      "cat": "Gaming",
+      "q": "In welchem Jahr erschien Elden Ring?",
+      "a": 2022,
+      "u": "Jahr",
+      "exp": "Elden Ring erschien im Februar 2022.",
+      "source": "https://en.bandainamcoent.eu/elden-ring/elden-ring"
+    },
+    {
+      "id": "gw-modern-077",
+      "cat": "Gaming",
+      "q": "In welchem Jahr erschien Hogwarts Legacy?",
+      "a": 2023,
+      "u": "Jahr",
+      "exp": "Hogwarts Legacy erschien im Februar 2023 für die ersten Plattformen.",
+      "source": "https://www.hogwartslegacy.com/"
+    },
+    {
+      "id": "gw-modern-078",
+      "cat": "Gaming",
+      "q": "In welchem Jahr wurde Xbox Game Pass gestartet?",
+      "a": 2017,
+      "u": "Jahr",
+      "exp": "Microsoft startete Xbox Game Pass im Juni 2017.",
+      "source": "https://news.xbox.com/"
+    },
+    {
+      "id": "gw-modern-079",
+      "cat": "Streaming",
+      "q": "In welchem Jahr startete Disney+ in den USA?",
+      "a": 2019,
+      "u": "Jahr",
+      "exp": "Disney+ startete in den USA im November 2019.",
+      "source": "https://thewaltdisneycompany.com/"
+    },
+    {
+      "id": "gw-modern-080",
+      "cat": "Streaming",
+      "q": "In welchem Jahr startete Apple TV+?",
+      "a": 2019,
+      "u": "Jahr",
+      "exp": "Apple TV+ startete im November 2019.",
+      "source": "https://www.apple.com/tv-pr/"
+    },
+    {
+      "id": "gw-modern-081",
+      "cat": "Streaming",
+      "q": "In welchem Jahr startete Paramount+ in den USA unter diesem Namen?",
+      "a": 2021,
+      "u": "Jahr",
+      "exp": "Der Streamingdienst Paramount+ startete in den USA im März 2021 unter diesem Namen.",
+      "source": "https://www.paramountplus.com/"
+    },
+    {
+      "id": "gw-modern-082",
+      "cat": "Streaming",
+      "q": "In welchem Jahr startete RTL+ unter diesem Namen?",
+      "a": 2021,
+      "u": "Jahr",
+      "exp": "Der deutsche Streamingdienst TVNOW wurde im November 2021 in RTL+ umbenannt.",
+      "source": "https://media.rtl.com/"
+    },
+    {
+      "id": "gw-modern-083",
+      "cat": "Raumfahrt",
+      "q": "In welchem Jahr wurde das James-Webb-Weltraumteleskop gestartet?",
+      "a": 2021,
+      "u": "Jahr",
+      "exp": "Das James-Webb-Weltraumteleskop startete am 25. Dezember 2021.",
+      "source": "https://science.nasa.gov/mission/webb/"
+    },
+    {
+      "id": "gw-modern-084",
+      "cat": "Raumfahrt",
+      "q": "In welchem Jahr veröffentlichte die NASA die ersten wissenschaftlichen Bilder des James-Webb-Teleskops?",
+      "a": 2022,
+      "u": "Jahr",
+      "exp": "Die NASA veröffentlichte die ersten wissenschaftlichen Bilder des James-Webb-Teleskops im Juli 2022.",
+      "source": "https://science.nasa.gov/mission/webb/"
+    },
+    {
+      "id": "gw-modern-085",
+      "cat": "Raumfahrt",
+      "q": "In welchem Jahr fand der erste Flug des NASA-Mondprogramms Artemis statt?",
+      "a": 2022,
+      "u": "Jahr",
+      "exp": "Artemis I startete im November 2022 als unbemannte Mondmission.",
+      "source": "https://www.nasa.gov/mission/artemis-i/"
+    },
+    {
+      "id": "gw-modern-086",
+      "cat": "Raumfahrt",
+      "q": "In welchem Jahr traf die NASA-Sonde DART gezielt einen Asteroidenmond?",
+      "a": 2022,
+      "u": "Jahr",
+      "exp": "Die DART-Mission traf im September 2022 den Asteroidenmond Dimorphos.",
+      "source": "https://science.nasa.gov/mission/dart/"
+    },
+    {
+      "id": "gw-modern-087",
+      "cat": "Mobilität",
+      "q": "Wie viele Kilometer pro Stunde darf ein E-Scooter in Deutschland bauartbedingt höchstens fahren?",
+      "a": 20,
+      "u": "Kilometer pro Stunde",
+      "exp": "Für Elektrokleinstfahrzeuge wie E-Scooter gilt in Deutschland eine bauartbedingte Höchstgeschwindigkeit von 20 Kilometern pro Stunde.",
+      "source": "https://www.gesetze-im-internet.de/ekfv/"
+    },
+    {
+      "id": "gw-modern-088",
+      "cat": "Mobilität",
+      "q": "Wie viele Kilowattstunden Energie speichert eine Tesla-Powerwall 3 ungefähr?",
+      "a": 13.5,
+      "u": "Kilowattstunden",
+      "exp": "Die nutzbare Speicherkapazität der Tesla Powerwall 3 beträgt 13,5 Kilowattstunden.",
+      "source": "https://www.tesla.com/powerwall"
+    },
+    {
+      "id": "gw-modern-089",
+      "cat": "Mobilität",
+      "q": "Wie viele Kilometer Reichweite nennt Tesla für das Model 3 mit großer Reichweite nach WLTP ungefähr?",
+      "a": 629,
+      "u": "Kilometer",
+      "exp": "Tesla nennt für bestimmte Model-3-Versionen mit großer Reichweite eine WLTP-Reichweite von bis zu rund 629 Kilometern; Werte können je nach Modelljahr und Ausstattung abweichen.",
+      "source": "https://www.tesla.com/model3"
+    },
+    {
+      "id": "gw-modern-090",
+      "cat": "Technik",
+      "q": "Wie viele Gigabit pro Sekunde erreicht USB4 Version 2.0 maximal?",
+      "a": 80,
+      "u": "Gigabit pro Sekunde",
+      "exp": "USB4 Version 2.0 unterstützt eine Datenrate von bis zu 80 Gigabit pro Sekunde.",
+      "source": "https://www.usb.org/"
+    },
+    {
+      "id": "gw-modern-091",
+      "cat": "Technik",
+      "q": "Wie viele Megabit pro Sekunde beträgt die maximale Datenrate von Bluetooth Classic EDR?",
+      "a": 3,
+      "u": "Megabit pro Sekunde",
+      "exp": "Bluetooth Enhanced Data Rate erreicht brutto bis zu 3 Megabit pro Sekunde.",
+      "source": "https://www.bluetooth.com/learn-about-bluetooth/tech-overview/"
+    },
+    {
+      "id": "gw-modern-092",
+      "cat": "Technik",
+      "q": "Wie viele Bit pro Sekunde entsprechen einem Gigabit pro Sekunde?",
+      "a": 1000000000,
+      "u": "Bit pro Sekunde",
+      "exp": "Ein Gigabit pro Sekunde entspricht einer Milliarde Bit pro Sekunde.",
+      "source": "https://www.itu.int/"
+    },
+    {
+      "id": "gw-modern-093",
+      "cat": "Technik",
+      "q": "Wie viele Gigabyte entsprechen einem Terabyte im dezimalen Einheitensystem?",
+      "a": 1000,
+      "u": "Gigabyte",
+      "exp": "Im dezimalen Einheitensystem entspricht ein Terabyte 1.000 Gigabyte.",
+      "source": "https://www.nist.gov/pml/owm/metric-si-prefixes"
+    },
+    {
+      "id": "gw-modern-094",
+      "cat": "Technik",
+      "q": "Wie viele Kilobyte entsprechen einem Megabyte im dezimalen Einheitensystem?",
+      "a": 1000,
+      "u": "Kilobyte",
+      "exp": "Im dezimalen Einheitensystem entspricht ein Megabyte 1.000 Kilobyte.",
+      "source": "https://www.nist.gov/pml/owm/metric-si-prefixes"
+    },
+    {
+      "id": "gw-modern-095",
+      "cat": "Technik",
+      "q": "Wie viele Zentimeter beträgt die Diagonale eines 55-Zoll-Fernsehers ungefähr?",
+      "a": 139.7,
+      "u": "Zentimeter",
+      "exp": "Ein 55-Zoll-Bildschirm hat eine Diagonale von rund 139,7 Zentimetern.",
+      "source": "https://www.nist.gov/pml/owm/metric-si-prefixes"
+    },
+    {
+      "id": "gw-modern-096",
+      "cat": "Technik",
+      "q": "Wie viele Pixel hat ein 4K-UHD-Bild in der Breite?",
+      "a": 3840,
+      "u": "Pixel",
+      "exp": "Die horizontale Auflösung von 4K-UHD beträgt 3.840 Pixel.",
+      "source": "https://www.itu.int/rec/R-REC-BT.2020"
+    },
+    {
+      "id": "gw-modern-097",
+      "cat": "Technik",
+      "q": "Wie viele Pixel hat ein 4K-UHD-Bild in der Höhe?",
+      "a": 2160,
+      "u": "Pixel",
+      "exp": "Die vertikale Auflösung von 4K-UHD beträgt 2.160 Pixel.",
+      "source": "https://www.itu.int/rec/R-REC-BT.2020"
+    },
+    {
+      "id": "gw-modern-098",
+      "cat": "Technik",
+      "q": "Wie viele Hertz Bildwiederholrate bietet ein Bildschirm mit 120-Hz-Technik pro Sekunde?",
+      "a": 120,
+      "u": "Hertz",
+      "exp": "Ein 120-Hertz-Bildschirm kann das Bild bis zu 120-mal pro Sekunde aktualisieren.",
+      "source": "https://www.displayport.org/"
+    },
+    {
+      "id": "gw-modern-099",
+      "cat": "Technik",
+      "q": "Wie viele Millisekunden entsprechen einer Sekunde?",
+      "a": 1000,
+      "u": "Millisekunden",
+      "exp": "Eine Sekunde entspricht 1.000 Millisekunden.",
+      "source": "https://www.nist.gov/pml/owm/metric-si-prefixes"
+    },
+    {
+      "id": "gw-modern-100",
+      "cat": "Technik",
+      "q": "Wie viele Meter legt Licht im Vakuum in einer Sekunde ungefähr zurück?",
+      "a": 299792458,
+      "u": "Meter",
+      "exp": "Licht legt im Vakuum in einer Sekunde exakt 299.792.458 Meter zurück.",
+      "source": "https://www.nist.gov/si-redefinition/meter"
     }
   ]
 }
