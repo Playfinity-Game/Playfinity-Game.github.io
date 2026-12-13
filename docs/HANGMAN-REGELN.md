@@ -13,14 +13,14 @@ Jeder Eintrag in `words` besteht aus:
 - Mehrteilige Begriffe werden zusammengeschrieben.
 - Keine Leerzeichen und keine Bindestriche in den Wörtern.
 - Keine Satzzeichen oder sonstigen Trennzeichen.
-- Bestehende deutsche Begriffe dürfen deutsche Buchstaben wie Ä, Ö, Ü und ß enthalten, sofern sie vom Spiel akzeptiert werden.
+- Deutsche Buchstaben einschließlich Ä, Ö, Ü und ß sind erlaubt.
 - Neue Einträge dürfen keine bereits vorhandenen Wörter duplizieren.
 
 ## Sonderregel für die Kategorie „Weltmarken“
 
 - Kategoriename exakt: `Weltmarken`.
-- Einträge bestehen ausschließlich aus den ASCII-Buchstaben A–Z (keine Umlaute).
-- Keine Leerzeichen, Bindestriche, Zahlen oder Sonderzeichen.
+- Erlaubt sind Buchstaben einschließlich Ä, Ö, Ü und ß.
+- Keine Leerzeichen, Bindestriche, Zahlen oder Satz-/Sonderzeichen.
 - Zusammengesetzte Marken- und Produktnamen werden ohne Trennzeichen geschrieben, zum Beispiel `CocaCola`, `McDonalds` oder `PlayStation`.
 
 Vor dem Ergänzen neuer Wörter immer auf Duplikate prüfen und die bestehende JSON-Struktur beibehalten.
