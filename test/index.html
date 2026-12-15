@@ -5958,3 +5958,26 @@
 </style>
 
 
+
+<style id="wordchaos-mobile-layout-correction">
+/* Kopfzeile bleibt unverändert: originales PLAYFINITY-Logo und Original-Animation. */
+#screen-wordchaos .wc-game-title{display:flex!important;justify-content:center;align-items:center;gap:.08em;color:inherit!important;background:none!important;-webkit-text-fill-color:initial!important;text-shadow:none!important}
+#screen-wordchaos .wc-game-title .wc-word{color:#ff4545!important;text-shadow:0 0 16px rgba(255,69,69,.32)}
+#screen-wordchaos .wc-game-title .wc-chaos{color:#ffd000!important;text-shadow:0 0 16px rgba(255,208,0,.28)}
+@media(max-width:600px){
+ #screen-wordchaos{box-sizing:border-box!important;height:auto!important;min-height:calc(100dvh - 58px)!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;padding:6px 10px max(16px,env(safe-area-inset-bottom))!important}
+ #screen-wordchaos .wc-native{box-sizing:border-box!important;width:100%!important;max-width:440px!important;height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;margin:0 auto!important;padding:0 0 12px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important}
+ #screen-wordchaos .wc-game-title{width:100%!important;margin:0 auto 2px!important;font-size:clamp(1.25rem,6vw,1.65rem)!important;line-height:1.15!important;letter-spacing:.12em!important;flex:0 0 auto!important}
+ #screen-wordchaos .wc-action-box{flex:0 0 auto!important;margin:0 auto 2px!important}
+ #screen-wordchaos .wc-crossword{box-sizing:border-box!important;width:min(100%,390px)!important;max-width:100%!important;margin:0 auto!important}
+ #screen-wordchaos .wc-wheel-panel{width:100%!important;min-height:0!important;flex:0 0 auto!important;margin:0 auto!important}
+ #screen-wordchaos .wc-wheel{width:min(58vw, min(230px, 30dvh))!important;height:min(58vw, min(230px, 30dvh))!important;min-width:154px!important;min-height:154px!important;max-width:230px!important;max-height:230px!important;flex:0 0 auto!important;margin:0 auto 4px!important}
+ #screen-wordchaos .wc-btn-row{flex:0 0 auto!important}
+}
+@media(max-width:380px){#screen-wordchaos .wc-native{gap:4px!important}#screen-wordchaos .wc-wheel{width:154px!important;height:154px!important;min-width:154px!important;min-height:154px!important}}
+@media(max-height:650px) and (max-width:600px){
+ #screen-wordchaos{min-height:calc(100dvh - 54px)!important}
+ #screen-wordchaos .wc-native{gap:3px!important}
+ #screen-wordchaos .wc-wheel{width:clamp(145px,26dvh,180px)!important;height:clamp(145px,26dvh,180px)!important;min-width:145px!important;min-height:145px!important}
+}
+</style>
