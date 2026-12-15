@@ -5822,3 +5822,38 @@
   #screen-wordchaos .wc-wheel{width:clamp(130px,22dvh,170px)!important;height:clamp(130px,22dvh,170px)!important;max-width:min(68vw,170px)!important;max-height:22dvh!important}
 }
 </style>
+
+
+<style id="wordchaos-actions-visibility-override">
+#screen-wordchaos .wc-native>.wc-action-box{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;inset:auto!important;transform:none!important;
+  order:0!important;z-index:999!important;flex:0 0 auto!important;
+  width:auto!important;min-width:104px;min-height:44px!important;height:auto!important;
+  margin:8px auto 12px!important;padding:0!important;
+  overflow:visible!important;align-items:center!important;justify-content:center!important;
+  gap:12px!important;pointer-events:auto!important;
+}
+#screen-wordchaos .wc-native>.wc-action-box>button,
+#screen-wordchaos .wc-native>.wc-action-box>#wc-btn-hint,
+#screen-wordchaos .wc-native>.wc-action-box>#wc-hub-shuffle{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;inset:auto!important;transform:none;
+  flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  align-items:center!important;justify-content:center!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  pointer-events:auto!important;cursor:pointer!important;z-index:1000!important;
+}
+#screen-wordchaos .wc-native>.wc-action-box>#wc-btn-hint{
+  border:1px solid rgba(192,38,255,.8)!important;border-radius:10px!important;
+  background:linear-gradient(145deg,#43205c,#191433)!important;color:#fff1a8!important;font-size:1.55rem!important;
+}
+#screen-wordchaos .wc-native>.wc-action-box>#wc-hub-shuffle{
+  border:1px solid rgba(0,234,255,.75)!important;border-radius:50%!important;
+  background:linear-gradient(145deg,#0d1930,#161030)!important;color:#00eaff!important;font-size:1.85rem!important;
+}
+@media(max-width:600px){
+ #screen-wordchaos .wc-native>.wc-action-box{margin:2px auto 5px!important;min-height:38px!important;gap:9px!important}
+ #screen-wordchaos .wc-native>.wc-action-box>button{flex-basis:38px!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}
+}
+</style>
