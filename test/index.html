@@ -5551,8 +5551,8 @@
         try { localStorage.setItem('playfinity-wordchaos-level-v3', String(lastLevel ? 0 : currentLevelIndex + 1)); } catch (_) {}
         setTimeout(() => {
           spawnSparks(window.innerWidth / 2, window.innerHeight / 2, '#f59e0b', 45);
-          victoryTitleEl.textContent = lastLevel ? '🏆 ALLE 80 RÄTSEL GESCHAFFT!' : '🏆 RÄTSEL GESCHAFFT!';
-          victoryTextEl.textContent = lastLevel ? 'Du hast alle 80 Rätsel gelöst!' : 'Alle 7 Wörter gefunden – stark!';
+          victoryTitleEl.textContent = lastLevel ? '🏆 ALLE 130 RÄTSEL GESCHAFFT!' : '🏆 RÄTSEL GESCHAFFT!';
+          victoryTextEl.textContent = lastLevel ? 'Du hast alle 130 Rätsel gelöst!' : 'Alle 7 Wörter gefunden – stark!';
           replayButton.textContent = lastLevel ? 'Von vorn starten' : 'Nächstes Rätsel';
           victoryEl.classList.add('show');
         }, target.word.length * 65 + 550);
