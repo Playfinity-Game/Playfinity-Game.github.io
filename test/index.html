@@ -5381,13 +5381,49 @@
       };
     }
 
+    // Zufällige Rätselauswahl pro Browser-Tab-Sitzung.
+    // sessionStorage bleibt bei Neuladen erhalten und ist je Spieler/Tab getrennt.
+    const WC_SESSION_KEY = 'playfinity-wordchaos-session-v1';
+    const puzzleId = puzzle => puzzle.words.join('|');
+    let playedPuzzleIds = new Set();
     let currentLevelIndex = 0;
-    try {
-      const saved = Number(localStorage.getItem('playfinity-wordchaos-level-v3'));
-      if (Number.isInteger(saved) && saved >= 0 && saved < PUZZLES.length) currentLevelIndex = saved;
-    } catch (_) {}
 
+    function readWordChaosSession() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(WC_SESSION_KEY) || 'null');
+        if (saved && Array.isArray(saved.played)) {
+          playedPuzzleIds = new Set(saved.played.filter(id => typeof id === 'string'));
+        }
+        if (saved && typeof saved.current === 'string') {
+          const resumedIndex = PUZZLES.findIndex(puzzle => puzzleId(puzzle) === saved.current);
+          if (resumedIndex >= 0 && !playedPuzzleIds.has(saved.current)) return resumedIndex;
+        }
+      } catch (_) {}
+      return chooseRandomUnplayed(false);
+    }
+
+    function saveWordChaosSession() {
+      try {
+        sessionStorage.setItem(WC_SESSION_KEY, JSON.stringify({
+          played: Array.from(playedPuzzleIds),
+          current: puzzleId(PUZZLES[currentLevelIndex])
+        }));
+      } catch (_) {}
+    }
+
+    function chooseRandomUnplayed(resetWhenComplete = true) {
+      let available = PUZZLES.map((puzzle, index) => index)
+        .filter(index => !playedPuzzleIds.has(puzzleId(PUZZLES[index])));
+      if (!available.length && resetWhenComplete) {
+        playedPuzzleIds.clear();
+        available = PUZZLES.map((_, index) => index);
+      }
+      return available.length ? available[Math.floor(Math.random() * available.length)] : 0;
+    }
+
+    currentLevelIndex = readWordChaosSession();
     let LEVEL = makeLevel(PUZZLES[currentLevelIndex]);
+    saveWordChaosSession();
     let order = [...LEVEL.letters];
     let solved = new Set();
     let revealed = new Set();
@@ -5598,13 +5634,16 @@
       });
 
       if (solved.size === LEVEL.words.length) {
-        const lastLevel = currentLevelIndex === PUZZLES.length - 1;
-        try { localStorage.setItem('playfinity-wordchaos-level-v3', String(lastLevel ? 0 : currentLevelIndex + 1)); } catch (_) {}
+        playedPuzzleIds.add(puzzleId(PUZZLES[currentLevelIndex]));
+        saveWordChaosSession();
+        const allPuzzlesPlayed = PUZZLES.every(puzzle => playedPuzzleIds.has(puzzleId(puzzle)));
         setTimeout(() => {
           spawnSparks(window.innerWidth / 2, window.innerHeight / 2, '#f59e0b', 45);
-          victoryTitleEl.textContent = lastLevel ? '🏆 ALLE 180 RÄTSEL GESCHAFFT!' : '🏆 RÄTSEL GESCHAFFT!';
-          victoryTextEl.textContent = lastLevel ? 'Du hast alle 180 Rätsel gelöst!' : 'Alle 7 Wörter gefunden – stark!';
-          replayButton.textContent = lastLevel ? 'Von vorn starten' : 'Nächstes Rätsel';
+          victoryTitleEl.textContent = allPuzzlesPlayed ? '🏆 ALLE RÄTSEL GESCHAFFT!' : '🏆 RÄTSEL GESCHAFFT!';
+          victoryTextEl.textContent = allPuzzlesPlayed
+            ? 'Du hast alle ' + PUZZLES.length + ' Rätsel gelöst!'
+            : 'Alle 7 Wörter gefunden – stark!';
+          replayButton.textContent = allPuzzlesPlayed ? 'Neue Runde starten' : 'Nächstes Rätsel';
           victoryEl.classList.add('show');
         }, target.word.length * 65 + 550);
       }
@@ -5693,7 +5732,9 @@
     }
 
     function nextLevel() {
-      loadLevel(currentLevelIndex === PUZZLES.length - 1 ? 0 : currentLevelIndex + 1);
+      currentLevelIndex = chooseRandomUnplayed(true);
+      loadLevel(currentLevelIndex);
+      saveWordChaosSession();
     }
 
     document.getElementById('wc-hub-shuffle').addEventListener('click', shuffleLetters);
