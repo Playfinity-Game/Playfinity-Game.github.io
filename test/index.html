@@ -6355,89 +6355,94 @@
   animation:wc-native-pop .22s ease-out both;
 }
 
-/* WordChaos Mobile: alle Spielbereiche kompakt innerhalb des verfügbaren Viewports.
-   Die globale Playfinity-Kopfzeile und alle anderen Screens bleiben unverändert. */
-@media (max-width:600px){
+/* WordChaos Mobile: komplette Spielfläche ohne Scrollen im sichtbaren Viewport.
+   Die Playfinity-Kopfzeile und alle anderen Ansichten bleiben unverändert. */
+@media(max-width:600px){
+  body:has(#screen-wordchaos.active){
+    height:100dvh!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  body:has(#screen-wordchaos.active) header{flex:0 0 auto!important}
+  body:has(#screen-wordchaos.active) main{
+    flex:1 1 0!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
   #screen-wordchaos{
     box-sizing:border-box!important;
     flex:1 1 0!important;
+    width:100%!important;
+    height:auto!important;
     min-height:0!important;
-    height:0!important;
-    max-height:none!important;
-    overflow-x:hidden!important;
-    overflow-y:auto!important;
-    overscroll-behavior-y:contain;
-    padding:4px 8px max(8px,env(safe-area-inset-bottom))!important;
+    max-height:100%!important;
+    overflow:hidden!important;
+    padding:3px 7px max(3px,env(safe-area-inset-bottom))!important;
   }
   #screen-wordchaos .wc-native{
     box-sizing:border-box!important;
     display:flex!important;
-    flex:0 0 auto!important;
+    flex:1 1 0!important;
     flex-direction:column!important;
-    justify-content:flex-start!important;
     align-items:center!important;
-    gap:clamp(3px,.65dvh,6px)!important;
+    justify-content:space-evenly!important;
+    gap:clamp(2px,.5dvh,5px)!important;
     width:100%!important;
-    height:auto!important;
+    height:100%!important;
     min-height:0!important;
-    max-height:none!important;
+    max-height:100%!important;
     margin:0 auto!important;
-    padding:0 0 8px!important;
-    overflow:visible!important;
+    padding:0!important;
+    overflow:hidden!important;
   }
   #screen-wordchaos .wc-game-title{
     order:0!important;
     flex:0 0 auto!important;
     margin:0 auto!important;
-    font-size:clamp(1.15rem,5.5vw,1.45rem)!important;
-    line-height:1.05!important;
+    font-size:clamp(1.05rem,5vw,1.4rem)!important;
+    line-height:1!important;
   }
-  #screen-wordchaos .wc-level-label{
-    order:1!important;
-    flex:0 0 auto!important;
-    padding:0!important;
-    font-size:.62rem!important;
-    line-height:1.1!important;
-  }
+  #screen-wordchaos .wc-level-label{display:none!important}
   #screen-wordchaos .wc-action-box{
     order:2!important;
     flex:0 0 auto!important;
     width:min(100%,420px)!important;
-    min-height:42px!important;
+    min-height:36px!important;
     margin:0 auto!important;
     gap:6px!important;
   }
   #screen-wordchaos .wc-action-box>.wc-center-action{
-    height:42px!important;
-    min-height:42px!important;
+    height:36px!important;
+    min-height:36px!important;
+    max-height:36px!important;
     padding:0 4px!important;
     gap:4px!important;
-    font-size:.92rem!important;
+    font-size:.86rem!important;
   }
-  #screen-wordchaos .wc-action-box>.wc-center-action span{font-size:1.05em!important}
-  #screen-wordchaos .wc-action-box>.wc-center-action small{font-size:.62rem!important}
+  #screen-wordchaos .wc-action-box>.wc-center-action span{font-size:1em!important}
+  #screen-wordchaos .wc-action-box>.wc-center-action small{font-size:.6rem!important}
   #screen-wordchaos .wc-crossword{
     order:3!important;
     box-sizing:border-box!important;
-    flex:0 0 auto!important;
-    width:min(100%,36dvh,320px)!important;
+    flex:0 1 auto!important;
+    width:min(100%,34dvh,320px)!important;
     max-width:100%!important;
-    max-height:none!important;
+    max-height:34dvh!important;
     margin:0 auto!important;
   }
   #screen-wordchaos .wc-preview-slot{
+    display:none!important;
     order:4!important;
-    flex:0 0 auto!important;
-    height:22px!important;
-    min-height:22px!important;
+    height:0!important;
+    min-height:0!important;
   }
   #screen-wordchaos .wc-wheel-panel{
     order:5!important;
     display:flex!important;
-    flex:0 0 auto!important;
+    flex:0 1 auto!important;
     flex-direction:column!important;
     align-items:center!important;
-    justify-content:flex-start!important;
+    justify-content:center!important;
     width:100%!important;
     min-height:0!important;
     margin:0 auto!important;
@@ -6445,14 +6450,14 @@
   }
   #screen-wordchaos .wc-wheel{
     box-sizing:border-box!important;
-    flex:0 0 auto!important;
-    width:clamp(120px,24dvh,190px)!important;
-    height:clamp(120px,24dvh,190px)!important;
+    flex:0 1 auto!important;
+    width:clamp(112px,22dvh,176px)!important;
+    height:clamp(112px,22dvh,176px)!important;
     min-width:0!important;
     min-height:0!important;
-    max-width:min(68vw,190px)!important;
-    max-height:min(24dvh,190px)!important;
-    margin:0 auto 4px!important;
+    max-width:min(66vw,176px)!important;
+    max-height:22dvh!important;
+    margin:0 auto!important;
   }
 }
 </style>
