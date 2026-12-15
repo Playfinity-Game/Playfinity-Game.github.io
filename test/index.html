@@ -2073,9 +2073,9 @@
         <section class="wc-wheel-panel">
           <div class="wc-wheel" id="wc-wheel">
             <svg class="wc-line-svg" id="wc-line-svg" aria-hidden="true"></svg>
-            <div class="wc-center-actions">
-              <button type="button" class="wc-center-action" id="wc-hub-shuffle" title="Buchstaben mischen" aria-label="Buchstaben mischen">⤨</button>
-              <button type="button" class="wc-center-action wc-hint-action" id="wc-btn-hint" aria-label="Tipp" title="Tipp">💡</button>
+            <div class="wc-action-box" aria-label="Spielaktionen">
+              <button type="button" class="wc-center-action wc-hint-action" id="wc-btn-hint" aria-label="Tipp" title="Tipp"><span>💡</span><small>TIPP</small></button>
+              <button type="button" class="wc-center-action" id="wc-hub-shuffle" title="Buchstaben mischen" aria-label="Buchstaben mischen"><span>⤨</span><small>MISCHEN</small></button>
             </div>
           </div>
           <div class="wc-btn-row" hidden>
@@ -5778,3 +5778,20 @@
   }
 }
 </style>
+
+
+<style id="wordchaos-action-box-fix">
+#screen-wordchaos .wc-wheel-panel{display:flex;flex-direction:column;align-items:center}
+#screen-wordchaos .wc-wheel{position:relative}
+#screen-wordchaos .wc-action-box{position:absolute;z-index:20;left:calc(50% + clamp(82px,30vw,150px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;padding:9px;border:1px solid rgba(0,234,255,.35);border-radius:14px;background:linear-gradient(145deg,rgba(13,25,48,.96),rgba(22,16,48,.96));box-shadow:0 0 18px rgba(0,234,255,.12);backdrop-filter:blur(8px)}
+#screen-wordchaos .wc-action-box .wc-center-action{position:static!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:54px;height:54px;flex:0 0 54px;border-radius:10px;border:1px solid rgba(0,234,255,.5);background:rgba(0,234,255,.08);color:#00eaff;font-size:1.35rem;line-height:1;box-shadow:none}
+#screen-wordchaos .wc-action-box .wc-center-action small{font-size:.52rem;font-weight:900;letter-spacing:.06em}
+#screen-wordchaos .wc-action-box .wc-hint-action{border-color:rgba(192,38,255,.6);color:#fff1a8;background:rgba(192,38,255,.1)}
+#screen-wordchaos .wc-action-box .wc-center-action:active{transform:scale(.96)}
+#screen-wordchaos .wc-center-actions{display:none!important}
+@media(max-width:600px){#screen-wordchaos .wc-action-box{left:calc(50% + min(34vw,112px));gap:6px;padding:6px;border-radius:11px}#screen-wordchaos .wc-action-box .wc-center-action{width:44px;height:48px;flex-basis:48px;font-size:1.15rem}#screen-wordchaos .wc-action-box .wc-center-action small{font-size:.46rem}}
+@media(max-width:370px){#screen-wordchaos .wc-action-box{left:calc(50% + 94px);padding:4px}#screen-wordchaos .wc-action-box .wc-center-action{width:40px;height:44px;flex-basis:44px}}
+#screen-wordchaos .wc-cell.revealed{animation:wc-reveal-calm .28s ease-out both}
+@keyframes wc-reveal-calm{from{opacity:.55;box-shadow:0 0 0 rgba(0,255,157,0)}to{opacity:1;box-shadow:0 0 10px #00ff9d35}}
+</style>
+
