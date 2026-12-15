@@ -1847,17 +1847,6 @@
         <h1 class="launcher-title">PLAYFINITY</h1>
         <div class="launcher-line"></div>
       </div>
-      <section class="category-section pf-result-test-category" data-category="test">
-        <div class="category-header"><h2 class="category-title">DESIGN-TEST</h2></div>
-        <div class="row-track" aria-label="Design-Test">
-          <div class="game-card" onclick="PlayfinityRouter.go('resulttest')">
-            <div><div class="card-badge" style="color:var(--neon-cyan)">Fenster-Vorschau</div>
-              <div class="card-title"><span style="color:var(--neon-cyan)">ERGEBNIS</span><span style="color:var(--neon-pink)"> TEST</span></div>
-              <div class="card-desc">Punktestand, Gewinn und Niederlage im Playfinity-Design ansehen.</div></div>
-            <div class="card-footer"><span class="btn-play-card">Test starten ›</span></div>
-          </div>
-        </div><div class="dots" aria-label="Kartenposition"></div>
-      </section>
       <section class="category-section" data-category="wortraetsel">
         <div class="category-header">
           <h2 class="category-title">WORTRÄTSEL</h2>
@@ -5173,12 +5162,14 @@
           scrollFrame = 0;
         });
       }, {passive:true});
-      seeAll.addEventListener('click', () => {
-        const expanded = section.classList.toggle('is-expanded');
-        seeAll.setAttribute('aria-expanded', String(expanded));
-        seeAll.textContent = expanded ? 'Weniger anzeigen ↑' : 'Alle ansehen >';
-        dotsRoot.hidden = expanded;
-      });
+      if (seeAll) {
+        seeAll.addEventListener('click', () => {
+          const expanded = section.classList.toggle('is-expanded');
+          seeAll.setAttribute('aria-expanded', String(expanded));
+          seeAll.textContent = expanded ? 'Weniger anzeigen ↑' : 'Alle ansehen >';
+          if (dotsRoot) dotsRoot.hidden = expanded;
+        });
+      }
       if (cards[0]) setActiveCard(cards[0]);
     });
 
