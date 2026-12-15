@@ -5691,15 +5691,45 @@
   }
 }
 
-/* WORDCHAOS: Buchstaben-Kästchen etwas tiefer platzieren */
-@media (max-width:600px){
+/* WORDCHAOS – ausgewogene vertikale Positionierung für Desktop und Mobilgeräte */
+#screen-wordchaos{
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+#screen-wordchaos .wc-native{
+  flex:1 1 auto!important;
+  min-height:0;
+  justify-content:center!important;
+  gap:clamp(18px,3.2vh,34px)!important;
+  padding:clamp(14px,3vh,30px) 0;
+}
+#screen-wordchaos .wc-crossword{
+  flex:0 0 auto;
+  margin:0 auto!important;
+}
+#screen-wordchaos .wc-wheel-panel{
+  flex:0 0 auto!important;
+  justify-content:center;
+}
+@media(max-width:600px){
+  #screen-wordchaos{
+    padding:4px 6px!important;
+  }
+  #screen-wordchaos .wc-native{
+    justify-content:center!important;
+    gap:clamp(16px,3dvh,24px)!important;
+    padding:clamp(12px,2.5dvh,22px) 0;
+  }
   #screen-wordchaos .wc-crossword{
-    margin-top:clamp(18px,3.5vh,30px)!important;
+    width:min(100%,43dvh,390px)!important;
+    max-height:44dvh;
   }
 }
-@media (min-width:601px){
-  #screen-wordchaos .wc-crossword{
-    margin-top:18px!important;
+@media(max-width:600px) and (max-height:620px){
+  #screen-wordchaos .wc-native{
+    gap:clamp(10px,2dvh,16px)!important;
+    padding:8px 0;
   }
 }
 </style>
