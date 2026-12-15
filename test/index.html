@@ -5487,6 +5487,10 @@
     function buildGrid() {
       gridEl.innerHTML = '';
       gridEl.style.gridTemplateColumns = 'repeat(' + LEVEL.cols + ', minmax(0, 1fr))';
+      gridEl.style.gridTemplateRows = 'repeat(' + LEVEL.rows + ', minmax(0, 1fr))';
+      gridEl.style.setProperty('--wc-cols', LEVEL.cols);
+      gridEl.style.setProperty('--wc-rows', LEVEL.rows);
+      gridEl.style.aspectRatio = LEVEL.cols + ' / ' + LEVEL.rows;
       cellMap.clear();
       LEVEL.words.forEach(wordData => {
         Array.from(wordData.word).forEach((char, index) => {
@@ -6235,5 +6239,27 @@
     flex:0 0 auto!important;
     margin:0 auto 6px!important;
   }
+}
+</style>
+
+<style id="wordchaos-stable-grid-sizing">
+/* Fix: WordChaos-Raster behält beim Eintragen der Buchstaben exakt dieselbe Geometrie. */
+#screen-wordchaos .wc-crossword{
+  box-sizing:border-box!important;
+  grid-template-rows:repeat(var(--wc-rows,7),minmax(0,1fr))!important;
+  aspect-ratio:var(--wc-cols,8) / var(--wc-rows,7)!important;
+  align-content:stretch!important;
+  align-items:stretch!important;
+}
+#screen-wordchaos .wc-crossword .wc-cell{
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+}
+#screen-wordchaos .wc-crossword .wc-cell.revealed{
+  animation:wc-native-pop .22s ease-out both;
 }
 </style>
