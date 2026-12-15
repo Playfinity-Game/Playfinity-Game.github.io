@@ -2067,6 +2067,7 @@
     <section class="screen" id="screen-wordchaos">
       <div class="wc-native">
         <canvas class="wc-fx-canvas" id="wc-fx-canvas" aria-hidden="true"></canvas>
+        <h1 class="wc-game-title">WORDCHAOS</h1>
         <div class="wc-level-label" id="wc-level-label" aria-hidden="true"></div>
         <div class="wc-action-box" aria-label="Spielaktionen">
           <button type="button" class="wc-center-action wc-hint-action" id="wc-btn-hint" aria-label="Tipp" title="Tipp"><span>💡</span><small>Tipp</small></button>
@@ -5918,5 +5919,40 @@
   #screen-wordchaos .wc-action-box{margin:0 auto 14px!important}
   #screen-wordchaos .wc-crossword{width:min(100%,500px)!important;margin:0 auto 14px!important}
   #screen-wordchaos .wc-wheel{width:clamp(270px,32vh,340px)!important;height:clamp(270px,32vh,340px)!important;max-width:min(38vw,340px)!important;max-height:min(32vh,340px)!important}
+}
+</style>
+
+
+<style id="wordchaos-desktop-title-top-fix">
+/* Desktop: Spielinhalt oben beginnen lassen und den Spieltitel sichtbar anzeigen. */
+#screen-wordchaos .wc-game-title{
+  display:block!important;
+  width:100%;
+  margin:0 auto 12px!important;
+  padding:0;
+  color:var(--neon-cyan);
+  text-align:center;
+  font-size:clamp(1.7rem,2.8vw,2.35rem);
+  line-height:1.05;
+  font-weight:1000;
+  letter-spacing:.16em;
+  text-shadow:0 0 18px rgba(0,229,255,.32);
+  flex:0 0 auto;
+}
+@media(min-width:601px){
+  #screen-wordchaos .wc-native{
+    justify-content:flex-start!important;
+    align-items:center!important;
+    padding-top:10px!important;
+    gap:0!important;
+  }
+  #screen-wordchaos .wc-game-title{margin-bottom:16px!important}
+}
+@media(max-width:600px){
+  #screen-wordchaos .wc-game-title{
+    font-size:clamp(1.15rem,5vw,1.5rem);
+    letter-spacing:.12em;
+    margin:0 auto 3px!important;
+  }
 }
 </style>
