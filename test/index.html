@@ -5348,7 +5348,7 @@
       const size = wheelEl.clientWidth;
       if (!size) return;
       const center = size / 2;
-      const radius = size * 0.365;
+      const radius = size * 0.39;
       const spacing = (Math.PI * 2 * radius) / order.length;
       const nodeSize = Math.min(38, Math.max(21, Math.floor(spacing * 0.86)));
 
@@ -5730,6 +5730,61 @@
   #screen-wordchaos .wc-native{
     gap:clamp(10px,2dvh,16px)!important;
     padding:8px 0;
+  }
+}
+
+/* WORDCHAOS – Rad etwas größer, Buchstaben weiter außen und Misch-Button zuverlässig klickbar */
+#screen-wordchaos .wc-wheel{
+  width:clamp(270px,34vh,330px)!important;
+  height:clamp(270px,34vh,330px)!important;
+  max-width:min(88vw,330px)!important;
+  max-height:min(34vh,330px)!important;
+}
+#screen-wordchaos .wc-node{
+  z-index:5;
+}
+#screen-wordchaos .wc-center-actions{
+  z-index:30!important;
+  pointer-events:auto!important;
+}
+#screen-wordchaos #wc-hub-shuffle{
+  position:relative!important;
+  z-index:31!important;
+  width:44px!important;
+  height:44px!important;
+  flex:0 0 44px!important;
+  display:grid!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  cursor:pointer!important;
+  touch-action:manipulation!important;
+  font-size:1.9rem!important;
+}
+#screen-wordchaos #wc-hub-shuffle:hover{
+  filter:brightness(1.25);
+  box-shadow:0 0 18px rgba(0,234,255,.4);
+}
+@media(max-width:600px){
+  #screen-wordchaos .wc-wheel{
+    width:clamp(175px,29dvh,230px)!important;
+    height:clamp(175px,29dvh,230px)!important;
+    max-width:min(78vw,230px)!important;
+    max-height:min(29dvh,230px)!important;
+  }
+  #screen-wordchaos #wc-hub-shuffle{
+    width:40px!important;
+    height:40px!important;
+    flex-basis:40px!important;
+    font-size:1.7rem!important;
+  }
+}
+@media(max-width:600px) and (max-height:620px){
+  #screen-wordchaos .wc-wheel{
+    width:clamp(160px,27dvh,195px)!important;
+    height:clamp(160px,27dvh,195px)!important;
+    max-width:min(72vw,195px)!important;
+    max-height:min(27dvh,195px)!important;
   }
 }
 </style>
