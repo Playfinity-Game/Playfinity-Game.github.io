@@ -6485,3 +6485,63 @@
   }
 }
 </style>
+
+
+<style id="wordchaos-mobile-grid-wheel-layout">
+/* Mobile WordChaos: größeres Kreuzworträtsel und tiefer gesetztes, größeres Rad.
+   Nur die WordChaos-Spielansicht; Kopfzeile, Aktionen, Farben und Design bleiben unverändert. */
+@media(max-width:700px){
+  #screen-wordchaos.active{
+    flex:1 1 0!important;
+    min-height:0!important;
+    height:auto!important;
+    max-height:100%!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    padding:7px 8px max(28px,env(safe-area-inset-bottom))!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  #screen-wordchaos.active .wc-native{
+    flex:0 0 auto!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    gap:10px!important;
+    padding:2px 0 24px!important;
+  }
+  #screen-wordchaos.active .wc-crossword{
+    flex:0 0 auto!important;
+    width:min(94vw,480px)!important;
+    max-width:100%!important;
+    max-height:none!important;
+    gap:clamp(3px,.9vw,6px)!important;
+    margin:2px auto 0!important;
+  }
+  #screen-wordchaos.active .wc-cell:not(.empty){
+    min-width:0!important;
+    min-height:0!important;
+    font-size:clamp(.95rem,4.8vw,1.35rem)!important;
+    border-radius:6px!important;
+  }
+  #screen-wordchaos.active .wc-wheel-panel{
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-height:0!important;
+    height:auto!important;
+    justify-content:flex-start!important;
+    margin:0 auto!important;
+    padding-top:18px!important;
+  }
+  #screen-wordchaos.active .wc-wheel{
+    flex:0 0 auto!important;
+    width:clamp(245px,72vw,310px)!important;
+    height:clamp(245px,72vw,310px)!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-width:min(86vw,310px)!important;
+    max-height:none!important;
+    margin:12px auto 8px!important;
+  }
+}
+</style>
