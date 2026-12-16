@@ -3630,7 +3630,7 @@
       }
       function handleJoinCancelled(message){if(incomingJoinRequest?.code===message?.code){incomingJoinRequest=null;el('join-request').hidden=true;PlayfinityPlayerPresence.renderBattleStatus(message.message||'Die Anfrage wurde zurückgezogen.');}}
       function handleJoinError(){if(outgoingJoinCode){outgoingJoinCode='';renderLobbies(lobbySnapshot);}}
-      return {init,render,reset,submitWordfinityGuess,submitFiveXGuess,isFiveXRunning,isWordfinityRunning,isHangmannRunning:()=>!!(current&&current.game==='hangmann'&&(current.status==='running'||current.status==='finished')),retryStart,renderLobbies,handleJoinRequest,handleJoinResponse,handleJoinCancelled,handleJoinError};
+      return {init,render,reset,submitWordfinityGuess,submitFiveXGuess,isFiveXRunning,isWordfinityRunning,isHangmannRunning:()=>!!(current&&current.game==='hangmann'&&(current.status==='running'||current.status==='finished')),isHangmannCategoryBattleActive:()=>!!(current&&current.game==='hangmann'&&current.status==='running'&&hangmannBattleKey),retryStart,renderLobbies,handleJoinRequest,handleJoinResponse,handleJoinCancelled,handleJoinError};
     })();
     /* PLAYDUKO – eigenes Spielmodul, nutzt den bestehenden TikTok-Nachrichtenfluss */
     const PlayDukoGame = (() => {
@@ -3859,7 +3859,7 @@
         });
       },
       showCategory(){
-        if(BattleArena.isHangmannRunning()){PlayfinityPlayerPresence.sendBattle({action:'hangmann-hint'});return true;}
+        if(BattleArena.isHangmannCategoryBattleActive()){PlayfinityPlayerPresence.sendBattle({action:'hangmann-hint'});return true;}
         if(!this.target||this.locked)return false;
         this.hintShown=true;
         const label=document.getElementById('hangmann-category');
