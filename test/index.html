@@ -1667,6 +1667,36 @@
         zoom: .88;
       }
     }
+
+    /* Desktop: alle Spiele direkt in ihren Kategorien zeigen, ohne "Alle ansehen". */
+    @media (min-width: 561px) {
+      #screen-menu .see-all-btn,
+      #screen-menu .dots { display: none !important; }
+
+      #screen-menu .row-track {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        align-items: stretch;
+        gap: 16px;
+        overflow: visible;
+        padding: 12px 8px 18px;
+        scroll-snap-type: none;
+      }
+
+      #screen-menu .row-track > .game-card {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        min-height: 220px;
+        height: 220px;
+        flex: none;
+        scroll-snap-align: none;
+      }
+
+      #screen-menu .row-track > .game-card.is-active {
+        transform: none;
+      }
+    }
   
 </style>
 </head>
