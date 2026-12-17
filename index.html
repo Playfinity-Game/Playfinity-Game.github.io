@@ -6604,7 +6604,10 @@
       isValidPuzzle(data,id){
         const entry=this.puzzleManifest?.entries?.find(item=>Number(item.id)===Number(id));
         const expectedTarget=entry?.zielwort||data?.zielwort||'';
-        return !!(data&&Number(data.id)===Number(id)&&Array.isArray(data.woerter)&&data.woerter.length>=10000&&typeof data.kategorie==='string'&&data.kategorie.trim()&&typeof data.woerter[0]==='string'&&data.woerter[0].trim()&&data.woerter.every(word=>typeof word==='string'&&/^\p{L}+$/u.test(word))&&this.normalize(data.woerter[0])===this.normalize(expectedTarget)&&(!entry||data.kategorie===entry.kategorie));
+        const valid=!!(data&&Number(data.id)===Number(id)&&Array.isArray(data.woerter)&&data.woerter.length>=10000&&typeof data.kategorie==='string'&&data.kategorie.trim()&&typeof data.woerter[0]==='string'&&data.woerter[0].trim()&&data.woerter.every(word=>typeof word==='string'&&/^\p{L}+$/u.test(word))&&this.normalize(data.woerter[0])===this.normalize(expectedTarget));
+        // Der aktuelle Index ist maßgeblich: ältere Rätseldateien können noch eine frühere Kategorie enthalten.
+        if(valid&&entry?.kategorie)data.kategorie=entry.kategorie;
+        return valid;
       },
       loadUsedTargets(){
         if(this.usedTargetsLoaded)return;
