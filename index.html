@@ -1221,6 +1221,23 @@
     #pf-admin-effect.fog{background:radial-gradient(ellipse at 20% 50%,#d9f7ff88,transparent 55%),radial-gradient(ellipse at 80% 40%,#c9c9ff88,transparent 60%);backdrop-filter:blur(3px);animation:pf-fog 1s ease-in-out 5 alternate}
     @keyframes pf-confetti{from{background-position:0 -100px,17px -80px,31px -120px}to{background-position:0 900px,17px 820px,31px 880px}}
     @keyframes pf-fog{from{opacity:.25}to{opacity:.95}}
+    #pf-admin-effect.dodo{background:radial-gradient(ellipse at 50% 68%,#ffb52e35,transparent 55%),linear-gradient(180deg,#100b27aa,#25102dcc)}
+    #pf-admin-effect.dodo .pf-effect-label{top:12%;font-size:clamp(2.2rem,8vw,5.2rem);font-weight:1000;letter-spacing:.09em;color:#fff27a;-webkit-text-stroke:1.5px #5a2100;text-shadow:0 5px 0 #8b3500,0 0 22px #ff8a00,0 0 55px #ffcf33;animation:pf-dodo-title .7s cubic-bezier(.2,1.5,.4,1) both}
+    #pf-admin-effect .pf-dodo-melon{position:absolute;left:0;top:54%;width:clamp(58px,11vw,112px);height:auto;filter:drop-shadow(0 10px 8px #0009);will-change:transform;animation:pf-dodo-melon 4.8s linear forwards}
+    #pf-admin-effect .pf-dodo-runner{position:absolute;left:0;top:54%;width:clamp(88px,15vw,158px);height:auto;overflow:visible;filter:drop-shadow(0 9px 7px #0009);will-change:transform;animation:pf-dodo-chase 4.8s linear forwards}
+    #pf-admin-effect .pf-dodo-runner.dodo-one{--dodo-x:14vw;--dodo-y:0vh}
+    #pf-admin-effect .pf-dodo-runner.dodo-two{--dodo-x:0vw;--dodo-y:-10vh}
+    #pf-admin-effect .pf-dodo-runner.dodo-three{--dodo-x:0vw;--dodo-y:10vh}
+    #pf-admin-effect .pf-dodo-runner.dodo-four{--dodo-x:-14vw;--dodo-y:-20vh}
+    #pf-admin-effect .pf-dodo-runner.dodo-five{--dodo-x:-14vw;--dodo-y:20vh}
+    #pf-admin-effect .pf-dodo-runner .dodo-leg{transform-box:fill-box;transform-origin:top center;animation:pf-dodo-legs .18s ease-in-out infinite alternate}
+    #pf-admin-effect .pf-dodo-runner .dodo-leg.back{animation-delay:-.18s}
+    #pf-admin-effect .pf-dodo-runner .dodo-wing{transform-box:fill-box;transform-origin:70% 20%;animation:pf-dodo-wing .24s ease-in-out infinite alternate}
+    @keyframes pf-dodo-title{0%{opacity:0;transform:translate(-50%,-30px) scale(.5)}70%{opacity:1;transform:translate(-50%,5px) scale(1.08)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+    @keyframes pf-dodo-melon{0%{transform:translate(-4vw,0) rotate(0)}100%{transform:translate(142vw,-2vh) rotate(900deg)}}
+    @keyframes pf-dodo-chase{0%{transform:translate(calc(-34vw + var(--dodo-x,0vw)),var(--dodo-y,0vh)) rotate(-2deg)}15%{transform:translate(calc(-20vw + var(--dodo-x,0vw)),calc(-2vh + var(--dodo-y,0vh))) rotate(3deg)}35%{transform:translate(calc(10vw + var(--dodo-x,0vw)),calc(1vh + var(--dodo-y,0vh))) rotate(-2deg)}55%{transform:translate(calc(42vw + var(--dodo-x,0vw)),calc(-1vh + var(--dodo-y,0vh))) rotate(3deg)}75%{transform:translate(calc(76vw + var(--dodo-x,0vw)),calc(1vh + var(--dodo-y,0vh))) rotate(-2deg)}100%{transform:translate(calc(132vw + var(--dodo-x,0vw)),var(--dodo-y,0vh)) rotate(2deg)}}
+    @keyframes pf-dodo-legs{from{transform:rotate(-32deg)}to{transform:rotate(38deg)}}
+    @keyframes pf-dodo-wing{from{transform:rotate(-12deg)}to{transform:rotate(24deg)}}
     #pf-admin-effect .pf-crossing-emoji{position:absolute;top:54%;left:0;font-size:clamp(4.5rem,18vw,10rem);line-height:1;filter:drop-shadow(0 8px 12px #0009);will-change:transform;white-space:nowrap}
     #pf-admin-effect .pf-crossing-emoji.frog{animation:pf-frog-cross 4.4s ease-in-out forwards}
     #pf-admin-effect .pf-crossing-emoji.skeleton{animation:pf-skeleton-cross 3.9s linear forwards}
@@ -5474,6 +5491,22 @@
           PlayDukoGame.handleChat(text,chatUser);
           return;
         }
+        // DODO ZILLA: ausschließlich im TikTok-Live von danny_rhm, unabhängig vom Spiel.
+        if (source === 'tiktok' && String(text || '').trim().toLowerCase() === 'dodo') {
+          let streamUsername = '';
+          try {
+            const storage = document.body.classList.contains('stream-mode') ? sessionStorage : localStorage;
+            streamUsername = (storage.getItem('playfinity_tiktok_username_v1') || '').trim().replace(/^@/, '').toLowerCase();
+          } catch (_) {}
+          if (streamUsername === 'danny_rhm') {
+            const now = Date.now();
+            if (now - (PlayfinityPlayerPresence.lastDodoAt || 0) >= 6000) {
+              PlayfinityPlayerPresence.lastDodoAt = now;
+              PlayfinityPlayerPresence.showEffect('dodo');
+            }
+          }
+          return;
+        }
         // Eigene Nachrichten des Streamers sind keine Zuschauer-Tipps.
         if (screen === 'guesswhat' && this.isStreamerChatMessage(chatUser)) return;
         if (screen === 'guessmoji' && text.trim()) {
@@ -7501,8 +7534,8 @@
         document.body.classList.remove('pf-admin-shake','pf-admin-glitch','pf-admin-invert','pf-admin-spin','pf-admin-pixel','pf-admin-ice');
         root.className = '';
         root.innerHTML = '<div class="pf-effect-label"></div>';
-        const labels = {blacky:'🖤 BLACKY!',shake:'👀 Erwischt! Bildschirm-Wackler',confetti:'🎉 Konfetti-Explosion!',glitch:'🌀 Glitch-Modus!',fog:'🌫️ Nebel-Alarm!',invert:'🙃 Alles steht Kopf!',pixel:'🟪 Pixel-Chaos!',spin:'🌀 DREHWURM!',ice:'🧊 EISZEIT!',static:'📺 Kein Signal?!',googly:'👀 Wer glotzt denn da?!',frog:'🐸 Frosch-Alarm!',skeleton:'💀 Das Skelett kommt!',ghost:'👻 Ein Geist!',rocket:'🚀 Raketenstart!',cat:'🐱 MIAU! Die Katze kommt!',dog:'🐶 Wuff! Der Hund kommt!',penguin:'🐧 Pinguin auf Abwegen!',monkey:'🐒 Affen-Alarm!',shark:'🦈 Hai-Alarm!',banana:'🍌 Banane im Anflug!',duck:'🦆 Quak! Die Ente kommt!',pizza:'🍕 Pizza-Lieferung!',ufo:'🛸 UFO im Anflug!',robot:'🤖 Roboter aktiviert!',chicken:'🐔 Hühner-Alarm!',lightning:'⚡ Blitzeinschlag!',potato:'🥔 Kanoffel-Rakete!',koala:'🐨 Lianen-Koala im Anflug!',koalaClassic:'🐨 KOALA-KARATE! Blätterwirbel!',koalaElite:'🐨 KOALAKID – EUKALYPTUS-ZEIT!',elite:'⭐ ELITE – HALLOOOO?!',albo:'👑 ALBOOOO!',pinky:'💗 PINKY × 3!',peterle:'🦊 PETERLE!',mel:'🦌 MEL!',motte:'✨ MOTTE – GOLDENE SIGNATUR!',elite2:'🧩 ELITE SUDOKU!',blackangel:'👑 ALBO – TROLL-ALARM!',fire:'🔥 Feuer frei!',washer:'🏆 WASCHMASCHINE GEWONNEN!'};
-        const durations = {blacky:5000,shake:1800,confetti:6200,glitch:1400,fog:5000,invert:2500,pixel:4200,spin:2400,ice:4200,static:3600,googly:4200,frog:4400,skeleton:3900,ghost:4200,rocket:2700,cat:4200,dog:4200,penguin:4400,monkey:3900,shark:3600,banana:3300,duck:4200,pizza:3600,ufo:3400,robot:3900,chicken:4000,lightning:1800,potato:3600,koala:5600,koalaClassic:5000,koalaElite:6000,elite:4800,albo:7000,pinky:5200,peterle:6500,mel:3600,motte:7000,elite2:8400,blackangel:5000,fire:3200,washer:7000};
+        const labels = {dodo:'DODO ZILLA',blacky:'🖤 BLACKY!',shake:'👀 Erwischt! Bildschirm-Wackler',confetti:'🎉 Konfetti-Explosion!',glitch:'🌀 Glitch-Modus!',fog:'🌫️ Nebel-Alarm!',invert:'🙃 Alles steht Kopf!',pixel:'🟪 Pixel-Chaos!',spin:'🌀 DREHWURM!',ice:'🧊 EISZEIT!',static:'📺 Kein Signal?!',googly:'👀 Wer glotzt denn da?!',frog:'🐸 Frosch-Alarm!',skeleton:'💀 Das Skelett kommt!',ghost:'👻 Ein Geist!',rocket:'🚀 Raketenstart!',cat:'🐱 MIAU! Die Katze kommt!',dog:'🐶 Wuff! Der Hund kommt!',penguin:'🐧 Pinguin auf Abwegen!',monkey:'🐒 Affen-Alarm!',shark:'🦈 Hai-Alarm!',banana:'🍌 Banane im Anflug!',duck:'🦆 Quak! Die Ente kommt!',pizza:'🍕 Pizza-Lieferung!',ufo:'🛸 UFO im Anflug!',robot:'🤖 Roboter aktiviert!',chicken:'🐔 Hühner-Alarm!',lightning:'⚡ Blitzeinschlag!',potato:'🥔 Kanoffel-Rakete!',koala:'🐨 Lianen-Koala im Anflug!',koalaClassic:'🐨 KOALA-KARATE! Blätterwirbel!',koalaElite:'🐨 KOALAKID – EUKALYPTUS-ZEIT!',elite:'⭐ ELITE – HALLOOOO?!',albo:'👑 ALBOOOO!',pinky:'💗 PINKY × 3!',peterle:'🦊 PETERLE!',mel:'🦌 MEL!',motte:'✨ MOTTE – GOLDENE SIGNATUR!',elite2:'🧩 ELITE SUDOKU!',blackangel:'👑 ALBO – TROLL-ALARM!',fire:'🔥 Feuer frei!',washer:'🏆 WASCHMASCHINE GEWONNEN!'};
+        const durations = {dodo:4800,blacky:5000,shake:1800,confetti:6200,glitch:1400,fog:5000,invert:2500,pixel:4200,spin:2400,ice:4200,static:3600,googly:4200,frog:4400,skeleton:3900,ghost:4200,rocket:2700,cat:4200,dog:4200,penguin:4400,monkey:3900,shark:3600,banana:3300,duck:4200,pizza:3600,ufo:3400,robot:3900,chicken:4000,lightning:1800,potato:3600,koala:5600,koalaClassic:5000,koalaElite:6000,elite:4800,albo:7000,pinky:5200,peterle:6500,mel:3600,motte:7000,elite2:8400,blackangel:5000,fire:3200,washer:7000};
         if (action === 'washer') {
           // Gewinn-Troll: dasselbe echte Gewinnerfenster, ohne Punkte zu vergeben.
           const screen = PlayfinityRouter.currentScreen;
@@ -7527,6 +7560,12 @@
           img.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:82vw;max-height:82vh;object-fit:contain;z-index:10001;filter:drop-shadow(0 0 24px rgba(255,0,127,.8));';
           img.onerror = () => { img.remove(); root.querySelector('.pf-effect-label').textContent = 'Blacky-PNG konnte nicht geladen werden'; };
           root.appendChild(img);
+        }
+        else if (action === 'dodo') {
+          root.classList.add('dodo');
+          const melon=document.createElement('div');melon.className='pf-dodo-melon';melon.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#276b32" stroke="#174522" stroke-width="5"/><path d="M18 20 Q39 50 18 80 M35 8 Q57 50 35 92 M65 8 Q43 50 65 92 M82 20 Q61 50 82 80" fill="none" stroke="#68a94b" stroke-width="7" stroke-linecap="round"/><path d="M48 7 Q51 1 58 4" fill="none" stroke="#76502c" stroke-width="5" stroke-linecap="round"/></svg>';
+          const makeDodo=(name)=>{const bird=document.createElement('div');bird.className='pf-dodo-runner '+name;bird.innerHTML='<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M45 105 Q14 94 19 75 Q40 78 61 96Z" fill="#747d80" stroke="#465357" stroke-width="3"/><ellipse cx="83" cy="105" rx="59" ry="43" fill="#929b9e" stroke="#465357" stroke-width="4"/><path d="M94 111 Q109 75 119 54 Q128 35 146 40 Q160 44 158 61 Q156 78 139 83 L127 119Z" fill="#a5afb1" stroke="#465357" stroke-width="3"/><circle cx="137" cy="42" r="27" fill="#b7c1c2" stroke="#465357" stroke-width="3"/><path d="M153 43 Q180 35 185 49 Q188 60 174 68 Q165 72 158 62 Q169 55 153 53Z" fill="#343638" stroke="#202326" stroke-width="3" stroke-linejoin="round"/><circle cx="145" cy="34" r="5" fill="#fff"/><circle cx="147" cy="34" r="2.5" fill="#171717"/><path d="M54 104 Q72 77 103 91 Q119 101 105 121 Q77 133 54 104Z" fill="#b7c1c2" stroke="#627174" stroke-width="3"/><g class="dodo-wing"><path d="M52 91 Q72 67 101 84 Q116 96 103 113 Q75 122 52 91Z" fill="#788487" stroke="#536064" stroke-width="3"/></g><g fill="none" stroke="#c58b52" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path class="dodo-leg back" d="M70 135 L66 151 L52 154 M66 151 L78 155"/><path class="dodo-leg" d="M108 134 L115 150 L103 155 M115 150 L130 154"/></g></svg>';return bird;};
+          root.append(melon,makeDodo('dodo-one'),makeDodo('dodo-two'),makeDodo('dodo-three'),makeDodo('dodo-four'),makeDodo('dodo-five'));
         }
         else if (action === 'shake') document.body.classList.add('pf-admin-shake');
         else if (action === 'glitch') document.body.classList.add('pf-admin-glitch');
