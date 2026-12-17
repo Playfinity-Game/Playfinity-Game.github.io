@@ -2600,6 +2600,9 @@
         if(this.found.size===this.slots.length){
           document.getElementById('wc-status').textContent='Alle Lösungswörter gefunden!';
           document.getElementById('wc-complete').classList.add('visible');
+          showCorrectAnswerOverlay('Alle 7 Wörter gefunden!',()=>this.reset(),true,'🏆 WORDCHAOS GESCHAFFT!');
+          const winWord=document.getElementById('correct-answer-word');
+          if(winWord)winWord.textContent='Alle 7 Wörter gefunden!';
         }
       },
       updateProgress(){const counter=document.getElementById('wc-found-count');if(counter)counter.textContent=this.found.size+' / '+this.slots.length+' Wörter';}
