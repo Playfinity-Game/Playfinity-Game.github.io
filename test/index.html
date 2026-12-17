@@ -4891,6 +4891,12 @@
       try {
         if(typeof window.confetti==='function'){
           window.confetti({particleCount:110,spread:78,origin:{y:.62},colors:['#fbbf24','#38bdf8','#c084fc','#ffffff']});
+        }else if(!window.__pfConfettiLoading){
+          window.__pfConfettiLoading=true;
+          const script=document.createElement('script');
+          script.src='https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js';
+          script.onload=()=>{if(overlay.classList.contains('active')&&typeof window.confetti==='function')window.confetti({particleCount:110,spread:78,origin:{y:.62},colors:['#fbbf24','#38bdf8','#c084fc','#ffffff']});};
+          document.head.appendChild(script);
         }
       } catch(error) {
         console.warn('[PLAYFINITY] Konfetti konnte nicht gestartet werden.',error);
