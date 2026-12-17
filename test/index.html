@@ -2466,6 +2466,7 @@
       letters:['S','T','E','E','R','N','A','L','I','G'],
       selected:[],
       found:new Set(),
+      completed:false,
       hinted:new Set(),
       slots:[
         {word:'STERN',direction:'h',cells:[[0,0],[0,1],[0,2],[0,3],[0,4]]},
@@ -2510,7 +2511,7 @@
       reset(){
         this.started=true;
         this.letters=['S','T','E','E','R','N','A','L','I','G'];
-        this.selected=[];this.found.clear();this.hinted.clear();
+        this.selected=[];this.found.clear();this.completed=false;this.hinted.clear();
         document.getElementById('wc-complete').classList.remove('visible');
         document.getElementById('wc-status').textContent='';
         this.renderBoard();this.renderWheel();this.updateProgress();this.updateCurrent();
@@ -2597,12 +2598,33 @@
         this.updateProgress();
         document.getElementById('wc-status').textContent='Richtig! '+match.word+' gefunden.';
         this.clearSelection();
-        if(this.found.size===this.slots.length){
+        if(!this.completed && this.slots.every(slot=>this.found.has(slot.word))){
+          this.completed=true;
           document.getElementById('wc-status').textContent='Alle Lösungswörter gefunden!';
           document.getElementById('wc-complete').classList.add('visible');
-          showCorrectAnswerOverlay('Alle 7 Wörter gefunden!',()=>this.reset(),true,'🏆 WORDCHAOS GESCHAFFT!');
-          const winWord=document.getElementById('correct-answer-word');
-          if(winWord)winWord.textContent='Alle 7 Wörter gefunden!';
+
+          // WordChaos öffnet das vorhandene Gewinnfenster direkt, ohne den globalen Timer-/Pause-Helper.
+          const overlay=document.getElementById('correct-answer-overlay');
+          const title=document.getElementById('correct-answer-message');
+          const word=document.getElementById('correct-answer-word');
+          const timer=document.getElementById('correct-answer-timer');
+          const button=document.getElementById('correct-answer-continue');
+          if(overlay){
+            const kicker=overlay.querySelector('.correct-answer-kicker');
+            if(kicker)kicker.textContent='🏆 WORDCHAOS GESCHAFFT!';
+            if(title)title.textContent='Alle sieben Wörter gefunden!';
+            if(word)word.textContent='Rätsel gelöst – stark gemacht!';
+            if(timer)timer.textContent='Du kannst jetzt weiterspielen.';
+            if(button){
+              button.textContent='Noch einmal spielen ↻';
+              button.hidden=false;
+              button.onclick=()=>{
+                overlay.classList.remove('active');
+                this.reset();
+              };
+            }
+            overlay.classList.add('active');
+          }
         }
       },
       updateProgress(){const counter=document.getElementById('wc-found-count');if(counter)counter.textContent=this.found.size+' / '+this.slots.length+' Wörter';}
