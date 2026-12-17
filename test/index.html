@@ -519,6 +519,36 @@
     }
 
     /* ==========================================================================
+       WORDCHAOS – erste Testrunde
+       ========================================================================== */
+    .wordchaos-wrap{width:100%;max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center}
+    .wordchaos-title{font-size:clamp(2rem,7vw,3rem);font-weight:1000;letter-spacing:.06em;text-align:center;background:linear-gradient(90deg,var(--neon-cyan),#fff,var(--neon-pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .wc-subtitle{color:var(--text-muted);font-size:.82rem;text-align:center;margin-top:-8px}
+    .wc-progress{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+    .wc-progress span{padding:6px 11px;border:1px solid rgba(0,240,255,.25);border-radius:999px;background:rgba(0,240,255,.06);font-size:.75rem;font-weight:800}
+    .wc-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:min(100%,350px);margin:2px auto}
+    .wc-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,240,255,.28);border-radius:8px;background:rgba(13,20,43,.9);font-size:clamp(1rem,4.2vw,1.55rem);font-weight:900;color:#fff;box-shadow:inset 0 0 12px rgba(0,240,255,.04);transition:background .18s,border-color .18s,transform .18s}
+    .wc-cell.empty{visibility:hidden;border:0;background:transparent;box-shadow:none}
+    .wc-cell.revealed{background:rgba(0,240,255,.14);border-color:var(--neon-cyan);text-shadow:0 0 10px rgba(0,240,255,.35)}
+    .wc-cell.flash{animation:wcFlash .55s ease}
+    @keyframes wcFlash{0%,100%{transform:scale(1)}35%{transform:scale(1.13);background:rgba(0,255,157,.45);border-color:var(--neon-green);box-shadow:0 0 18px rgba(0,255,157,.55)}}
+    .wc-board-label{color:var(--text-muted);font-size:.76rem;text-align:center}
+    .wc-current{min-height:44px;width:min(100%,350px);padding:9px 12px;border:1px solid rgba(255,0,127,.35);border-radius:10px;background:rgba(255,0,127,.07);text-align:center;font-size:1.35rem;font-weight:900;letter-spacing:.18em;color:#fff}
+    .wc-wheel-area{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:2px}
+    .wc-wheel{position:relative;width:min(78vw,310px);aspect-ratio:1;border:1px solid rgba(255,0,127,.3);border-radius:50%;background:radial-gradient(circle,rgba(176,38,255,.12),rgba(8,12,31,.96) 68%);box-shadow:0 0 28px rgba(176,38,255,.12),inset 0 0 24px rgba(0,240,255,.08);touch-action:none;user-select:none}
+    .wc-letter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(42px,12vw,52px);height:clamp(42px,12vw,52px);border:1px solid rgba(0,240,255,.6);border-radius:50%;background:linear-gradient(145deg,#172747,#101329);color:#fff;font-size:1.25rem;font-weight:950;box-shadow:0 0 12px rgba(0,240,255,.14);cursor:grab;touch-action:none}
+    .wc-letter.selected{background:linear-gradient(145deg,#ff007f,#8c1cff);border-color:#fff;box-shadow:0 0 18px rgba(255,0,127,.55);transform:translate(-50%,-50%) scale(1.08)}
+    .wc-letter:active{cursor:grabbing}
+    .wc-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;width:100%}
+    .wc-actions .btn-action{min-width:0;padding:9px 12px;font-size:.78rem}
+    .wc-status{min-height:22px;text-align:center;color:var(--text-muted);font-size:.82rem}
+    .wc-hint{padding:9px 12px;border:1px solid rgba(255,208,0,.3);border-radius:9px;background:rgba(255,208,0,.07);color:#ffe28a;font-size:.8rem;text-align:center}
+    .wc-complete{display:none;width:100%;padding:16px;border:1px solid rgba(0,255,157,.5);border-radius:14px;background:rgba(0,255,157,.08);text-align:center}
+    .wc-complete.visible{display:block}
+    .wc-complete strong{display:block;color:var(--neon-green);font-size:1.2rem;margin-bottom:6px}
+    @media(max-width:420px){.wordchaos-wrap{gap:11px}.wc-board{gap:4px}.wc-cell{border-radius:6px}.wc-wheel{width:min(82vw,290px)}}
+
+    /* ==========================================================================
        5. WORDLE SCREEN
        ========================================================================== */
     .wordle-container {
@@ -1803,14 +1833,14 @@
                     </div>
                     <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-gold)">Starten ›</span></div>
                   </div>
-          <!-- WORDCHAOS – neues Spiel, zunächst nur als Menükarte -->
-                  <div class="game-card card-pink wordchaos-coming-soon" aria-label="WORDCHAOS – in Vorbereitung">
+          <!-- WORDCHAOS – erste spielbare Testrunde -->
+                  <div class="game-card card-pink wordchaos-coming-soon" onclick="PlayfinityRouter.go('wordchaos')" aria-label="WORDCHAOS – Testrunde starten">
                     <div>
                       <div class="card-badge" style="color:var(--neon-pink)">Neues Worträtsel</div>
                       <div class="card-title"><span style="color:var(--neon-cyan)">WORD</span><span style="color:var(--neon-pink)">CHAOS</span></div>
                       <div class="card-desc">Verbinde Buchstaben im Wortrad und finde die gesuchten Wörter waagerecht und senkrecht.</div>
                     </div>
-                    <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-pink)">In Vorbereitung</span></div>
+                    <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-pink)">Test-Runde starten ›</span></div>
                   </div>
           <!-- GUESSMOJI Card -->
                   <div class="game-card card-guessmoji" onclick="PlayfinityRouter.go('guessmoji')">
@@ -2014,6 +2044,37 @@
         <div id="wordfinity-last-chat" class="wordfinity-last-chat" aria-live="polite" hidden></div>
         <div class="guesses-list" id="wordfinity-guesses" aria-live="polite"></div>
         <div class="round-result" id="wordfinity-round-result"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN: WORDCHAOS -->
+    <section class="screen" id="screen-wordchaos">
+      <div class="wordchaos-wrap">
+        <h1 class="wordchaos-title">WORDCHAOS</h1>
+        <div class="wc-subtitle">Runde 1 · Verbinde die Buchstaben und knacke das Worträtsel.</div>
+        <div class="wc-progress">
+          <span id="wc-found-count">0 / 7 Wörter</span>
+          <span>Waagerecht: 2</span>
+          <span>Senkrecht: 5</span>
+        </div>
+        <div class="wc-board" id="wc-board" aria-label="Kreuzworträtsel"></div>
+        <div class="wc-board-label">Die Wörter sind waagerecht und senkrecht angeordnet.</div>
+        <div class="wc-current" id="wc-current" aria-live="polite">&nbsp;</div>
+        <div class="wc-wheel-area">
+          <div class="wc-wheel" id="wc-wheel" aria-label="Wortrad – Buchstaben durch Ziehen verbinden"></div>
+          <div class="wc-actions">
+            <button class="btn-action" id="wc-shuffle" type="button">⟳ Neu mischen</button>
+            <button class="btn-action" id="wc-clear" type="button">Auswahl löschen</button>
+            <button class="btn-action" id="wc-hint-button" type="button">💡 Tipp</button>
+          </div>
+          <div class="wc-hint" id="wc-hint" hidden>Alle gesuchten Wörter sind deutsche Begriffe. Jeder Buchstabe im Wortrad darf pro Wort nur einmal verwendet werden.</div>
+          <div class="wc-status" id="wc-status" role="status" aria-live="polite">Ziehe mit dem Finger oder der linken Maustaste über die Buchstaben.</div>
+        </div>
+        <div class="wc-complete" id="wc-complete">
+          <strong>🏆 RÄTSEL GESCHAFFT!</strong>
+          Alle 7 Wörter gefunden – stark!
+          <button class="btn-action btn-block" id="wc-next" type="button" style="margin-top:12px">Testrunde erneut spielen ↻</button>
+        </div>
       </div>
     </section>
 
@@ -2377,6 +2438,7 @@
         if (screenId === 'fivex') WordleGame.startNewGame();
         if (screenId === 'hangmann') HangmannGame.init();
         if (screenId === 'wordfinity') WordfinityGame.init();
+        if (screenId === 'wordchaos') WordChaosGame.init();
         if (screenId === 'megasize' && !SizeItUpGame.initialized) SizeItUpGame.init();
         if (screenId === 'guesswhat' && !PriceIsRightGame.initialized) PriceIsRightGame.init();
       }
@@ -2384,6 +2446,133 @@
 
 
     
+    /* ========================================================================== */
+    const WordChaosGame = {
+      initialized:false,
+      letters:['S','T','E','E','R','N','A','L','I','G'],
+      selected:[],
+      found:new Set(),
+      slots:[
+        {word:'STERN',direction:'h',cells:[[0,0],[0,1],[0,2],[0,3],[0,4]]},
+        {word:'TAL',direction:'h',cells:[[1,0],[1,1],[1,2]]},
+        {word:'STIER',direction:'v',cells:[[0,0],[1,0],[2,0],[3,0],[4,0]]},
+        {word:'TALER',direction:'v',cells:[[0,1],[1,1],[2,1],[3,1],[4,1]]},
+        {word:'ELITE',direction:'v',cells:[[0,2],[1,2],[2,2],[3,2],[4,2]]},
+        {word:'REGEN',direction:'v',cells:[[0,3],[1,3],[2,3],[3,3],[4,3]]},
+        {word:'NEST',direction:'v',cells:[[0,4],[1,4],[2,4],[3,4]]}
+      ],
+      normalize(value){return String(value||'').toLocaleUpperCase('de-DE').replace(/[^A-ZÄÖÜ]/g,'');},
+      init(){
+        if(!this.initialized){
+          const wheel=document.getElementById('wc-wheel');
+          wheel.addEventListener('pointerdown',event=>{
+            const tile=event.target.closest('.wc-letter');
+            if(!tile)return;
+            event.preventDefault();
+            this.dragging=true;
+            this.clearSelection();
+            this.addLetter(Number(tile.dataset.index));
+            try{wheel.setPointerCapture(event.pointerId);}catch(_){}
+          });
+          wheel.addEventListener('pointermove',event=>{
+            if(!this.dragging)return;
+            const tile=document.elementFromPoint(event.clientX,event.clientY)?.closest?.('.wc-letter');
+            if(tile&&wheel.contains(tile))this.addLetter(Number(tile.dataset.index));
+          });
+          const finish=()=>{if(!this.dragging)return;this.dragging=false;this.submitSelection();};
+          wheel.addEventListener('pointerup',finish);
+          wheel.addEventListener('pointercancel',()=>{this.dragging=false;this.clearSelection();});
+          document.getElementById('wc-clear').addEventListener('click',()=>this.clearSelection());
+          document.getElementById('wc-shuffle').addEventListener('click',()=>{this.letters=this.shuffle([...this.letters]);this.clearSelection();this.renderWheel();});
+          document.getElementById('wc-hint-button').addEventListener('click',()=>{const hint=document.getElementById('wc-hint');hint.hidden=!hint.hidden;});
+          document.getElementById('wc-next').addEventListener('click',()=>this.reset());
+          this.initialized=true;
+        }
+        if(!this.started){this.reset();}
+      },
+      started:false,
+      shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;},
+      reset(){
+        this.started=true;
+        this.letters=['S','T','E','E','R','N','A','L','I','G'];
+        this.selected=[];this.found.clear();
+        document.getElementById('wc-complete').classList.remove('visible');
+        document.getElementById('wc-hint').hidden=true;
+        document.getElementById('wc-status').textContent='Ziehe mit dem Finger oder der linken Maustaste über die Buchstaben.';
+        this.renderBoard();this.renderWheel();this.updateProgress();this.updateCurrent();
+      },
+      renderBoard(){
+        const board=document.getElementById('wc-board');
+        const occupied=new Set();
+        this.slots.forEach(slot=>slot.cells.forEach(([r,c])=>occupied.add(r+':'+c)));
+        const letters={};
+        this.slots.forEach(slot=>{
+          if(this.found.has(slot.word))slot.cells.forEach(([r,c],i)=>letters[r+':'+c]=slot.word[i]);
+        });
+        board.innerHTML='';
+        for(let r=0;r<5;r++)for(let c=0;c<5;c++){
+          const cell=document.createElement('div');
+          cell.className='wc-cell'+(occupied.has(r+':'+c)?'':' empty');
+          const letter=letters[r+':'+c];
+          if(letter){cell.textContent=letter;cell.classList.add('revealed');}
+          cell.dataset.cell=r+':'+c;
+          board.appendChild(cell);
+        }
+      },
+      renderWheel(){
+        const wheel=document.getElementById('wc-wheel');
+        wheel.innerHTML='';
+        this.letters.forEach((letter,index)=>{
+          const angle=(-90+index*36)*Math.PI/180;
+          const tile=document.createElement('button');
+          tile.type='button';tile.className='wc-letter';tile.textContent=letter;
+          tile.dataset.index=String(index);
+          tile.style.left=(50+Math.cos(angle)*39)+'%';
+          tile.style.top=(50+Math.sin(angle)*39)+'%';
+          tile.setAttribute('aria-label','Buchstabe '+letter);
+          wheel.appendChild(tile);
+        });
+      },
+      addLetter(index){
+        if(!Number.isInteger(index)||index<0||index>=this.letters.length||this.selected.includes(index))return;
+        this.selected.push(index);
+        const tile=document.querySelector('.wc-letter[data-index="'+index+'"]');
+        if(tile)tile.classList.add('selected');
+        this.updateCurrent();
+      },
+      clearSelection(){
+        this.selected=[];
+        document.querySelectorAll('.wc-letter.selected').forEach(tile=>tile.classList.remove('selected'));
+        this.updateCurrent();
+      },
+      updateCurrent(){
+        const current=this.selected.map(index=>this.letters[index]).join('');
+        document.getElementById('wc-current').textContent=current||' ';
+      },
+      submitSelection(){
+        const word=this.selected.map(index=>this.letters[index]).join('');
+        const match=this.slots.find(slot=>slot.word===word||slot.word===word.split('').reverse().join(''));
+        if(!word){this.clearSelection();return;}
+        if(!match){document.getElementById('wc-status').textContent='Dieses Wort gehört nicht zu den gesuchten Lösungswörtern.';this.clearSelection();return;}
+        if(this.found.has(match.word)){document.getElementById('wc-status').textContent='Dieses Wort hast du bereits gefunden.';this.clearSelection();return;}
+        this.found.add(match.word);
+        this.renderBoard();
+        match.cells.forEach(([r,c])=>{
+          const index=r*5+c;
+          const cell=document.querySelectorAll('#wc-board .wc-cell')[index];
+          if(cell)cell.classList.add('flash');
+        });
+        this.updateProgress();
+        document.getElementById('wc-status').textContent='Richtig! '+match.word+' gefunden.';
+        this.clearSelection();
+        if(this.found.size===this.slots.length){
+          document.getElementById('wc-status').textContent='Alle Lösungswörter gefunden!';
+          document.getElementById('wc-complete').classList.add('visible');
+        }
+      },
+      updateProgress(){document.getElementById('wc-found-count').textContent=this.found.size+' / '+this.slots.length+' Wörter';}
+    };
+
     /* ========================================================================== */
     const WordfinityGame = {
       initialized:false, puzzle:null, guesses:[], roundToken:0, won:false,
@@ -4782,7 +4971,7 @@
         this.socket.send(JSON.stringify({type:'presence', game:this.game, active:document.visibilityState==='visible', streamerUsername:this.streamerUsername, solution: typeof solution === 'string' ? solution : ''}));
       },
       setGame(game) {
-        this.game = ['menu','wordle','megasize','hangmann','guesswhat','wordfinity','guessmoji','lastchat'].includes(game) ? game : 'menu';
+        this.game = ['menu','wordle','megasize','hangmann','guesswhat','wordfinity','guessmoji','lastchat','wordchaos'].includes(game) ? game : 'menu';
         this.sendPresence();
       },
       showEffect(action, prize = '') {
