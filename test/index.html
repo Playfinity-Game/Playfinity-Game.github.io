@@ -2082,7 +2082,6 @@
             <button class="btn-action" id="wc-clear" type="button">Auswahl löschen</button>
             <button class="btn-action" id="wc-hint-button" type="button">💡 Tipp</button>
           </div>
-          <div class="wc-hint" id="wc-hint" hidden>Alle gesuchten Wörter sind deutsche Begriffe. Jeder Buchstabe im Wortrad darf pro Wort nur einmal verwendet werden.</div>
           <div class="wc-status" id="wc-status" role="status" aria-live="polite"></div>
         </div>
         <div class="wc-complete" id="wc-complete">
@@ -2467,6 +2466,7 @@
       letters:['S','T','E','E','R','N','A','L','I','G'],
       selected:[],
       found:new Set(),
+      hinted:new Set(),
       slots:[
         {word:'STERN',direction:'h',cells:[[0,0],[0,1],[0,2],[0,3],[0,4]]},
         {word:'TAL',direction:'h',cells:[[1,0],[1,1],[1,2]]},
@@ -2499,7 +2499,7 @@
           wheel.addEventListener('pointercancel',()=>{this.dragging=false;this.clearSelection();});
           document.getElementById('wc-clear').addEventListener('click',()=>this.clearSelection());
           document.getElementById('wc-shuffle').addEventListener('click',()=>{this.letters=this.shuffle([...this.letters]);this.clearSelection();this.renderWheel();});
-          document.getElementById('wc-hint-button').addEventListener('click',()=>{const hint=document.getElementById('wc-hint');hint.hidden=!hint.hidden;});
+          document.getElementById('wc-hint-button').addEventListener('click',()=>this.showHint());
           document.getElementById('wc-next').addEventListener('click',()=>this.reset());
           this.initialized=true;
         }
@@ -2510,9 +2510,8 @@
       reset(){
         this.started=true;
         this.letters=['S','T','E','E','R','N','A','L','I','G'];
-        this.selected=[];this.found.clear();
+        this.selected=[];this.found.clear();this.hinted.clear();
         document.getElementById('wc-complete').classList.remove('visible');
-        document.getElementById('wc-hint').hidden=true;
         document.getElementById('wc-status').textContent='';
         this.renderBoard();this.renderWheel();this.updateProgress();this.updateCurrent();
       },
@@ -2522,7 +2521,10 @@
         this.slots.forEach(slot=>slot.cells.forEach(([r,c])=>occupied.add(r+':'+c)));
         const letters={};
         this.slots.forEach(slot=>{
-          if(this.found.has(slot.word))slot.cells.forEach(([r,c],i)=>letters[r+':'+c]=slot.word[i]);
+          slot.cells.forEach(([r,c],i)=>{
+            const key=r+':'+c;
+            if(this.found.has(slot.word)||this.hinted.has(key))letters[key]=slot.word[i];
+          });
         });
         board.innerHTML='';
         for(let r=0;r<5;r++)for(let c=0;c<5;c++){
@@ -2533,6 +2535,21 @@
           cell.dataset.cell=r+':'+c;
           board.appendChild(cell);
         }
+      },
+      showHint(){
+        const lettersByCell=new Map();
+        this.slots.forEach(slot=>slot.cells.forEach(([r,c],i)=>{
+          const key=r+':'+c;
+          if(!lettersByCell.has(key))lettersByCell.set(key,slot.word[i]);
+        }));
+        const hidden=[...lettersByCell.keys()].filter(key=>{
+          if(this.hinted.has(key))return false;
+          return !this.slots.some(slot=>this.found.has(slot.word)&&slot.cells.some(([r,c])=>r+':'+c===key));
+        });
+        if(!hidden.length)return;
+        const key=hidden[Math.floor(Math.random()*hidden.length)];
+        this.hinted.add(key);
+        this.renderBoard();
       },
       renderWheel(){
         const wheel=document.getElementById('wc-wheel');
