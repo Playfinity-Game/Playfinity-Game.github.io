@@ -1226,13 +1226,6 @@
     @keyframes pf-confetti{from{background-position:0 -100px,17px -80px,31px -120px}to{background-position:0 900px,17px 820px,31px 880px}}
     @keyframes pf-fog{from{opacity:.25}to{opacity:.95}}
     #pf-admin-effect .pf-crossing-emoji{position:absolute;top:54%;left:0;font-size:clamp(4.5rem,18vw,10rem);line-height:1;filter:drop-shadow(0 8px 12px #0009);will-change:transform;white-space:nowrap}
-    #pf-admin-effect.dodo .pf-effect-label{top:16%;font-size:clamp(2rem,7vw,4.6rem);letter-spacing:.08em;color:#ffe66d;-webkit-text-stroke:1px #542900;text-shadow:0 4px 0 #7b3b00,0 0 24px #ff8c00,0 0 48px #ffcf33;animation:pf-dodo-title .65s cubic-bezier(.2,1.5,.4,1) both}
-    #pf-admin-effect .pf-dodo-melon,#pf-admin-effect .pf-dodo-bird{position:absolute;left:0;top:58%;font-size:clamp(4rem,16vw,9rem);line-height:1;filter:drop-shadow(0 8px 10px #0009);white-space:nowrap;will-change:transform}
-    #pf-admin-effect .pf-dodo-melon{animation:pf-dodo-melon 4.8s linear forwards}
-    #pf-admin-effect .pf-dodo-bird{top:61%;animation:pf-dodo-bird 4.8s ease-in-out forwards}
-    @keyframes pf-dodo-title{0%{opacity:0;transform:translate(-50%,-30px) scale(.5)}70%{opacity:1;transform:translate(-50%,5px) scale(1.08)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
-    @keyframes pf-dodo-melon{0%{transform:translate(-18vw,4vh) rotate(0)}12%{transform:translate(5vw,0) rotate(100deg)}50%{transform:translate(58vw,3vh) rotate(520deg)}100%{transform:translate(125vw,-1vh) rotate(1080deg)}}
-    @keyframes pf-dodo-bird{0%{transform:translate(-42vw,2vh) rotate(-8deg)}12%{transform:translate(-18vw,0) rotate(8deg)}30%{transform:translate(15vw,-2vh) rotate(-8deg)}48%{transform:translate(43vw,1vh) rotate(9deg)}68%{transform:translate(76vw,-2vh) rotate(-8deg)}88%{transform:translate(108vw,1vh) rotate(8deg)}100%{transform:translate(135vw,0) rotate(0)}}
     #pf-admin-effect .pf-crossing-emoji.frog{animation:pf-frog-cross 4.4s ease-in-out forwards}
     #pf-admin-effect .pf-crossing-emoji.skeleton{animation:pf-skeleton-cross 3.9s linear forwards}
     #pf-admin-effect .pf-crossing-emoji.ghost{animation:pf-ghost-cross 4.2s ease-in-out forwards}
@@ -2517,7 +2510,7 @@
         return true;
       },
       triggerChatWordEffect(word){
-        const effects={frosch:'frog',rakete:'rocket',geist:'ghost',skelett:'skeleton',hund:'dog',katze:'cat',pinguin:'penguin',affe:'monkey',hai:'shark',banane:'banana',ente:'duck',pizza:'pizza',ufo:'ufo',roboter:'robot',huhn:'chicken',blitz:'lightning',konfetti:'confetti',kartoffel:'potato',feuer:'fire',dodo:'dodo'};
+        const effects={frosch:'frog',rakete:'rocket',geist:'ghost',skelett:'skeleton',hund:'dog',katze:'cat',pinguin:'penguin',affe:'monkey',hai:'shark',banane:'banana',ente:'duck',pizza:'pizza',ufo:'ufo',roboter:'robot',huhn:'chicken',blitz:'lightning',konfetti:'confetti',kartoffel:'potato',feuer:'fire'};
         const action=effects[word],now=Date.now();
         if(!action||now-this.lastKeywordEffectAt<6000)return;
         this.lastKeywordEffectAt=now;
@@ -4780,15 +4773,9 @@
         document.body.classList.remove('pf-admin-shake','pf-admin-glitch','pf-admin-invert','pf-admin-spin','pf-admin-pixel','pf-admin-ice');
         root.className = '';
         root.innerHTML = '<div class="pf-effect-label"></div>';
-        const labels = {dodo:'DODO ZILLA',shake:'👀 Erwischt! Bildschirm-Wackler',confetti:'🎉 Überraschung!',glitch:'🌀 Glitch-Modus!',fog:'🌫️ Nebel-Alarm!',invert:'🙃 Alles steht Kopf!',pixel:'🟪 Pixel-Chaos!',spin:'🌀 DREHWURM!',ice:'🧊 EISZEIT!',static:'📺 Kein Signal?!',googly:'👀 Wer glotzt denn da?!',frog:'🐸 Frosch-Alarm!',skeleton:'💀 Das Skelett kommt!',ghost:'👻 Ein Geist!',rocket:'🚀 Raketenstart!',dog:'🐶 Wuff! Ein Hund!',cat:'🐱 Miau! Eine Katze!',penguin:'🐧 Pinguin auf dem Eis!',monkey:'🐒 Affen-Alarm!',shark:'🦈 Hai-Alarm!',banana:'🍌 Bananen-Party!',duck:'🦆 Quak! Eine Ente!',pizza:'🍕 Pizza-Zeit!',ufo:'🛸 UFO im Anflug!',robot:'🤖 Roboter-Modus!',chicken:'🐔 Das Huhn rennt!',lightning:'⚡ Blitz-Effekt!',potato:'🥔 Kartoffel-Power!',fire:'🔥 Feuer frei!'};
-        const durations = {dodo:4800,shake:1800,confetti:6200,glitch:1400,fog:5000,invert:2500,pixel:4200,spin:2400,ice:4200,static:3600,googly:4200,frog:4400,skeleton:3900,ghost:4200,rocket:2700,dog:4200,cat:4200,penguin:4400,monkey:4200,shark:4200,banana:4200,duck:4200,pizza:4200,ufo:4200,robot:4200,chicken:4200,lightning:1800,potato:4200,fire:3000};
-        if (action === 'dodo') {
-          root.classList.add('dodo');
-          const melon=document.createElement('div');melon.className='pf-dodo-melon';melon.textContent='🍉';melon.setAttribute('aria-hidden','true');
-          const bird=document.createElement('div');bird.className='pf-dodo-bird';bird.textContent='🦤';bird.setAttribute('aria-hidden','true');
-          root.append(melon,bird);
-        }
-        else if (action === 'shake') document.body.classList.add('pf-admin-shake');
+        const labels = {shake:'👀 Erwischt! Bildschirm-Wackler',confetti:'🎉 Überraschung!',glitch:'🌀 Glitch-Modus!',fog:'🌫️ Nebel-Alarm!',invert:'🙃 Alles steht Kopf!',pixel:'🟪 Pixel-Chaos!',spin:'🌀 DREHWURM!',ice:'🧊 EISZEIT!',static:'📺 Kein Signal?!',googly:'👀 Wer glotzt denn da?!',frog:'🐸 Frosch-Alarm!',skeleton:'💀 Das Skelett kommt!',ghost:'👻 Ein Geist!',rocket:'🚀 Raketenstart!',dog:'🐶 Wuff! Ein Hund!',cat:'🐱 Miau! Eine Katze!',penguin:'🐧 Pinguin auf dem Eis!',monkey:'🐒 Affen-Alarm!',shark:'🦈 Hai-Alarm!',banana:'🍌 Bananen-Party!',duck:'🦆 Quak! Eine Ente!',pizza:'🍕 Pizza-Zeit!',ufo:'🛸 UFO im Anflug!',robot:'🤖 Roboter-Modus!',chicken:'🐔 Das Huhn rennt!',lightning:'⚡ Blitz-Effekt!',potato:'🥔 Kartoffel-Power!',fire:'🔥 Feuer frei!'};
+        const durations = {shake:1800,confetti:6200,glitch:1400,fog:5000,invert:2500,pixel:4200,spin:2400,ice:4200,static:3600,googly:4200,frog:4400,skeleton:3900,ghost:4200,rocket:2700,dog:4200,cat:4200,penguin:4400,monkey:4200,shark:4200,banana:4200,duck:4200,pizza:4200,ufo:4200,robot:4200,chicken:4200,lightning:1800,potato:4200,fire:3000};
+        if (action === 'shake') document.body.classList.add('pf-admin-shake');
         else if (action === 'glitch') document.body.classList.add('pf-admin-glitch');
         else if (action === 'invert') document.body.classList.add('pf-admin-invert');
         else if (action === 'spin') document.body.classList.add('pf-admin-spin');
