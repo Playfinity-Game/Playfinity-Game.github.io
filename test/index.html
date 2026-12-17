@@ -2241,6 +2241,7 @@
   </div>
 
   <div id="pf-winner-overlay" role="dialog" aria-modal="true" aria-labelledby="pf-winner-brand">
+    <div id="pf-million-fireworks" aria-hidden="true"><span></span><span></span><span></span></div>
     <div id="pf-winner-card">
       <div id="pf-winner-brand">PLAYFINITY • GUESSMOJI</div>
       <div id="pf-winner-crown" aria-hidden="true">♛</div>
@@ -2612,28 +2613,13 @@
           document.getElementById('wc-status').textContent='Alle Lösungswörter gefunden!';
           document.getElementById('wc-complete').classList.add('visible');
 
-          // WordChaos öffnet das vorhandene Gewinnfenster direkt, ohne den globalen Timer-/Pause-Helper.
-          const overlay=document.getElementById('correct-answer-overlay');
-          const title=document.getElementById('correct-answer-message');
-          const word=document.getElementById('correct-answer-word');
-          const timer=document.getElementById('correct-answer-timer');
-          const button=document.getElementById('correct-answer-continue');
-          if(overlay){
-            const kicker=overlay.querySelector('.correct-answer-kicker');
-            if(kicker)kicker.textContent='🏆 WORDCHAOS GESCHAFFT!';
-            if(title)title.textContent='Alle sieben Wörter gefunden!';
-            if(word)word.textContent='Rätsel gelöst – stark gemacht!';
-            if(timer)timer.textContent='Du kannst jetzt weiterspielen.';
-            if(button){
-              button.textContent='Noch einmal spielen ↻';
-              button.hidden=false;
-              button.onclick=()=>{
-                overlay.classList.remove('active');
-                this.reset();
-              };
-            }
-            overlay.classList.add('active');
-          }
+          // WordChaos verwendet dasselbe PLAYFINITY-Gewinnerfenster wie Hangman.
+          showPlayfinityWinner({
+            game:'WORDCHAOS',
+            winner:'Lokaler Spieler',
+            meta:'Alle sieben Wörter gefunden!',
+            onNext:()=>this.reset()
+          });
         }
       },
       updateProgress(){const counter=document.getElementById('wc-found-count');if(counter)counter.textContent=this.found.size+' / '+this.slots.length+' Wörter';}
@@ -4880,6 +4866,37 @@
     /* ==========================================================================
        7. GLOBAL MODAL HELPER
        ========================================================================== */
+    function showPlayfinityWinner({game='WORDCHAOS',winner='Lokaler Spieler',answer='',meta='',onNext=()=>{}}={}) {
+      const overlay=document.getElementById('pf-winner-overlay');
+      const brand=document.getElementById('pf-winner-brand');
+      const crown=document.getElementById('pf-winner-crown');
+      const name=document.getElementById('pf-winner-name');
+      const answerNode=document.getElementById('pf-winner-answer');
+      const metaNode=document.getElementById('pf-winner-meta');
+      const helpersNode=document.getElementById('pf-winner-helpers');
+      const next=document.getElementById('pf-winner-next');
+      if(!overlay)return;
+      overlay.classList.remove('pf-demo-loss','pf-demo-score','million-winner');
+      brand.textContent='PLAYFINITY • '+String(game).toUpperCase();
+      if(crown)crown.textContent='♛';
+      name.textContent=winner||'Lokaler Spieler';
+      answerNode.textContent=answer?'LÖSUNGSWORT: '+answer:'';
+      answerNode.style.display=answer?'block':'none';
+      metaNode.textContent=meta||'Runde gewonnen';
+      helpersNode.innerHTML='';
+      helpersNode.style.display='none';
+      next.textContent='Nächste Runde ›';
+      next.onclick=()=>{overlay.classList.remove('active');onNext();};
+      overlay.classList.add('active');
+      try {
+        if(typeof window.confetti==='function'){
+          window.confetti({particleCount:110,spread:78,origin:{y:.62},colors:['#fbbf24','#38bdf8','#c084fc','#ffffff']});
+        }
+      } catch(error) {
+        console.warn('[PLAYFINITY] Konfetti konnte nicht gestartet werden.',error);
+      }
+    }
+
     function hideCorrectAnswerOverlay() {
       const overlay = document.getElementById('correct-answer-overlay');
       if (overlay) overlay.classList.remove('active');
