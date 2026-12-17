@@ -1227,18 +1227,19 @@
     @keyframes pf-fog{from{opacity:.25}to{opacity:.95}}
     #pf-admin-effect.dodo{background:radial-gradient(ellipse at 50% 68%,#ffb52e35,transparent 55%),linear-gradient(180deg,#100b27aa,#25102dcc)}
     #pf-admin-effect.dodo .pf-effect-label{top:12%;font-size:clamp(2.2rem,8vw,5.2rem);font-weight:1000;letter-spacing:.09em;color:#fff27a;-webkit-text-stroke:1.5px #5a2100;text-shadow:0 5px 0 #8b3500,0 0 22px #ff8a00,0 0 55px #ffcf33;animation:pf-dodo-title .7s cubic-bezier(.2,1.5,.4,1) both}
-    #pf-admin-effect .pf-dodo-melon{position:absolute;left:0;top:64%;width:clamp(58px,11vw,112px);height:auto;filter:drop-shadow(0 10px 8px #0009);will-change:transform;animation:pf-dodo-melon 4.8s linear forwards}
-    #pf-admin-effect .pf-dodo-runner{position:absolute;left:0;top:46%;width:clamp(88px,15vw,158px);height:auto;overflow:visible;filter:drop-shadow(0 9px 7px #0009);will-change:transform;animation:pf-dodo-chase 4.8s linear forwards}
-    #pf-admin-effect .pf-dodo-runner.dodo-two{top:53%;animation-delay:.08s}
-    #pf-admin-effect .pf-dodo-runner.dodo-three{top:60%;animation-delay:.16s}
-    #pf-admin-effect .pf-dodo-runner.dodo-four{top:67%;animation-delay:.24s}
-    #pf-admin-effect .pf-dodo-runner.dodo-five{top:74%;animation-delay:.32s}
+    #pf-admin-effect .pf-dodo-melon{position:absolute;left:0;top:54%;width:clamp(58px,11vw,112px);height:auto;filter:drop-shadow(0 10px 8px #0009);will-change:transform;animation:pf-dodo-melon 4.8s linear forwards}
+    #pf-admin-effect .pf-dodo-runner{position:absolute;left:0;top:54%;width:clamp(88px,15vw,158px);height:auto;overflow:visible;filter:drop-shadow(0 9px 7px #0009);will-change:transform;animation:pf-dodo-chase 4.8s linear forwards}
+    #pf-admin-effect .pf-dodo-runner.dodo-one{--dodo-x:14vw;--dodo-y:0vh}
+    #pf-admin-effect .pf-dodo-runner.dodo-two{--dodo-x:0vw;--dodo-y:-10vh}
+    #pf-admin-effect .pf-dodo-runner.dodo-three{--dodo-x:0vw;--dodo-y:10vh}
+    #pf-admin-effect .pf-dodo-runner.dodo-four{--dodo-x:-14vw;--dodo-y:-20vh}
+    #pf-admin-effect .pf-dodo-runner.dodo-five{--dodo-x:-14vw;--dodo-y:20vh}
     #pf-admin-effect .pf-dodo-runner .dodo-leg{transform-box:fill-box;transform-origin:top center;animation:pf-dodo-legs .18s ease-in-out infinite alternate}
     #pf-admin-effect .pf-dodo-runner .dodo-leg.back{animation-delay:-.18s}
     #pf-admin-effect .pf-dodo-runner .dodo-wing{transform-box:fill-box;transform-origin:70% 20%;animation:pf-dodo-wing .24s ease-in-out infinite alternate}
     @keyframes pf-dodo-title{0%{opacity:0;transform:translate(-50%,-30px) scale(.5)}70%{opacity:1;transform:translate(-50%,5px) scale(1.08)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
-    @keyframes pf-dodo-melon{0%{transform:translate(-18vw,0) rotate(0)}100%{transform:translate(120vw,-2vh) rotate(900deg)}}
-    @keyframes pf-dodo-chase{0%{transform:translate(-38vw,0) rotate(-2deg)}15%{transform:translate(-20vw,-2vh) rotate(3deg)}35%{transform:translate(10vw,1vh) rotate(-2deg)}55%{transform:translate(42vw,-1vh) rotate(3deg)}75%{transform:translate(76vw,1vh) rotate(-2deg)}100%{transform:translate(132vw,0) rotate(2deg)}}
+    @keyframes pf-dodo-melon{0%{transform:translate(-4vw,0) rotate(0)}100%{transform:translate(142vw,-2vh) rotate(900deg)}}
+    @keyframes pf-dodo-chase{0%{transform:translate(calc(-34vw + var(--dodo-x,0vw)),var(--dodo-y,0vh)) rotate(-2deg)}15%{transform:translate(calc(-20vw + var(--dodo-x,0vw)),calc(-2vh + var(--dodo-y,0vh))) rotate(3deg)}35%{transform:translate(calc(10vw + var(--dodo-x,0vw)),calc(1vh + var(--dodo-y,0vh))) rotate(-2deg)}55%{transform:translate(calc(42vw + var(--dodo-x,0vw)),calc(-1vh + var(--dodo-y,0vh))) rotate(3deg)}75%{transform:translate(calc(76vw + var(--dodo-x,0vw)),calc(1vh + var(--dodo-y,0vh))) rotate(-2deg)}100%{transform:translate(calc(132vw + var(--dodo-x,0vw)),var(--dodo-y,0vh)) rotate(2deg)}}
     @keyframes pf-dodo-legs{from{transform:rotate(-32deg)}to{transform:rotate(38deg)}}
     @keyframes pf-dodo-wing{from{transform:rotate(-12deg)}to{transform:rotate(24deg)}}
     #pf-admin-effect .pf-crossing-emoji{position:absolute;top:54%;left:0;font-size:clamp(4.5rem,18vw,10rem);line-height:1;filter:drop-shadow(0 8px 12px #0009);will-change:transform;white-space:nowrap}
