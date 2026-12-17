@@ -530,8 +530,9 @@
     .wc-cell.word-cell{border-color:rgba(0,240,255,.28)}
     .wc-cell.empty{visibility:hidden;border:0;background:transparent;box-shadow:none}
     .wc-cell.revealed{background:linear-gradient(145deg,rgba(55,67,119,.99),rgba(21,29,67,.99));border-color:rgba(0,240,255,.36);text-shadow:0 0 9px rgba(0,240,255,.32)}
-    .wc-cell.flash{animation:wcFlash .55s ease}
-    @keyframes wcFlash{0%,100%{transform:scale(1)}35%{transform:scale(1.13);background:rgba(0,255,157,.45);border-color:var(--neon-green);box-shadow:0 0 18px rgba(0,255,157,.55)}}
+    .wc-cell.flash{animation:wcFlash .72s cubic-bezier(.2,.8,.25,1) both}
+    @keyframes wcFlash{0%,100%{transform:scale(1);filter:brightness(1)}35%{transform:scale(1.09);filter:brightness(1.45);background:linear-gradient(145deg,rgba(0,240,255,.42),rgba(176,38,255,.36));border-color:rgba(0,240,255,.82);box-shadow:0 0 18px rgba(0,240,255,.38),0 0 25px rgba(176,38,255,.24)}}
+    @media(prefers-reduced-motion:reduce){.wc-cell.flash{animation:none}}
     .wc-current{min-height:40px;width:min(100%,350px);padding:7px 12px;border:1px solid rgba(255,0,127,.35);border-radius:10px;background:rgba(255,0,127,.07);text-align:center;font-size:1.25rem;font-weight:900;letter-spacing:.18em;color:#fff}
     .wc-wheel-area{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:2px}
     .wc-wheel{position:relative;width:min(78vw,310px);aspect-ratio:1;border:1px solid rgba(255,0,127,.3);border-radius:50%;background:radial-gradient(circle,rgba(176,38,255,.12),rgba(8,12,31,.96) 68%);box-shadow:0 0 28px rgba(176,38,255,.12),inset 0 0 24px rgba(0,240,255,.08);touch-action:none;user-select:none}
@@ -2599,10 +2600,10 @@
         if(this.found.has(match.word)){document.getElementById('wc-status').textContent='Dieses Wort hast du bereits gefunden.';this.clearSelection();return;}
         this.found.add(match.word);
         this.renderBoard();
-        match.cells.forEach(([r,c])=>{
+        match.cells.forEach(([r,c],i)=>{
           const index=r*6+c;
           const cell=document.querySelectorAll('#wc-board .wc-cell')[index];
-          if(cell)cell.classList.add('flash');
+          if(cell){cell.style.animationDelay=(i*0.065)+'s';cell.classList.add('flash');}
         });
         this.updateProgress();
         document.getElementById('wc-status').textContent='Richtig! '+match.word+' gefunden.';
