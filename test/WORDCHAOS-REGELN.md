@@ -15,3 +15,9 @@
 
 ## Nächster Entwicklungsabschnitt
 Zuerst die Spielkarte im Menü und das visuelle Grunddesign von WordChaos auf der Testseite festlegen. Erst danach mit der Umsetzung beginnen.
+
+## Feste Regel für das Rätselraster
+- Zwischen zwei Wörtern, die sich nicht kreuzen, muss mindestens ein vollständiges leeres Kästchen Abstand liegen.
+- Wörter dürfen sich nur an einem gemeinsamen Buchstaben kreuzen.
+- Unterschiedliche Wörter dürfen sich nicht unbeabsichtigt berühren oder direkt aneinandergrenzen.
+- Diese Abstandsregel gilt verbindlich für alle zukünftigen WordChaos-Rätsel und muss bei der Rätselgenerierung berücksichtigt werden.
