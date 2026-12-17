@@ -2519,11 +2519,6 @@
       triggerChatWordEffect(word,context={}){
         const effects={frosch:'frog',rakete:'rocket',geist:'ghost',skelett:'skeleton',hund:'dog',katze:'cat',pinguin:'penguin',affe:'monkey',hai:'shark',banane:'banana',ente:'duck',pizza:'pizza',ufo:'ufo',roboter:'robot',huhn:'chicken',blitz:'lightning',konfetti:'confetti',kartoffel:'potato',feuer:'fire',dodo:'dodo'};
         const action=effects[word],now=Date.now();
-        if(action==='dodo'){
-          const sender=String(context.playerId||'').trim().replace(/^@/,'').toLowerCase();
-          const displayName=String(context.playerName||'').trim().replace(/^@/,'').toLowerCase();
-          if(context.source!=='chat'||(sender!=='danny_rhm'&&displayName!=='danny_rhm'))return;
-        }
         if(!action||now-this.lastKeywordEffectAt<6000)return;
         this.lastKeywordEffectAt=now;
         PlayfinityPlayerPresence.showEffect(action);
