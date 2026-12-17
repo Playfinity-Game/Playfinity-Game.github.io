@@ -525,7 +525,7 @@
     .wordchaos-title{display:flex;justify-content:center;gap:.12em;font-size:clamp(2rem,7vw,3rem);font-weight:1000;letter-spacing:.06em;text-align:center;line-height:1}
     .wordchaos-title span:first-child{color:var(--neon-cyan);text-shadow:0 0 14px rgba(0,240,255,.24)}
     .wordchaos-title span:last-child{color:var(--neon-pink);text-shadow:0 0 14px rgba(255,0,127,.24)}
-    .wc-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:min(100%,350px);margin:2px auto}
+    .wc-board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;width:min(100%,420px);margin:2px auto}
     .wc-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid rgba(170,190,255,.2);border-radius:9px;background:linear-gradient(145deg,rgba(49,57,99,.98),rgba(18,23,53,.98));font-size:clamp(1rem,4.2vw,1.55rem);font-weight:900;color:#fff;box-shadow:0 3px 0 rgba(5,7,22,.95),0 5px 10px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.17),inset 0 -2px 0 rgba(0,0,0,.22);text-shadow:0 1px 2px rgba(0,0,0,.35);transition:background .18s,transform .18s,box-shadow .18s}
     .wc-cell.word-cell{border-color:rgba(0,240,255,.28)}
     .wc-cell.empty{visibility:hidden;border:0;background:transparent;box-shadow:none}
@@ -2477,14 +2477,16 @@
       found:new Set(),
       completed:false,
       hinted:new Set(),
+      // Geprüftes, zusammenhängendes 9×9-Kreuzworträtsel:
+      // TALER ↔ TAL ↔ REGEN ↔ NEST ↔ STIER ↔ STERN ↔ ELITE
       slots:[
-        {word:'STERN',direction:'h',cells:[[0,0],[0,1],[0,2],[0,3],[0,4]]},
-        {word:'TAL',direction:'h',cells:[[1,0],[1,1],[1,2]]},
-        {word:'STIER',direction:'v',cells:[[0,0],[1,0],[2,0],[3,0],[4,0]]},
-        {word:'TALER',direction:'v',cells:[[0,1],[1,1],[2,1],[3,1],[4,1]]},
-        {word:'ELITE',direction:'v',cells:[[0,2],[1,2],[2,2],[3,2],[4,2]]},
-        {word:'NEST',direction:'v',cells:[[0,3],[1,3],[2,3],[3,3]]},
-        {word:'REGEN',direction:'v',cells:[[0,4],[1,4],[2,4],[3,4],[4,4]]}
+        {word:'TALER',direction:'h',cells:[[0,0],[0,1],[0,2],[0,3],[0,4]]},
+        {word:'TAL',direction:'v',cells:[[0,0],[1,0],[2,0]]},
+        {word:'REGEN',direction:'v',cells:[[0,4],[1,4],[2,4],[3,4],[4,4]]},
+        {word:'NEST',direction:'h',cells:[[4,4],[4,5],[4,6],[4,7]]},
+        {word:'STIER',direction:'v',cells:[[3,7],[4,7],[5,7],[6,7],[7,7]]},
+        {word:'STERN',direction:'h',cells:[[7,4],[7,5],[7,6],[7,7],[7,8]]},
+        {word:'ELITE',direction:'v',cells:[[4,5],[5,5],[6,5],[7,5],[8,5]]}
       ],
       normalize(value){return String(value||'').toLocaleUpperCase('de-DE').replace(/[^A-ZÄÖÜ]/g,'');},
       init(){
@@ -2537,7 +2539,7 @@
           });
         });
         board.innerHTML='';
-        for(let r=0;r<6;r++)for(let c=0;c<6;c++){
+        for(let r=0;r<9;r++)for(let c=0;c<9;c++){
           const cell=document.createElement('div');
           const key=r+':'+c;
           cell.className='wc-cell'+(occupied.has(key)?' word-cell':' empty');
@@ -2601,7 +2603,7 @@
         this.found.add(match.word);
         this.renderBoard();
         match.cells.forEach(([r,c],i)=>{
-          const index=r*6+c;
+          const index=r*9+c;
           const cell=document.querySelectorAll('#wc-board .wc-cell')[index];
           if(cell){cell.style.animationDelay=(i*0.065)+'s';cell.classList.add('flash');}
         });
