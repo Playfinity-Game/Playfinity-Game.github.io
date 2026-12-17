@@ -522,18 +522,16 @@
        WORDCHAOS – erste Testrunde
        ========================================================================== */
     .wordchaos-wrap{width:100%;max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center}
-    .wordchaos-title{font-size:clamp(2rem,7vw,3rem);font-weight:1000;letter-spacing:.06em;text-align:center;background:linear-gradient(90deg,var(--neon-cyan),#fff,var(--neon-pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-    .wc-subtitle{color:var(--text-muted);font-size:.82rem;text-align:center;margin-top:-8px}
-    .wc-progress{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-    .wc-progress span{padding:6px 11px;border:1px solid rgba(0,240,255,.25);border-radius:999px;background:rgba(0,240,255,.06);font-size:.75rem;font-weight:800}
+    .wordchaos-title{display:flex;justify-content:center;gap:.12em;font-size:clamp(2rem,7vw,3rem);font-weight:1000;letter-spacing:.06em;text-align:center;line-height:1}
+    .wordchaos-title span:first-child{color:var(--neon-cyan);text-shadow:0 0 14px rgba(0,240,255,.24)}
+    .wordchaos-title span:last-child{color:var(--neon-pink);text-shadow:0 0 14px rgba(255,0,127,.24)}
     .wc-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:min(100%,350px);margin:2px auto}
     .wc-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,240,255,.28);border-radius:8px;background:rgba(13,20,43,.9);font-size:clamp(1rem,4.2vw,1.55rem);font-weight:900;color:#fff;box-shadow:inset 0 0 12px rgba(0,240,255,.04);transition:background .18s,border-color .18s,transform .18s}
     .wc-cell.empty{visibility:hidden;border:0;background:transparent;box-shadow:none}
     .wc-cell.revealed{background:rgba(0,240,255,.14);border-color:var(--neon-cyan);text-shadow:0 0 10px rgba(0,240,255,.35)}
     .wc-cell.flash{animation:wcFlash .55s ease}
     @keyframes wcFlash{0%,100%{transform:scale(1)}35%{transform:scale(1.13);background:rgba(0,255,157,.45);border-color:var(--neon-green);box-shadow:0 0 18px rgba(0,255,157,.55)}}
-    .wc-board-label{color:var(--text-muted);font-size:.76rem;text-align:center}
-    .wc-current{min-height:44px;width:min(100%,350px);padding:9px 12px;border:1px solid rgba(255,0,127,.35);border-radius:10px;background:rgba(255,0,127,.07);text-align:center;font-size:1.35rem;font-weight:900;letter-spacing:.18em;color:#fff}
+    .wc-current{min-height:40px;width:min(100%,350px);padding:7px 12px;border:1px solid rgba(255,0,127,.35);border-radius:10px;background:rgba(255,0,127,.07);text-align:center;font-size:1.25rem;font-weight:900;letter-spacing:.18em;color:#fff}
     .wc-wheel-area{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:2px}
     .wc-wheel{position:relative;width:min(78vw,310px);aspect-ratio:1;border:1px solid rgba(255,0,127,.3);border-radius:50%;background:radial-gradient(circle,rgba(176,38,255,.12),rgba(8,12,31,.96) 68%);box-shadow:0 0 28px rgba(176,38,255,.12),inset 0 0 24px rgba(0,240,255,.08);touch-action:none;user-select:none}
     .wc-letter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(42px,12vw,52px);height:clamp(42px,12vw,52px);border:1px solid rgba(0,240,255,.6);border-radius:50%;background:linear-gradient(145deg,#172747,#101329);color:#fff;font-size:1.25rem;font-weight:950;box-shadow:0 0 12px rgba(0,240,255,.14);cursor:grab;touch-action:none}
@@ -541,12 +539,36 @@
     .wc-letter:active{cursor:grabbing}
     .wc-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;width:100%}
     .wc-actions .btn-action{min-width:0;padding:9px 12px;font-size:.78rem}
-    .wc-status{min-height:22px;text-align:center;color:var(--text-muted);font-size:.82rem}
+    .wc-status{min-height:20px;text-align:center;color:var(--text-muted);font-size:.78rem}
     .wc-hint{padding:9px 12px;border:1px solid rgba(255,208,0,.3);border-radius:9px;background:rgba(255,208,0,.07);color:#ffe28a;font-size:.8rem;text-align:center}
     .wc-complete{display:none;width:100%;padding:16px;border:1px solid rgba(0,255,157,.5);border-radius:14px;background:rgba(0,255,157,.08);text-align:center}
     .wc-complete.visible{display:block}
     .wc-complete strong{display:block;color:var(--neon-green);font-size:1.2rem;margin-bottom:6px}
-    @media(max-width:420px){.wordchaos-wrap{gap:11px}.wc-board{gap:4px}.wc-cell{border-radius:6px}.wc-wheel{width:min(82vw,290px)}}
+    @media(max-width:560px){
+      #screen-wordchaos{min-height:0;overflow:hidden;padding:8px 10px}
+      .wordchaos-wrap{flex:1;min-height:0;justify-content:space-evenly;gap:clamp(3px,1vh,8px)}
+      .wordchaos-title{font-size:clamp(1.65rem,6.5vw,2.25rem)}
+      .wc-board{width:min(72vw,30vh,290px);gap:3px;margin:0 auto}
+      .wc-cell{border-radius:5px;font-size:clamp(.9rem,4.5vw,1.25rem)}
+      .wc-current{width:min(100%,290px);min-height:34px;padding:5px 8px;font-size:1.08rem}
+      .wc-wheel-area{gap:5px;margin:0}
+      .wc-wheel{width:min(72vw,30vh,290px)}
+      .wc-letter{width:clamp(36px,10vw,46px);height:clamp(36px,10vw,46px);font-size:1.05rem}
+      .wc-actions{gap:5px;flex-wrap:nowrap}
+      .wc-actions .btn-action{padding:7px 8px;font-size:.68rem;white-space:nowrap}
+      .wc-status{min-height:16px;font-size:.68rem;line-height:1.15}
+      .wc-complete{padding:10px;font-size:.85rem}
+      .wc-complete strong{font-size:1rem}
+    }
+    @media(max-height:650px) and (max-width:560px){
+      .screen#screen-wordchaos{padding-top:4px;padding-bottom:4px}
+      .wordchaos-wrap{gap:2px}
+      .wc-board,.wc-wheel{width:min(66vw,27vh,250px)}
+      .wc-current{min-height:30px}
+      .wc-wheel-area{gap:3px}
+      .wc-actions .btn-action{padding:5px 7px;font-size:.64rem}
+      .wc-status{min-height:13px;font-size:.62rem}
+    }
 
     /* ==========================================================================
        5. WORDLE SCREEN
@@ -2050,15 +2072,8 @@
     <!-- SCREEN: WORDCHAOS -->
     <section class="screen" id="screen-wordchaos">
       <div class="wordchaos-wrap">
-        <h1 class="wordchaos-title">WORDCHAOS</h1>
-        <div class="wc-subtitle">Runde 1 · Verbinde die Buchstaben und knacke das Worträtsel.</div>
-        <div class="wc-progress">
-          <span id="wc-found-count">0 / 7 Wörter</span>
-          <span>Waagerecht: 2</span>
-          <span>Senkrecht: 5</span>
-        </div>
+        <h1 class="wordchaos-title"><span>WORD</span><span>CHAOS</span></h1>
         <div class="wc-board" id="wc-board" aria-label="Kreuzworträtsel"></div>
-        <div class="wc-board-label">Die Wörter sind waagerecht und senkrecht angeordnet.</div>
         <div class="wc-current" id="wc-current" aria-live="polite">&nbsp;</div>
         <div class="wc-wheel-area">
           <div class="wc-wheel" id="wc-wheel" aria-label="Wortrad – Buchstaben durch Ziehen verbinden"></div>
@@ -2527,8 +2542,8 @@
           const tile=document.createElement('button');
           tile.type='button';tile.className='wc-letter';tile.textContent=letter;
           tile.dataset.index=String(index);
-          tile.style.left=(50+Math.cos(angle)*39)+'%';
-          tile.style.top=(50+Math.sin(angle)*39)+'%';
+          tile.style.left=(50+Math.cos(angle)*37)+'%';
+          tile.style.top=(50+Math.sin(angle)*37)+'%';
           tile.setAttribute('aria-label','Buchstabe '+letter);
           wheel.appendChild(tile);
         });
@@ -2570,7 +2585,7 @@
           document.getElementById('wc-complete').classList.add('visible');
         }
       },
-      updateProgress(){document.getElementById('wc-found-count').textContent=this.found.size+' / '+this.slots.length+' Wörter';}
+      updateProgress(){const counter=document.getElementById('wc-found-count');if(counter)counter.textContent=this.found.size+' / '+this.slots.length+' Wörter';}
     };
 
     /* ========================================================================== */
