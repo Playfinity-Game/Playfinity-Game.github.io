@@ -1225,13 +1225,20 @@
     #pf-admin-effect.fog{background:radial-gradient(ellipse at 20% 50%,#d9f7ff88,transparent 55%),radial-gradient(ellipse at 80% 40%,#c9c9ff88,transparent 60%);backdrop-filter:blur(3px);animation:pf-fog 1s ease-in-out 5 alternate}
     @keyframes pf-confetti{from{background-position:0 -100px,17px -80px,31px -120px}to{background-position:0 900px,17px 820px,31px 880px}}
     @keyframes pf-fog{from{opacity:.25}to{opacity:.95}}
-    #pf-admin-effect.dodo .pf-effect-label{top:16%;font-size:clamp(2rem,7vw,4.6rem);letter-spacing:.08em;color:#ffe66d;-webkit-text-stroke:1px #542900;text-shadow:0 4px 0 #7b3b00,0 0 24px #ff8c00,0 0 48px #ffcf33;animation:pf-dodo-title .65s cubic-bezier(.2,1.5,.4,1) both}
-    #pf-admin-effect .pf-dodo-melon,#pf-admin-effect .pf-dodo-bird{position:absolute;left:0;top:58%;font-size:clamp(4rem,16vw,9rem);line-height:1;filter:drop-shadow(0 8px 10px #0009);white-space:nowrap;will-change:transform}
-    #pf-admin-effect .pf-dodo-melon{animation:pf-dodo-melon 4.8s linear forwards}
-    #pf-admin-effect .pf-dodo-bird{top:61%;animation:pf-dodo-bird 4.8s ease-in-out forwards}
+    #pf-admin-effect.dodo{background:radial-gradient(ellipse at 50% 68%,#ffb52e35,transparent 55%),linear-gradient(180deg,#100b27aa,#25102dcc)}
+    #pf-admin-effect.dodo .pf-effect-label{top:12%;font-size:clamp(2.2rem,8vw,5.2rem);font-weight:1000;letter-spacing:.09em;color:#fff27a;-webkit-text-stroke:1.5px #5a2100;text-shadow:0 5px 0 #8b3500,0 0 22px #ff8a00,0 0 55px #ffcf33;animation:pf-dodo-title .7s cubic-bezier(.2,1.5,.4,1) both}
+    #pf-admin-effect .pf-dodo-melon{position:absolute;left:0;top:64%;width:clamp(58px,11vw,112px);height:auto;filter:drop-shadow(0 10px 8px #0009);will-change:transform;animation:pf-dodo-melon 4.8s linear forwards}
+    #pf-admin-effect .pf-dodo-runner{position:absolute;left:0;top:53%;width:clamp(88px,15vw,158px);height:auto;overflow:visible;filter:drop-shadow(0 9px 7px #0009);will-change:transform;animation:pf-dodo-chase 4.8s linear forwards}
+    #pf-admin-effect .pf-dodo-runner.dodo-two{top:59%;width:clamp(70px,12vw,126px);animation-delay:.12s;opacity:.96}
+    #pf-admin-effect .pf-dodo-runner.dodo-three{top:66%;width:clamp(58px,10vw,106px);animation-delay:.24s;opacity:.9}
+    #pf-admin-effect .pf-dodo-runner .dodo-leg{transform-box:fill-box;transform-origin:top center;animation:pf-dodo-legs .18s ease-in-out infinite alternate}
+    #pf-admin-effect .pf-dodo-runner .dodo-leg.back{animation-delay:-.18s}
+    #pf-admin-effect .pf-dodo-runner .dodo-wing{transform-box:fill-box;transform-origin:70% 20%;animation:pf-dodo-wing .24s ease-in-out infinite alternate}
     @keyframes pf-dodo-title{0%{opacity:0;transform:translate(-50%,-30px) scale(.5)}70%{opacity:1;transform:translate(-50%,5px) scale(1.08)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
-    @keyframes pf-dodo-melon{0%{transform:translate(-18vw,4vh) rotate(0)}12%{transform:translate(5vw,0) rotate(100deg)}50%{transform:translate(58vw,3vh) rotate(520deg)}100%{transform:translate(125vw,-1vh) rotate(1080deg)}}
-    @keyframes pf-dodo-bird{0%{transform:translate(-42vw,2vh) rotate(-8deg)}12%{transform:translate(-18vw,0) rotate(8deg)}30%{transform:translate(15vw,-2vh) rotate(-8deg)}48%{transform:translate(43vw,1vh) rotate(9deg)}68%{transform:translate(76vw,-2vh) rotate(-8deg)}88%{transform:translate(108vw,1vh) rotate(8deg)}100%{transform:translate(135vw,0) rotate(0)}}
+    @keyframes pf-dodo-melon{0%{transform:translate(-18vw,0) rotate(0)}100%{transform:translate(120vw,-2vh) rotate(900deg)}}
+    @keyframes pf-dodo-chase{0%{transform:translate(-38vw,0) rotate(-2deg)}15%{transform:translate(-20vw,-2vh) rotate(3deg)}35%{transform:translate(10vw,1vh) rotate(-2deg)}55%{transform:translate(42vw,-1vh) rotate(3deg)}75%{transform:translate(76vw,1vh) rotate(-2deg)}100%{transform:translate(132vw,0) rotate(2deg)}}
+    @keyframes pf-dodo-legs{from{transform:rotate(-32deg)}to{transform:rotate(38deg)}}
+    @keyframes pf-dodo-wing{from{transform:rotate(-12deg)}to{transform:rotate(24deg)}}
     #pf-admin-effect .pf-crossing-emoji{position:absolute;top:54%;left:0;font-size:clamp(4.5rem,18vw,10rem);line-height:1;filter:drop-shadow(0 8px 12px #0009);will-change:transform;white-space:nowrap}
     #pf-admin-effect .pf-crossing-emoji.frog{animation:pf-frog-cross 4.4s ease-in-out forwards}
     #pf-admin-effect .pf-crossing-emoji.skeleton{animation:pf-skeleton-cross 3.9s linear forwards}
@@ -4784,9 +4791,9 @@
         const durations = {dodo:4800,shake:1800,confetti:6200,glitch:1400,fog:5000,invert:2500,pixel:4200,spin:2400,ice:4200,static:3600,googly:4200,frog:4400,skeleton:3900,ghost:4200,rocket:2700,dog:4200,cat:4200,penguin:4400,monkey:4200,shark:4200,banana:4200,duck:4200,pizza:4200,ufo:4200,robot:4200,chicken:4200,lightning:1800,potato:4200,fire:3000};
         if (action === 'dodo') {
           root.classList.add('dodo');
-          const melon=document.createElement('div');melon.className='pf-dodo-melon';melon.textContent='🍉';melon.setAttribute('aria-hidden','true');
-          const bird=document.createElement('div');bird.className='pf-dodo-bird';bird.textContent='🦤';bird.setAttribute('aria-hidden','true');
-          root.append(melon,bird);
+          const melon=document.createElement('div');melon.className='pf-dodo-melon';melon.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#287d3d" stroke="#14552c" stroke-width="5"/><circle cx="50" cy="50" r="37" fill="#f05268"/><path d="M28 22 Q12 50 30 77 M50 14 Q32 50 50 86 M72 22 Q88 50 70 77" fill="none" stroke="#8fd06b" stroke-width="5" stroke-linecap="round"/><g fill="#321b29"><ellipse cx="38" cy="34" rx="3" ry="6" transform="rotate(-25 38 34)"/><ellipse cx="62" cy="31" rx="3" ry="6" transform="rotate(20 62 31)"/><ellipse cx="48" cy="52" rx="3" ry="6"/><ellipse cx="30" cy="61" rx="3" ry="6" transform="rotate(-25 30 61)"/><ellipse cx="68" cy="64" rx="3" ry="6" transform="rotate(25 68 64)"/></g></svg>';
+          const makeDodo=(name)=>{const bird=document.createElement('div');bird.className='pf-dodo-runner '+name;bird.innerHTML='<svg viewBox="0 0 180 150" aria-hidden="true"><ellipse cx="76" cy="111" rx="48" ry="25" fill="#6c3e87"/><path d="M37 106 Q12 90 18 67 Q42 76 57 98Z" fill="#51306d"/><path d="M83 96 Q96 64 110 43 Q119 27 137 31 Q153 35 151 52 Q148 68 130 72 L119 107Z" fill="#79509a"/><circle cx="139" cy="39" r="20" fill="#8b60aa"/><path d="M153 43 Q178 38 173 51 Q167 62 150 56Z" fill="#f3a52d" stroke="#9d5418" stroke-width="3"/><circle cx="145" cy="35" r="4.5" fill="#fff"/><circle cx="146" cy="35" r="2.2" fill="#171126"/><path d="M59 108 Q79 91 104 104 Q92 122 67 124Z" fill="#a77abb"/><g class="dodo-wing"><path d="M54 91 Q68 66 91 81 Q105 92 94 109 Q71 116 54 91Z" fill="#9868b1" stroke="#51306d" stroke-width="3"/></g><g fill="none" stroke="#e6a43b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path class="dodo-leg back" d="M75 119 L72 137 L58 141 M72 137 L82 142"/><path class="dodo-leg" d="M103 116 L111 135 L101 142 M111 135 L124 140"/></g></svg>';return bird;};
+          root.append(melon,makeDodo('dodo-one'),makeDodo('dodo-two'),makeDodo('dodo-three'));
         }
         else if (action === 'shake') document.body.classList.add('pf-admin-shake');
         else if (action === 'glitch') document.body.classList.add('pf-admin-glitch');
