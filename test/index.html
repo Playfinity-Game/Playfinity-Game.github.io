@@ -545,29 +545,29 @@
     .wc-complete.visible{display:block}
     .wc-complete strong{display:block;color:var(--neon-green);font-size:1.2rem;margin-bottom:6px}
     @media(max-width:560px){
-      #screen-wordchaos{min-height:0;overflow:hidden;padding:6px 9px}
-      .wordchaos-wrap{flex:1;min-height:0;justify-content:space-evenly;gap:clamp(2px,.7vh,6px)}
-      .wordchaos-title{font-size:clamp(1.55rem,6vw,2.1rem)}
-      .wc-board{width:min(70vw,29svh,280px);gap:3px;margin:0 auto}
-      .wc-cell{border-radius:5px;font-size:clamp(.88rem,4.3vw,1.2rem)}
-      .wc-current{width:min(100%,280px);min-height:32px;padding:4px 8px;font-size:1.02rem}
-      .wc-wheel-area{gap:4px;margin:0}
-      .wc-wheel{width:min(70vw,29svh,280px)}
-      .wc-letter{width:clamp(35px,9.5vw,44px);height:clamp(35px,9.5vw,44px);font-size:1rem}
-      .wc-actions{gap:4px;flex-wrap:nowrap}
-      .wc-actions .btn-action{padding:6px 7px;font-size:clamp(.6rem,2.5vw,.68rem);white-space:nowrap}
-      .wc-status{min-height:0;font-size:.66rem;line-height:1.1}
+      #screen-wordchaos{min-height:0;overflow:hidden;padding:5px 9px}
+      .wordchaos-wrap{flex:1;height:100%;min-height:0;justify-content:center;gap:clamp(5px,1vh,9px)}
+      .wordchaos-title{font-size:clamp(1.7rem,6.5vw,2.25rem);flex:0 0 auto}
+      .wc-board{width:min(78vw,34svh,310px);gap:4px;margin:0 auto;flex:0 0 auto}
+      .wc-cell{border-radius:6px;font-size:clamp(1rem,4.8vw,1.3rem)}
+      .wc-current{width:min(100%,310px);min-height:34px;padding:4px 8px;font-size:1.08rem;flex:0 0 auto}
+      .wc-wheel-area{gap:6px;margin:0;flex:0 0 auto}
+      .wc-wheel{width:min(78vw,34svh,310px);flex:0 0 auto}
+      .wc-letter{width:clamp(38px,10.5vw,49px);height:clamp(38px,10.5vw,49px);font-size:1.1rem}
+      .wc-actions{gap:6px;flex-wrap:nowrap}
+      .wc-actions .btn-action{padding:7px 9px;font-size:clamp(.65rem,2.8vw,.76rem);white-space:nowrap}
+      .wc-status{display:none}
       .wc-complete{padding:9px;font-size:.82rem}
       .wc-complete strong{font-size:.98rem}
     }
     @media(max-height:700px) and (max-width:560px){
       .screen#screen-wordchaos{padding-top:3px;padding-bottom:3px}
-      .wordchaos-wrap{gap:2px}
-      .wc-board,.wc-wheel{width:min(64vw,26svh,245px)}
-      .wc-current{min-height:29px;padding:3px 7px}
-      .wc-wheel-area{gap:2px}
-      .wc-actions .btn-action{padding:5px 6px;font-size:.6rem}
-      .wc-status{min-height:0;font-size:.6rem}
+      .wordchaos-wrap{gap:4px}
+      .wordchaos-title{font-size:1.65rem}
+      .wc-board,.wc-wheel{width:min(76vw,31svh,280px)}
+      .wc-current{min-height:30px;padding:3px 7px}
+      .wc-wheel-area{gap:4px}
+      .wc-actions .btn-action{padding:6px 7px;font-size:.64rem}
     }
 
     /* ==========================================================================
@@ -2083,7 +2083,7 @@
             <button class="btn-action" id="wc-hint-button" type="button">💡 Tipp</button>
           </div>
           <div class="wc-hint" id="wc-hint" hidden>Alle gesuchten Wörter sind deutsche Begriffe. Jeder Buchstabe im Wortrad darf pro Wort nur einmal verwendet werden.</div>
-          <div class="wc-status" id="wc-status" role="status" aria-live="polite">Ziehe mit dem Finger oder der linken Maustaste über die Buchstaben.</div>
+          <div class="wc-status" id="wc-status" role="status" aria-live="polite"></div>
         </div>
         <div class="wc-complete" id="wc-complete">
           <strong>🏆 RÄTSEL GESCHAFFT!</strong>
@@ -2513,7 +2513,7 @@
         this.selected=[];this.found.clear();
         document.getElementById('wc-complete').classList.remove('visible');
         document.getElementById('wc-hint').hidden=true;
-        document.getElementById('wc-status').textContent='Ziehe mit dem Finger oder der linken Maustaste über die Buchstaben.';
+        document.getElementById('wc-status').textContent='';
         this.renderBoard();this.renderWheel();this.updateProgress();this.updateCurrent();
       },
       renderBoard(){
