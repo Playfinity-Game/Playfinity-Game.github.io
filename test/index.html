@@ -2598,7 +2598,10 @@
         this.updateProgress();
         document.getElementById('wc-status').textContent='Richtig! '+match.word+' gefunden.';
         this.clearSelection();
-        if(!this.completed && this.slots.every(slot=>this.found.has(slot.word))){
+        const boardCells=[...document.querySelectorAll('#wc-board .wc-cell:not(.empty)')];
+        const boardIsFull=boardCells.length>0&&boardCells.every(cell=>cell.textContent.trim()!=='');
+        const allWordsFound=this.slots.every(slot=>this.found.has(slot.word));
+        if(!this.completed && (boardIsFull||allWordsFound)){
           this.completed=true;
           document.getElementById('wc-status').textContent='Alle Lösungswörter gefunden!';
           document.getElementById('wc-complete').classList.add('visible');
