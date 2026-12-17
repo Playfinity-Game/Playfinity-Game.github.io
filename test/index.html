@@ -525,8 +525,8 @@
     .wordchaos-title{display:flex;justify-content:center;gap:.12em;font-size:clamp(2rem,7vw,3rem);font-weight:1000;letter-spacing:.06em;text-align:center;line-height:1}
     .wordchaos-title span:first-child{color:var(--neon-cyan);text-shadow:0 0 14px rgba(0,240,255,.24)}
     .wordchaos-title span:last-child{color:var(--neon-pink);text-shadow:0 0 14px rgba(255,0,127,.24)}
-    .wc-board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;width:min(100%,350px);margin:2px auto}
-    .wc-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,240,255,.28);border-radius:8px;background:rgba(13,20,43,.9);font-size:clamp(1rem,4.2vw,1.55rem);font-weight:900;color:#fff;box-shadow:inset 0 0 12px rgba(0,240,255,.04);transition:background .18s,border-color .18s,transform .18s}
+    .wc-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:min(100%,350px);margin:2px auto}
+    .wc-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,240,255,.18);border-radius:7px;background:rgba(13,20,43,.9);font-size:clamp(1rem,4.2vw,1.55rem);font-weight:900;color:#fff;box-shadow:inset 0 0 12px rgba(0,240,255,.04);transition:background .18s,border-color .18s,transform .18s}.wc-cell.word-cell{border-width:3px;box-shadow:inset 0 0 10px rgba(0,240,255,.05),0 0 7px rgba(255,255,255,.05)}
     .wc-cell.empty{visibility:hidden;border:0;background:transparent;box-shadow:none}
     .wc-cell.revealed{background:rgba(0,240,255,.14);border-color:var(--neon-cyan);text-shadow:0 0 10px rgba(0,240,255,.35)}
     .wc-cell.flash{animation:wcFlash .55s ease}
@@ -2475,14 +2475,15 @@
       found:new Set(),
       completed:false,
       hinted:new Set(),
+      wordColors:['#00eaff','#ff4fa3','#b76cff','#ffc247','#39d98a','#ff795e','#6ea8ff'],
       slots:[
-        {word:'STERN',direction:'h',cells:[[6,0],[6,1],[6,2],[6,3],[6,4]]},
-        {word:'TAL',direction:'h',cells:[[8,0],[8,1],[8,2]]},
+        {word:'STERN',direction:'h',cells:[[0,0],[0,1],[0,2],[0,3],[0,4]]},
+        {word:'TAL',direction:'h',cells:[[1,0],[1,1],[1,2]]},
         {word:'STIER',direction:'v',cells:[[0,0],[1,0],[2,0],[3,0],[4,0]]},
-        {word:'TALER',direction:'v',cells:[[0,2],[1,2],[2,2],[3,2],[4,2]]},
-        {word:'ELITE',direction:'v',cells:[[0,4],[1,4],[2,4],[3,4],[4,4]]},
-        {word:'REGEN',direction:'v',cells:[[0,6],[1,6],[2,6],[3,6],[4,6]]},
-        {word:'NEST',direction:'v',cells:[[0,8],[1,8],[2,8],[3,8]]}
+        {word:'TALER',direction:'v',cells:[[0,1],[1,1],[2,1],[3,1],[4,1]]},
+        {word:'ELITE',direction:'v',cells:[[0,2],[1,2],[2,2],[3,2],[4,2]]},
+        {word:'NEST',direction:'v',cells:[[0,3],[1,3],[2,3],[3,3]]},
+        {word:'REGEN',direction:'v',cells:[[0,4],[1,4],[2,4],[3,4],[4,4]]}
       ],
       normalize(value){return String(value||'').toLocaleUpperCase('de-DE').replace(/[^A-ZÄÖÜ]/g,'');},
       init(){
@@ -2526,7 +2527,21 @@
       renderBoard(){
         const board=document.getElementById('wc-board');
         const occupied=new Set();
-        this.slots.forEach(slot=>slot.cells.forEach(([r,c])=>occupied.add(r+':'+c)));
+        const edges=new Map();
+        this.slots.forEach((slot,slotIndex)=>slot.cells.forEach(([r,c],i)=>{
+          const key=r+':'+c;occupied.add(key);
+          if(!edges.has(key))edges.set(key,{});
+          const edge=edges.get(key),color=this.wordColors[slotIndex];
+          if(slot.direction==='h'){
+            edge.top=color;edge.bottom=color;
+            if(i===0)edge.left=color;
+            if(i===slot.cells.length-1)edge.right=color;
+          }else{
+            edge.left=color;edge.right=color;
+            if(i===0)edge.top=color;
+            if(i===slot.cells.length-1)edge.bottom=color;
+          }
+        }));
         const letters={};
         this.slots.forEach(slot=>{
           slot.cells.forEach(([r,c],i)=>{
@@ -2535,9 +2550,17 @@
           });
         });
         board.innerHTML='';
-        for(let r=0;r<9;r++)for(let c=0;c<9;c++){
+        for(let r=0;r<6;r++)for(let c=0;c<6;c++){
           const cell=document.createElement('div');
-          cell.className='wc-cell'+(occupied.has(r+':'+c)?'':' empty');
+          const key=r+':'+c;
+          cell.className='wc-cell'+(occupied.has(key)?' word-cell':' empty');
+          const edge=edges.get(key);
+          if(edge){
+            if(edge.top)cell.style.borderTopColor=edge.top;
+            if(edge.bottom)cell.style.borderBottomColor=edge.bottom;
+            if(edge.left)cell.style.borderLeftColor=edge.left;
+            if(edge.right)cell.style.borderRightColor=edge.right;
+          }
           const letter=letters[r+':'+c];
           if(letter){cell.textContent=letter;cell.classList.add('revealed');}
           cell.dataset.cell=r+':'+c;
@@ -2598,7 +2621,7 @@
         this.found.add(match.word);
         this.renderBoard();
         match.cells.forEach(([r,c])=>{
-          const index=r*9+c;
+          const index=r*6+c;
           const cell=document.querySelectorAll('#wc-board .wc-cell')[index];
           if(cell)cell.classList.add('flash');
         });
