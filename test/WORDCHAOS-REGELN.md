@@ -17,6 +17,9 @@
 ## Nächster Entwicklungsabschnitt
 Zuerst die Spielkarte im Menü und das visuelle Grunddesign von WordChaos auf der Testseite festlegen. Erst danach mit der Umsetzung beginnen.
 
+## Feste Regel für die Wortverteilung
+- Jedes Rätsel enthält genau 7 Lösungswörter: 2 lange, 3 mittlere und 2 kurze Wörter.
+
 ## Feste Regel für das Rätselraster
 - Zwischen zwei Wörtern, die sich nicht kreuzen, muss mindestens ein vollständiges leeres Kästchen Abstand liegen.
 - Wörter dürfen sich nur an einem gemeinsamen Buchstaben kreuzen.
