@@ -3,7 +3,8 @@
 **Status:** Vorläufiger Entwicklungsplan für die Testseite. Noch keine Programmierung.
 
 ## Spielprinzip
-- Am unteren Bildschirmrand befindet sich ein Wortrad mit 8–10 Buchstaben.
+- Am unteren Bildschirmrand befindet sich ein Wortrad mit genau 8 oder 9 Buchstaben.
+- Jedes Wortrad enthält insgesamt 8 oder 9 Buchstabenfelder; doppelte Buchstaben zählen jeweils als eigenes Feld.
 - Aus diesen Buchstaben werden Wörter gebildet, indem die Buchstaben miteinander verbunden werden.
 - Auf dem Handy verbindet man die Buchstaben mit dem Finger durch Wischen bzw. Ziehen.
 - Am PC hält man die linke Maustaste gedrückt und zieht über die Buchstaben, um sie zu verbinden.
