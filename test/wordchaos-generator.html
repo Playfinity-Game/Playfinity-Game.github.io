@@ -951,10 +951,10 @@ ZWERG
 ZWIRN\`;
 const $=id=>document.getElementById(id);
 let generated=[];
-function cleanWords(raw){return [...new Set(raw.toUpperCase().normalize('NFC').split(/[\s,;]+/).map(x=>x.replace(/[^A-ZÄÖÜ]/g,'')).filter(x=>/^[A-ZÄÖÜ]{3,7}$/.test(x)))];}
+function cleanWords(raw){return [...new Set(raw.toUpperCase().normalize('NFC').split(/[\s,;]+/).map(x=>x.replace(/[^A-ZÄÖÜ]/g,'')).filter(x=>/^[A-Z]{3,7}$/.test(x)))];}
 function counts(w){const m={};for(const c of w)m[c]=(m[c]||0)+1;return m}
 function wheelFor(words){const max={};for(const w of words){const c=counts(w);for(const [k,v] of Object.entries(c))max[k]=Math.max(max[k]||0,v)}
-const a=[];for(const [k,v] of Object.entries(max))for(let i=0;i<v;i++)a.push(k);return a.length<=10?a:null}
+const a=[];for(const [k,v] of Object.entries(max))for(let i=0;i<v;i++)a.push(k);if(a.length>10)return null;while(a.length<10)a.push('AEINRST'.split('')[Math.floor(Math.random()*7)]);return a}
 function boardOf(placed){const b=Array.from({length:9},()=>Array(9).fill(null));for(const p of placed)p.cells.forEach(([r,c],i)=>{if(!b[r][c])b[r][c]={ch:p.word[i],owners:[]};b[r][c].owners.push(p.word)});return b}
 function candidates(word,placed){
  const b=boardOf(placed),out=[];
@@ -1006,7 +1006,7 @@ function makeOne(pool){
  return null;
 }
 function validate(p){
- if(p.slots.length!==7||p.letters.length>10||p.letters.length<1)return false;
+ if(p.slots.length!==7||p.letters.length!==10)return false;
  const board=Array.from({length:9},()=>Array(9).fill(null));
  for(const s of p.slots){if(s.cells.length!==s.word.length)return false;for(let i=0;i<s.cells.length;i++){const [r,c]=s.cells[i];if(r<0||r>8||c<0||c>8)return false;if(i&&((s.direction==='h'&&(r!==s.cells[i-1][0]||c!==s.cells[i-1][1]+1))||(s.direction==='v'&&(c!==s.cells[i-1][1]||r!==s.cells[i-1][0]+1))))return false;if(board[r][c]&&board[r][c]!==s.word[i])return false;board[r][c]=s.word[i];}
   const avail=counts(p.letters.join('')),need=counts(s.word);if(Object.entries(need).some(([k,v])=>(avail[k]||0)<v))return false;
