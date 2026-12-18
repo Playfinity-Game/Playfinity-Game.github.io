@@ -1009,15 +1009,39 @@ function layout(words){
  }
  return null;
 }
+function canForm(word,wheel){
+ const have=counts(wheel.join('')),need=counts(word);
+ return Object.entries(need).every(([ch,n])=>(have[ch]||0)>=n);
+}
 function makeOne(pool){
- const longs=pool.filter(w=>w.length>=6),med=pool.filter(w=>w.length>=4&&w.length<=5),short=pool.filter(w=>w.length===3);
- for(let attempt=0;attempt<180;attempt++){
-  const pick=a=>a[Math.floor(Math.random()*a.length)];
-  const chosen=[pick(longs),pick(longs),pick(med),pick(med),pick(med),pick(short),pick(short)];
-  if(new Set(chosen).size!==7)continue;
-  const wheel=wheelFor(chosen);if(!wheel)continue;
-  const slots=layout(chosen);if(!slots)continue;
-  return {letters:wheel,slots};
+ const longs=pool.filter(w=>w.length>=6&&w.length<=7),med=pool.filter(w=>w.length>=4&&w.length<=5),short=pool.filter(w=>w.length===3);
+ const freq=[...'EEEEEEEEEEEEAAAAAAAANNNNNNNIIIIIIIIRRRRRRSSSSSSTTTTTTUUUULLLLDDOO'];
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ for(let rackTry=0;rackTry<90;rackTry++){
+  // Start with a real long answer, then fill the remaining wheel spaces.
+  const anchor=pick(longs),wheel=[...anchor];
+  while(wheel.length<10)wheel.push(pick(freq));
+  const availableLong=longs.filter(w=>canForm(w,wheel));
+  const availableMed=med.filter(w=>canForm(w,wheel));
+  const availableShort=short.filter(w=>canForm(w,wheel));
+  if(availableLong.length<2||availableMed.length<3||availableShort.length<2)continue;
+  for(let setTry=0;setTry<35;setTry++){
+   const chosen=[anchor];
+   const second=pick(availableLong.filter(w=>w!==anchor));
+   if(!second)continue;
+   chosen.push(second);
+   for(const group of [availableMed,availableMed,availableMed,availableShort,availableShort]){
+    const options=group.filter(w=>!chosen.includes(w));
+    if(!options.length)break;
+    chosen.push(pick(options));
+   }
+   if(chosen.length!==7||new Set(chosen).size!==7)continue;
+   const slots=layout(chosen);
+   if(slots){
+    const puzzle={letters:wheel,slots};
+    if(validate(puzzle))return puzzle;
+   }
+  }
  }
  return null;
 }
