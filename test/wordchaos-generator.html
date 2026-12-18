@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WordChaos – Rätselgenerator</title>
+<style>
+:root{color-scheme:dark;--bg:#10131c;--panel:#1a2030;--line:#30394d;--ink:#f4f6fb;--muted:#aab4c8;--accent:#8c7cff;--good:#65d6a0;--bad:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:24px}h1{margin:0 0 4px;font-size:26px}p{color:var(--muted);margin:4px 0 18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+button,.file{background:var(--accent);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}.secondary{background:#30394d}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:120px;background:#0e121b;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:12px;font:13px/1.5 ui-monospace,monospace}
+input[type=file]{max-width:100%}.muted{color:var(--muted);font-size:13px}.status{margin-top:12px;white-space:pre-wrap}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.puzzle{background:#151b28;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.puzzle h3{margin:0 0 8px}.wheel{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 12px}
+.tile{width:29px;height:32px;display:grid;place-items:center;background:#343c55;border-radius:6px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;max-width:270px;margin:10px auto}
+.cell{aspect-ratio:1;background:#242c3e;border-radius:3px;display:grid;place-items:center;font-size:12px;font-weight:800}
+.cell.on{background:#6558b8;color:white}.words{font-size:13px;color:#d7dced;line-height:1.8}
+.pill{display:inline-block;background:#29334a;padding:2px 7px;border-radius:99px;margin:2px}
+#error{color:var(--bad)}.good{color:var(--good)}
+</style></head>
+<body><main>
+<h1>WordChaos – Rätselgenerator</h1>
+<p>Eigenständiges Werkzeug. Das bestehende Spiel und seine Rätsel werden nicht verändert.</p>
+<div class="panel">
+<h2>1. Wortliste</h2>
+<p class="muted">Eine Zeile pro deutschem Wort. Es werden nur Wörter mit 3–7 Buchstaben verwendet. Die eingebaute Startliste ist bewusst klein; für größere Serien kannst du eine eigene, lizenzgeklärte Wortliste laden.</p>
+<textarea id="dict" spellcheck="false"></textarea>
+<div class="controls" style="margin-top:10px">
+<label class="file">Wortliste laden <input id="file" type="file" accept=".txt,.csv" hidden></label>
+<button id="generate">10 Rätsel erzeugen</button>
+<button id="reset" class="secondary">Startliste laden</button>
+</div>
+<div id="status" class="status muted">Bereit.</div>
+</div>
+<div class="panel"><h2>2. Ergebnisse</h2><div id="results" class="results"><p class="muted">Noch keine Rätsel erzeugt.</p></div></div>
+<div class="panel"><h2>3. Export</h2><p class="muted">Exportiert nur vollständig geprüfte Rätsel als JavaScript-Daten für die spätere Übernahme ins Spiel.</p>
+<div class="controls"><button id="export" class="secondary" disabled>Geprüfte Rätsel exportieren (.json)</button></div>
+</div>
+</main>
+<script>
+const SEED = \`ABEND
+ABENDROT
+ADLER
+ANFANG
+ANGEL
+ANLAGE
+ANREDE
+ANREISE
+ARM
+ART
+AST
+ATEM
+AUGE
+AUS
+AUTO
+BAHN
+BALL
+BAND
+BANK
+BAUER
+BAUM
+BEIN
+BERG
+BESEN
+BILD
+BIRNE
+BLATT
+BLICK
+BLUME
+BOOT
+BRAND
+BRAUT
+BROT
+BUCH
+BURG
+BUS
+DACH
+DAME
+DAMPF
+DANK
+DATEN
+DECKE
+DEGEN
+DEIN
+DEN
+DIEB
+DING
+DOSE
+DORF
+DRAMA
+DREI
+ECHO
+ECKE
+EDEL
+EHE
+EHR
+EICH
+EIMER
+EIN
+EINS
+EIS
+ELAN
+ELBE
+ELITE
+ENDE
+ENGEL
+ERNST
+ERDE
+ERKER
+ERLE
+ERSTE
+ESSE
+ETAGE
+EURO
+FADEN
+FAHNE
+FAHRT
+FALLE
+FALTE
+FARBE
+FASS
+FEDER
+FELD
+FELGE
+FELS
+FENSTER
+FERSE
+FEST
+FESTE
+FETT
+FEUER
+FICHTE
+FIEBER
+FILM
+FINK
+FIRMA
+FISCH
+FLAIR
+FLASCHE
+FLECK
+FLEISCH
+FLIEGE
+FLINK
+FLOCKE
+FLORA
+FLUSS
+FORM
+FRAGE
+FRANK
+FRAU
+FREI
+FREUDE
+FRIEDEN
+FRIST
+FROST
+FUCHS
+FUNK
+FURCHT
+GABEL
+GABE
+GANG
+GARTEN
+GAST
+GEBET
+GEBIRG
+GEDULD
+GEIST
+GELD
+GELENK
+GELIEB
+GELT
+GEMSE
+GENAU
+GENIE
+GENUSS
+GERTE
+GESTE
+GETREU
+GITTER
+GLANZ
+GLAS
+GLATT
+GLEIS
+GLIED
+GLUT
+GNADE
+GOLD
+GRAB
+GRAD
+GRAM
+GRAS
+GRAU
+GRENZE
+GRIFF
+GRILL
+GRUND
+GURKE
+GURT
+HAAR
+HAFEN
+HAHN
+HALDE
+HALLE
+HALS
+HAND
+HASE
+HAUBE
+HAUCH
+HAUS
+HEBEL
+HEER
+HEFE
+HEFT
+HEIM
+HELD
+HELFER
+HELM
+HERDE
+HERZ
+HEUTE
+HILFE
+HIRN
+HITZE
+HOCH
+HOF
+HOLZ
+HONIG
+HORST
+HUND
+HUT
+IDEAL
+IDEE
+IGEL
+IHN
+INSEL
+INSEKT
+INSELN
+INTERN
+IRREN
+JACKE
+JAGD
+JAHRE
+JAHN
+JUNGE
+JUNGS
+KABEL
+KACHEL
+KAFFEE
+KAMIN
+KAMM
+KARTE
+KARTON
+KARTONS
+KARIES
+KASSE
+KASTEN
+KATZE
+KEGEL
+KEHLE
+KEIL
+KEIN
+KELCH
+KERBE
+KERN
+KERZE
+KETTE
+KIEFER
+KIESEL
+KILO
+KIND
+KINO
+KIRCHE
+KISTE
+KLANG
+KLAR
+KLEID
+KLEIN
+KLICK
+KLIMA
+KLINIK
+KLOß
+KNABE
+KNALL
+KNEIPE
+KNIE
+KNOPF
+KNOTEN
+KOBRA
+KOHLE
+KOLLE
+KOMMA
+KONTO
+KOPF
+KORB
+KORN
+KRAFT
+KRAN
+KRANK
+KRANICH
+KRANKE
+KREIS
+KREUZ
+KRONE
+KUNDE
+KUNST
+KURVE
+LACHE
+LACHS
+LADEN
+LAGER
+LAHME
+LAMPE
+LAND
+LANGE
+LASTER
+LAUBE
+LAUF
+LAUNE
+LAUTE
+LEBEN
+LEBER
+LECK
+LEDER
+LEERE
+LEHRE
+LEIBE
+LEICHT
+LEIDER
+LEIER
+LEISE
+LEISTE
+LEISTEN
+LEITER
+LEISE
+LENDE
+LERNEN
+LESEN
+LEUTE
+LICHT
+LIEBE
+LIEST
+LIEGE
+LIEGE
+LILIE
+LINDE
+LINIE
+LINKS
+LINSE
+LIPPE
+LISTE
+LITER
+LOB
+LOCH
+LODEN
+LOGIK
+LOKAL
+LORBEER
+LOS
+LOTSE
+LÖWE
+LUFT
+LUST
+MAI
+MAHL
+MAHN
+MAKER
+MALER
+MALEN
+MALZ
+MANGO
+MANTEL
+MAPPE
+MARKT
+MARS
+MASKE
+MAST
+MATHE
+MAUER
+MAUL
+MAUSE
+MEER
+MEHL
+MEHR
+MEILE
+MEINE
+MEISE
+MENGE
+MENSA
+MENTAL
+MERKE
+MESSE
+MESSER
+MIETE
+MILCH
+MIMIK
+MINZE
+MITTE
+MOHN
+MONAT
+MOOS
+MORAL
+MORGEN
+MOTOR
+MÜHLE
+MUNTER
+MUSE
+MUSIK
+MUT
+NABEL
+NACHT
+NAGEL
+NAH
+NAME
+NASE
+NASS
+NATUR
+NEBEL
+NEBEN
+NEGER
+NEID
+NEIN
+NELKE
+NENNE
+NEST
+NETZ
+NEU
+NEUN
+NICHT
+NIE
+NORD
+NOT
+NOTE
+NOTEN
+NUTZ
+OBEN
+OBST
+OCHSE
+ODER
+OFEN
+OHNE
+OHR
+OKAY
+OLIVE
+OPAL
+OPERA
+OPFER
+OPTIK
+ORBIT
+ORDEN
+ORGAN
+ORION
+ORTE
+OSTEN
+OSTER
+OTTER
+PAAR
+PACK
+PAKT
+PARK
+PARTEI
+PASS
+PASTE
+PAUSE
+PECH
+PEIN
+PERLE
+PETER
+PFAD
+PFERD
+PFLANZE
+PFOTE
+PILOT
+PILZ
+PINIE
+PINK
+PIPER
+PIRAT
+PLAGE
+PLAN
+PLANE
+PLATZ
+POESIE
+POLAR
+POLEN
+POLKA
+POLLE
+POLSTER
+POMMES
+PORTE
+POST
+POSTEN
+PRACHT
+PRAXIS
+PREIS
+PRINZ
+PROBE
+PROFI
+PROSA
+PROST
+PUNKT
+PUPPE
+QUARK
+QUART
+QUASI
+QUELLE
+RAD
+RADAR
+RADIO
+RAHM
+RAHMEN
+RAKETE
+RAND
+RANG
+RANKE
+RASEN
+RASSE
+RAST
+RAT
+RATEN
+RAUB
+RAUCH
+RAUM
+RAUPE
+RAUS
+REBE
+RECHT
+RECHTS
+REDE
+REGAL
+REGEN
+REGEL
+REGENT
+REGIE
+REH
+REIBE
+REICH
+REIFE
+REIHE
+REIM
+REIN
+REISE
+REIS
+REITER
+RENTE
+REST
+RESTE
+RETTE
+RIESE
+RING
+RINNE
+RISSE
+RITUAL
+ROBE
+ROBOT
+RODEL
+ROGGEN
+ROHR
+ROLLE
+ROMAN
+ROSE
+ROSEN
+ROST
+ROTE
+ROT
+ROUTE
+RUBIN
+RUHE
+RUHM
+RUM
+RUNDE
+RUNE
+RUPF
+SACHE
+SAFT
+SAGE
+SAHNE
+SAITE
+SALAT
+SALBE
+SALDO
+SALON
+SALZ
+SAMEN
+SAMT
+SANFT
+SAND
+SANDAL
+SATZ
+SAUER
+SAUNA
+SAUSE
+SCHALE
+SCHAL
+SCHAM
+SCHAR
+SCHAU
+SCHEIN
+SCHEIT
+SCHERE
+SCHERZ
+SCHIFF
+SCHILD
+SCHIRM
+SCHLAF
+SCHLAG
+SCHLAG
+SCHLEIM
+SCHLIFF
+SCHLOSS
+SCHLUSS
+SCHNEE
+SCHNUR
+SCHOKO
+SCHRANK
+SCHREI
+SCHRITT
+SCHROT
+SCHUH
+SCHULD
+SCHULE
+SCHUR
+SCHUSS
+SCHWALBE
+SCHWAN
+SCHWARZ
+SCHWEIN
+SCHWERT
+SEE
+SEEN
+SEGEN
+SEGEN
+SEHEN
+SEHN
+SEIDE
+SEIFE
+SEIL
+SEITE
+SEKTE
+SELIG
+SELLE
+SELTE
+SENAT
+SENDE
+SENDE
+SENF
+SENKE
+SENNE
+SENSE
+SERIE
+SICHT
+SIEB
+SIEG
+SIEGE
+SIEGEN
+SIEHE
+SIEHT
+SILBE
+SILBER
+SILKE
+SILOS
+SILTE
+SING
+SINGE
+SINN
+SINNE
+SITTE
+SITZEN
+SKALA
+SKATE
+SKI
+SKLAVE
+SKLAVEN
+SOCKE
+SOFA
+SOHN
+SOLAR
+SOLCH
+SONNE
+SONST
+SORTE
+SPALT
+SPANN
+SPARE
+SPASS
+SPECK
+SPEER
+SPIEL
+SPIELT
+SPIES
+SPINNE
+SPION
+SPOT
+SPRAY
+SPUR
+STAAT
+STAB
+STADT
+STAHL
+STAMM
+STAND
+STANGE
+STARK
+START
+STAU
+STEAK
+STECK
+STEHEN
+STEIN
+STELLE
+STERN
+STEUER
+STIEG
+STIER
+STIFT
+STIL
+STILL
+STIMME
+STOCK
+STOFF
+STOLZ
+STOPP
+STORCH
+STORNO
+STORY
+STRAFE
+STRAND
+STREBE
+STRECKE
+STROM
+STUBE
+STUCK
+STUFE
+STUHL
+STURM
+STURZ
+SUCHE
+SUD
+SÜDEN
+SUMME
+SUMPF
+SUPER
+SUPPE
+TABAK
+TAFEL
+TAL
+TALER
+TANNE
+TANTE
+TANZ
+TASSE
+TASTE
+TAT
+TAUBE
+TAUCH
+TAUFE
+TAUGT
+TAUSCH
+TEAMS
+TEE
+TEICH
+TEIL
+TEILE
+TEUER
+TEXT
+THEMA
+THESE
+TIER
+TIERE
+TIGER
+TILDE
+TINT
+TISCH
+TITEL
+TOAST
+TOBEN
+TON
+TONNE
+TOR
+TORTE
+TOT
+TRAGE
+TRAGT
+TRANK
+TRAUM
+TREFF
+TREIB
+TREUE
+TRICK
+TRIEB
+TRITT
+TROST
+TROTT
+TROTZ
+TRUPP
+TUCH
+TUN
+TUNNEL
+TURM
+TURNE
+TURT
+UFER
+UHR
+ULME
+UMARM
+UMBAU
+UMHER
+UMWEG
+UNART
+UNION
+UNKE
+UNSER
+UNSRE
+UNTEN
+URAN
+URALT
+URBAN
+URNE
+URTEIL
+VATER
+VEGAN
+VEIL
+VENTIL
+VERB
+VERDI
+VEREIN
+VERGEB
+VERGELT
+VERS
+VIEL
+VIER
+VILLA
+VIRUS
+VOGEL
+VOGT
+VOR
+VORAN
+VORNE
+WACHE
+WACHS
+WAGEN
+WAHL
+WAHN
+WALD
+WALZE
+WAND
+WANNE
+WARE
+WARME
+WARN
+WARTE
+WASSER
+WEBER
+WECHSEL
+WEG
+WEGE
+WEH
+WEHE
+WEHEN
+WEHR
+WEIB
+WEICH
+WEIDE
+WEIN
+WEISE
+WEISS
+WEITE
+WELLE
+WELT
+WENDE
+WENIG
+WER
+WERDE
+WERK
+WERKE
+WERT
+WESEN
+WEST
+WETTE
+WICHT
+WIE
+WIEGE
+WIESE
+WILD
+WILLE
+WIND
+WINDE
+WINK
+WINKE
+WINTER
+WIR
+WIRBEL
+WIRKT
+WIRT
+WISCH
+WISSEN
+WITWE
+WITZ
+WOCHE
+WODKA
+WOHL
+WOLF
+WOLKE
+WOLLE
+WORTE
+WORT
+WUCHT
+WUNDE
+WUNSCH
+WURF
+WURST
+WURZEL
+ZACK
+ZAHL
+ZAHN
+ZANGE
+ZART
+ZAUBER
+ZAUN
+ZEHE
+ZEHN
+ZEIT
+ZEUGE
+ZIEGE
+ZIEL
+ZIELE
+ZIEH
+ZIEHT
+ZIELT
+ZIER
+ZIMMER
+ZINN
+ZINS
+ZIRKUS
+ZITAT
+ZITZE
+ZOLL
+ZORN
+ZUCHT
+ZUG
+ZUNGE
+ZUNFT
+ZUR
+ZURUF
+ZWECK
+ZWEI
+ZWERG
+ZWIRN\`;
+const $=id=>document.getElementById(id);
+let generated=[];
+function cleanWords(raw){return [...new Set(raw.toUpperCase().normalize('NFC').split(/[\s,;]+/).map(x=>x.replace(/[^A-ZÄÖÜ]/g,'')).filter(x=>/^[A-ZÄÖÜ]{3,7}$/.test(x)))];}
+function counts(w){const m={};for(const c of w)m[c]=(m[c]||0)+1;return m}
+function wheelFor(words){const max={};for(const w of words){const c=counts(w);for(const [k,v] of Object.entries(c))max[k]=Math.max(max[k]||0,v)}
+const a=[];for(const [k,v] of Object.entries(max))for(let i=0;i<v;i++)a.push(k);return a.length<=10?a:null}
+function boardOf(placed){const b=Array.from({length:9},()=>Array(9).fill(null));for(const p of placed)p.cells.forEach(([r,c],i)=>{if(!b[r][c])b[r][c]={ch:p.word[i],owners:[]};b[r][c].owners.push(p.word)});return b}
+function candidates(word,placed){
+ const b=boardOf(placed),out=[];
+ for(const p of placed)for(let i=0;i<word.length;i++)for(let j=0;j<p.word.length;j++){
+  if(word[i]!==p.word[j])continue;
+  const [pr,pc]=p.cells[j];
+  for(const d of ['h','v']){
+   const cells=Array.from({length:word.length},(_,k)=>d==='h'?[pr,pc+k-i]:[pr+k-i,pc]);
+   if(cells.some(([r,c])=>r<0||r>8||c<0||c>8))continue;
+   if(cells.every(([r,c],k)=>!b[r][c]||b[r][c].ch===word[k])){
+    let bad=false,over=0;
+    for(let k=0;k<cells.length;k++){const [r,c]=cells[k];if(b[r][c])over++;
+      for(const [dr,dc] of [[-1,0],[1,0],[0,-1],[0,1]]){const nr=r+dr,nc=c+dc;if(nr<0||nr>8||nc<0||nc>8||!b[nr][nc])continue;if(nr===r&&nc===c)continue;
+        // Orthogonal contact is legal only where the new word actually crosses.
+        if(!cells.some(([rr,cc])=>rr===nr&&cc===nc)){bad=true;break;}
+      }if(bad)break;
+    }
+    if(!bad&&over>0)out.push({word,direction:d,cells});
+   }
+  }
+ }
+ const seen=new Set();return out.filter(x=>{const k=x.direction+JSON.stringify(x.cells);if(seen.has(k))return false;seen.add(k);return true}).sort(()=>Math.random()-.5);
+}
+function layout(words){
+ const order=[...words].sort((a,b)=>b.length-a.length),first=order.shift();
+ const starts=[];for(const d of ['h','v']){const r=d==='h'?4:Math.floor((9-first.length)/2),c=d==='h'?Math.floor((9-first.length)/2):4;starts.push({word:first,direction:d,cells:Array.from({length:first.length},(_,i)=>d==='h'?[r,c+i]:[r+i,c])})}
+ for(const start of starts){let result=null;
+  function go(done,rest){if(!rest.length){result=done;return true}if(done.length>1&&Math.random()<.05)return false;
+   let best=null,bestList=null;
+   for(const w of rest){const cs=candidates(w,done);if(!cs.length)return false;if(!bestList||cs.length<bestList.length){best=w;bestList=cs}}
+   const next=rest.filter(x=>x!==best);
+   for(const c of bestList.slice(0,50)){if(go([...done,c],next))return true}
+   return false;
+  }
+  if(go([start],order))return result;
+ }
+ return null;
+}
+function makeOne(pool){
+ const longs=pool.filter(w=>w.length>=6),med=pool.filter(w=>w.length>=4&&w.length<=5),short=pool.filter(w=>w.length===3);
+ for(let attempt=0;attempt<3500;attempt++){
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const chosen=[pick(longs),pick(longs),pick(med),pick(med),pick(med),pick(short),pick(short)];
+  if(new Set(chosen).size!==7)continue;
+  const wheel=wheelFor(chosen);if(!wheel)continue;
+  const slots=layout(chosen);if(!slots)continue;
+  return {letters:wheel,slots};
+ }
+ return null;
+}
+function validate(p){
+ if(p.slots.length!==7||p.letters.length>10||p.letters.length<1)return false;
+ const board=Array.from({length:9},()=>Array(9).fill(null));
+ for(const s of p.slots){if(s.cells.length!==s.word.length)return false;for(let i=0;i<s.cells.length;i++){const [r,c]=s.cells[i];if(r<0||r>8||c<0||c>8)return false;if(i&&((s.direction==='h'&&(r!==s.cells[i-1][0]||c!==s.cells[i-1][1]+1))||(s.direction==='v'&&(c!==s.cells[i-1][1]||r!==s.cells[i-1][0]+1))))return false;if(board[r][c]&&board[r][c]!==s.word[i])return false;board[r][c]=s.word[i];}
+  const avail=counts(p.letters.join('')),need=counts(s.word);if(Object.entries(need).some(([k,v])=>(avail[k]||0)<v))return false;
+ }
+ // every word must cross at least one other word; no unintended orthogonal touching
+ for(const s of p.slots){let crosses=0;for(let i=0;i<s.cells.length;i++){const [r,c]=s.cells[i];for(const t of p.slots)if(t!==s&&t.cells.some(([rr,cc])=>rr===r&&cc===c))crosses++}if(!crosses)return false}
+ for(let r=0;r<9;r++)for(let c=0;c<9;c++)if(board[r][c])for(const [dr,dc] of [[1,0],[0,1]]){const nr=r+dr,nc=c+dc;if(nr<9&&nc<9&&board[nr][nc]){const sameWord=p.slots.some(s=>s.cells.some(([a,b],i)=>a===r&&b===c)&&s.cells.some(([a,b],i)=>a===nr&&b===nc));const shared=p.slots.filter(s=>s.cells.some(([a,b])=>a===r&&b===c)).some(s=>s.cells.some(([a,b])=>a===nr&&b===nc));if(!sameWord&&!shared)return false}}
+ return true;
+}
+function render(){
+ $('results').innerHTML='';generated.forEach((p,i)=>{const card=document.createElement('section');card.className='puzzle';
+ const b=boardOf(p.slots);let html='<h3>Rätsel '+(i+1)+'</h3><div class="wheel">'+p.letters.map(x=>'<span class="tile">'+x+'</span>').join('')+'</div><div class="grid">';
+ for(let r=0;r<9;r++)for(let c=0;c<9;c++)html+='<span class="cell '+(b[r][c]?'on':'')+'">'+(b[r][c]?.ch||'')+'</span>';
+ html+='</div><div class="words">'+p.slots.map(s=>'<span class="pill">'+s.word+'</span>').join('')+'</div>';card.innerHTML=html;$('results').append(card)});
+}
+function generate(){
+ $('generate').disabled=true;$('status').textContent='Erzeuge und prüfe Rätsel …';generated=[];
+ const pool=cleanWords($('dict').value),seen=new Set();let tries=0;
+ while(generated.length<10&&tries<15000){tries++;const p=makeOne(pool);if(!p||!validate(p))continue;const key=p.slots.map(s=>s.word).sort().join('|');if(seen.has(key))continue;seen.add(key);generated.push(p)}
+ render();$('generate').disabled=false;
+ $('status').innerHTML=generated.length===10?'<span class="good">10 Rätsel erzeugt und intern geprüft.</span> Versuche: '+tries:'<span id="error">Nur '+generated.length+' von 10 Rätseln gefunden.</span> Versuche: '+tries+'. Bitte eine größere oder andere Wortliste laden.';
+ $('export').disabled=!generated.length;
+}
+$('dict').value=SEED;
+$('generate').onclick=generate;
+$('reset').onclick=()=>{$('dict').value=SEED;$('status').textContent='Startliste geladen.'};
+$('file').onchange=async e=>{const f=e.target.files[0];if(f)$('dict').value=await f.text()};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(generated,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wordchaos-raetsel.json';a.click();URL.revokeObjectURL(a.href)};
+</script></body></html>
