@@ -26,7 +26,19 @@ input[type=file]{max-width:100%}.muted{color:var(--muted);font-size:13px}.status
 <h1>WordChaos – Rätselgenerator</h1>
 <p>Eigenständiges Werkzeug. Das bestehende Spiel und seine Rätsel werden nicht verändert.</p>
 <div class="panel">
+<h2>WordChaos-Regeln</h2>
+<ul>
+<li>Genau 7 verschiedene Lösungswörter: 2 lange (6–7 Buchstaben), 3 mittlere (4–5) und 2 kurze (je 3).</li>
+<li>Genau 10 Buchstaben-Kacheln im Rad; jeder Lösungsbegriff muss daraus einzeln bildbar sein (Doppelbuchstaben zählen).</li>
+<li>9×9-Raster; Wörter verlaufen waagerecht oder senkrecht und kreuzen sich nur auf demselben Buchstaben.</li>
+<li>Jedes Wort muss mindestens eine echte Kreuzung haben. Andere Wörter dürfen sich nicht berühren oder direkt nebeneinander liegen.</li>
+<li>Nur vollständig geprüfte Rätsel dürfen exportiert werden.</li>
+</ul>
+<p class="muted">Die Prüfung kontrolliert Buchstaben, Wortlängen, Rastergrenzen, Kreuzungen und Abstände.</p>
+</div>
+<div class="panel">
 <h2>1. Wortliste</h2>
+<p class="muted"><strong>Hinweis:</strong> Spread the Word(list) enthält englische Kreuzworträtsel-Antworten und ist deshalb nicht als deutsche WordChaos-Wortquelle geeignet. Sie ist hier noch nicht eingebunden. Nutze vorerst eine deutsche Wortliste über den Datei-Upload. Quelle: <a href="https://www.spreadthewordlist.com/" target="_blank" rel="noopener">Spread the Word(list)</a> (CC BY-NC-SA 4.0).</p>
 <p class="muted">Eine Zeile pro deutschem Wort. Es werden nur Wörter mit 3–7 Buchstaben verwendet. Die eingebaute Startliste ist bewusst klein; für größere Serien kannst du eine eigene, lizenzgeklärte Wortliste laden.</p>
 <textarea id="dict" spellcheck="false"></textarea>
 <div class="controls" style="margin-top:10px">
@@ -1012,9 +1024,20 @@ function validate(p){
  for(const s of p.slots){if(s.cells.length!==s.word.length)return false;for(let i=0;i<s.cells.length;i++){const [r,c]=s.cells[i];if(r<0||r>8||c<0||c>8)return false;if(i&&((s.direction==='h'&&(r!==s.cells[i-1][0]||c!==s.cells[i-1][1]+1))||(s.direction==='v'&&(c!==s.cells[i-1][1]||r!==s.cells[i-1][0]+1))))return false;if(board[r][c]&&board[r][c]!==s.word[i])return false;board[r][c]=s.word[i];}
   const avail=counts(p.letters.join('')),need=counts(s.word);if(Object.entries(need).some(([k,v])=>(avail[k]||0)<v))return false;
  }
- // every word must cross at least one other word; no unintended orthogonal touching
- for(const s of p.slots){let crosses=0;for(let i=0;i<s.cells.length;i++){const [r,c]=s.cells[i];for(const t of p.slots)if(t!==s&&t.cells.some(([rr,cc])=>rr===r&&cc===c))crosses++}if(!crosses)return false}
- for(let r=0;r<9;r++)for(let c=0;c<9;c++)if(board[r][c])for(const [dr,dc] of [[1,0],[0,1]]){const nr=r+dr,nc=c+dc;if(nr<9&&nc<9&&board[nr][nc]){const sameWord=p.slots.some(s=>s.cells.some(([a,b],i)=>a===r&&b===c)&&s.cells.some(([a,b],i)=>a===nr&&b===nc));const shared=p.slots.filter(s=>s.cells.some(([a,b])=>a===r&&b===c)).some(s=>s.cells.some(([a,b])=>a===nr&&b===nc));if(!sameWord&&!shared)return false}}
+ // exact word-length distribution: 2 long, 3 medium, 2 short
+ const lens=p.slots.map(s=>s.word.length);
+ if(lens.filter(n=>n>=6&&n<=7).length!==2||lens.filter(n=>n>=4&&n<=5).length!==3||lens.filter(n=>n===3).length!==2)return false;
+ // every word must cross at least one other word
+ for(const s of p.slots){let crosses=0;for(const [r,c] of s.cells)for(const t of p.slots)if(t!==s&&t.cells.some(([rr,cc])=>rr===r&&cc===c))crosses++;if(!crosses)return false}
+ // Any touching cells from different words must be a true shared crossing.
+ for(let r=0;r<9;r++)for(let c=0;c<9;c++)if(board[r][c]){
+  for(const [dr,dc] of [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]){
+   const nr=r+dr,nc=c+dc;if(nr<0||nr>=9||nc<0||nc>=9||!board[nr][nc])continue;
+   const sharesWord=p.slots.some(s=>s.cells.some(([a,b])=>a===r&&b===c)&&s.cells.some(([a,b])=>a===nr&&b===nc));
+   const sharedCell=p.slots.some(s=>s.cells.some(([a,b])=>a===r&&b===c))&&p.slots.some(s=>s.cells.some(([a,b])=>a===nr&&b===nc));
+   if(!sharesWord&&!sharedCell)return false;
+  }
+ }
  return true;
 }
 function render(){
