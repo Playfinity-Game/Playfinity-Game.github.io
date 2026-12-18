@@ -6268,14 +6268,6 @@
             rowDiv.appendChild(cell);
           }
 
-          if (guess?.player?.name) {
-            const playerLabel = document.createElement('div');
-            playerLabel.className = 'wordle-guess-player-label';
-            playerLabel.textContent = 'Eingegeben von: ' + guess.player.name;
-            if(guess.player.platform==='twitch'||guess.player.platform==='tiktok'){const icon=document.createElement('img');icon.src=guess.player.platform==='twitch'?'https://cdn.simpleicons.org/twitch/9146FF':'https://cdn.simpleicons.org/tiktok/111111';icon.alt=guess.player.platform==='twitch'?'Twitch':'TikTok';icon.width=15;icon.height=15;icon.style.cssText='vertical-align:middle;margin-left:6px';playerLabel.appendChild(icon);}
-            rowDiv.appendChild(playerLabel);
-          }
-
           if (guess && guess.word === this.targetWord) {
             const winnerLabel = document.createElement('div');
             winnerLabel.className = 'wordle-winner-label';
