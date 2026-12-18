@@ -38,8 +38,7 @@ input[type=file]{max-width:100%}.muted{color:var(--muted);font-size:13px}.status
 </div>
 <div class="panel">
 <h2>1. Wortliste</h2>
-<p class="muted"><strong>Hinweis:</strong> Spread the Word(list) enthält englische Kreuzworträtsel-Antworten und ist deshalb nicht als deutsche WordChaos-Wortquelle geeignet. Sie ist hier noch nicht eingebunden. Nutze vorerst eine deutsche Wortliste über den Datei-Upload. Quelle: <a href="https://www.spreadthewordlist.com/" target="_blank" rel="noopener">Spread the Word(list)</a> (CC BY-NC-SA 4.0).</p>
-<p class="muted">Eine Zeile pro deutschem Wort. Es werden nur Wörter mit 3–7 Buchstaben verwendet. Die eingebaute Startliste ist bewusst klein; für größere Serien kannst du eine eigene, lizenzgeklärte Wortliste laden.</p>
+<p class="muted">Eingebaute deutsche Wortliste: <strong>58.899 Wörter</strong> aus <a href="https://github.com/enz/german-wordlist" target="_blank" rel="noopener">enz/german-wordlist</a> (CC0 1.0). Für WordChaos wurden nur A–Z-Wörter mit 3–7 Buchstaben übernommen und Duplikate entfernt. Die Quelle weist selbst auf mögliche Fehler und Lücken hin; deshalb prüft der Generator zusätzlich die WordChaos-Regeln. Eine eigene TXT/CSV-Liste kannst du weiterhin laden.</p>
 <textarea id="dict" spellcheck="false"></textarea>
 <div class="controls" style="margin-top:10px">
 <label class="file">Wortliste laden <input id="file" type="file" accept=".txt,.csv" hidden></label>
@@ -1057,9 +1056,22 @@ async function generate(){
  $('status').innerHTML=generated.length===10?'<span class="good">10 Rätsel erzeugt und intern geprüft.</span> Versuche: '+tries:'<span id="error">Nur '+generated.length+' von 10 Rätseln gefunden.</span> Versuche: '+tries+'. Die Startwortliste reicht möglicherweise nicht; bitte eine größere Wortliste laden.';
  $('export').disabled=!generated.length;
 }
-$('dict').value=SEED;
+async function loadBundledWordlist(){
+ $('status').textContent='Deutsche Wortliste wird geladen …';
+ try{
+  const response=await fetch('wordchaos-woerter.txt');
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const raw=await response.text();
+  $('dict').value=raw.split(/\\r?\\n/).filter(line=>line.trim()&&!line.trim().startsWith('#')).join('\\n');
+  $('status').textContent='Deutsche Wortliste geladen: '+cleanWords($('dict').value).length.toLocaleString('de-DE')+' Wörter verfügbar.';
+ }catch(error){
+  $('dict').value=SEED;
+  $('status').textContent='Wortliste konnte nicht automatisch geladen werden. Die kleine Startliste ist aktiv; bitte Seite über GitHub Pages öffnen oder TXT-Datei laden.';
+ }
+}
 $('generate').onclick=generate;
-$('reset').onclick=()=>{$('dict').value=SEED;$('status').textContent='Startliste geladen.'};
+$('reset').onclick=loadBundledWordlist;
 $('file').onchange=async e=>{const f=e.target.files[0];if(f)$('dict').value=await f.text()};
+loadBundledWordlist();
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(generated,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wordchaos-raetsel.json';a.click();URL.revokeObjectURL(a.href)};
 </script></body></html>
