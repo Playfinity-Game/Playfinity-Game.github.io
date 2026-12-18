@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
+<title id="title">JACKY'S BAR</title><desc id="desc">Goldene Bar-Animation mit Cocktailglas und funkelnden Sternen.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5bf"/><stop offset=".35" stop-color="#f8d36c"/><stop offset=".7" stop-color="#c88a22"/><stop offset="1" stop-color="#fff0a3"/></linearGradient>
+ <radialGradient id="drink"><stop stop-color="#ffe9a1" stop-opacity=".85"/><stop offset="1" stop-color="#b87518" stop-opacity=".75"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M170 125 Q450 30 730 125" opacity=".38" stroke-width="2"/>
+ <path d="M215 142 Q450 72 685 142" opacity=".2" stroke-width="1"/>
+</g>
+<g font-family="Georgia,serif" font-weight="bold" text-anchor="middle" filter="url(#glow)">
+ <text x="450" y="115" font-size="66" letter-spacing="3" fill="url(#gold)" stroke="#6e4711" stroke-width="1.5" paint-order="stroke">✨ JACKY'S BAR ✨</text>
+</g>
+<g class="glass" transform="translate(450 300)" filter="url(#glow)">
+ <path d="M-112 -105 L112 -105 L24 8 L14 105 L-14 105 L-24 8Z" fill="#d89c31" fill-opacity=".12" stroke="url(#gold)" stroke-width="7"/>
+ <path d="M-98 -92 L98 -92 L25 0 L-25 0Z" fill="url(#drink)" opacity=".8"/>
+ <path d="M-14 105 L14 105 M-55 119 L55 119" stroke="url(#gold)" stroke-width="7"/>
+ <path d="M-80 -92 Q-25 -78 28 -92" fill="none" stroke="#fff3bd" stroke-width="4" opacity=".8"/>
+ <path d="M-10 -98 Q-30 -143 9 -165" fill="none" stroke="url(#gold)" stroke-width="6"/>
+ <circle cx="13" cy="-165" r="15" fill="#d8a52c" stroke="#fff0a3" stroke-width="3"/>
+ <path d="M13 -165 L28 -177" stroke="#6e4711" stroke-width="3"/>
+</g>
+<g fill="url(#gold)" filter="url(#glow)">
+ <path class="spark s1" d="M170 235 l8 22 22 8 -22 8 -8 22 -8 -22 -22 -8 22 -8Z"/>
+ <path class="spark s2" d="M720 220 l7 19 19 7 -19 7 -7 19 -7 -19 -19 -7 19 -7Z"/>
+ <path class="spark s3" d="M265 365 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6Z"/>
+ <path class="spark s4" d="M650 365 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6Z"/>
+ <circle class="spark s5" cx="330" cy="190" r="5"/><circle class="spark s6" cx="575" cy="180" r="5"/>
+ <circle class="spark s7" cx="200" cy="330" r="4"/><circle class="spark s8" cx="700" cy="320" r="4"/>
+</g>
+<style>
+.glass{transform-origin:450px 300px;animation:toast 2.8s ease-in-out infinite}
+.spark{transform-box:fill-box;transform-origin:center;animation:twinkle 1.15s ease-in-out infinite alternate}
+.s2{animation-delay:.2s}.s3{animation-delay:.45s}.s4{animation-delay:.7s}.s5{animation-delay:.1s}.s6{animation-delay:.55s}.s7{animation-delay:.8s}.s8{animation-delay:.35s}
+@keyframes toast{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+@keyframes twinkle{from{opacity:.25;transform:scale(.45) rotate(0)}to{opacity:1;transform:scale(1.25) rotate(35deg)}}
+@media(prefers-reduced-motion:reduce){.glass,.spark{animation:none}}
+</style></svg>
