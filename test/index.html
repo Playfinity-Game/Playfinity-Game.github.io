@@ -526,9 +526,9 @@
     .wordchaos-title span:first-child{color:var(--neon-cyan);text-shadow:0 0 14px rgba(0,240,255,.24)}
     .wordchaos-title span:last-child{color:var(--neon-pink);text-shadow:0 0 14px rgba(255,0,127,.24)}
     .wc-progress{color:var(--neon-cyan);font-size:.9rem;font-weight:800;letter-spacing:.04em}
-    .wc-words{width:100%;display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);align-items:center;column-gap:10px;row-gap:7px;margin:2px 0}
-    .wc-word{width:100%;min-width:0;min-height:34px;display:flex;align-items:center;justify-content:center;gap:2px;padding:2px 0;border:0;background:transparent}
-    .wc-letter-cell{width:clamp(11px,3.6vw,27px);height:30px;flex:0 1 auto;min-width:0;display:grid;place-items:center;border:1px solid rgba(0,240,255,.3);border-radius:5px;background:linear-gradient(145deg,rgba(49,57,99,.9),rgba(18,23,53,.95));color:#9ba7c9;font-weight:900;font-size:clamp(.55rem,1.9vw,.9rem);box-shadow:0 2px 0 rgba(5,7,22,.75)}
+    .wc-words{width:100%;display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,minmax(28px,auto));align-items:center;column-gap:clamp(5px,1.8vw,12px);row-gap:6px;margin:2px 0}
+    .wc-word{width:100%;min-width:0;min-height:30px;display:grid;grid-template-columns:repeat(var(--wc-letter-count,10),minmax(0,1fr));align-items:center;gap:clamp(1px,.35vw,3px);padding:2px 1px;border:0;background:transparent}
+    .wc-letter-cell{width:100%;height:clamp(23px,3.4vw,30px);min-width:0;display:grid;place-items:center;border:1px solid rgba(0,240,255,.3);border-radius:4px;background:linear-gradient(145deg,rgba(49,57,99,.9),rgba(18,23,53,.95));color:#9ba7c9;font-weight:900;font-size:clamp(.52rem,1.65vw,.86rem);line-height:1;overflow:hidden;box-shadow:0 2px 0 rgba(5,7,22,.75)}
     .wc-word.found .wc-letter-cell{color:#fff;border-color:rgba(0,255,157,.65);background:linear-gradient(145deg,rgba(0,145,125,.8),rgba(8,70,95,.95));text-shadow:0 0 8px rgba(0,255,157,.3)}
     .wc-wheel-area{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:2px}
     .wc-wheel{position:relative;width:min(62vw,240px);aspect-ratio:1;border:1px solid rgba(255,0,127,.3);border-radius:50%;background:radial-gradient(circle,rgba(176,38,255,.12),rgba(8,12,31,.96) 68%);box-shadow:0 0 28px rgba(176,38,255,.12),inset 0 0 24px rgba(0,240,255,.08);touch-action:none;user-select:none}
@@ -545,33 +545,35 @@
     .wc-complete.visible{display:block}
     .wc-complete strong{display:block;color:var(--neon-green);font-size:1.2rem;margin-bottom:6px}
     @media(max-width:560px){
-      /* WordChaos: auf Mobilgeräten den sichtbaren Viewport nutzen und Seitenscrollen verhindern. */
-      body:has(#screen-wordchaos.active){height:100vh;height:100dvh;min-height:0;overflow:hidden}
-      body:has(#screen-wordchaos.active) main{min-height:0;overflow:hidden}
-      #screen-wordchaos{min-height:0;overflow:hidden;padding:5px 9px}
-      #screen-wordchaos.active{flex:1 1 0;min-height:0}
-      #screen-wordchaos .wordchaos-wrap{min-height:0;overflow:hidden}
-      .wordchaos-wrap{flex:1;height:auto;min-height:0;margin:0 auto;justify-content:flex-start;gap:clamp(5px,1vh,9px)}
-      .wordchaos-title{font-size:clamp(1.7rem,6.5vw,2.25rem);flex:0 0 auto}
-      .wc-board{width:min(77vw,305px);gap:4px;margin:0 auto;flex:0 0 auto}
-      .wc-cell{border-radius:6px;font-size:clamp(1rem,4.8vw,1.3rem)}
-      .wc-wheel-area{gap:5px;margin:-6px 0 0;flex:0 0 auto}
-      .wc-wheel{width:min(52vw,205px);flex:0 0 auto}
-      .wc-letter{width:clamp(38px,10.5vw,49px);height:clamp(38px,10.5vw,49px);font-size:1.1rem}
-      .wc-actions{gap:6px;flex-wrap:nowrap}
-      .wc-actions .btn-action{padding:7px 9px;font-size:clamp(.65rem,2.8vw,.76rem);white-space:nowrap}
-      .wc-status{display:none}
-      .wc-complete{padding:9px;font-size:.82rem}
-      .wc-complete strong{font-size:.98rem}
+      /* WordChaos mobil: zwei gleich breite Wortspalten, ohne abgeschnittene Inhalte. */
+      #screen-wordchaos{padding:10px 9px 18px;overflow-y:auto;overscroll-behavior-y:contain}
+      #screen-wordchaos .wordchaos-wrap{width:100%;max-width:440px;min-height:0;gap:clamp(8px,1.6vh,13px);overflow:visible}
+      .wordchaos-title{font-size:clamp(1.8rem,8vw,2.35rem)}
+      .wc-progress{font-size:.82rem}
+      .wc-words{grid-template-rows:repeat(6,minmax(27px,auto));column-gap:6px;row-gap:5px;margin:0}
+      .wc-word{min-height:28px;gap:1px;padding:2px 0}
+      .wc-letter-cell{height:clamp(24px,7vw,29px);border-radius:3px;font-size:clamp(.54rem,2.5vw,.78rem)}
+      .wc-wheel-area{gap:7px;margin-top:0;width:100%}
+      .wc-wheel{width:min(66vw,225px);flex:0 0 auto}
+      .wc-letter{width:clamp(39px,11vw,49px);height:clamp(39px,11vw,49px);font-size:1.1rem}
+      .wc-actions{gap:6px;flex-wrap:wrap}
+      .wc-actions .btn-action{flex:1 1 auto;padding:8px 9px;font-size:clamp(.68rem,2.9vw,.78rem);white-space:nowrap}
+      .wc-status{display:block;min-height:18px;font-size:.74rem}
+      .wc-complete{padding:10px;font-size:.82rem}
+      .wc-complete strong{font-size:1rem}
+    }
+    @media(max-width:360px){
+      #screen-wordchaos{padding-left:6px;padding-right:6px}
+      .wc-words{column-gap:4px;row-gap:4px}
+      .wc-word{gap:1px}
+      .wc-letter-cell{height:23px;font-size:.52rem;border-radius:2px}
+      .wc-wheel{width:min(62vw,205px)}
+      .wc-actions .btn-action{padding:7px 6px;font-size:.65rem}
     }
     @media(max-height:700px) and (max-width:560px){
-      .screen#screen-wordchaos{padding-top:3px;padding-bottom:3px}
-      .wordchaos-wrap{gap:4px}
-      .wordchaos-title{font-size:1.65rem}
-      .wc-board{width:min(77vw,305px)}
-      .wc-wheel{width:min(62vw,240px)}
-      .wc-wheel-area{gap:3px;margin-top:-8px}
-      .wc-actions .btn-action{padding:6px 7px;font-size:.64rem}
+      #screen-wordchaos{padding-top:7px}
+      #screen-wordchaos .wordchaos-wrap{gap:7px}
+      .wc-wheel{width:min(56vw,190px)}
     }
 
     /* ==========================================================================
@@ -2500,6 +2502,7 @@
         this.words.forEach((word,index)=>{
           const isFound=this.found.has(word);
           const item=document.createElement('div');item.className='wc-word'+(isFound?' found':'');
+          item.style.setProperty('--wc-letter-count',String(word.length));
           item.setAttribute('aria-label',isFound?word:'Wort '+(index+1)+', '+word.length+' Buchstaben');
           [...word].forEach(letter=>{
             const cell=document.createElement('span');cell.className='wc-letter-cell';cell.textContent=isFound?letter:'?';item.appendChild(cell);
