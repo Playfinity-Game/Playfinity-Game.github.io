@@ -525,15 +525,11 @@
     .wordchaos-title{display:flex;justify-content:center;gap:.12em;font-size:clamp(2rem,7vw,3rem);font-weight:1000;letter-spacing:.06em;text-align:center;line-height:1}
     .wordchaos-title span:first-child{color:var(--neon-cyan);text-shadow:0 0 14px rgba(0,240,255,.24)}
     .wordchaos-title span:last-child{color:var(--neon-pink);text-shadow:0 0 14px rgba(255,0,127,.24)}
-    .wc-board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;width:min(100%,420px);margin:2px auto}
-    .wc-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid rgba(170,190,255,.2);border-radius:9px;background:linear-gradient(145deg,rgba(49,57,99,.98),rgba(18,23,53,.98));font-size:clamp(1rem,4.2vw,1.55rem);font-weight:900;color:#fff;box-shadow:0 3px 0 rgba(5,7,22,.95),0 5px 10px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.17),inset 0 -2px 0 rgba(0,0,0,.22);text-shadow:0 1px 2px rgba(0,0,0,.35);transition:background .18s,transform .18s,box-shadow .18s}
-    .wc-cell.word-cell{border-color:rgba(0,240,255,.28)}
-    .wc-cell.empty{visibility:hidden;border:0;background:transparent;box-shadow:none}
-    .wc-cell.revealed{background:linear-gradient(145deg,rgba(55,67,119,.99),rgba(21,29,67,.99));border-color:rgba(0,240,255,.36);text-shadow:0 0 9px rgba(0,240,255,.32)}
-    .wc-cell.found-glow{background:linear-gradient(145deg,rgba(0,174,177,.98),rgba(8,91,124,.99));border-color:rgba(87,247,239,.78);color:#fff;text-shadow:0 0 8px rgba(120,255,246,.42);box-shadow:0 0 9px rgba(0,240,255,.24),0 3px 0 rgba(5,7,22,.95),0 5px 10px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -2px 0 rgba(0,0,0,.22)}
-    .wc-cell.flash{animation:wcFlash .72s cubic-bezier(.2,.8,.25,1) both}
-    @keyframes wcFlash{0%,100%{transform:scale(1);filter:brightness(1)}35%{transform:scale(1.09);filter:brightness(1.45);background:linear-gradient(145deg,rgba(0,240,255,.42),rgba(176,38,255,.36));border-color:rgba(0,240,255,.82);box-shadow:0 0 18px rgba(0,240,255,.38),0 0 25px rgba(176,38,255,.24)}}
-    @media(prefers-reduced-motion:reduce){.wc-cell.flash{animation:none}}
+    .wc-progress{color:var(--neon-cyan);font-size:.9rem;font-weight:800;letter-spacing:.04em}
+    .wc-words{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0}
+    .wc-word{min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 5px;border:1px solid rgba(0,240,255,.25);border-radius:11px;background:linear-gradient(145deg,rgba(49,57,99,.9),rgba(18,23,53,.95));color:#9ba7c9;font-weight:900;font-size:clamp(.78rem,3.3vw,1rem);letter-spacing:.08em;box-shadow:0 3px 0 rgba(5,7,22,.75)}
+    .wc-word.found{color:#fff;border-color:rgba(0,255,157,.65);background:linear-gradient(145deg,rgba(0,145,125,.8),rgba(8,70,95,.95));text-shadow:0 0 8px rgba(0,255,157,.3)}
+    @media(max-width:420px){.wc-words{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wc-word{min-height:40px}}
     .wc-current{min-height:40px;width:min(100%,350px);padding:7px 12px;border:1px solid rgba(255,0,127,.35);border-radius:10px;background:rgba(255,0,127,.07);text-align:center;font-size:1.25rem;font-weight:900;letter-spacing:.18em;color:#fff}
     .wc-wheel-area{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:2px}
     .wc-wheel{position:relative;width:min(74vw,290px);aspect-ratio:1;border:1px solid rgba(255,0,127,.3);border-radius:50%;background:radial-gradient(circle,rgba(176,38,255,.12),rgba(8,12,31,.96) 68%);box-shadow:0 0 28px rgba(176,38,255,.12),inset 0 0 24px rgba(0,240,255,.08);touch-action:none;user-select:none}
@@ -1869,7 +1865,7 @@
                     <div>
                       <div class="card-badge" style="color:var(--neon-pink)">Neues Worträtsel</div>
                       <div class="card-title"><span style="color:var(--neon-cyan)">WORD</span><span style="color:var(--neon-pink)">CHAOS</span></div>
-                      <div class="card-desc">Verbinde Buchstaben im Wortrad und finde die gesuchten Wörter waagerecht und senkrecht.</div>
+                      <div class="card-desc">Finde 12 Wörter aus den Buchstaben im Wortrad.</div>
                     </div>
                     <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-pink)">Test-Runde starten ›</span></div>
                   </div>
@@ -2082,7 +2078,8 @@
     <section class="screen" id="screen-wordchaos">
       <div class="wordchaos-wrap">
         <h1 class="wordchaos-title"><span>WORD</span><span>CHAOS</span></h1>
-        <div class="wc-board" id="wc-board" aria-label="Kreuzworträtsel"></div>
+        <div class="wc-progress" id="wc-found-count">0 / 12 Wörter</div>
+        <div class="wc-words" id="wc-words" aria-label="Gesuchte Wörter"></div>
         <div class="wc-current" id="wc-current" aria-live="polite">&nbsp;</div>
         <div class="wc-wheel-area">
           <div class="wc-wheel" id="wc-wheel" aria-label="Wortrad – Buchstaben durch Ziehen verbinden"></div>
@@ -2095,7 +2092,7 @@
         </div>
         <div class="wc-complete" id="wc-complete">
           <strong>🏆 RÄTSEL GESCHAFFT!</strong>
-          Alle 7 Wörter gefunden – stark!
+          Alle 12 Wörter gefunden – stark!
           <button class="btn-action btn-block" id="wc-next" type="button" style="margin-top:12px">Testrunde erneut spielen ↻</button>
         </div>
       </div>
@@ -2472,178 +2469,65 @@
     
     /* ========================================================================== */
     const WordChaosGame = {
-      initialized:false,
-      letters:['S','T','E','E','R','N','A','L','I','G'],
-      selected:[],
-      found:new Set(),
-      completed:false,
-      hinted:new Set(),
-      // Geprüftes, zusammenhängendes 9×9-Kreuzworträtsel:
-      // TALER ↔ TAL ↔ REGEN ↔ NEST ↔ STIER ↔ STERN ↔ ELITE
-      slots:[
-        {word:'TALER',direction:'h',cells:[[0,0],[0,1],[0,2],[0,3],[0,4]]},
-        {word:'TAL',direction:'v',cells:[[0,0],[1,0],[2,0]]},
-        {word:'REGEN',direction:'v',cells:[[0,4],[1,4],[2,4],[3,4],[4,4]]},
-        {word:'NEST',direction:'h',cells:[[4,4],[4,5],[4,6],[4,7]]},
-        {word:'STIER',direction:'v',cells:[[3,7],[4,7],[5,7],[6,7],[7,7]]},
-        {word:'STERN',direction:'h',cells:[[7,4],[7,5],[7,6],[7,7],[7,8]]},
-        {word:'ELITE',direction:'v',cells:[[4,5],[5,5],[6,5],[7,5],[8,5]]}
-      ],
-      puzzleIndex:0,
-      puzzles:[{"letters":["S","C","H","L","U","S","S","N","S","T"],"slots":[{"word":"SCHLUSS","direction":"h","cells":[[4,1],[4,2],[4,3],[4,4],[4,5],[4,6],[4,7]]},{"word":"TUN","direction":"v","cells":[[3,5],[4,5],[5,5]]},{"word":"TUCH","direction":"v","cells":[[1,3],[2,3],[3,3],[4,3]]},{"word":"SCHUSS","direction":"v","cells":[[0,7],[1,7],[2,7],[3,7],[4,7],[5,7]]},{"word":"STUHL","direction":"v","cells":[[4,1],[5,1],[6,1],[7,1],[8,1]]},{"word":"HUT","direction":"v","cells":[[1,5],[2,5],[3,5]]},{"word":"LUST","direction":"h","cells":[[8,1],[8,2],[8,3],[8,4]]}]},{"letters":["G","I","T","T","E","R","R","N","E","A"],"slots":[{"word":"GITTER","direction":"h","cells":[[4,1],[4,2],[4,3],[4,4],[4,5],[4,6]]},{"word":"EIN","direction":"v","cells":[[4,5],[5,5],[6,5]]},{"word":"REGENT","direction":"v","cells":[[2,1],[3,1],[4,1],[5,1],[6,1],[7,1]]},{"word":"RING","direction":"h","cells":[[6,3],[6,4],[6,5],[6,6]]},{"word":"ETAGE","direction":"v","cells":[[0,5],[1,5],[2,5],[3,5],[4,5]]},{"word":"GERTE","direction":"h","cells":[[0,4],[0,5],[0,6],[0,7],[0,8]]},{"word":"RAT","direction":"h","cells":[[4,6],[4,7],[4,8]]}]},{"letters":["S","C","H","E","I","T","E","U","A","R"],"slots":[{"word":"SCHEIT","direction":"h","cells":[[4,1],[4,2],[4,3],[4,4],[4,5],[4,6]]},{"word":"SAUER","direction":"v","cells":[[4,1],[5,1],[6,1],[7,1],[8,1]]},{"word":"HAUS","direction":"v","cells":[[1,1],[2,1],[3,1],[4,1]]},{"word":"SEE","direction":"h","cells":[[7,0],[7,1],[7,2]]},{"word":"RECHTS","direction":"v","cells":[[0,6],[1,6],[2,6],[3,6],[4,6],[5,6]]},{"word":"EIS","direction":"h","cells":[[7,2],[7,3],[7,4]]},{"word":"TIERE","direction":"v","cells":[[0,4],[1,4],[2,4],[3,4],[4,4]]}]},{"letters":["S","C","H","I","R","M","T","A","E","E"],"slots":[{"word":"SCHIRM","direction":"h","cells":[[4,1],[4,2],[4,3],[4,4],[4,5],[4,6]]},{"word":"EHE","direction":"v","cells":[[3,3],[4,3],[5,3]]},{"word":"SCHREI","direction":"v","cells":[[1,5],[2,5],[3,5],[4,5],[5,5],[6,5]]},{"word":"MAI","direction":"h","cells":[[4,6],[4,7],[4,8]]},{"word":"MARS","direction":"v","cells":[[1,1],[2,1],[3,1],[4,1]]},{"word":"RIESE","direction":"h","cells":[[6,4],[6,5],[6,6],[6,7],[6,8]]},{"word":"REIM","direction":"v","cells":[[4,5],[5,5],[6,5],[7,5]]}]},{"letters":["G","I","T","T","E","R","N","E","N","N"],"slots":[{"word":"GITTER","direction":"h","cells":[[4,1],[4,2],[4,3],[4,4],[4,5],[4,6]]},{"word":"EIN","direction":"v","cells":[[4,5],[5,5],[6,5]]},{"word":"REGENT","direction":"v","cells":[[2,1],[3,1],[4,1],[5,1],[6,1],[7,1]]},{"word":"TIGER","direction":"v","cells":[[0,6],[1,6],[2,6],[3,6],[4,6]]},{"word":"TEE","direction":"h","cells":[[0,6],[0,7],[0,8]]},{"word":"RING","direction":"h","cells":[[2,1],[2,2],[2,3],[2,4]]},{"word":"REGEN","direction":"v","cells":[[2,1],[3,1],[4,1],[5,1],[6,1]]}]},{"letters":["S","T","E","U","E","R","L","E","S","A"],"slots":[{"word":"STEUER","direction":"h","cells":[[4,1],[4,2],[4,3],[4,4],[4,5],[4,6]]},{"word":"TAL","direction":"v","cells":[[4,2],[5,2],[6,2]]},{"word":"LASTER","direction":"h","cells":[[6,2],[6,3],[6,4],[6,5],[6,6],[6,7]]},{"word":"RAUS","direction":"v","cells":[[1,1],[2,1],[3,1],[4,1]]},{"word":"LEERE","direction":"v","cells":[[0,3],[1,3],[2,3],[3,3],[4,3]]},{"word":"SAUSE","direction":"v","cells":[[0,5],[1,5],[2,5],[3,5],[4,5]]},{"word":"RAT","direction":"h","cells":[[4,6],[4,7],[4,8]]}]},{"letters":["U","R","T","E","I","L","A","E","D","U"],"slots":[{"word":"URTEIL","direction":"h","cells":[[4,1],[4,2],[4,3],[4,4],[4,5],[4,6]]},{"word":"ART","direction":"v","cells":[[3,2],[4,2],[5,2]]},{"word":"TREUE","direction":"v","cells":[[2,4],[3,4],[4,4],[5,4],[6,4]]},{"word":"LEITER","direction":"h","cells":[[6,3],[6,4],[6,5],[6,6],[6,7],[6,8]]},{"word":"TIER","direction":"h","cells":[[2,4],[2,5],[2,6],[2,7]]},{"word":"LITER","direction":"v","cells":[[4,6],[5,6],[6,6],[7,6],[8,6]]},{"word":"TEE","direction":"v","cells":[[0,6],[1,6],[2,6]]}]},{"letters":["S","C","H","I","F","F","E","I","E","N"],"slots":[{"word":"SCHIFF","direction":"h","cells":[[4,1],[4,2],[4,3],[4,4],[4,5],[4,6]]},{"word":"SEE","direction":"v","cells":[[4,1],[5,1],[6,1]]},{"word":"SCHNEE","direction":"v","cells":[[2,3],[3,3],[4,3],[5,3],[6,3],[7,3]]},{"word":"SEHEN","direction":"h","cells":[[6,0],[6,1],[6,2],[6,3],[6,4]]},{"word":"HEFE","direction":"v","cells":[[2,6],[3,6],[4,6],[5,6]]},{"word":"FISCH","direction":"v","cells":[[0,3],[1,3],[2,3],[3,3],[4,3]]},{"word":"EHE","direction":"h","cells":[[3,6],[3,7],[3,8]]}]},{"letters":["V","E","R","E","I","N","T","T","D","L"],"slots":[{"word":"VEREIN","direction":"h","cells":[[4,1],[4,2],[4,3],[4,4],[4,5],[4,6]]},{"word":"TITEL","direction":"v","cells":[[3,5],[4,5],[5,5],[6,5],[7,5]]},{"word":"LEITER","direction":"v","cells":[[3,2],[4,2],[5,2],[6,2],[7,2],[8,2]]},{"word":"RETTE","direction":"h","cells":[[6,4],[6,5],[6,6],[6,7],[6,8]]},{"word":"ENDE","direction":"v","cells":[[3,8],[4,8],[5,8],[6,8]]},{"word":"TEE","direction":"h","cells":[[7,0],[7,1],[7,2]]},{"word":"EIN","direction":"h","cells":[[4,4],[4,5],[4,6]]}]},{"letters":["S","T","O","R","C","H","L","N","L","U"],"slots":[{"word":"STORCH","direction":"h","cells":[[4,1],[4,2],[4,3],[4,4],[4,5],[4,6]]},{"word":"TON","direction":"v","cells":[[3,3],[4,3],[5,3]]},{"word":"ROT","direction":"v","cells":[[1,3],[2,3],[3,3]]},{"word":"SCHROT","direction":"v","cells":[[3,5],[4,5],[5,5],[6,5],[7,5],[8,5]]},{"word":"SCHUR","direction":"v","cells":[[4,1],[5,1],[6,1],[7,1],[8,1]]},{"word":"SOHN","direction":"h","cells":[[7,4],[7,5],[7,6],[7,7]]},{"word":"ROST","direction":"h","cells":[[1,3],[1,4],[1,5],[1,6]]}]}],
+      initialized:false, letters:[], selected:[], found:new Set(), completed:false, hinted:new Set(),
+      puzzleIndex:0, puzzles:[{"letters":["S","T","E","E","R","N","A","L","I","G"],"words":["ART","AST","EIN","EIS","RAT","SEE","TAL","TEE","EINS","ELAN","ERLE","GAST"]},{"letters":["G","I","T","T","E","R","R","N","E","A"],"words":["ART","EIN","RAT","TAT","TEE","RANG","REIN","RING","TIER","ETAGE","GENIE","GERTE"]},{"letters":["S","C","H","E","I","T","E","U","A","R"],"words":["ART","AST","EHE","EHR","EIS","HUT","RAT","REH","SEE","TEE","UHR","EICH"]},{"letters":["S","C","H","I","R","M","T","A","E","E"],"words":["ARM","ART","AST","EHE","EHR","EIS","MAI","RAT","REH","SEE","TEE","ATEM"]},{"letters":["G","I","T","T","E","R","N","E","N","N"],"words":["EIN","TEE","NEIN","REIN","RING","TIER","GENIE","GERTE","NENNE","REGEN","REGIE","RENTE"]},{"letters":["S","T","E","U","E","R","L","E","S","A"],"words":["ART","AST","RAT","SEE","TAL","TEE","ERLE","ESSE","LUST","RAST","RAUS","REST"]},{"letters":["U","R","T","E","I","L","A","E","D","U"],"words":["ART","RAD","RAT","TAL","TEE","DREI","EDEL","ERDE","ERLE","IDEE","REDE","TEIL"]},{"letters":["S","C","H","I","F","F","E","I","E","N"],"words":["EHE","EIN","EIS","SEE","EICH","EINS","HEFE","SEEN","SENF","FISCH","SEHEN","SEIFE"]},{"letters":["V","E","R","E","I","N","T","T","D","L"],"words":["EIN","TEE","DEIN","DREI","EDEL","ENDE","ERDE","ERLE","IDEE","NEID","REDE","REIN"]},{"letters":["S","T","O","R","C","H","L","N","L","U"],"words":["HUT","NOT","OHR","ROT","TON","TOR","TUN","UHR","LOCH","LUST","ROST","SOHN"]}],
       normalize(value){return String(value||'').toLocaleUpperCase('de-DE').replace(/[^A-ZÄÖÜ]/g,'');},
       init(){
         if(!this.initialized){
           const wheel=document.getElementById('wc-wheel');
-          wheel.addEventListener('pointerdown',event=>{
-            const tile=event.target.closest('.wc-letter');
-            if(!tile)return;
-            event.preventDefault();
-            this.dragging=true;
-            this.clearSelection();
-            this.addLetter(Number(tile.dataset.index));
-            try{wheel.setPointerCapture(event.pointerId);}catch(_){}
-          });
-          wheel.addEventListener('pointermove',event=>{
-            if(!this.dragging)return;
-            const tile=document.elementFromPoint(event.clientX,event.clientY)?.closest?.('.wc-letter');
-            if(tile&&wheel.contains(tile))this.addLetter(Number(tile.dataset.index));
-          });
+          wheel.addEventListener('pointerdown',event=>{const tile=event.target.closest('.wc-letter');if(!tile)return;event.preventDefault();this.dragging=true;this.clearSelection();this.addLetter(Number(tile.dataset.index));try{wheel.setPointerCapture(event.pointerId);}catch(_){}});
+          wheel.addEventListener('pointermove',event=>{if(!this.dragging)return;const tile=document.elementFromPoint(event.clientX,event.clientY)?.closest?.('.wc-letter');if(tile&&wheel.contains(tile))this.addLetter(Number(tile.dataset.index));});
           const finish=()=>{if(!this.dragging)return;this.dragging=false;this.submitSelection();};
-          wheel.addEventListener('pointerup',finish);
-          wheel.addEventListener('pointercancel',()=>{this.dragging=false;this.clearSelection();});
+          wheel.addEventListener('pointerup',finish);wheel.addEventListener('pointercancel',()=>{this.dragging=false;this.clearSelection();});
           document.getElementById('wc-clear').addEventListener('click',()=>this.clearSelection());
           document.getElementById('wc-shuffle').addEventListener('click',()=>{this.letters=this.shuffle([...this.letters]);this.clearSelection();this.renderWheel();});
           document.getElementById('wc-hint-button').addEventListener('click',()=>this.showHint());
           document.getElementById('wc-next').addEventListener('click',()=>this.nextPuzzle());
           this.initialized=true;
         }
-        if(!this.started){this.reset();}
+        if(!this.started)this.reset();
       },
       started:false,
       shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;},
-      nextPuzzle(){
-        this.puzzleIndex=(this.puzzleIndex+1)%this.puzzles.length;
-        const puzzle=this.puzzles[this.puzzleIndex];
-        this.slots=puzzle.slots;
-        this.letters=[...puzzle.letters];
-        this.reset();
-      },
+      nextPuzzle(){this.puzzleIndex=(this.puzzleIndex+1)%this.puzzles.length;this.reset();},
       reset(){
-        this.started=true;
-        this.letters=[...this.puzzles[this.puzzleIndex].letters];
-        this.slots=this.puzzles[this.puzzleIndex].slots;
+        this.started=true;this.letters=[...this.puzzles[this.puzzleIndex].letters];this.words=this.puzzles[this.puzzleIndex].words;
         this.selected=[];this.found.clear();this.completed=false;this.hinted.clear();
         document.getElementById('wc-complete').classList.remove('visible');
         document.getElementById('wc-status').textContent='';
-        this.renderBoard();this.renderWheel();this.updateProgress();this.updateCurrent();
+        this.renderWords();this.renderWheel();this.updateProgress();this.updateCurrent();
       },
-      renderBoard(){
-        const board=document.getElementById('wc-board');
-        const occupied=new Set();
-        const foundCells=new Set();
-        this.slots.forEach(slot=>{
-          slot.cells.forEach(([r,c])=>occupied.add(r+':'+c));
-          if(this.found.has(slot.word))slot.cells.forEach(([r,c])=>foundCells.add(r+':'+c));
+      renderWords(){
+        const list=document.getElementById('wc-words');list.innerHTML='';
+        this.words.forEach((word,index)=>{
+          const item=document.createElement('div');item.className='wc-word'+(this.found.has(word)?' found':'');
+          item.textContent=this.found.has(word)?word:(this.hinted.has(word)?word[0]+' · · ·':'? ? ? ? ? ?');
+          item.setAttribute('aria-label',this.found.has(word)?word:'Wort '+(index+1));
+          list.appendChild(item);
         });
-        const letters={};
-        this.slots.forEach(slot=>{
-          slot.cells.forEach(([r,c],i)=>{
-            const key=r+':'+c;
-            if(this.found.has(slot.word)||this.hinted.has(key))letters[key]=slot.word[i];
-          });
-        });
-        board.innerHTML='';
-        for(let r=0;r<9;r++)for(let c=0;c<9;c++){
-          const cell=document.createElement('div');
-          const key=r+':'+c;
-          cell.className='wc-cell'+(occupied.has(key)?' word-cell':' empty');
-          const letter=letters[key];
-          if(letter){cell.textContent=letter;cell.classList.add('revealed');}
-          if(foundCells.has(key))cell.classList.add('found-glow');
-          cell.dataset.cell=key;
-          board.appendChild(cell);
-        }
       },
-      showHint(){
-        const lettersByCell=new Map();
-        this.slots.forEach(slot=>slot.cells.forEach(([r,c],i)=>{
-          const key=r+':'+c;
-          if(!lettersByCell.has(key))lettersByCell.set(key,slot.word[i]);
-        }));
-        const hidden=[...lettersByCell.keys()].filter(key=>{
-          if(this.hinted.has(key))return false;
-          return !this.slots.some(slot=>this.found.has(slot.word)&&slot.cells.some(([r,c])=>r+':'+c===key));
-        });
-        if(!hidden.length)return;
-        const key=hidden[Math.floor(Math.random()*hidden.length)];
-        this.hinted.add(key);
-        this.renderBoard();
-      },
+      showHint(){const hidden=this.words.filter(w=>!this.found.has(w)&&!this.hinted.has(w));if(!hidden.length)return;this.hinted.add(hidden[Math.floor(Math.random()*hidden.length)]);this.renderWords();},
       renderWheel(){
-        const wheel=document.getElementById('wc-wheel');
-        wheel.innerHTML='';
-        this.letters.forEach((letter,index)=>{
-          const angle=(-90+index*(360/this.letters.length))*Math.PI/180;
-          const tile=document.createElement('button');
-          tile.type='button';tile.className='wc-letter';tile.textContent=letter;
-          tile.dataset.index=String(index);
-          tile.style.left=(50+Math.cos(angle)*37)+'%';
-          tile.style.top=(50+Math.sin(angle)*37)+'%';
-          tile.setAttribute('aria-label','Buchstabe '+letter);
-          wheel.appendChild(tile);
-        });
+        const wheel=document.getElementById('wc-wheel');wheel.innerHTML='';
+        this.letters.forEach((letter,index)=>{const angle=(-90+index*(360/this.letters.length))*Math.PI/180;const tile=document.createElement('button');tile.type='button';tile.className='wc-letter';tile.textContent=letter;tile.dataset.index=String(index);tile.style.left=(50+Math.cos(angle)*37)+'%';tile.style.top=(50+Math.sin(angle)*37)+'%';tile.setAttribute('aria-label','Buchstabe '+letter);wheel.appendChild(tile);});
       },
-      addLetter(index){
-        if(!Number.isInteger(index)||index<0||index>=this.letters.length||this.selected.includes(index))return;
-        this.selected.push(index);
-        const tile=document.querySelector('.wc-letter[data-index="'+index+'"]');
-        if(tile)tile.classList.add('selected');
-        this.updateCurrent();
-      },
-      clearSelection(){
-        this.selected=[];
-        document.querySelectorAll('.wc-letter.selected').forEach(tile=>tile.classList.remove('selected'));
-        this.updateCurrent();
-      },
-      updateCurrent(){
-        const current=this.selected.map(index=>this.letters[index]).join('');
-        document.getElementById('wc-current').textContent=current||' ';
-      },
+      addLetter(index){if(!Number.isInteger(index)||index<0||index>=this.letters.length||this.selected.includes(index))return;this.selected.push(index);const tile=document.querySelector('.wc-letter[data-index="'+index+'"]');if(tile)tile.classList.add('selected');this.updateCurrent();},
+      clearSelection(){this.selected=[];document.querySelectorAll('.wc-letter.selected').forEach(tile=>tile.classList.remove('selected'));this.updateCurrent();},
+      updateCurrent(){const el=document.getElementById('wc-current');if(el)el.textContent=this.selected.map(index=>this.letters[index]).join('')||' ';},
       submitSelection(){
         const word=this.selected.map(index=>this.letters[index]).join('');
-        const match=this.slots.find(slot=>slot.word===word||slot.word===word.split('').reverse().join(''));
+        const match=this.words.find(w=>w===word||w===word.split('').reverse().join(''));
         if(!word){this.clearSelection();return;}
         if(!match){document.getElementById('wc-status').textContent='';this.clearSelection();return;}
-        if(this.found.has(match.word)){document.getElementById('wc-status').textContent='Dieses Wort hast du bereits gefunden.';this.clearSelection();return;}
-        this.found.add(match.word);
-        this.renderBoard();
-        match.cells.forEach(([r,c],i)=>{
-          const index=r*9+c;
-          const cell=document.querySelectorAll('#wc-board .wc-cell')[index];
-          if(cell){cell.style.animationDelay=(i*0.065)+'s';cell.classList.add('flash');}
-        });
-        this.updateProgress();
-        document.getElementById('wc-status').textContent='Richtig! '+match.word+' gefunden.';
-        this.clearSelection();
-        const boardCells=[...document.querySelectorAll('#wc-board .wc-cell:not(.empty)')];
-        const boardIsFull=boardCells.length>0&&boardCells.every(cell=>cell.textContent.trim()!=='');
-        const allWordsFound=this.slots.every(slot=>this.found.has(slot.word));
-        if(!this.completed && (boardIsFull||allWordsFound)){
-          this.completed=true;
-          document.getElementById('wc-status').textContent='Alle Lösungswörter gefunden!';
-          document.getElementById('wc-complete').classList.add('visible');
-
-          // WordChaos verwendet dasselbe PLAYFINITY-Gewinnerfenster wie Hangman.
-          showPlayfinityWinner({
-            game:'WORDCHAOS',
-            winner:'Lokaler Spieler',
-            meta:'Alle sieben Wörter gefunden!',
-            onNext:()=>this.nextPuzzle()
-          });
+        if(this.found.has(match)){document.getElementById('wc-status').textContent='Dieses Wort hast du bereits gefunden.';this.clearSelection();return;}
+        this.found.add(match);this.hinted.delete(match);this.renderWords();this.updateProgress();
+        document.getElementById('wc-status').textContent='Richtig! '+match+' gefunden.';this.clearSelection();
+        if(!this.completed&&this.found.size===this.words.length){
+          this.completed=true;document.getElementById('wc-complete').classList.add('visible');
+          showPlayfinityWinner({game:'WORDCHAOS',winner:'Lokaler Spieler',meta:'Alle zwölf Wörter gefunden!',onNext:()=>this.nextPuzzle()});
         }
       },
-      updateProgress(){const counter=document.getElementById('wc-found-count');if(counter)counter.textContent=this.found.size+' / '+this.slots.length+' Wörter';}
+      updateProgress(){const counter=document.getElementById('wc-found-count');if(counter)counter.textContent=this.found.size+' / '+this.words.length+' Wörter';}
     };
 
     /* ========================================================================== */
