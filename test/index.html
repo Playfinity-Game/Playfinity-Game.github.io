@@ -530,7 +530,6 @@
     .wc-word{min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 5px;border:1px solid rgba(0,240,255,.25);border-radius:11px;background:linear-gradient(145deg,rgba(49,57,99,.9),rgba(18,23,53,.95));color:#9ba7c9;font-weight:900;font-size:clamp(.78rem,3.3vw,1rem);letter-spacing:.08em;box-shadow:0 3px 0 rgba(5,7,22,.75)}
     .wc-word.found{color:#fff;border-color:rgba(0,255,157,.65);background:linear-gradient(145deg,rgba(0,145,125,.8),rgba(8,70,95,.95));text-shadow:0 0 8px rgba(0,255,157,.3)}
     @media(max-width:420px){.wc-words{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wc-word{min-height:40px}}
-    .wc-current{min-height:40px;width:min(100%,350px);padding:7px 12px;border:1px solid rgba(255,0,127,.35);border-radius:10px;background:rgba(255,0,127,.07);text-align:center;font-size:1.25rem;font-weight:900;letter-spacing:.18em;color:#fff}
     .wc-wheel-area{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:2px}
     .wc-wheel{position:relative;width:min(62vw,240px);aspect-ratio:1;border:1px solid rgba(255,0,127,.3);border-radius:50%;background:radial-gradient(circle,rgba(176,38,255,.12),rgba(8,12,31,.96) 68%);box-shadow:0 0 28px rgba(176,38,255,.12),inset 0 0 24px rgba(0,240,255,.08);touch-action:none;user-select:none}
     .wc-letter{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(42px,12vw,52px);height:clamp(42px,12vw,52px);border:1px solid rgba(0,240,255,.6);border-radius:50%;background:linear-gradient(145deg,#172747,#101329);color:#fff;font-size:1.25rem;font-weight:950;box-shadow:0 0 12px rgba(0,240,255,.14);cursor:grab;touch-action:none}
@@ -556,7 +555,6 @@
       .wordchaos-title{font-size:clamp(1.7rem,6.5vw,2.25rem);flex:0 0 auto}
       .wc-board{width:min(77vw,305px);gap:4px;margin:0 auto;flex:0 0 auto}
       .wc-cell{border-radius:6px;font-size:clamp(1rem,4.8vw,1.3rem)}
-      .wc-current{width:min(100%,310px);min-height:34px;padding:4px 8px;font-size:1.08rem;flex:0 0 auto}
       .wc-wheel-area{gap:5px;margin:-6px 0 0;flex:0 0 auto}
       .wc-wheel{width:min(52vw,205px);flex:0 0 auto}
       .wc-letter{width:clamp(38px,10.5vw,49px);height:clamp(38px,10.5vw,49px);font-size:1.1rem}
@@ -572,7 +570,6 @@
       .wordchaos-title{font-size:1.65rem}
       .wc-board{width:min(77vw,305px)}
       .wc-wheel{width:min(62vw,240px)}
-      .wc-current{min-height:30px;padding:3px 7px}
       .wc-wheel-area{gap:3px;margin-top:-8px}
       .wc-actions .btn-action{padding:6px 7px;font-size:.64rem}
     }
@@ -2082,7 +2079,6 @@
         <h1 class="wordchaos-title"><span>WORD</span><span>CHAOS</span></h1>
         <div class="wc-progress" id="wc-found-count">0 / 12 Wörter</div>
         <div class="wc-words" id="wc-words" aria-label="Gesuchte Wörter"></div>
-        <div class="wc-current" id="wc-current" aria-live="polite">&nbsp;</div>
         <div class="wc-wheel-area">
           <div class="wc-wheel" id="wc-wheel" aria-label="Wortrad – Buchstaben durch Ziehen verbinden"></div>
           <div class="wc-actions">
