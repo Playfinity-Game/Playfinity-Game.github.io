@@ -53,7 +53,7 @@ input[type=file]{max-width:100%}.muted{color:var(--muted);font-size:13px}.status
 </div>
 </main>
 <script>
-const SEED = \`ABEND
+const SEED = `ABEND
 ABENDROT
 ADLER
 ANFANG
@@ -959,7 +959,7 @@ ZURUF
 ZWECK
 ZWEI
 ZWERG
-ZWIRN\`;
+ZWIRN`;
 const $=id=>document.getElementById(id);
 let generated=[];
 function cleanWords(raw){return [...new Set(raw.toUpperCase().normalize('NFC').split(/[\s,;]+/).map(x=>x.replace(/[^A-ZÄÖÜ]/g,'')).filter(x=>/^[A-Z]{3,7}$/.test(x)))];}
