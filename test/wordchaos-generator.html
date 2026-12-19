@@ -16,25 +16,23 @@ input[type=file]{max-width:100%}.muted{color:var(--muted);font-size:13px}.status
 .puzzle{background:#151b28;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
 .puzzle h3{margin:0 0 8px}.wheel{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 12px}
 .tile{width:29px;height:32px;display:grid;place-items:center;background:#343c55;border-radius:6px;font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;max-width:270px;margin:10px auto}
-.cell{aspect-ratio:1;background:#242c3e;border-radius:3px;display:grid;place-items:center;font-size:12px;font-weight:800}
-.cell.on{background:#6558b8;color:white}.words{font-size:13px;color:#d7dced;line-height:1.8}
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;font-size:13px;color:#d7dced;line-height:1.8}
 .pill{display:inline-block;background:#29334a;padding:2px 7px;border-radius:99px;margin:2px}
 #error{color:var(--bad)}.good{color:var(--good)}
 </style></head>
 <body><main>
 <h1>WordChaos – Rätselgenerator</h1>
-<p>Eigenständiges Werkzeug. Das bestehende Spiel und seine Rätsel werden nicht verändert.</p>
+<p>Generator für das neue WORD-CHAOS-Format. Jedes Rätsel enthält 12 waagerechte Wortfelder – ohne Raster.</p>
 <div class="panel">
 <h2>WordChaos-Regeln</h2>
 <ul>
-<li>Genau 7 verschiedene Lösungswörter: 2 lange (6–7 Buchstaben), 3 mittlere (4–5) und 2 kurze (je 3).</li>
-<li>Genau 10 Buchstaben-Kacheln im Rad; jeder Lösungsbegriff muss daraus einzeln bildbar sein (Doppelbuchstaben zählen).</li>
-<li>9×9-Raster; Wörter verlaufen waagerecht oder senkrecht und kreuzen sich nur auf demselben Buchstaben.</li>
-<li>Jedes Wort muss mindestens eine echte Kreuzung haben. Andere Wörter dürfen sich nicht berühren oder direkt nebeneinander liegen.</li>
-<li>Nur vollständig geprüfte Rätsel dürfen exportiert werden.</li>
+<li>Genau 12 verschiedene deutsche Lösungswörter pro Rätsel.</li>
+<li>Das Buchstabenrad enthält weiterhin genau 10 Buchstaben.</li>
+<li>Jedes Lösungswort muss aus diesen 10 Radbuchstaben bildbar sein; jeder Radbuchstabe kann pro Wort nur einmal verwendet werden, entsprechend seiner Häufigkeit.</li>
+<li>Alle Wörter werden waagerecht in einer übersichtlichen Liste angezeigt – mit deutlichem Abstand.</li>
+<li>Kein Kreuzworträtsel-Raster, keine Kreuzungen und keine Berührungsregeln.</li>
 </ul>
-<p class="muted">Die Prüfung kontrolliert Buchstaben, Wortlängen, Rastergrenzen, Kreuzungen und Abstände.</p>
+<p class="muted">Nur Rätsel, bei denen alle 12 Wörter zur Buchstabenverteilung des Rads passen, werden exportiert.</p>
 </div>
 <div class="panel">
 <h2>1. Wortliste</h2>
@@ -48,8 +46,8 @@ input[type=file]{max-width:100%}.muted{color:var(--muted);font-size:13px}.status
 <div id="status" class="status muted">Bereit.</div>
 </div>
 <div class="panel"><h2>2. Ergebnisse</h2><div id="results" class="results"><p class="muted">Noch keine Rätsel erzeugt.</p></div></div>
-<div class="panel"><h2>3. Export</h2><p class="muted">Exportiert nur vollständig geprüfte Rätsel als JavaScript-Daten für die spätere Übernahme ins Spiel.</p>
-<div class="controls"><button id="export" class="secondary" disabled>Geprüfte Rätsel exportieren (.json)</button></div>
+<div class="panel"><h2>3. Export</h2><p class="muted">Exportiert geprüfte Rätsel mit je 10 Radbuchstaben und 12 Wörtern als JSON.</p>
+<div class="controls"><button id="export" class="secondary" disabled>12-Wörter-Rätsel exportieren (.json)</button></div>
 </div>
 </main>
 <script>
@@ -962,161 +960,41 @@ ZWERG
 ZWIRN`;
 const $=id=>document.getElementById(id);
 let generated=[];
-function cleanWords(raw){return [...new Set(raw.toUpperCase().normalize('NFC').split(/[\s,;]+/).map(x=>x.replace(/[^A-ZÄÖÜ]/g,'')).filter(x=>/^[A-Z]{3,7}$/.test(x)))];}
-function counts(w){const m={};for(const c of w)m[c]=(m[c]||0)+1;return m}
-function wheelFor(words){const max={};for(const w of words){const c=counts(w);for(const [k,v] of Object.entries(c))max[k]=Math.max(max[k]||0,v)}
-const a=[];for(const [k,v] of Object.entries(max))for(let i=0;i<v;i++)a.push(k);if(a.length>10)return null;while(a.length<10)a.push('AEINRST'.split('')[Math.floor(Math.random()*7)]);return a}
-function boardOf(placed){const b=Array.from({length:9},()=>Array(9).fill(null));for(const p of placed)p.cells.forEach(([r,c],i)=>{if(!b[r][c])b[r][c]={ch:p.word[i],owners:[]};b[r][c].owners.push(p.word)});return b}
-function candidates(word,placed){
- const b=boardOf(placed),out=[];
- for(const p of placed)for(let i=0;i<word.length;i++)for(let j=0;j<p.word.length;j++){
-  if(word[i]!==p.word[j])continue;
-  const [pr,pc]=p.cells[j];
-  for(const d of ['h','v']){
-   const cells=Array.from({length:word.length},(_,k)=>d==='h'?[pr,pc+k-i]:[pr+k-i,pc]);
-   if(cells.some(([r,c])=>r<0||r>8||c<0||c>8))continue;
-   if(!cells.every(([r,c],k)=>!b[r][c]||b[r][c].ch===word[k]))continue;
-   // Kreuzungen sind nur zwischen waagerechten und senkrechten Wörtern erlaubt.
-   if(placed.some(old=>old.direction===d&&old.cells.some(([r,c])=>cells.some(([rr,cc])=>rr===r&&cc===c))))continue;
-   let bad=false,over=0;
-   for(const [r,c] of cells){
-    if(b[r][c])over++;
-    for(const [dr,dc] of [[-1,0],[1,0],[0,-1],[0,1]]){
-     const nr=r+dr,nc=c+dc;
-     if(nr<0||nr>8||nc<0||nc>8||!b[nr][nc])continue;
-     if(cells.some(([rr,cc])=>rr===nr&&cc===nc))continue;
-     const sameExistingWord=placed.some(old=>old.cells.some(([rr,cc])=>rr===r&&cc===c)&&old.cells.some(([rr,cc])=>rr===nr&&cc===nc));
-     if(!sameExistingWord){bad=true;break}
-    }
-    if(bad)break;
-   }
-   if(!bad&&over>0)out.push({word,direction:d,cells});
-  }
+const WHEELS=["STEERNALIG","GITTERRNEA","SCHEITEUAR","SCHIRMTAEE","GITTERNENN","STEUERLESA","URTEILAEDU","SCHIFFEIEN","VEREINTTDL","STORCHLNLU"];
+function cleanWords(raw){return [...new Set(raw.toLocaleUpperCase('de-DE').split(/[\\s,;]+/).map(x=>x.replace(/[^A-ZÄÖÜ]/g,'')).filter(x=>x.length>=2))];}
+function counts(word){const c={};for(const ch of word)c[ch]=(c[ch]||0)+1;return c;}
+function canForm(word,wheel){const have=counts(wheel),need=counts(word);return Object.entries(need).every(([ch,n])=>(have[ch]||0)>=n);}
+function validate(p){return p.letters.length===10&&p.words.length===12&&new Set(p.words).size===12&&p.words.every(w=>canForm(w,p.letters.join('')));}
+function generate(){
+ $('generate').disabled=true;$('export').disabled=true;generated=[];
+ const pool=cleanWords($('dict').value);
+ for(const rack of WHEELS){
+  const possible=pool.filter(w=>canForm(w,rack)&&w.length>=3&&w.length<=8);
+  const chosen=[];const groups=[possible.filter(w=>w.length>=6),possible.filter(w=>w.length===5),possible.filter(w=>w.length===4),possible.filter(w=>w.length===3)];
+  for(const group of groups){for(const word of group.sort(()=>Math.random()-.5)){if(!chosen.includes(word)){chosen.push(word);if(chosen.length===12)break;}}if(chosen.length===12)break;}
+  if(chosen.length<12){for(const word of possible.sort(()=>Math.random()-.5)){if(!chosen.includes(word))chosen.push(word);if(chosen.length===12)break;}}
+  const p={letters:[...rack],words:chosen.slice(0,12)};
+  if(validate(p))generated.push(p);
  }
- const seen=new Set();return out.filter(x=>{const k=x.direction+JSON.stringify(x.cells);if(seen.has(k))return false;seen.add(k);return true}).sort(()=>Math.random()-.5);
-}
-function layout(words){
- let nodes=0;
- const order=[...words].sort((a,b)=>b.length-a.length),first=order.shift();
- const starts=[];for(const d of ['h','v']){const r=d==='h'?4:Math.floor((9-first.length)/2),c=d==='h'?Math.floor((9-first.length)/2):4;starts.push({word:first,direction:d,cells:Array.from({length:first.length},(_,i)=>d==='h'?[r,c+i]:[r+i,c])})}
- for(const start of starts){let result=null;
-  function go(done,rest){if(++nodes>2500)return false;if(!rest.length){result=done;return true}if(done.length>1&&Math.random()<.05)return false;
-   let best=null,bestList=null;
-   for(const w of rest){const cs=candidates(w,done);if(!cs.length)return false;if(!bestList||cs.length<bestList.length){best=w;bestList=cs}}
-   const next=rest.filter(x=>x!==best);
-   for(const c of bestList.slice(0,12)){if(go([...done,c],next))return true}
-   return false;
-  }
-  if(go([start],order))return result;
- }
- return null;
-}
-function canForm(word,wheel){
- const have=counts(wheel.join('')),need=counts(word);
- return Object.entries(need).every(([ch,n])=>(have[ch]||0)>=n);
-}
-function makeOne(pool){
- const longs=pool.filter(w=>w.length>=6&&w.length<=7),med=pool.filter(w=>w.length>=4&&w.length<=5),short=pool.filter(w=>w.length===3);
- const freq=[...'EEEEEEEEEEEEAAAAAAAANNNNNNNIIIIIIIIRRRRRRSSSSSSTTTTTTUUUULLLLDDOO'];
- const pick=a=>a[Math.floor(Math.random()*a.length)];
- for(let rackTry=0;rackTry<90;rackTry++){
-  // Start with a real long answer, then fill the remaining wheel spaces.
-  const anchor=pick(longs),wheel=[...anchor];
-  while(wheel.length<10)wheel.push(pick(freq));
-  const availableLong=longs.filter(w=>canForm(w,wheel));
-  const availableMed=med.filter(w=>canForm(w,wheel));
-  const availableShort=short.filter(w=>canForm(w,wheel));
-  if(availableLong.length<2||availableMed.length<3||availableShort.length<2)continue;
-  for(let setTry=0;setTry<35;setTry++){
-   const chosen=[anchor];
-   const second=pick(availableLong.filter(w=>w!==anchor));
-   if(!second)continue;
-   chosen.push(second);
-   for(const group of [availableMed,availableMed,availableMed,availableShort,availableShort]){
-    const options=group.filter(w=>!chosen.includes(w));
-    if(!options.length)break;
-    chosen.push(pick(options));
-   }
-   if(chosen.length!==7||new Set(chosen).size!==7)continue;
-   const slots=layout(chosen);
-   if(slots){
-    const puzzle={letters:wheel,slots};
-    if(validate(puzzle))return puzzle;
-   }
-  }
- }
- return null;
-}
-function validate(p){
- if(!p||!Array.isArray(p.slots)||p.slots.length!==7||!Array.isArray(p.letters)||p.letters.length!==10)return false;
- const owners=new Map(),crosses=Array(7).fill(0);
- for(let si=0;si<p.slots.length;si++){
-  const s=p.slots[si];
-  if(!s.word||!['h','v'].includes(s.direction)||!Array.isArray(s.cells)||s.cells.length!==s.word.length)return false;
-  for(let i=0;i<s.cells.length;i++){
-   const [r,c]=s.cells[i];
-   if(!Number.isInteger(r)||!Number.isInteger(c)||r<0||r>8||c<0||c>8)return false;
-   if(i){const [pr,pc]=s.cells[i-1];if(s.direction==='h'?(r!==pr||c!==pc+1):(c!==pc||r!==pr+1))return false;}
-   const key=r+','+c;if(!owners.has(key))owners.set(key,[]);owners.get(key).push(si);
-  }
-  const avail=counts(p.letters.join('')),need=counts(s.word);
-  if(Object.entries(need).some(([k,v])=>(avail[k]||0)<v))return false;
- }
- // Gemeinsame Felder sind ausschließlich echte Kreuzungen (H/V), niemals parallele Überlappungen.
- for(const ids of owners.values())if(ids.length>1){
-  for(let a=0;a<ids.length;a++)for(let b=a+1;b<ids.length;b++){
-   if(p.slots[ids[a]].direction===p.slots[ids[b]].direction)return false;
-   crosses[ids[a]]++;crosses[ids[b]]++;
-  }
- }
- if(crosses.some(n=>n===0))return false;
- // Genau 2 lange, 3 mittlere und 2 kurze Wörter.
- const lens=p.slots.map(s=>s.word.length);
- if(lens.filter(n=>n>=6&&n<=7).length!==2||lens.filter(n=>n>=4&&n<=5).length!==3||lens.filter(n=>n===3).length!==2)return false;
- // Berührungen sind nur erlaubt, wenn beide Nachbarfelder direkt auf demselben Wort liegen.
- for(const [key,ids] of owners){
-  const [r,c]=key.split(',').map(Number);
-  for(const [dr,dc] of [[1,0],[0,1]]){
-   const next=owners.get((r+dr)+','+(c+dc));if(!next)continue;
-   const continues=ids.some(si=>next.includes(si)&&p.slots[si].cells.some(([rr,cc],i)=>rr===r&&cc===c&&p.slots[si].cells[i+1]?.[0]===r+dr&&p.slots[si].cells[i+1]?.[1]===c+dc));
-   if(!continues)return false;
-  }
- }
- return true;
+ render();$('generate').disabled=false;$('export').disabled=!generated.length;
+ $('status').innerHTML=generated.length===10?'<span class="good">10 Rätsel erzeugt und geprüft.</span>':'<span id="error">'+generated.length+' von 10 Rätseln möglich.</span> Bitte eine größere deutsche Wortliste laden.';
 }
 function render(){
- $('results').innerHTML='';generated.forEach((p,i)=>{const card=document.createElement('section');card.className='puzzle';
- const b=boardOf(p.slots);let html='<h3>Rätsel '+(i+1)+'</h3><div class="wheel">'+p.letters.map(x=>'<span class="tile">'+x+'</span>').join('')+'</div><div class="grid">';
- for(let r=0;r<9;r++)for(let c=0;c<9;c++)html+='<span class="cell '+(b[r][c]?'on':'')+'">'+(b[r][c]?.ch||'')+'</span>';
- html+='</div><div class="words">'+p.slots.map(s=>'<span class="pill">'+s.word+'</span>').join('')+'</div>';card.innerHTML=html;$('results').append(card)});
-}
-async function generate(){
- $('generate').disabled=true;$('status').textContent='Starte Suche …';generated=[];$('results').innerHTML='';$('export').disabled=true;
- const pool=cleanWords($('dict').value),seen=new Set();let tries=0;
- if(pool.length<7){$('status').textContent='Bitte mindestens 7 gültige Wörter (3–7 Buchstaben) eingeben.';$('generate').disabled=false;return}
- while(generated.length<10&&tries<500){tries++;const p=makeOne(pool);if(p&&validate(p)){const key=p.slots.map(s=>s.word).sort().join('|');if(!seen.has(key)){seen.add(key);generated.push(p)}}
- if(tries%5===0){$('status').textContent='Suche läuft … '+generated.length+'/10 Rätsel geprüft ('+tries+' Versuche)';await new Promise(resolve=>setTimeout(resolve,0));}
- }
- render();$('generate').disabled=false;
- $('status').innerHTML=generated.length===10?'<span class="good">10 Rätsel erzeugt und intern geprüft.</span> Versuche: '+tries:'<span id="error">Nur '+generated.length+' von 10 Rätseln gefunden.</span> Versuche: '+tries+'. Die Startwortliste reicht möglicherweise nicht; bitte eine größere Wortliste laden.';
- $('export').disabled=!generated.length;
+ $('results').innerHTML='';
+ generated.forEach((p,i)=>{
+  const card=document.createElement('section');card.className='puzzle';
+  card.innerHTML='<h3>Rätsel '+(i+1)+'</h3><div class="wheel">'+p.letters.map(x=>'<span class="tile">'+x+'</span>').join('')+'</div><div class="words">'+p.words.map((w,j)=>'<span class="pill">'+(j+1)+'. '+w+'</span>').join('')+'</div>';
+  $('results').append(card);
+ });
 }
 async function loadBundledWordlist(){
  $('status').textContent='Deutsche Wortliste wird geladen …';
- try{
-  const response=await fetch('wordchaos-kernwoerter.txt');
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const raw=await response.text();
-  $('dict').value=raw.split(/\r?\n/).filter(line=>line.trim()&&!line.trim().startsWith('#')).join('\n');
-  $('status').textContent='Kuratierte deutsche Kernwortliste geladen: '+cleanWords($('dict').value).length.toLocaleString('de-DE')+' Wörter verfügbar.';
- }catch(error){
-  $('dict').value=SEED;
-  $('status').textContent='Wortliste konnte nicht automatisch geladen werden. Die eingebaute Startliste ist aktiv; bitte Seite über GitHub Pages öffnen oder TXT-Datei laden.';
- }
+ try{const response=await fetch('wordchaos-kernwoerter.txt');if(!response.ok)throw new Error('HTTP '+response.status);$('dict').value=await response.text();$('status').textContent='Kuratierte deutsche Wortliste geladen: '+cleanWords($('dict').value).length.toLocaleString('de-DE')+' Wörter verfügbar.';}
+ catch(error){$('dict').value=SEED.replace(/^const SEED = `/,'').replace(/`;$/,'');$('status').textContent='Startwortliste aktiv. Bitte bei Bedarf eine TXT-Datei laden.';}
 }
-$('generate').onclick=generate;
-$('reset').onclick=loadBundledWordlist;
-$('file').onchange=async e=>{const f=e.target.files[0];if(f)$('dict').value=await f.text()};
+$('generate').onclick=generate;$('reset').onclick=loadBundledWordlist;
+$('file').onchange=async e=>{const f=e.target.files[0];if(f)$('dict').value=await f.text();};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(generated,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wordchaos-12-woerter.json';a.click();URL.revokeObjectURL(a.href);};
 loadBundledWordlist();
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify(generated,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='wordchaos-raetsel.json';a.click();URL.revokeObjectURL(a.href)};
+
 </script></body></html>
