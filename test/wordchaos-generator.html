@@ -976,6 +976,8 @@ function candidates(word,placed){
    const cells=Array.from({length:word.length},(_,k)=>d==='h'?[pr,pc+k-i]:[pr+k-i,pc]);
    if(cells.some(([r,c])=>r<0||r>8||c<0||c>8))continue;
    if(!cells.every(([r,c],k)=>!b[r][c]||b[r][c].ch===word[k]))continue;
+   // Kreuzungen sind nur zwischen waagerechten und senkrechten Wörtern erlaubt.
+   if(placed.some(old=>old.direction===d&&old.cells.some(([r,c])=>cells.some(([rr,cc])=>rr===r&&cc===c))))continue;
    let bad=false,over=0;
    for(const [r,c] of cells){
     if(b[r][c])over++;
@@ -1046,22 +1048,38 @@ function makeOne(pool){
  return null;
 }
 function validate(p){
- if(p.slots.length!==7||p.letters.length!==10)return false;
- const board=Array.from({length:9},()=>Array(9).fill(null));
- for(const s of p.slots){if(s.cells.length!==s.word.length)return false;for(let i=0;i<s.cells.length;i++){const [r,c]=s.cells[i];if(r<0||r>8||c<0||c>8)return false;if(i&&((s.direction==='h'&&(r!==s.cells[i-1][0]||c!==s.cells[i-1][1]+1))||(s.direction==='v'&&(c!==s.cells[i-1][1]||r!==s.cells[i-1][0]+1))))return false;if(board[r][c]&&board[r][c]!==s.word[i])return false;board[r][c]=s.word[i];}
-  const avail=counts(p.letters.join('')),need=counts(s.word);if(Object.entries(need).some(([k,v])=>(avail[k]||0)<v))return false;
+ if(!p||!Array.isArray(p.slots)||p.slots.length!==7||!Array.isArray(p.letters)||p.letters.length!==10)return false;
+ const owners=new Map(),crosses=Array(7).fill(0);
+ for(let si=0;si<p.slots.length;si++){
+  const s=p.slots[si];
+  if(!s.word||!['h','v'].includes(s.direction)||!Array.isArray(s.cells)||s.cells.length!==s.word.length)return false;
+  for(let i=0;i<s.cells.length;i++){
+   const [r,c]=s.cells[i];
+   if(!Number.isInteger(r)||!Number.isInteger(c)||r<0||r>8||c<0||c>8)return false;
+   if(i){const [pr,pc]=s.cells[i-1];if(s.direction==='h'?(r!==pr||c!==pc+1):(c!==pc||r!==pr+1))return false;}
+   const key=r+','+c;if(!owners.has(key))owners.set(key,[]);owners.get(key).push(si);
+  }
+  const avail=counts(p.letters.join('')),need=counts(s.word);
+  if(Object.entries(need).some(([k,v])=>(avail[k]||0)<v))return false;
  }
- // exact word-length distribution: 2 long, 3 medium, 2 short
+ // Gemeinsame Felder sind ausschließlich echte Kreuzungen (H/V), niemals parallele Überlappungen.
+ for(const ids of owners.values())if(ids.length>1){
+  for(let a=0;a<ids.length;a++)for(let b=a+1;b<ids.length;b++){
+   if(p.slots[ids[a]].direction===p.slots[ids[b]].direction)return false;
+   crosses[ids[a]]++;crosses[ids[b]]++;
+  }
+ }
+ if(crosses.some(n=>n===0))return false;
+ // Genau 2 lange, 3 mittlere und 2 kurze Wörter.
  const lens=p.slots.map(s=>s.word.length);
  if(lens.filter(n=>n>=6&&n<=7).length!==2||lens.filter(n=>n>=4&&n<=5).length!==3||lens.filter(n=>n===3).length!==2)return false;
- // every word must cross at least one other word
- for(const s of p.slots){let crosses=0;for(const [r,c] of s.cells)for(const t of p.slots)if(t!==s&&t.cells.some(([rr,cc])=>rr===r&&cc===c))crosses++;if(!crosses)return false}
- // Adjacent occupied cells are allowed only when the same word runs through both cells.
- for(let r=0;r<9;r++)for(let c=0;c<9;c++)if(board[r][c]){
-  for(const [dr,dc] of [[-1,0],[1,0],[0,-1],[0,1]]){
-   const nr=r+dr,nc=c+dc;if(nr<0||nr>=9||nc<0||nc>=9||!board[nr][nc])continue;
-   const sameWord=p.slots.some(s=>s.cells.some(([a,b])=>a===r&&b===c)&&s.cells.some(([a,b])=>a===nr&&b===nc));
-   if(!sameWord)return false;
+ // Berührungen sind nur erlaubt, wenn beide Nachbarfelder direkt auf demselben Wort liegen.
+ for(const [key,ids] of owners){
+  const [r,c]=key.split(',').map(Number);
+  for(const [dr,dc] of [[1,0],[0,1]]){
+   const next=owners.get((r+dr)+','+(c+dc));if(!next)continue;
+   const continues=ids.some(si=>next.includes(si)&&p.slots[si].cells.some(([rr,cc],i)=>rr===r&&cc===c&&p.slots[si].cells[i+1]?.[0]===r+dr&&p.slots[si].cells[i+1]?.[1]===c+dc));
+   if(!continues)return false;
   }
  }
  return true;
