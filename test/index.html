@@ -1447,7 +1447,8 @@
     .guessmoji-top{position:relative;display:flex;justify-content:center;align-items:center;gap:8px;min-height:42px;padding:2px 100px}
     .guessmoji-category{display:inline-flex;align-items:center;justify-content:center;max-width:100%;font-size:clamp(.88rem,3.5vw,1.02rem);line-height:1.25;font-weight:950;letter-spacing:.045em;text-align:center;color:#fff;background:linear-gradient(100deg,rgba(0,240,255,.16),rgba(176,38,255,.18),rgba(255,0,127,.16));border:1px solid rgba(0,240,255,.58);padding:8px 18px;border-radius:999px;text-shadow:0 0 9px rgba(0,240,255,.55),0 0 12px rgba(255,0,127,.3);box-shadow:0 0 13px rgba(0,240,255,.12),inset 0 0 12px rgba(176,38,255,.1);overflow-wrap:anywhere}
     .guessmoji-difficulty{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:.60rem;font-weight:950;letter-spacing:.02em;color:#ff9cbd;text-shadow:0 0 9px rgba(255,0,127,.5)}
-    .guessmoji-custom-emoji{width:1.08em;height:1.08em;vertical-align:-.16em;display:inline-block;filter:drop-shadow(0 0 5px rgba(0,240,255,.24))}\n    .guessmoji-emojis{font-size:clamp(3.5rem,16vw,6.3rem);text-align:center;line-height:1.45;padding:22px 4px 12px;filter:drop-shadow(0 0 12px rgba(176,38,255,.18));overflow-wrap:anywhere}
+    .guessmoji-custom-emoji{width:1.08em;height:1.08em;vertical-align:-.16em;display:inline-block;filter:drop-shadow(0 0 5px rgba(0,240,255,.24))}
+    .guessmoji-emojis{font-size:clamp(3.5rem,16vw,6.3rem);text-align:center;line-height:1.45;padding:22px 4px 12px;filter:drop-shadow(0 0 12px rgba(176,38,255,.18));overflow-wrap:anywhere}
     /* GUESSMOJI: Emojis groß und exakt mittig darstellen */
     #screen-guessmoji .guessmoji-emojis{width:100%;min-height:190px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(5rem,22vw,9rem);line-height:1.12;padding:24px 8px 18px;margin:0 auto;overflow-wrap:anywhere;word-break:normal;}
     .guessmoji-question{text-align:center;color:var(--text-muted);font-size:.9rem;margin-bottom:2px}
@@ -2006,7 +2007,9 @@
     #screen-wordchaos.wc-layout-direct-edit .wc-words,
     #screen-wordchaos.wc-layout-direct-edit .wc-actions { position:relative; }
 
-    #wc-layout-editor .wc-layout-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }\n    #wc-layout-editor h2 { margin: 0; font-size: 17px; }\n    #wc-layout-editor .wc-layout-heading button { flex:0 0 auto; padding:6px 9px; background:#344563; }
+    #wc-layout-editor .wc-layout-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+    #wc-layout-editor h2 { margin: 0; font-size: 17px; }
+    #wc-layout-editor .wc-layout-heading button { flex:0 0 auto; padding:6px 9px; background:#344563; }
     #wc-layout-editor p { margin: 0 0 12px; color: #b9c3d8; font-size: 12px; }
     #wc-layout-editor .wc-layout-control { display:grid; grid-template-columns: 1fr auto; gap: 5px 10px; margin: 11px 0; align-items:center; }
     #wc-layout-editor label { font-size: 13px; }
@@ -5546,7 +5549,8 @@
       });
       function rectSize(el){const r=el.getBoundingClientRect();return Math.max(r.width,r.height);}
 
-      open.addEventListener('click',()=>{const wasHidden=panel.hidden;panel.hidden=!wasHidden;root.classList.toggle('wc-layout-direct-edit',wasHidden);open.setAttribute('aria-expanded',String(wasHidden));open.textContent=wasHidden?'✕ Editor schließen':'⚙ Layout';});\n      document.getElementById('wc-layout-minimize').addEventListener('click',()=>{panel.hidden=true;open.textContent='⚙ Einstellungen';open.setAttribute('aria-expanded','false');});
+      open.addEventListener('click',()=>{const wasHidden=panel.hidden;panel.hidden=!wasHidden;root.classList.toggle('wc-layout-direct-edit',wasHidden);open.setAttribute('aria-expanded',String(wasHidden));open.textContent=wasHidden?'✕ Editor schließen':'⚙ Layout';});
+      document.getElementById('wc-layout-minimize').addEventListener('click',()=>{panel.hidden=true;open.textContent='⚙ Einstellungen';open.setAttribute('aria-expanded','false');});
       document.getElementById('wc-layout-save').addEventListener('click',()=>{try{localStorage.setItem('wordchaos-layout-v1',JSON.stringify(values));}catch(_){}});
       document.getElementById('wc-layout-reset').addEventListener('click',()=>{values={...defaults};try{localStorage.removeItem('wordchaos-layout-v1');}catch(_){}apply();});
       apply();
