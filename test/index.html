@@ -2006,7 +2006,7 @@
     #screen-wordchaos.wc-layout-direct-edit .wc-words,
     #screen-wordchaos.wc-layout-direct-edit .wc-actions { position:relative; }
 
-    #wc-layout-editor h2 { margin: 0 0 5px; font-size: 17px; }
+    #wc-layout-editor .wc-layout-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }\n    #wc-layout-editor h2 { margin: 0; font-size: 17px; }\n    #wc-layout-editor .wc-layout-heading button { flex:0 0 auto; padding:6px 9px; background:#344563; }
     #wc-layout-editor p { margin: 0 0 12px; color: #b9c3d8; font-size: 12px; }
     #wc-layout-editor .wc-layout-control { display:grid; grid-template-columns: 1fr auto; gap: 5px 10px; margin: 11px 0; align-items:center; }
     #wc-layout-editor label { font-size: 13px; }
@@ -2354,8 +2354,8 @@
           <div class="wc-status" id="wc-status" role="status" aria-live="polite"></div>
         <button id="wc-layout-open" type="button" aria-expanded="false">⚙ Layout</button>
         <aside id="wc-layout-editor" hidden aria-label="WordChaos Layout bearbeiten">
-          <h2>WordChaos Layout</h2>
-          <p>Ziehe die Regler – die Vorschau ändert sich sofort. Einstellungen werden auf diesem Gerät gespeichert.</p>
+          <div class="wc-layout-heading"><h2>WordChaos Layout</h2><button id="wc-layout-minimize" type="button" aria-label="Einstellungen einklappen">⌄ Einklappen</button></div>
+          <p>Du kannst die markierten Bereiche direkt mit dem Finger verschieben und unten rechts vergrößern oder verkleinern. Regler ändern die Größe zusätzlich. Einstellungen werden auf diesem Gerät gespeichert.</p>
           <div class="wc-layout-control"><label for="wc-edit-tile">Kästchengröße</label><output id="wc-edit-tile-out">21 px</output><input id="wc-edit-tile" type="range" min="15" max="30" value="21"></div>
           <div class="wc-layout-control"><label for="wc-edit-rowgap">Abstand der Wortreihen</label><output id="wc-edit-rowgap-out">6 px</output><input id="wc-edit-rowgap" type="range" min="0" max="16" value="6"></div>
           <div class="wc-layout-control"><label for="wc-edit-colgap">Abstand der Spalten</label><output id="wc-edit-colgap-out">7 px</output><input id="wc-edit-colgap" type="range" min="0" max="24" value="7"></div>
@@ -5546,7 +5546,7 @@
       });
       function rectSize(el){const r=el.getBoundingClientRect();return Math.max(r.width,r.height);}
 
-      open.addEventListener('click',()=>{panel.hidden=!panel.hidden;root.classList.toggle('wc-layout-direct-edit',!panel.hidden);open.setAttribute('aria-expanded',String(!panel.hidden));open.textContent=panel.hidden?'⚙ Layout':'✕ Editor schließen';});
+      open.addEventListener('click',()=>{const wasHidden=panel.hidden;panel.hidden=!wasHidden;root.classList.toggle('wc-layout-direct-edit',wasHidden);open.setAttribute('aria-expanded',String(wasHidden));open.textContent=wasHidden?'✕ Editor schließen':'⚙ Layout';});\n      document.getElementById('wc-layout-minimize').addEventListener('click',()=>{panel.hidden=true;open.textContent='⚙ Einstellungen';open.setAttribute('aria-expanded','false');});
       document.getElementById('wc-layout-save').addEventListener('click',()=>{try{localStorage.setItem('wordchaos-layout-v1',JSON.stringify(values));}catch(_){}});
       document.getElementById('wc-layout-reset').addEventListener('click',()=>{values={...defaults};try{localStorage.removeItem('wordchaos-layout-v1');}catch(_){}apply();});
       apply();
