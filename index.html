@@ -495,12 +495,16 @@
       text-transform: uppercase;
     }
     .wordle-streamer-entry button {
+      flex: 0 0 42px;
+      width: 42px;
       height: 38px;
-      padding: 0 13px;
+      padding: 0;
       border: 1px solid rgba(0, 229, 255, .45);
       border-radius: 8px;
       background: rgba(0, 229, 255, .12);
       color: var(--neon-cyan);
+      font-size: 1.25rem;
+      line-height: 1;
       font-weight: 800;
       cursor: pointer;
     }
@@ -1564,7 +1568,7 @@
       body.game-active .wordle-streamer-entry input,
       body.game-active .wordle-streamer-entry button { height: 38px; }
       body.game-active .wordle-streamer-entry input { font-size: 16px; }
-      body.game-active .wordle-streamer-entry button { flex: 0 0 auto; min-width: 76px; touch-action: manipulation; }
+      body.game-active .wordle-streamer-entry button { flex: 0 0 42px; min-width: 42px; touch-action: manipulation; }
       body.game-active .pir-card { padding: 12px; gap: 10px; overflow: hidden; }
       body.game-active .size-stage-card { padding: 10px; gap: 8px; }
     }
@@ -2809,8 +2813,8 @@
         <div class="wordle-grid" id="wordle-board"></div>
         <div class="keyboard" id="wordle-keyboard"></div>
         <form class="wordle-streamer-entry" id="wordle-streamer-entry" autocomplete="off" novalidate>
-          <input id="wordle-streamer-input" type="text" maxlength="5" minlength="5" pattern="[A-Za-zÄÖÜäöüßẞ]{5}" enterkeyhint="done" placeholder="Dein Wort (5)" aria-label="Eigenes FIVE-X-Wort" autocomplete="off" autocapitalize="characters" spellcheck="false">
-          <button id="wordle-streamer-submit" type="submit">Raten</button>
+          <input id="wordle-streamer-input" type="text" maxlength="5" minlength="5" pattern="[A-Za-zÄÖÜäöüßẞ]{5}" enterkeyhint="done" placeholder="" aria-label="Eigenes FIVE-X-Wort" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button id="wordle-streamer-submit" type="submit" aria-label="Wort absenden" title="Wort absenden">➤</button>
         </form>
         <div class="round-result" id="wordle-round-result"></div>
       </div>
