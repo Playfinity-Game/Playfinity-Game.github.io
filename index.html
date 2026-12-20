@@ -466,6 +466,17 @@
       text-align: center;
     }
 
+    /* FIVE-X: stabile vertikale Anordnung auf Desktop und Mobilgeräten.
+       Das Spielbrett bleibt oben; die Bildschirmtastatur wird durch
+       automatischen Zwischenraum am unteren Bereich verankert. */
+    #screen-fivex .wordle-container {
+      justify-content: flex-start;
+      min-height: 0;
+    }
+    #screen-fivex .keyboard {
+      flex: 0 0 auto;
+      margin-top: auto;
+    }
     /* FIVE-X: Wort-Eingabezeile zusätzlich zur Bildschirmtastatur anzeigen. */
     #screen-fivex .wordle-streamer-entry { display: flex; }
 
