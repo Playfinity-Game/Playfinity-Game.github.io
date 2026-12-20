@@ -2533,6 +2533,18 @@
 
     
     /* ========================================================================== */
+    /*
+     * WORDCHAOS – VERBINDLICHE REGELN FÜR NEUE RÄTSELRUNDEN
+     * Pro Runde genau 8 Zielwörter, angezeigt in zwei Spalten mit je 4 Wörtern.
+     * Längenverteilung:
+     *   - 1 Wort mit 3 Buchstaben
+     *   - 2 Wörter mit 4 Buchstaben
+     *   - 2 Wörter mit 5 Buchstaben
+     *   - 2 Wörter mit 6 Buchstaben
+     *   - 1 Wort mit 7 oder 8 Buchstaben
+     * Keine Wörter unter 3, möglichst keine Wörter über 8 Buchstaben.
+     * Diese Verteilung ist die Vorgabe beim Erstellen/Austauschen der Rätselsets.
+     */
     const WordChaosGame = {
       initialized:false, letters:[], selected:[], found:new Set(), completed:false, hinted:new Set(),
       puzzleIndex:0, puzzles:[{"letters":"SCHAUEERNT","words":["TAUSCHEN","TAUSCHER","SCHAUERN","TAUSCH","RAUSCH","SACHEN","SCHERE","NACHT"]},{"letters":"REISENDERT","words":["REISENDER","REISENDE","REISEND","REISEN","REISE","STERN","RENTE","ERNST"]},{"letters":"ANGELERNTS","words":["ERLANGEN","ERLANGT","GELERNT","ANGELN","GELTEN","LERNEN","STERN","ANGEL"]},{"letters":"VERSTEHEND","words":["VERSTEHEN","VERSTEHEND","VERSTEHE","STERN","SEHEN","HERDE","EHREN","DREHE"]},{"letters":"SCHLAFENDE","words":["SCHLAFENDE","SCHLAFEND","SCHLAFEN","SCHLAF","FACHEN","LACHEN","FADEN","LACHE"]},{"letters":"GESSICHTEH","words":["GESICHTS","GESICHTE","GESICHT","SEITE","HEISS","SICHT","TISCH","SIEHT"]},{"letters":"STRANDEENL","words":["ERSTANDEN","STRANDEN","STRANDE","STRAND","STAND","STERN","RANDE","ERDEN"]},{"letters":"AUFSTEHEND","words":["AUFSTEHEND","AUFSTEHEN","AUFSTEHE","STEHEN","STAUEN","TAUFEN","HAFEN","HAUEN"]},{"letters":"BESTEHENDE","words":["BESTEHENDE","BESTEHEND","BESTEHEN","STEHEN","SEHEND","HEBEND","BESTEN","BESEN"]},{"letters":"ANGESTELLT","words":["ANGESTELLT","GESTALTEN","GESTELLT","ANGEL","GELTEN","STELLE","STANGE","LASTEN"]}],
