@@ -1987,6 +1987,25 @@
       box-shadow: 0 12px 38px rgba(0,0,0,.48); backdrop-filter: blur(14px);
     }
     #wc-layout-editor[hidden] { display:none; }
+    #screen-wordchaos .wc-words { transform:var(--wc-words-transform,none); transform-origin:center center; }
+    #screen-wordchaos .wc-wheel { transform:var(--wc-wheel-transform,none); transform-origin:center center; }
+    #screen-wordchaos .wc-actions { transform:var(--wc-actions-transform,translateY(var(--wc-buttons-y,-8px))); transform-origin:center center; }
+    #screen-wordchaos.wc-layout-direct-edit .wc-words,
+    #screen-wordchaos.wc-layout-direct-edit .wc-wheel,
+    #screen-wordchaos.wc-layout-direct-edit .wc-actions {
+      outline:1px dashed rgba(142,234,255,.8); outline-offset:3px; cursor:move; touch-action:none;
+    }
+    #screen-wordchaos.wc-layout-direct-edit .wc-words::after,
+    #screen-wordchaos.wc-layout-direct-edit .wc-wheel::after,
+    #screen-wordchaos.wc-layout-direct-edit .wc-actions::after {
+      content:"↘"; position:absolute; right:0; bottom:0; z-index:20;
+      width:26px; height:26px; display:grid; place-items:center;
+      border-radius:8px; background:rgba(13,19,37,.9); color:#8eeaff;
+      border:1px solid rgba(142,234,255,.8); font-size:17px; pointer-events:none;
+    }
+    #screen-wordchaos.wc-layout-direct-edit .wc-words,
+    #screen-wordchaos.wc-layout-direct-edit .wc-actions { position:relative; }
+
     #wc-layout-editor h2 { margin: 0 0 5px; font-size: 17px; }
     #wc-layout-editor p { margin: 0 0 12px; color: #b9c3d8; font-size: 12px; }
     #wc-layout-editor .wc-layout-control { display:grid; grid-template-columns: 1fr auto; gap: 5px 10px; margin: 11px 0; align-items:center; }
@@ -5464,7 +5483,7 @@
       const panel=document.getElementById('wc-layout-editor');
       const open=document.getElementById('wc-layout-open');
       if(!root||!panel||!open)return;
-      const defaults={tile:21,rowgap:6,colgap:7,down:8,wheel:68,wheelletters:42,buttons:-8};
+      const defaults={tile:21,rowgap:6,colgap:7,down:8,wheel:68,wheelletters:42,buttons:-8,wordsX:0,wordsY:0,wordsScale:1,wheelX:0,wheelY:0,wheelScale:1,actionsX:0,actionsY:0,actionsScale:1};
       const controls={
         tile:['wc-edit-tile','wc-edit-tile-out','px'],
         rowgap:['wc-edit-rowgap','wc-edit-rowgap-out','px'],
@@ -5489,9 +5508,45 @@
         root.style.setProperty('--wc-wheel-size','min('+values.wheel+'vw, '+Math.round(values.wheel*.47)+'svh, 320px)');
         root.style.setProperty('--wc-wheel-letters',values.wheelletters+'px');
         root.style.setProperty('--wc-buttons-y',values.buttons+'px');
+        root.style.setProperty('--wc-words-transform','translate('+values.wordsX+'px,'+values.wordsY+'px) scale('+values.wordsScale+')');
+        root.style.setProperty('--wc-wheel-transform','translate('+values.wheelX+'px,'+values.wheelY+'px) scale('+values.wheelScale+')');
+        root.style.setProperty('--wc-actions-transform','translate('+values.actionsX+'px,calc('+values.buttons+'px + '+values.actionsY+'px)) scale('+values.actionsScale+')');
       }
       Object.entries(controls).forEach(([key,[id]])=>document.getElementById(id).addEventListener('input',event=>{values[key]=Number(event.target.value);apply();}));
-      open.addEventListener('click',()=>{panel.hidden=!panel.hidden;open.setAttribute('aria-expanded',String(!panel.hidden));open.textContent=panel.hidden?'⚙ Layout':'✕ Editor schließen';});
+      const directTargets=[
+        {selector:'.wc-words',x:'wordsX',y:'wordsY',scale:'wordsScale'},
+        {selector:'.wc-wheel',x:'wheelX',y:'wheelY',scale:'wheelScale'},
+        {selector:'.wc-actions',x:'actionsX',y:'actionsY',scale:'actionsScale'}
+      ];
+      let gesture=null;
+      directTargets.forEach(config=>{
+        const el=root.querySelector(config.selector); if(!el)return;
+        el.addEventListener('pointerdown',event=>{
+          if(panel.hidden || event.target.closest('button'))return;
+          const rect=el.getBoundingClientRect();
+          const resize=event.clientX>rect.right-30 && event.clientY>rect.bottom-30;
+          gesture={config,el,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,
+            baseX:values[config.x],baseY:values[config.y],baseScale:values[config.scale],resize};
+          el.setPointerCapture(event.pointerId); event.preventDefault();
+        });
+        el.addEventListener('pointermove',event=>{
+          if(!gesture||gesture.el!==el||gesture.pointerId!==event.pointerId)return;
+          const dx=event.clientX-gesture.startX,dy=event.clientY-gesture.startY;
+          if(gesture.resize){
+            const delta=(dx+dy)/Math.max(180,rectSize(el));
+            values[config.scale]=Math.max(.65,Math.min(1.6,Math.round((gesture.baseScale+delta)*100)/100));
+          }else{
+            values[config.x]=Math.max(-180,Math.min(180,Math.round(gesture.baseX+dx)));
+            values[config.y]=Math.max(-220,Math.min(220,Math.round(gesture.baseY+dy)));
+          }
+          apply();
+        });
+        const stop=event=>{if(gesture&&gesture.el===el&&gesture.pointerId===event.pointerId)gesture=null;};
+        el.addEventListener('pointerup',stop); el.addEventListener('pointercancel',stop);
+      });
+      function rectSize(el){const r=el.getBoundingClientRect();return Math.max(r.width,r.height);}
+
+      open.addEventListener('click',()=>{panel.hidden=!panel.hidden;root.classList.toggle('wc-layout-direct-edit',!panel.hidden);open.setAttribute('aria-expanded',String(!panel.hidden));open.textContent=panel.hidden?'⚙ Layout':'✕ Editor schließen';});
       document.getElementById('wc-layout-save').addEventListener('click',()=>{try{localStorage.setItem('wordchaos-layout-v1',JSON.stringify(values));}catch(_){}});
       document.getElementById('wc-layout-reset').addEventListener('click',()=>{values={...defaults};try{localStorage.removeItem('wordchaos-layout-v1');}catch(_){}apply();});
       apply();
