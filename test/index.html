@@ -1997,10 +1997,6 @@
         <h1 class="hangmann-title"><span class="hang">Hang</span><span class="mann">man</span></h1>
         <div class="hangmann-top">
           <span class="hangmann-pill" id="hangmann-errors">Versuche: 10</span>
-          <label class="hangmann-chat-toggle hangmann-chat-toggle-top">
-            <input type="checkbox" id="hangmann-chat-enabled" style="width:18px;height:18px;accent-color:var(--neon-cyan);">
-            Live-Chat darf mitraten
-          </label>
         </div>
         <div class="hangmann-reveal" id="hangmann-reveal" aria-live="polite"></div>
         <div class="hangmann-stage" id="hangmann-stage" role="img" aria-label="Galgenfigur, die sich mit falschen Buchstaben aufbaut">
@@ -2778,7 +2774,7 @@
        HANGMANN GAME
        ========================================================================== */
     const HangmannGame = {
-      initialized:false, words:[], wordQueue:[], target:null, guessed:new Set(), errors:0, locked:false, hintShown:false, chatGuessEnabled:false, fallTimer:null,
+      initialized:false, words:[], wordQueue:[], target:null, guessed:new Set(), errors:0, locked:false, hintShown:false, chatGuessEnabled:true, fallTimer:null,
       normalize(value){return String(value||'').replace(/ß/g,'ẞ').replace(/[-‐‑‒–—]/g,'').toLocaleUpperCase('de-DE');},
       async init(){
         if(!this.initialized){
@@ -2789,10 +2785,6 @@
             const input=document.getElementById('hangmann-solution-input');
             this.submitWordGuess(input.value);
           });
-          const chatToggle=document.getElementById('hangmann-chat-enabled');
-          this.chatGuessEnabled=localStorage.getItem('hangmann-chat-enabled')==='true';
-          chatToggle.checked=this.chatGuessEnabled;
-          chatToggle.addEventListener('change',()=>{this.chatGuessEnabled=chatToggle.checked;localStorage.setItem('hangmann-chat-enabled',String(this.chatGuessEnabled));});
           window.addEventListener('keydown',e=>{if(PlayfinityRouter.currentScreen==='hangmann'&&/^[a-zäöüß]$/i.test(e.key))this.guess(e.key);});
           this.buildKeyboard();this.initialized=true;
         }
@@ -3190,7 +3182,7 @@
           PriceIsRightGame.submitChatGuess(Number(text.replace(',', '.')), user);
         } else if (screen === 'wordfinity' && text.trim()) {
           WordfinityGame.submitGuess(text, user?.name || 'LIVE-Chat', {source:'chat',playerId:user?.id||''});
-        } else if (screen === 'hangmann' && HangmannGame.chatGuessEnabled && text.trim()) {
+        } else if (screen === 'hangmann' && text.trim()) {
           const chatMessage = text.trim();
           if (/^[A-Za-zÄÖÜäöüß]$/.test(chatMessage)) {
             HangmannGame.guess(chatMessage);
@@ -5078,7 +5070,6 @@
             if (PlayfinityRouter.currentScreen !== target) PlayfinityRouter.go(target);
             ok = PlayfinityRouter.currentScreen === target;
           }
-          if (data.view.hangmanChatEnabled !== undefined) window.PlayfinityHangmannGame?.setChatGuessEnabled(data.view.hangmanChatEnabled);
 
         } catch (_) {}
         if (event.source) event.source.postMessage({ type: 'pf-stream-applied', requestId: data.requestId || null, game: data.view.game || 'menu', ok }, event.origin);
