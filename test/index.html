@@ -1876,7 +1876,7 @@
         line-height: 1.1;
       }
       #screen-wordchaos .wc-words {
-        flex: 0 0 48%;
+        flex: 0 0 50%;
         width: 100%;
         min-height: 0;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1884,7 +1884,7 @@
         grid-auto-rows: minmax(0, 1fr);
         column-gap: 7px;
         row-gap: 6px;
-        margin: 0;
+        margin: 8px 0 0;
       }
       #screen-wordchaos .wc-word {
         display: flex;
@@ -1899,12 +1899,12 @@
         overflow: hidden;
       }
       #screen-wordchaos .wc-letter-cell {
-        width: clamp(16px, 5vw, 22px);
-        height: clamp(16px, 5vw, 22px);
-        flex: 0 0 clamp(16px, 5vw, 22px);
+        width: clamp(18px, 5.4vw, 23px);
+        height: clamp(18px, 5.4vw, 23px);
+        flex: 0 0 clamp(18px, 5.4vw, 23px);
         min-width: 0;
         border-radius: 3px;
-        font-size: clamp(.68rem, 2.8vw, .86rem);
+        font-size: clamp(.72rem, 3vw, .9rem);
       }
       #screen-wordchaos .wc-wheel-area {
         display: flex;
@@ -1919,21 +1919,21 @@
       }
       #screen-wordchaos .wc-wheel {
         margin-top: auto;
-        margin-bottom: 20px;
-        width: min(78vw, 38svh, 320px);
-        max-width: 320px;
+        margin-bottom: 10px;
+        width: min(68vw, 32svh, 280px);
+        max-width: 280px;
         flex: 0 1 auto;
       }
       #screen-wordchaos .wc-letter {
-        width: clamp(42px, 11vw, 52px);
-        height: clamp(42px, 11vw, 52px);
-        font-size: clamp(1.08rem, 4.8vw, 1.28rem);
+        width: clamp(38px, 9.5vw, 46px);
+        height: clamp(38px, 9.5vw, 46px);
+        font-size: clamp(1rem, 4.2vw, 1.16rem);
       }
       #screen-wordchaos .wc-actions {
         display: flex;
         flex: 0 0 auto;
         width: 100%;
-        margin: 0;
+        margin: 0 0 8px;
         gap: 5px;
         flex-wrap: nowrap;
         justify-content: stretch;
@@ -1972,7 +1972,7 @@
         height: clamp(15px, 4.8vw, 18px);
         flex-basis: clamp(15px, 4.8vw, 18px);
       }
-      #screen-wordchaos .wc-wheel { width: min(76vw, 36svh, 280px); }
+      #screen-wordchaos .wc-wheel { width: min(66vw, 30svh, 260px); }
       #screen-wordchaos .wc-actions { gap: 3px; }
       #screen-wordchaos .wc-actions .btn-action { padding-left: 2px; padding-right: 2px; font-size: .59rem; }
     }
