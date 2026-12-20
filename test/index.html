@@ -1843,114 +1843,143 @@
     }
 
 
-    /* WordChaos Mobile-Fix: feste Wortreihen, vollständiger Abstand zum Header,
-       kompakteres Rad und Aktionsleiste am unteren Spielfeldrand. */
+    /* WordChaos Mobile: alle Elemente innerhalb einer Bildschirmhöhe halten. */
     @media (max-width: 560px) {
       #screen-wordchaos {
-        padding: 18px 9px max(12px, env(safe-area-inset-bottom));
-        overflow-y: auto;
-        overscroll-behavior-y: contain;
+        box-sizing: border-box;
+        min-height: 0;
+        height: 100%;
+        padding: 5px 8px max(5px, env(safe-area-inset-bottom));
+        overflow: hidden;
       }
       #screen-wordchaos .wordchaos-wrap {
-        flex: 1 0 auto;
+        display: flex;
+        flex: 1 1 auto;
+        min-height: 0;
+        height: 100%;
         width: 100%;
         max-width: 440px;
-        min-height: calc(100svh - 150px);
-        gap: 9px;
-        overflow: visible;
+        gap: clamp(4px, .8vh, 8px);
+        justify-content: flex-start;
+        overflow: hidden;
       }
       #screen-wordchaos .wordchaos-title {
-        font-size: clamp(1.65rem, 7vw, 2.15rem);
         flex: 0 0 auto;
+        margin: 0;
+        font-size: clamp(1.35rem, 5.8vw, 1.8rem);
+        line-height: .92;
       }
       #screen-wordchaos .wc-progress {
         flex: 0 0 auto;
-        line-height: 1.2;
+        margin: 0;
+        font-size: clamp(.72rem, 2.8vw, .84rem);
+        line-height: 1.1;
       }
       #screen-wordchaos .wc-words {
         flex: 0 0 auto;
         width: 100%;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: repeat(4, 38px);
-        grid-auto-rows: 38px;
-        align-items: center;
+        grid-template-rows: repeat(4, 36px);
+        grid-auto-rows: 36px;
         column-gap: 6px;
-        row-gap: 5px;
+        row-gap: 4px;
         margin: 0;
       }
       #screen-wordchaos .wc-word {
+        display: flex;
         width: 100%;
-        height: 38px;
-        min-height: 38px;
-        max-height: 38px;
+        height: 36px;
+        min-height: 36px;
+        max-height: 36px;
         padding: 0;
-        gap: 1.5px;
+        gap: 1px;
         justify-content: center;
         align-items: center;
         overflow: hidden;
       }
       #screen-wordchaos .wc-letter-cell {
-        width: clamp(14px, 4.5vw, 18px);
-        height: clamp(14px, 4.5vw, 18px);
-        flex: 0 0 clamp(14px, 4.5vw, 18px);
+        width: clamp(13px, 4.3vw, 18px);
+        height: clamp(13px, 4.3vw, 18px);
+        flex: 0 0 clamp(13px, 4.3vw, 18px);
         min-width: 0;
         border-radius: 3px;
-        font-size: clamp(.58rem, 2.5vw, .72rem);
+        font-size: clamp(.56rem, 2.35vw, .72rem);
       }
       #screen-wordchaos .wc-wheel-area {
-        flex: 1 0 340px;
-        min-height: 340px;
+        display: flex;
+        flex: 1 1 0;
+        min-height: 0;
         width: 100%;
-        gap: 8px;
-        margin-top: 0;
-        justify-content: flex-start;
+        margin: 0;
+        gap: clamp(4px, .8vh, 8px);
+        justify-content: center;
+        align-items: center;
+        overflow: visible;
       }
       #screen-wordchaos .wc-wheel {
-        width: min(58vw, 210px);
-        flex: 0 0 auto;
+        width: min(50vw, 23svh, 190px);
+        max-width: 190px;
+        flex: 0 1 auto;
       }
       #screen-wordchaos .wc-letter {
-        width: clamp(38px, 10vw, 45px);
-        height: clamp(38px, 10vw, 45px);
-        font-size: 1.05rem;
+        width: clamp(34px, 9vw, 42px);
+        height: clamp(34px, 9vw, 42px);
+        font-size: clamp(.95rem, 4vw, 1.08rem);
       }
       #screen-wordchaos .wc-actions {
-        width: 100%;
-        margin-top: auto;
         display: flex;
+        flex: 0 0 auto;
+        width: 100%;
+        margin: 0;
+        gap: 5px;
         flex-wrap: nowrap;
-        gap: 6px;
         justify-content: stretch;
       }
       #screen-wordchaos .wc-actions .btn-action {
         flex: 1 1 0;
         min-width: 0;
-        min-height: 44px;
-        padding: 8px 4px;
-        font-size: clamp(.64rem, 2.65vw, .76rem);
-        line-height: 1.15;
+        min-height: 42px;
+        padding: 6px 3px;
+        font-size: clamp(.61rem, 2.55vw, .75rem);
+        line-height: 1.1;
         white-space: normal;
       }
       #screen-wordchaos .wc-status {
+        display: block;
         flex: 0 0 auto;
         width: 100%;
-        min-height: 18px;
-        font-size: .72rem;
+        min-height: 16px;
+        margin: 0;
+        font-size: .68rem;
+        line-height: 1.1;
+      }
+      #screen-wordchaos .wc-complete {
+        max-height: 28svh;
+        overflow: auto;
+        padding: 8px;
+        font-size: .76rem;
       }
     }
     @media (max-width: 360px) {
-      #screen-wordchaos .wc-words { column-gap: 4px; }
-      #screen-wordchaos .wc-word { gap: 1px; }
+      #screen-wordchaos { padding-left: 5px; padding-right: 5px; }
+      #screen-wordchaos .wc-words { column-gap: 4px; row-gap: 3px; }
+      #screen-wordchaos .wc-word { gap: .5px; }
       #screen-wordchaos .wc-letter-cell {
-        width: clamp(13px, 4.25vw, 15px);
-        height: clamp(13px, 4.25vw, 15px);
-        flex-basis: clamp(13px, 4.25vw, 15px);
+        width: clamp(12px, 4.1vw, 15px);
+        height: clamp(12px, 4.1vw, 15px);
+        flex-basis: clamp(12px, 4.1vw, 15px);
       }
-      #screen-wordchaos .wc-actions .btn-action {
-        padding-left: 2px;
-        padding-right: 2px;
-        font-size: .62rem;
-      }
+      #screen-wordchaos .wc-wheel { width: min(48vw, 21svh, 170px); }
+      #screen-wordchaos .wc-actions { gap: 3px; }
+      #screen-wordchaos .wc-actions .btn-action { padding-left: 2px; padding-right: 2px; font-size: .59rem; }
+    }
+    @media (max-height: 700px) and (max-width: 560px) {
+      #screen-wordchaos .wordchaos-wrap { gap: 4px; }
+      #screen-wordchaos .wc-words { grid-template-rows: repeat(4, 32px); grid-auto-rows: 32px; }
+      #screen-wordchaos .wc-word { height: 32px; min-height: 32px; max-height: 32px; }
+      #screen-wordchaos .wc-wheel { width: min(47vw, 20svh, 155px); }
+      #screen-wordchaos .wc-letter { width: 33px; height: 33px; }
+      #screen-wordchaos .wc-actions .btn-action { min-height: 38px; }
     }
 
 </style>
