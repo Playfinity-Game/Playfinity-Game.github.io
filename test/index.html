@@ -521,14 +521,14 @@
     /* ==========================================================================
        WORDCHAOS – erste Testrunde
        ========================================================================== */
-    .wordchaos-wrap{width:100%;max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center}
+    .wordchaos-wrap{width:100%;max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center}
     .wordchaos-title{display:flex;justify-content:center;gap:.12em;font-size:clamp(2rem,7vw,3rem);font-weight:1000;letter-spacing:.06em;text-align:center;line-height:1}
     .wordchaos-title span:first-child{color:var(--neon-cyan);text-shadow:0 0 14px rgba(0,240,255,.24)}
     .wordchaos-title span:last-child{color:var(--neon-pink);text-shadow:0 0 14px rgba(255,0,127,.24)}
     .wc-progress{color:var(--neon-cyan);font-size:.9rem;font-weight:800;letter-spacing:.04em}
-    .wc-words{width:100%;display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,minmax(28px,auto));align-items:center;column-gap:clamp(5px,1.8vw,12px);row-gap:6px;margin:2px 0}
-    .wc-word{width:100%;max-width:100%;min-width:0;min-height:30px;display:flex;align-items:center;justify-content:center;gap:4px;padding:2px 1px;border:0;background:transparent;overflow:hidden}
-    .wc-letter-cell{width:42px;height:42px;flex:0 0 42px;min-width:42px;display:grid;place-items:center;border:1px solid rgba(0,240,255,.3);border-radius:5px;background:linear-gradient(145deg,rgba(49,57,99,.9),rgba(18,23,53,.95));color:#9ba7c9;font-weight:900;font-size:1.05rem;line-height:1;overflow:hidden;box-shadow:0 2px 0 rgba(5,7,22,.75)}
+    .wc-words{width:100%;display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(42px,auto));align-items:center;column-gap:clamp(5px,1.8vw,12px);row-gap:6px;margin:2px 0}
+    .wc-word{width:100%;max-width:100%;min-width:0;min-height:42px;display:flex;align-items:center;justify-content:center;gap:3px;padding:2px 1px;border:0;background:transparent;overflow:hidden}
+    .wc-letter-cell{width:clamp(22px,3vw,34px);height:clamp(22px,3vw,34px);flex:0 0 clamp(22px,3vw,34px);min-width:0;display:grid;place-items:center;border:1px solid rgba(0,240,255,.3);border-radius:5px;background:linear-gradient(145deg,rgba(49,57,99,.9),rgba(18,23,53,.95));color:#9ba7c9;font-weight:900;font-size:1.05rem;line-height:1;overflow:hidden;box-shadow:0 2px 0 rgba(5,7,22,.75)}
     .wc-word.found .wc-letter-cell{color:#fff;border-color:rgba(0,255,157,.65);background:linear-gradient(145deg,rgba(0,145,125,.8),rgba(8,70,95,.95));text-shadow:0 0 8px rgba(0,255,157,.3)}
     .wc-wheel-area{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:2px}
     .wc-wheel{position:relative;width:min(62vw,240px);aspect-ratio:1;border:1px solid rgba(255,0,127,.3);border-radius:50%;background:radial-gradient(circle,rgba(176,38,255,.12),rgba(8,12,31,.96) 68%);box-shadow:0 0 28px rgba(176,38,255,.12),inset 0 0 24px rgba(0,240,255,.08);touch-action:none;user-select:none}
@@ -544,15 +544,24 @@
     .wc-complete{display:none;width:100%;padding:16px;border:1px solid rgba(0,255,157,.5);border-radius:14px;background:rgba(0,255,157,.08);text-align:center}
     .wc-complete.visible{display:block}
     .wc-complete strong{display:block;color:var(--neon-green);font-size:1.2rem;margin-bottom:6px}
+    @media (min-width: 561px) {
+      #screen-wordchaos{padding:24px clamp(20px,3vw,44px) 32px}
+      #screen-wordchaos .wordchaos-wrap{max-width:900px;gap:18px}
+      .wc-words{grid-template-rows:repeat(4,minmax(42px,auto));column-gap:28px;row-gap:12px}
+      .wc-word{gap:4px;min-height:42px}
+      .wc-letter-cell{width:34px;height:34px;flex:0 0 34px;border-radius:6px;font-size:.95rem}
+      .wc-wheel{width:clamp(280px,25vw,340px)}
+      .wordchaos-title{font-size:clamp(2.8rem,4vw,3.8rem)}
+    }
     @media(max-width:560px){
       /* WordChaos mobil: zwei gleich breite Wortspalten, ohne abgeschnittene Inhalte. */
       #screen-wordchaos{padding:10px 9px 18px;overflow-y:auto;overscroll-behavior-y:contain}
       #screen-wordchaos .wordchaos-wrap{width:100%;max-width:440px;min-height:0;gap:clamp(8px,1.6vh,13px);overflow:visible}
       .wordchaos-title{font-size:clamp(1.8rem,8vw,2.35rem)}
       .wc-progress{font-size:.82rem}
-      .wc-words{grid-template-rows:repeat(6,minmax(27px,auto));column-gap:6px;row-gap:5px;margin:0}
+      .wc-words{grid-template-rows:repeat(4,minmax(27px,auto));column-gap:6px;row-gap:5px;margin:0}
       .wc-word{width:100%;max-width:100%;display:flex;justify-content:center;min-height:0;gap:2px;padding:2px 0;overflow:hidden}
-      .wc-letter-cell{width:clamp(12px,3.5vw,20px);height:clamp(12px,3.5vw,20px);flex:0 0 clamp(12px,3.5vw,20px);min-width:0;border-radius:4px;font-size:clamp(.52rem,2vw,.72rem)}
+      .wc-letter-cell{width:clamp(13px,3.5vw,20px);height:clamp(13px,3.5vw,20px);flex:0 0 clamp(13px,3.5vw,20px);min-width:0;border-radius:4px;font-size:clamp(.52rem,2vw,.72rem)}
       .wc-wheel-area{gap:7px;margin-top:0;width:100%}
       .wc-wheel{width:min(66vw,225px);flex:0 0 auto}
       .wc-letter{width:clamp(39px,11vw,49px);height:clamp(39px,11vw,49px);font-size:1.1rem}
@@ -2135,7 +2144,7 @@
     <section class="screen" id="screen-wordchaos">
       <div class="wordchaos-wrap">
         <h1 class="wordchaos-title"><span>WORD</span><span>CHAOS</span></h1>
-        <div class="wc-progress" id="wc-found-count">0 / 12 Wörter</div>
+        <div class="wc-progress" id="wc-found-count">0 / 8 Wörter</div>
         <div class="wc-words" id="wc-words" aria-label="Gesuchte Wörter"></div>
         <div class="wc-wheel-area">
           <div class="wc-wheel" id="wc-wheel" aria-label="Wortrad – Buchstaben durch Ziehen verbinden"></div>
@@ -2148,7 +2157,7 @@
         </div>
         <div class="wc-complete" id="wc-complete">
           <strong>🏆 RÄTSEL GESCHAFFT!</strong>
-          Alle 12 Wörter gefunden – stark!
+          Alle 8 Wörter gefunden – stark!
           <button class="btn-action btn-block" id="wc-next" type="button" style="margin-top:12px">Testrunde erneut spielen ↻</button>
         </div>
       </div>
@@ -2526,7 +2535,7 @@
     /* ========================================================================== */
     const WordChaosGame = {
       initialized:false, letters:[], selected:[], found:new Set(), completed:false, hinted:new Set(),
-      puzzleIndex:0, puzzles:[{"letters":"SCHAUEERNT","words":["TAUSCHEN","TAUSCHER","SCHAUERN","TAUSCH","RAUSCH","SACHEN","SCHERE","NACHT","ACH","ACHT","ART","NUR"]},{"letters":"REISENDERT","words":["REISENDER","REISENDE","REISEND","REISEN","REISE","STERN","RENTE","ERNST","EIN","EIS","ER","TEE"]},{"letters":"ANGELERNTS","words":["ERLANGEN","ERLANGT","GELERNT","ANGELN","GELTEN","LERNEN","STERN","ANGEL","AN","ES","ER","ALT"]},{"letters":"VERSTEHEND","words":["VERSTEHEN","VERSTEHEND","VERSTEHE","STERN","SEHEN","HERDE","EHREN","DREHE","SEE","EHE","DER","DEN"]},{"letters":"SCHLAFENDE","words":["SCHLAFENDE","SCHLAFEND","SCHLAFEN","SCHLAF","FACHEN","LACHEN","FADEN","LACHE","ALS","DAS","EHE","FAN"]},{"letters":"GESSICHTEH","words":["GESICHTS","GESICHTE","GESICHT","SEITE","HEISS","SICHT","TISCH","SIEHT","EIS","ICH","SIE","EHE"]},{"letters":"STRANDEENL","words":["ERSTANDEN","STRANDEN","STRANDE","STRAND","STAND","STERN","RANDE","ERDEN","DER","DEN","NASE","AN"]},{"letters":"AUFSTEHEND","words":["AUFSTEHEND","AUFSTEHEN","AUFSTEHE","STEHEN","STAUEN","TAUFEN","HAFEN","HAUEN","AUF","AUS","HUT","NASE"]},{"letters":"BESTEHENDE","words":["BESTEHENDE","BESTEHEND","BESTEHEN","STEHEN","SEHEND","HEBEND","BESTEN","BESEN","EHE","SEE","DEN","HEB"]},{"letters":"ANGESTELLT","words":["ANGESTELLT","GESTALTEN","GESTELLT","ANGEL","GELTEN","STELLE","STANGE","LASTEN","ALT","AST","ELLE","TAL"]}],
+      puzzleIndex:0, puzzles:[{"letters":"SCHAUEERNT","words":["TAUSCHEN","TAUSCHER","SCHAUERN","TAUSCH","RAUSCH","SACHEN","SCHERE","NACHT"]},{"letters":"REISENDERT","words":["REISENDER","REISENDE","REISEND","REISEN","REISE","STERN","RENTE","ERNST"]},{"letters":"ANGELERNTS","words":["ERLANGEN","ERLANGT","GELERNT","ANGELN","GELTEN","LERNEN","STERN","ANGEL"]},{"letters":"VERSTEHEND","words":["VERSTEHEN","VERSTEHEND","VERSTEHE","STERN","SEHEN","HERDE","EHREN","DREHE"]},{"letters":"SCHLAFENDE","words":["SCHLAFENDE","SCHLAFEND","SCHLAFEN","SCHLAF","FACHEN","LACHEN","FADEN","LACHE"]},{"letters":"GESSICHTEH","words":["GESICHTS","GESICHTE","GESICHT","SEITE","HEISS","SICHT","TISCH","SIEHT"]},{"letters":"STRANDEENL","words":["ERSTANDEN","STRANDEN","STRANDE","STRAND","STAND","STERN","RANDE","ERDEN"]},{"letters":"AUFSTEHEND","words":["AUFSTEHEND","AUFSTEHEN","AUFSTEHE","STEHEN","STAUEN","TAUFEN","HAFEN","HAUEN"]},{"letters":"BESTEHENDE","words":["BESTEHENDE","BESTEHEND","BESTEHEN","STEHEN","SEHEND","HEBEND","BESTEN","BESEN"]},{"letters":"ANGESTELLT","words":["ANGESTELLT","GESTALTEN","GESTELLT","ANGEL","GELTEN","STELLE","STANGE","LASTEN"]}],
       normalize(value){return String(value||'').toLocaleUpperCase('de-DE').replace(/[^A-ZÄÖÜ]/g,'');},
       init(){
         if(!this.initialized){
@@ -2591,7 +2600,7 @@
         document.getElementById('wc-status').textContent='Richtig! '+match+' gefunden.';this.clearSelection();
         if(!this.completed&&this.found.size===this.words.length){
           this.completed=true;document.getElementById('wc-complete').classList.add('visible');
-          showPlayfinityWinner({game:'WORDCHAOS',winner:'Lokaler Spieler',meta:'Alle zwölf Wörter gefunden!',onNext:()=>this.nextPuzzle()});
+          showPlayfinityWinner({game:'WORDCHAOS',winner:'Lokaler Spieler',meta:'Alle acht Wörter gefunden!',onNext:()=>this.nextPuzzle()});
         }
       },
       updateProgress(){const counter=document.getElementById('wc-found-count');if(counter)counter.textContent=this.found.size+' / '+this.words.length+' Wörter';}
