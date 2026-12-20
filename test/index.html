@@ -2657,7 +2657,7 @@
      * Diese Verteilung ist die Vorgabe beim Erstellen/Austauschen der Rätselsets.
      */
     const WordChaosGame = {
-      initialized:false, letters:[], selected:[], found:new Set(), completed:false, hinted:new Set(),
+      initialized:false, letters:[], selected:[], found:new Set(), completed:false, hinted:new Map(),
       puzzleIndex:0, puzzles:[{"letters":"KARTENLIES","words":["EIN","KERN","TIER","KANTE","KREIS","KARTEN","STREIK","KLEINER"]},{"letters":"KLEIDUNG","words":["UND","DING","KIEL","KLEIN","KUNDE","DUNKEL","KUNDIG","KUNDIGE"]},{"letters":"GEBRAUCHT","words":["HUT","GABE","RAUB","BRAUT","BAUCH","BRAUCH","GEBURT","GEBRAUT"]},{"letters":"SCHALTER","words":["ALT","LAST","RAST","LASER","SACHE","SCHALT","LACHST","SCHALTER"]},{"letters":"FARBENITS","words":["BAR","ABER","BEIN","FARBE","NARBE","FARBEN","BRATEN","BRATENS"]},{"letters":"SPIELTEN","words":["EIS","SEIL","LIES","SPIEL","LEISE","SPIELE","SPIELT","SPIELEN"]},{"letters":"GARTENRIE","words":["TAG","RATE","TIER","NAGER","GAREN","GARTEN","GIEREN","EINTRAG"]},{"letters":"KOSTENND","words":["OST","KOST","NOTE","KOSTE","SONNE","KOSTEN","KNOTEN","KOSTEND"]},{"letters":"KINDERRN","words":["EIN","KIND","KERN","DINER","RINDE","KINDER","RINDER","KINDERN"]},{"letters":"ABENDLICEN","words":["EIN","BAND","LAND","BLIND","BILDE","BLENDE","BLINDE","BLENDEN"]}],
       normalize(value){return String(value||'').toLocaleUpperCase('de-DE').replace(/[^A-ZÄÖÜ]/g,'');},
       init(){
@@ -2692,17 +2692,31 @@
           const item=document.createElement('div');item.className='wc-word'+(isFound?' found':'');
           item.style.setProperty('--wc-letter-count',String(word.length));
           item.setAttribute('aria-label',isFound?word:'Wort '+(index+1)+', '+word.length+' Buchstaben');
-          [...word].forEach(letter=>{
-            const cell=document.createElement('span');cell.className='wc-letter-cell';cell.textContent=isFound?letter:'';item.appendChild(cell);
+          const revealed=this.hinted.get(word)||new Set();
+          [...word].forEach((letter,letterIndex)=>{
+            const cell=document.createElement('span');cell.className='wc-letter-cell';
+            cell.textContent=(isFound||revealed.has(letterIndex))?letter:'';
+            if(!isFound&&revealed.has(letterIndex))cell.classList.add('hinted');
+            item.appendChild(cell);
           });
           list.appendChild(item);
         });
       },
       showHint(){
-        const hidden=this.words.filter(w=>!this.found.has(w));
-        if(!hidden.length)return;
-        const word=hidden[Math.floor(Math.random()*hidden.length)];
-        document.getElementById('wc-status').textContent='Tipp: Ein noch offenes Wort hat '+word.length+' Buchstaben.';
+        const candidates=this.words
+          .filter(word=>!this.found.has(word))
+          .map(word=>({word,positions:[...word].map((_,index)=>index).filter(index=>!(this.hinted.get(word)||new Set()).has(index))}))
+          .filter(entry=>entry.positions.length>0);
+        if(!candidates.length){
+          document.getElementById('wc-status').textContent='Es gibt keinen weiteren Buchstaben-Tipp.';
+          return;
+        }
+        const choice=candidates[Math.floor(Math.random()*candidates.length)];
+        const position=choice.positions[Math.floor(Math.random()*choice.positions.length)];
+        if(!this.hinted.has(choice.word))this.hinted.set(choice.word,new Set());
+        this.hinted.get(choice.word).add(position);
+        this.renderWords();
+        document.getElementById('wc-status').textContent='Tipp: Der Buchstabe „'+choice.word[position]+'“ wurde aufgedeckt.';
       },
       renderWheel(){
         const wheel=document.getElementById('wc-wheel');wheel.innerHTML='';
