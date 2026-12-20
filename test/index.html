@@ -1991,6 +1991,17 @@
     #screen-wordchaos .wc-words { transform:var(--wc-words-transform,none); transform-origin:center center; }
     #screen-wordchaos .wc-wheel { transform:var(--wc-wheel-transform,none); transform-origin:center center; }
     #screen-wordchaos .wc-actions { transform:var(--wc-actions-transform,translateY(var(--wc-buttons-y,-8px))); transform-origin:center center; }
+    /* Titel im Editor und im normalen Spiel zuverlässig sichtbar halten. */
+    #screen-wordchaos .wordchaos-title {
+      display:flex !important;
+      visibility:visible !important;
+      opacity:1 !important;
+      position:relative;
+      z-index:2;
+      flex-shrink:0;
+      color:#fff;
+    }
+    #screen-wordchaos .wordchaos-title span { display:inline-block; visibility:visible !important; }
     #screen-wordchaos.wc-layout-direct-edit .wc-words,
     #screen-wordchaos.wc-layout-direct-edit .wc-wheel,
     #screen-wordchaos.wc-layout-direct-edit .wc-actions {
@@ -5526,14 +5537,19 @@
         const el=root.querySelector(config.selector); if(!el)return;
         el.addEventListener('pointerdown',event=>{
           if(panel.hidden || event.target.closest('button'))return;
+          /* Im Capture-Modus vor den Spiel-Gesten abfangen, besonders am Wortrad. */
+          event.preventDefault();
+          event.stopPropagation();
           const rect=el.getBoundingClientRect();
-          const resize=event.clientX>rect.right-30 && event.clientY>rect.bottom-30;
+          const resize=event.clientX>rect.right-38 && event.clientY>rect.bottom-38;
           gesture={config,el,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,
             baseX:values[config.x],baseY:values[config.y],baseScale:values[config.scale],resize};
-          el.setPointerCapture(event.pointerId); event.preventDefault();
-        });
+          try{el.setPointerCapture(event.pointerId);}catch(_){}
+        },true);
         el.addEventListener('pointermove',event=>{
           if(!gesture||gesture.el!==el||gesture.pointerId!==event.pointerId)return;
+          event.preventDefault();
+          event.stopPropagation();
           const dx=event.clientX-gesture.startX,dy=event.clientY-gesture.startY;
           if(gesture.resize){
             const delta=(dx+dy)/Math.max(180,rectSize(el));
@@ -5546,6 +5562,7 @@
         });
         const stop=event=>{if(gesture&&gesture.el===el&&gesture.pointerId===event.pointerId)gesture=null;};
         el.addEventListener('pointerup',stop); el.addEventListener('pointercancel',stop);
+        el.addEventListener('lostpointercapture',stop);
       });
       function rectSize(el){const r=el.getBoundingClientRect();return Math.max(r.width,r.height);}
 
