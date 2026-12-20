@@ -519,7 +519,7 @@
     }
 
     /* ==========================================================================
-       WORDCHAOS – erste Testrunde
+       WORDCHAOS – 8 Wörter pro Runde, zwei Spalten
        ========================================================================== */
     .wordchaos-wrap{width:100%;max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center}
     .wordchaos-title{display:flex;justify-content:center;gap:.12em;font-size:clamp(2rem,7vw,3rem);font-weight:1000;letter-spacing:.06em;text-align:center;line-height:1}
@@ -2145,9 +2145,9 @@
       <div class="wordchaos-wrap">
         <h1 class="wordchaos-title"><span>WORD</span><span>CHAOS</span></h1>
         <div class="wc-progress" id="wc-found-count">0 / 8 Wörter</div>
-        <div class="wc-words" id="wc-words" aria-label="Gesuchte Wörter"></div>
+        <div class="wc-words" id="wc-words" aria-label="Acht gesuchte Wörter in zwei Spalten"></div>
         <div class="wc-wheel-area">
-          <div class="wc-wheel" id="wc-wheel" aria-label="Wortrad – Buchstaben durch Ziehen verbinden"></div>
+          <div class="wc-wheel" id="wc-wheel" aria-label="Wortrad – bilde die 8 gesuchten Wörter durch Verbinden der Buchstaben"></div>
           <div class="wc-actions">
             <button class="btn-action" id="wc-shuffle" type="button">⟳ Neu mischen</button>
             <button class="btn-action" id="wc-clear" type="button">Auswahl löschen</button>
@@ -2158,7 +2158,7 @@
         <div class="wc-complete" id="wc-complete">
           <strong>🏆 RÄTSEL GESCHAFFT!</strong>
           Alle 8 Wörter gefunden – stark!
-          <button class="btn-action btn-block" id="wc-next" type="button" style="margin-top:12px">Testrunde erneut spielen ↻</button>
+          <button class="btn-action btn-block" id="wc-next" type="button" style="margin-top:12px">Nächste Runde spielen ↻</button>
         </div>
       </div>
     </section>
