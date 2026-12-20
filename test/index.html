@@ -1842,6 +1842,117 @@
       .wc-hint { padding: 12px 16px; font-size: .95rem; }
     }
 
+
+    /* WordChaos Mobile-Fix: feste Wortreihen, vollständiger Abstand zum Header,
+       kompakteres Rad und Aktionsleiste am unteren Spielfeldrand. */
+    @media (max-width: 560px) {
+      #screen-wordchaos {
+        padding: 18px 9px max(12px, env(safe-area-inset-bottom));
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+      }
+      #screen-wordchaos .wordchaos-wrap {
+        flex: 1 0 auto;
+        width: 100%;
+        max-width: 440px;
+        min-height: calc(100svh - 150px);
+        gap: 9px;
+        overflow: visible;
+      }
+      #screen-wordchaos .wordchaos-title {
+        font-size: clamp(1.65rem, 7vw, 2.15rem);
+        flex: 0 0 auto;
+      }
+      #screen-wordchaos .wc-progress {
+        flex: 0 0 auto;
+        line-height: 1.2;
+      }
+      #screen-wordchaos .wc-words {
+        flex: 0 0 auto;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(4, 38px);
+        grid-auto-rows: 38px;
+        align-items: center;
+        column-gap: 6px;
+        row-gap: 5px;
+        margin: 0;
+      }
+      #screen-wordchaos .wc-word {
+        width: 100%;
+        height: 38px;
+        min-height: 38px;
+        max-height: 38px;
+        padding: 0;
+        gap: 1.5px;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+      #screen-wordchaos .wc-letter-cell {
+        width: clamp(14px, 4.5vw, 18px);
+        height: clamp(14px, 4.5vw, 18px);
+        flex: 0 0 clamp(14px, 4.5vw, 18px);
+        min-width: 0;
+        border-radius: 3px;
+        font-size: clamp(.58rem, 2.5vw, .72rem);
+      }
+      #screen-wordchaos .wc-wheel-area {
+        flex: 1 0 340px;
+        min-height: 340px;
+        width: 100%;
+        gap: 8px;
+        margin-top: 0;
+        justify-content: flex-start;
+      }
+      #screen-wordchaos .wc-wheel {
+        width: min(58vw, 210px);
+        flex: 0 0 auto;
+      }
+      #screen-wordchaos .wc-letter {
+        width: clamp(38px, 10vw, 45px);
+        height: clamp(38px, 10vw, 45px);
+        font-size: 1.05rem;
+      }
+      #screen-wordchaos .wc-actions {
+        width: 100%;
+        margin-top: auto;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 6px;
+        justify-content: stretch;
+      }
+      #screen-wordchaos .wc-actions .btn-action {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px 4px;
+        font-size: clamp(.64rem, 2.65vw, .76rem);
+        line-height: 1.15;
+        white-space: normal;
+      }
+      #screen-wordchaos .wc-status {
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: 18px;
+        font-size: .72rem;
+      }
+    }
+    @media (max-width: 360px) {
+      #screen-wordchaos .wc-words { column-gap: 4px; }
+      #screen-wordchaos .wc-word { gap: 1px; }
+      #screen-wordchaos .wc-letter-cell {
+        width: clamp(13px, 4.25vw, 15px);
+        height: clamp(13px, 4.25vw, 15px);
+        flex-basis: clamp(13px, 4.25vw, 15px);
+      }
+      #screen-wordchaos .wc-actions .btn-action {
+        padding-left: 2px;
+        padding-right: 2px;
+        font-size: .62rem;
+      }
+    }
+
 </style>
 </head>
 
