@@ -1963,6 +1963,40 @@
         font-size: .76rem;
       }
     }
+    /* WordChaos: persönlicher Layout-Editor nur auf dieser Testseite */
+    #wc-layout-open {
+      position: fixed; right: 12px; top: 76px; z-index: 1200;
+      border: 1px solid rgba(255,255,255,.28); border-radius: 999px;
+      padding: 9px 13px; color: #fff; background: rgba(18,24,44,.94);
+      font: 600 12px/1.1 inherit; box-shadow: 0 4px 18px rgba(0,0,0,.28);
+    }
+    #wc-layout-editor {
+      position: fixed; z-index: 1300; right: 10px; top: 118px;
+      width: min(340px, calc(100vw - 20px)); max-height: min(72dvh, 620px);
+      overflow: auto; padding: 14px; border: 1px solid rgba(255,255,255,.22);
+      border-radius: 16px; background: rgba(13,19,37,.98); color: #fff;
+      box-shadow: 0 12px 38px rgba(0,0,0,.48); backdrop-filter: blur(14px);
+    }
+    #wc-layout-editor[hidden] { display:none; }
+    #wc-layout-editor h2 { margin: 0 0 5px; font-size: 17px; }
+    #wc-layout-editor p { margin: 0 0 12px; color: #b9c3d8; font-size: 12px; }
+    #wc-layout-editor .wc-layout-control { display:grid; grid-template-columns: 1fr auto; gap: 5px 10px; margin: 11px 0; align-items:center; }
+    #wc-layout-editor label { font-size: 13px; }
+    #wc-layout-editor output { color:#8eeaff; font-size:12px; font-variant-numeric:tabular-nums; }
+    #wc-layout-editor input[type="range"] { grid-column:1 / -1; width:100%; accent-color:#65dff4; margin:0; }
+    #wc-layout-editor .wc-layout-actions { display:flex; gap:8px; margin-top:14px; }
+    #wc-layout-editor button { flex:1; border:1px solid rgba(255,255,255,.2); border-radius:9px; padding:9px 7px; color:#fff; background:#26334e; font-size:12px; }
+    #wc-layout-editor .wc-layout-save { background:#126b78; }
+    @media (max-width:560px) {
+      #wc-layout-open { top: 70px; right: 8px; padding:8px 11px; }
+      #wc-layout-editor { top: 108px; right: 8px; width: min(330px, calc(100vw - 16px)); max-height: 72dvh; }
+      #screen-wordchaos .wc-letter-cell { width:var(--wc-tile-size, clamp(18px,5.4vw,23px)); height:var(--wc-tile-size, clamp(18px,5.4vw,23px)); flex-basis:var(--wc-tile-size, clamp(18px,5.4vw,23px)); }
+      #screen-wordchaos .wc-words { margin-top:var(--wc-words-down,8px); row-gap:var(--wc-row-gap,6px); column-gap:var(--wc-col-gap,7px); }
+      #screen-wordchaos .wc-wheel { width:var(--wc-wheel-size, min(68vw,32svh,280px)); margin-bottom:var(--wc-wheel-bottom,10px); }
+      #screen-wordchaos .wc-letter { width:var(--wc-wheel-letters, clamp(38px,9.5vw,46px)); height:var(--wc-wheel-letters, clamp(38px,9.5vw,46px)); }
+      #screen-wordchaos .wc-actions { transform:translateY(var(--wc-buttons-y, -8px)); }
+    }
+
     @media (max-width: 360px) {
       #screen-wordchaos { padding-left: 5px; padding-right: 5px; }
       #screen-wordchaos .wc-words { column-gap: 5px; row-gap: 4px; }
@@ -2290,6 +2324,19 @@
             <button class="btn-action" id="wc-hint-button" type="button">💡 Tipp</button>
           </div>
           <div class="wc-status" id="wc-status" role="status" aria-live="polite"></div>
+        <button id="wc-layout-open" type="button" aria-expanded="false">⚙ Layout</button>
+        <aside id="wc-layout-editor" hidden aria-label="WordChaos Layout bearbeiten">
+          <h2>WordChaos Layout</h2>
+          <p>Ziehe die Regler – die Vorschau ändert sich sofort. Einstellungen werden auf diesem Gerät gespeichert.</p>
+          <div class="wc-layout-control"><label for="wc-edit-tile">Kästchengröße</label><output id="wc-edit-tile-out">21 px</output><input id="wc-edit-tile" type="range" min="15" max="30" value="21"></div>
+          <div class="wc-layout-control"><label for="wc-edit-rowgap">Abstand der Wortreihen</label><output id="wc-edit-rowgap-out">6 px</output><input id="wc-edit-rowgap" type="range" min="0" max="16" value="6"></div>
+          <div class="wc-layout-control"><label for="wc-edit-colgap">Abstand der Spalten</label><output id="wc-edit-colgap-out">7 px</output><input id="wc-edit-colgap" type="range" min="0" max="24" value="7"></div>
+          <div class="wc-layout-control"><label for="wc-edit-down">Wortkästchen tiefer</label><output id="wc-edit-down-out">8 px</output><input id="wc-edit-down" type="range" min="0" max="35" value="8"></div>
+          <div class="wc-layout-control"><label for="wc-edit-wheel">Wortrad-Größe</label><output id="wc-edit-wheel-out">68 %</output><input id="wc-edit-wheel" type="range" min="45" max="90" value="68"></div>
+          <div class="wc-layout-control"><label for="wc-edit-wheelletters">Kreise im Wortrad</label><output id="wc-edit-wheelletters-out">42 px</output><input id="wc-edit-wheelletters" type="range" min="30" max="58" value="42"></div>
+          <div class="wc-layout-control"><label for="wc-edit-buttons">Buttons höher / tiefer</label><output id="wc-edit-buttons-out">8 px höher</output><input id="wc-edit-buttons" type="range" min="-24" max="30" value="-8"></div>
+          <div class="wc-layout-actions"><button class="wc-layout-save" id="wc-layout-save" type="button">Speichern</button><button id="wc-layout-reset" type="button">Zurücksetzen</button></div>
+        </aside>
         </div>
         <div class="wc-complete" id="wc-complete">
           <strong>🏆 RÄTSEL GESCHAFFT!</strong>
@@ -5401,6 +5448,45 @@
       }
       if (cards[0]) setActiveCard(cards[0]);
     });
+
+    // WordChaos Layout-Editor: lokale Einstellungen, nur auf dieser Testseite.
+    (() => {
+      const root=document.getElementById('screen-wordchaos');
+      const panel=document.getElementById('wc-layout-editor');
+      const open=document.getElementById('wc-layout-open');
+      if(!root||!panel||!open)return;
+      const defaults={tile:21,rowgap:6,colgap:7,down:8,wheel:68,wheelletters:42,buttons:-8};
+      const controls={
+        tile:['wc-edit-tile','wc-edit-tile-out','px'],
+        rowgap:['wc-edit-rowgap','wc-edit-rowgap-out','px'],
+        colgap:['wc-edit-colgap','wc-edit-colgap-out','px'],
+        down:['wc-edit-down','wc-edit-down-out','px'],
+        wheel:['wc-edit-wheel','wc-edit-wheel-out','%'],
+        wheelletters:['wc-edit-wheelletters','wc-edit-wheelletters-out','px'],
+        buttons:['wc-edit-buttons','wc-edit-buttons-out','buttons']
+      };
+      let values={...defaults};
+      try{const saved=JSON.parse(localStorage.getItem('wordchaos-layout-v1')||'null');if(saved)values={...values,...saved};}catch(_){}
+      function apply(){
+        Object.entries(controls).forEach(([key,[id,out,unit]])=>{
+          const input=document.getElementById(id); const output=document.getElementById(out);
+          input.value=values[key];
+          output.textContent=unit==='buttons'?(values[key]<0?Math.abs(values[key])+' px höher':values[key]+' px tiefer'):values[key]+' '+unit;
+        });
+        root.style.setProperty('--wc-tile-size',values.tile+'px');
+        root.style.setProperty('--wc-row-gap',values.rowgap+'px');
+        root.style.setProperty('--wc-col-gap',values.colgap+'px');
+        root.style.setProperty('--wc-words-down',values.down+'px');
+        root.style.setProperty('--wc-wheel-size','min('+values.wheel+'vw, '+Math.round(values.wheel*.47)+'svh, 320px)');
+        root.style.setProperty('--wc-wheel-letters',values.wheelletters+'px');
+        root.style.setProperty('--wc-buttons-y',values.buttons+'px');
+      }
+      Object.entries(controls).forEach(([key,[id]])=>document.getElementById(id).addEventListener('input',event=>{values[key]=Number(event.target.value);apply();}));
+      open.addEventListener('click',()=>{panel.hidden=!panel.hidden;open.setAttribute('aria-expanded',String(!panel.hidden));open.textContent=panel.hidden?'⚙ Layout':'✕ Editor schließen';});
+      document.getElementById('wc-layout-save').addEventListener('click',()=>{try{localStorage.setItem('wordchaos-layout-v1',JSON.stringify(values));}catch(_){}});
+      document.getElementById('wc-layout-reset').addEventListener('click',()=>{values={...defaults};try{localStorage.removeItem('wordchaos-layout-v1');}catch(_){}apply();});
+      apply();
+    })();
 
 </script>
 
