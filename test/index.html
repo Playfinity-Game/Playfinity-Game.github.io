@@ -5536,8 +5536,9 @@
       directTargets.forEach(config=>{
         const el=root.querySelector(config.selector); if(!el)return;
         el.addEventListener('pointerdown',event=>{
-          if(panel.hidden || event.target.closest('button'))return;
-          /* Im Capture-Modus vor den Spiel-Gesten abfangen, besonders am Wortrad. */
+          /* Ziehen ist aktiv, solange der direkte Layout-Edit-Modus eingeschaltet ist.
+             Auch Button-Flächen gehören zum verschiebbaren Aktionsbereich. */
+          if(!root.classList.contains('wc-layout-direct-edit'))return;
           event.preventDefault();
           event.stopPropagation();
           const rect=el.getBoundingClientRect();
