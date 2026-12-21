@@ -37,14 +37,17 @@ button:disabled{opacity:.5;cursor:not-allowed}.controls{display:flex;gap:10px;fl
 </div>
 <div class="panel">
 <h2>1. Rätsel prüfen</h2>
-<p class="muted">Die Rätsel werden auf Buchstaben, Wortanzahl, Längenverteilung und Buchstabenhäufigkeit geprüft. Die sprachliche Gültigkeit muss zusätzlich anhand der deutschen Wortliste kontrolliert werden.</p>
-<div class="controls"><button id="validate">10 Rätsel prüfen</button><button id="export" disabled>Geprüfte Rätsel exportieren (.json)</button></div>
-<div id="status" class="status muted">Bereit zur Prüfung.</div>
+<p class="muted">Der Generator lädt die deutsche WordChaos-Wortliste (3–7 Buchstaben) und baut daraus neue Rätsel. Jedes Lösungswort muss in der Liste stehen und technisch aus den Radbuchstaben bildbar sein. Die Wortliste ist keine Duden-Prüfung und kann laut Quelle einzelne Fehler enthalten.</p>
+<div class="controls"><button id="generate" disabled>10 neue Rätsel aus Wortliste erstellen</button><button id="validate" disabled>Rätsel prüfen</button><button id="export" disabled>Geprüfte Rätsel exportieren (.json)</button></div>
+<div id="status" class="status muted">Deutsche Wortliste wird geladen …</div>
 </div>
 <div class="panel"><h2>2. Rätselübersicht</h2><div id="results" class="results"></div></div>
 </main>
 <script>
-const PUZZLES=[{"letters":"SCHAUEERNT","words":["TAUSCHEN","TAUSCHER","SCHAUERN","TAUSCH","RAUSCH","SACHEN","SCHERE","NACHT","ACH","ACHT","ART","NUR"]},{"letters":"REISENDERT","words":["REISENDER","REISENDE","REISEND","REISEN","REISE","STERN","RENTE","ERNST","EIN","EIS","ER","TEE"]},{"letters":"ANGELERNTS","words":["ERLANGEN","ERLANGT","GELERNT","ANGELN","GELTEN","LERNEN","STERN","ANGEL","AN","ES","ER","ALT"]},{"letters":"VERSTEHEND","words":["VERSTEHEN","VERSTEHEND","VERSTEHE","STERN","SEHEN","HERDE","EHREN","DREHE","SEE","EHE","DER","DEN"]},{"letters":"SCHLAFENDE","words":["SCHLAFENDE","SCHLAFEND","SCHLAFEN","SCHLAF","FACHEN","LACHEN","FADEN","LACHE","ALS","DAS","EHE","FAN"]},{"letters":"GESSICHTEH","words":["GESICHTS","GESICHTE","GESICHT","SEITE","HEISS","SICHT","TISCH","SIEHT","EIS","ICH","SIE","EHE"]},{"letters":"STRANDEENL","words":["ERSTANDEN","STRANDEN","STRANDE","STRAND","STAND","STERN","RANDE","ERDEN","DER","DEN","NASE","AN"]},{"letters":"AUFSTEHEND","words":["AUFSTEHEND","AUFSTEHEN","AUFSTEHE","STEHEN","STAUEN","TAUFEN","HAFEN","HAUEN","AUF","AUS","HUT","NASE"]},{"letters":"BESTEHENDE","words":["BESTEHENDE","BESTEHEND","BESTEHEN","STEHEN","SEHEND","HEBEND","BESTEN","BESEN","EHE","SEE","DEN","HEB"]},{"letters":"ANGESTELLT","words":["ANGESTELLT","GESTALTEN","GESTELLT","ANGEL","GELTEN","STELLE","STANGE","LASTEN","ALT","AST","ELLE","TAL"]}];
+let PUZZLES=[];
+let WORD_SET=new Set();
+let WORDS_BY_LENGTH={};
+let wordlistReady=false;
 const $=id=>document.getElementById(id);
 let validated=[];
 function counts(value){const out={};for(const ch of value)out[ch]=(out[ch]||0)+1;return out;}
@@ -53,7 +56,7 @@ function validatePuzzle(p){
  const lengths=p.words.map(w=>w.length);
  const validLetters=typeof p.letters==='string'&&/^[A-Z]{10}$/.test(p.letters);
  const validWords=Array.isArray(p.words)&&p.words.every(w=>typeof w==='string'&&/^[A-Z]{3,8}$/.test(w));
- return validLetters&&validWords&&p.words.length===8&&new Set(p.words).size===8&&
+ return wordlistReady&&validLetters&&validWords&&p.words.length===8&&new Set(p.words).size===8&&p.words.every(w=>WORD_SET.has(w))&&
  lengths.filter(n=>n===3).length===1&&
  lengths.filter(n=>n===4).length===2&&
  lengths.filter(n=>n===5).length===2&&
@@ -75,15 +78,70 @@ function render(){
  });
 }
 function validateAll(){
- const failures=PUZZLES.map((p,i)=>validatePuzzle(p)?null:'Rätsel '+(i+1)+' erfüllt die aktuellen technischen Regeln nicht (10 A–Z-Buchstaben, 8 Wörter und korrekte Längenverteilung).' ).filter(Boolean);
+ const failures=PUZZLES.map((p,i)=>validatePuzzle(p)?null:'Rätsel '+(i+1)+' ist ungültig: Regeln, Buchstabenhäufigkeit oder Wortlistenprüfung nicht erfüllt.').filter(Boolean);
  validated=failures.length?[]:PUZZLES.map(p=>({letters:[...p.letters],words:[...p.words]}));
  render();$('export').disabled=!validated.length;
- $('status').innerHTML=failures.length?'<span class="bad">'+failures.join(' ')+'</span>':'<span class="good">Alle 10 Rätsel erfüllen die Regeln: je 10 Radbuchstaben und 12 Wörter (3 lang, 5 mittel, 4 kurz).</span>';
+ $('status').innerHTML=failures.length?'<span class="bad">'+failures.join(' ')+'</span>':'<span class="good">Alle 10 Rätsel sind geprüft: 8 Wörter, passende Buchstabenhäufigkeiten und jedes Wort in der deutschen Wortliste.</span>';
 }
+
+function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pickWords(wheel, length, count, used){
+ const matches=(WORDS_BY_LENGTH[length]||[]).filter(w=>!used.has(w)&&canForm(w,wheel));
+ return shuffle(matches).slice(0,count);
+}
+function makePuzzle(){
+ const bases=shuffle(WORDS_BY_LENGTH[7]||[]);
+ for(const base of bases.slice(0,350)){
+  const wheel=base.split('');
+  const letters=[...base];
+  for(let i=0;i<3;i++) wheel.push(letters[Math.floor(Math.random()*letters.length)]);
+  const used=new Set([base]);
+  const words=[...pickWords(wheel.join(''),3,1,used)];
+  if(words.length!==1)continue;words.forEach(w=>used.add(w));
+  let ok=true;
+  for(const len of [4,5,6]){
+   const found=pickWords(wheel.join(''),len,2,used);
+   if(found.length!==2){ok=false;break;}
+   found.forEach(w=>{used.add(w);words.push(w);});
+  }
+  if(ok){words.push(base);return {letters:wheel.join(''),words};}
+ }
+ return null;
+}
+function generateAll(){
+ if(!wordlistReady)return;
+ const made=[];
+ for(let i=0;i<10;i++){
+  let puzzle=null;
+  for(let attempt=0;attempt<30&&!puzzle;attempt++)puzzle=makePuzzle();
+  if(!puzzle)break;
+  made.push(puzzle);
+ }
+ PUZZLES=made;
+ validateAll();
+ if(made.length!==10)$('status').innerHTML='<span class="bad">Nur '+made.length+' von 10 Rätseln konnten aus der Wortliste zusammengestellt werden. Bitte erneut versuchen.</span>';
+}
+async function loadWordlist(){
+ try{
+  const response=await fetch('./wordchaos-woerter.txt');
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const raw=await response.text();
+  const words=raw.split(/\\r?\\n/).map(w=>w.trim()).filter(w=>/^[A-Z]{3,7}$/.test(w));
+  WORD_SET=new Set(words);
+  WORDS_BY_LENGTH={};
+  for(const word of WORD_SET)(WORDS_BY_LENGTH[word.length]??=[]).push(word);
+  wordlistReady=true;
+  $('generate').disabled=false;$('validate').disabled=false;
+  $('status').textContent=WORD_SET.size.toLocaleString('de-DE')+' Wörter aus wordchaos-woerter.txt geladen. Bereit zum Erstellen.';
+ }catch(error){
+  $('status').innerHTML='<span class="bad">Wortliste konnte nicht geladen werden: '+error.message+'. Generator bitte über die veröffentlichte Website öffnen.</span>';
+ }
+}
+$('generate').addEventListener('click',generateAll);
 $('validate').addEventListener('click',validateAll);
 $('export').addEventListener('click',()=>{
  const blob=new Blob([JSON.stringify(validated,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='wordchaos-10-neue-raetsel.json';a.click();URL.revokeObjectURL(url);
 });
-validateAll();
+loadWordlist();
 </script></body></html>
