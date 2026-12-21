@@ -3708,9 +3708,9 @@
     }
 
     const HangmannGame = {
-      initialized:false, words:[], wordQueue:[], target:null, roundId:null, guessed:new Set(), errors:0, locked:false, hintShown:false, chatGuessEnabled:false, fallTimer:null,
+      initialized:false, words:[], wordQueue:[], target:null, roundId:null, guessed:new Set(), errors:0, locked:false, hintShown:false, chatGuessEnabled:true, fallTimer:null,
       normalize(value){return String(value??'').normalize('NFC').replace(/ß/g,'ẞ').toLocaleUpperCase('de-DE');},
-      setChatGuessEnabled(enabled){this.chatGuessEnabled=false;},
+      setChatGuessEnabled(enabled){this.chatGuessEnabled=true;},
       setAutoCategory(enabled){try{localStorage.setItem('playfinity_hangmann_auto_category',String(!!enabled))}catch(_){}if(this.target){const label=document.getElementById('hangmann-category');const hint=document.getElementById('hangmann-hint');if(label)label.textContent=enabled?this.target.category:'Kategorie-Tipp: Noch verborgen';if(hint)hint.hidden=!!enabled;}reportStreamSolution('hangmann',this.target?.word||'',{category:this.target?.category||'',autoCategory:!!enabled});},
       async init(){
         if(!this.initialized){
@@ -3722,7 +3722,7 @@
             const input=document.getElementById('hangmann-solution-input');
             this.submitWordGuess(input.value);
           });
-          this.chatGuessEnabled=false;
+          this.chatGuessEnabled=true;
           window.addEventListener('keydown',e=>{if(PlayfinityRouter.currentScreen==='hangmann'&&/^[a-zäöüß]$/i.test(e.key))this.guess(e.key);});
           this.buildKeyboard();this.initialized=true;
         }
