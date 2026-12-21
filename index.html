@@ -1541,25 +1541,28 @@
       body.game-active .pd-actions { gap: 5px; }
       body.game-active .pd-action { padding: 7px 8px; font-size: .75rem; }
       body.game-active .kontexto-wrap { gap: 7px; }
-      /* FIVE-X: Spielbrett, Tastatur und Eingabe bleiben gemeinsam sichtbar. */
+      /* FIVE-X: aufgeräumtes Mobile-Layout mit etwas größeren, höher platzierten Feldern. */
+      body.game-active .screen#screen-fivex .screen-game-title {
+        margin-bottom: 6px;
+      }
       body.game-active .wordle-container {
         flex: 1 1 auto;
         min-height: 0;
         justify-content: flex-start;
-        gap: clamp(5px, 1vh, 9px);
+        gap: clamp(4px, .8vh, 7px);
         padding: 0 0 max(10px, env(safe-area-inset-bottom));
         overflow: visible;
       }
       body.game-active .wordle-grid {
         flex: 0 0 auto;
-        width: min(72vw, 30vh, 250px);
-        max-width: 250px;
+        width: min(84vw, 34vh, 280px);
+        max-width: 280px;
         max-height: none;
-        gap: 3px;
-        margin: 1px auto 4px;
+        gap: 4px;
+        margin: 0 auto 3px;
         padding: 0;
       }
-      body.game-active .wordle-row { gap: 3px; }
+      body.game-active .wordle-row { gap: 4px; }
       body.game-active .wordle-cell {
         min-width: 0;
         font-size: clamp(.95rem, 3.5vh, 1.25rem);
