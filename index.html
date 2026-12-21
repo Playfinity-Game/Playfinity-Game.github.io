@@ -2890,10 +2890,6 @@
         <h1 class="hangmann-title"><span class="hang">Hang</span><span class="mann">man</span></h1>
         <div class="hangmann-top">
           <span class="hangmann-pill" id="hangmann-errors">Versuche: 10</span>
-          <label class="hangmann-chat-toggle hangmann-chat-toggle-top">
-            <input type="checkbox" id="hangmann-chat-enabled" style="width:18px;height:18px;accent-color:var(--neon-cyan);">
-            Live-Chat darf mitraten
-          </label>
         </div>
         <div class="hangmann-reveal" id="hangmann-reveal" aria-live="polite"></div>
         <div class="hangmann-stage" id="hangmann-stage" role="img" aria-label="Galgenfigur, die sich mit falschen Buchstaben aufbaut">
@@ -3714,7 +3710,7 @@
     const HangmannGame = {
       initialized:false, words:[], wordQueue:[], target:null, roundId:null, guessed:new Set(), errors:0, locked:false, hintShown:false, chatGuessEnabled:false, fallTimer:null,
       normalize(value){return String(value??'').normalize('NFC').replace(/ß/g,'ẞ').toLocaleUpperCase('de-DE');},
-      setChatGuessEnabled(enabled){this.chatGuessEnabled=!!enabled;const toggle=document.getElementById('hangmann-chat-enabled');if(toggle)toggle.checked=this.chatGuessEnabled;try{localStorage.setItem('hangmann-chat-enabled',String(this.chatGuessEnabled))}catch(_){}},
+      setChatGuessEnabled(enabled){this.chatGuessEnabled=false;},
       setAutoCategory(enabled){try{localStorage.setItem('playfinity_hangmann_auto_category',String(!!enabled))}catch(_){}if(this.target){const label=document.getElementById('hangmann-category');const hint=document.getElementById('hangmann-hint');if(label)label.textContent=enabled?this.target.category:'Kategorie-Tipp: Noch verborgen';if(hint)hint.hidden=!!enabled;}reportStreamSolution('hangmann',this.target?.word||'',{category:this.target?.category||'',autoCategory:!!enabled});},
       async init(){
         if(!this.initialized){
@@ -3726,10 +3722,7 @@
             const input=document.getElementById('hangmann-solution-input');
             this.submitWordGuess(input.value);
           });
-          const chatToggle=document.getElementById('hangmann-chat-enabled');
-          this.chatGuessEnabled=localStorage.getItem('hangmann-chat-enabled')==='true';
-          chatToggle.checked=this.chatGuessEnabled;
-          chatToggle.addEventListener('change',()=>{this.chatGuessEnabled=chatToggle.checked;localStorage.setItem('hangmann-chat-enabled',String(this.chatGuessEnabled));});
+          this.chatGuessEnabled=false;
           window.addEventListener('keydown',e=>{if(PlayfinityRouter.currentScreen==='hangmann'&&/^[a-zäöüß]$/i.test(e.key))this.guess(e.key);});
           this.buildKeyboard();this.initialized=true;
         }
