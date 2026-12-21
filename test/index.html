@@ -2032,7 +2032,7 @@
     @media (max-width:560px) {
       #wc-layout-open { top: 70px; right: 8px; padding:8px 11px; }
       #wc-layout-editor { top: 108px; right: 8px; width: min(330px, calc(100vw - 16px)); max-height: 72dvh; }
-      #screen-wordchaos .wc-letter-cell { width:var(--wc-tile-size, clamp(18px,5.4vw,23px)) !important; height:var(--wc-tile-size, clamp(18px,5.4vw,23px)) !important; flex-basis:var(--wc-tile-size, clamp(18px,5.4vw,23px)) !important; }
+      #screen-wordchaos .wc-letter-cell { width:var(--wc-tile-size, clamp(18px,5.4vw,23px)) !important; height:var(--wc-tile-height,var(--wc-tile-size, clamp(18px,5.4vw,23px))) !important; flex-basis:var(--wc-tile-size, clamp(18px,5.4vw,23px)) !important; }
       #screen-wordchaos .wc-words { margin-top:var(--wc-words-down,8px); row-gap:var(--wc-row-gap,6px); column-gap:var(--wc-col-gap,7px); }
       #screen-wordchaos .wc-wheel { width:var(--wc-wheel-size, min(68vw,32svh,280px)) !important; margin-bottom:var(--wc-wheel-bottom,10px); }
       #screen-wordchaos .wc-letter { width:var(--wc-wheel-letters, clamp(38px,9.5vw,46px)); height:var(--wc-wheel-letters, clamp(38px,9.5vw,46px)); }
@@ -2370,7 +2370,8 @@
         <aside id="wc-layout-editor" hidden aria-label="WordChaos Layout bearbeiten">
           <div class="wc-layout-heading"><h2>WordChaos Layout</h2><button id="wc-layout-minimize" type="button" aria-label="Einstellungen einklappen">⌄ Einklappen</button></div>
           <p>Du kannst die markierten Bereiche direkt mit dem Finger verschieben und unten rechts vergrößern oder verkleinern. Regler ändern die Größe zusätzlich. Einstellungen werden auf diesem Gerät gespeichert.</p>
-          <div class="wc-layout-control"><label for="wc-edit-tile">Kästchengröße</label><output id="wc-edit-tile-out">21 px</output><input id="wc-edit-tile" type="range" min="15" max="30" value="21"></div>
+          <div class="wc-layout-control"><label for="wc-edit-tile">Kästchen-Breite</label><output id="wc-edit-tile-out">21 px</output><input id="wc-edit-tile" type="range" min="15" max="30" value="21"></div>
+          <div class="wc-layout-control"><label for="wc-edit-tile-height">Kästchen-Höhe</label><output id="wc-edit-tile-height-out">21 px</output><input id="wc-edit-tile-height" type="range" min="12" max="60" value="21"></div>
           <div class="wc-layout-control"><label for="wc-edit-rowgap">Abstand der Wortreihen</label><output id="wc-edit-rowgap-out">6 px</output><input id="wc-edit-rowgap" type="range" min="0" max="16" value="6"></div>
           <div class="wc-layout-control"><label for="wc-edit-colgap">Abstand der Spalten</label><output id="wc-edit-colgap-out">7 px</output><input id="wc-edit-colgap" type="range" min="0" max="24" value="7"></div>
           <div class="wc-layout-control"><label for="wc-edit-down">Wortkästchen tiefer</label><output id="wc-edit-down-out">8 px</output><input id="wc-edit-down" type="range" min="0" max="35" value="8"></div>
@@ -5497,9 +5498,10 @@
       const panel=document.getElementById('wc-layout-editor');
       const open=document.getElementById('wc-layout-open');
       if(!root||!panel||!open)return;
-      const defaults={tile:21,rowgap:6,colgap:7,down:8,wheel:68,wheelletters:42,buttons:-8,wordsX:0,wordsY:0,wordsScale:1,wheelX:0,wheelY:0,wheelScale:1,actionsX:0,actionsY:0,actionsScale:1};
+      const defaults={tile:21,tileHeight:21,rowgap:6,colgap:7,down:8,wheel:68,wheelletters:42,buttons:-8,wordsX:0,wordsY:0,wordsScale:1,wheelX:0,wheelY:0,wheelScale:1,actionsX:0,actionsY:0,actionsScale:1};
       const controls={
         tile:['wc-edit-tile','wc-edit-tile-out','px'],
+        tileHeight:['wc-edit-tile-height','wc-edit-tile-height-out','px'],
         rowgap:['wc-edit-rowgap','wc-edit-rowgap-out','px'],
         colgap:['wc-edit-colgap','wc-edit-colgap-out','px'],
         down:['wc-edit-down','wc-edit-down-out','px'],
@@ -5516,6 +5518,7 @@
           output.textContent=unit==='buttons'?(values[key]<0?Math.abs(values[key])+' px höher':values[key]+' px tiefer'):values[key]+' '+unit;
         });
         root.style.setProperty('--wc-tile-size',values.tile+'px');
+        root.style.setProperty('--wc-tile-height',values.tileHeight+'px');
         root.style.setProperty('--wc-row-gap',values.rowgap+'px');
         root.style.setProperty('--wc-col-gap',values.colgap+'px');
         root.style.setProperty('--wc-words-down',values.down+'px');
@@ -5542,9 +5545,10 @@
           event.preventDefault();
           event.stopPropagation();
           const rect=el.getBoundingClientRect();
-          const resize=event.clientX>rect.right-38 && event.clientY>rect.bottom-38;
+          const heightResize=config.selector==='.wc-words' && event.clientX>rect.left+rect.width*.35 && event.clientX<rect.right-rect.width*.35 && event.clientY>rect.bottom-42;
+          const resize=!heightResize && event.clientX>rect.right-38 && event.clientY>rect.bottom-38;
           gesture={config,el,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,
-            baseX:values[config.x],baseY:values[config.y],baseScale:values[config.scale],resize};
+            baseX:values[config.x],baseY:values[config.y],baseScale:values[config.scale],baseTileHeight:values.tileHeight,resize,heightResize};
           try{el.setPointerCapture(event.pointerId);}catch(_){}
         },true);
         el.addEventListener('pointermove',event=>{
@@ -5552,7 +5556,9 @@
           event.preventDefault();
           event.stopPropagation();
           const dx=event.clientX-gesture.startX,dy=event.clientY-gesture.startY;
-          if(gesture.resize){
+          if(gesture.heightResize){
+            values.tileHeight=Math.max(12,Math.min(60,Math.round(gesture.baseTileHeight+dy)));
+          }else if(gesture.resize){
             const delta=(dx+dy)/Math.max(180,rectSize(el));
             values[config.scale]=Math.max(.65,Math.min(1.6,Math.round((gesture.baseScale+delta)*100)/100));
           }else{
