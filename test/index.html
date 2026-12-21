@@ -3326,7 +3326,7 @@
       updateCurrent(){const el=document.getElementById('wc-current');if(el)el.textContent=this.selected.map(index=>this.letters[index]).join('')||' ';},
       submitSelection(){
         const word=this.selected.map(index=>this.letters[index]).join('');
-        const match=this.words.find(w=>w===word||w===word.split('').reverse().join(''));
+        const match=this.words.find(w=>w===word);
         if(!word){this.clearSelection();return;}
         if(!match){document.getElementById('wc-status').textContent='';this.clearSelection();return;}
         if(this.found.has(match)){document.getElementById('wc-status').textContent='Dieses Wort hast du bereits gefunden.';this.clearSelection();return;}
