@@ -38,7 +38,7 @@ button:disabled{opacity:.5;cursor:not-allowed}.controls{display:flex;gap:10px;fl
 <div class="panel">
 <h2>1. Rätsel prüfen</h2>
 <p class="muted">Der Generator lädt die deutsche WordChaos-Wortliste (3–7 Buchstaben), filtert bekannte Schimpfwörter, sexuelle Ausdrücke und diskriminierende Begriffe heraus und baut daraus neue Rätsel. Der automatische Filter ist eine Schutzmaßnahme, keine vollständige sprachliche oder gesellschaftliche Prüfung.</p>
-<div class="controls"><button id="generate" disabled>10 neue Rätsel aus Wortliste erstellen</button><button id="validate" disabled>Rätsel prüfen</button><button id="export" disabled>Geprüfte Rätsel exportieren (.json)</button></div>
+<div class="controls"><button id="generate" disabled>100 neue Rätsel aus Wortliste erstellen</button><button id="validate" disabled>Rätsel prüfen</button><button id="export" disabled>Geprüfte Rätsel exportieren (.json)</button></div>
 <div id="status" class="status muted">Deutsche Wortliste wird geladen …</div>
 </div>
 <div class="panel"><h2>2. Rätselübersicht</h2><div id="results" class="results"></div></div>
@@ -95,10 +95,10 @@ function render(){
 }
 function validateAll(){
  const failures=PUZZLES.map((p,i)=>validatePuzzle(p)?null:'Rätsel '+(i+1)+' ist ungültig: Regeln, Buchstabenhäufigkeit oder Wortlistenprüfung nicht erfüllt.').filter(Boolean);
- if(PUZZLES.length!==10)failures.unshift('Es müssen genau 10 Rätsel vorhanden sein; aktuell: '+PUZZLES.length+'.');
+ if(PUZZLES.length!==100)failures.unshift('Es müssen genau 100 Rätsel vorhanden sein; aktuell: '+PUZZLES.length+'.');
  validated=failures.length?[]:PUZZLES.map(p=>({letters:[...p.letters],words:[...p.words]}));
  render();$('export').disabled=!validated.length;
- $('status').innerHTML=failures.length?'<span class="bad">'+failures.join(' ')+'</span>':'<span class="good">Alle 10 Rätsel sind geprüft: 8 Wörter, passende Buchstabenhäufigkeiten und jedes Wort in der deutschen Wortliste.</span>';
+ $('status').innerHTML=failures.length?'<span class="bad">'+failures.join(' ')+'</span>':'<span class="good">Alle 100 Rätsel sind geprüft: 8 Wörter, passende Buchstabenhäufigkeiten und jedes Wort in der deutschen Wortliste.</span>';
 }
 
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -128,7 +128,7 @@ function makePuzzle(){
 function generateAll(){
  if(!wordlistReady)return;
  const made=[];
- for(let i=0;i<10;i++){
+ for(let i=0;i<100;i++){
   let puzzle=null;
   for(let attempt=0;attempt<30&&!puzzle;attempt++)puzzle=makePuzzle();
   if(!puzzle)break;
@@ -136,7 +136,7 @@ function generateAll(){
  }
  PUZZLES=made;
  validateAll();
- if(made.length!==10)$('status').innerHTML='<span class="bad">Nur '+made.length+' von 10 Rätseln konnten aus der Wortliste zusammengestellt werden. Bitte erneut versuchen.</span>';
+ if(made.length!==10)$('status').innerHTML='<span class="bad">Nur '+made.length+' von 100 Rätseln konnten aus der Wortliste zusammengestellt werden. Bitte erneut versuchen.</span>';
 }
 async function loadWordlist(){
  try{
