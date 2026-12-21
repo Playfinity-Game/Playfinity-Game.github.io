@@ -126,7 +126,7 @@ async function loadWordlist(){
   const response=await fetch('./wordchaos-woerter.txt');
   if(!response.ok)throw new Error('HTTP '+response.status);
   const raw=await response.text();
-  const words=raw.split(/\\r?\\n/).map(w=>w.trim()).filter(w=>/^[A-Z]{3,7}$/.test(w));
+  const words=raw.split(/\r?\n/).map(w=>w.trim()).filter(w=>/^[A-Z]{3,7}$/.test(w));
   WORD_SET=new Set(words);
   WORDS_BY_LENGTH={};
   for(const word of WORD_SET)(WORDS_BY_LENGTH[word.length]??=[]).push(word);
