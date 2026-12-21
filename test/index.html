@@ -2180,37 +2180,37 @@
       #screen-wordchaos .wc-actions .btn-action { padding-left: 2px; padding-right: 2px; font-size: .59rem; }
     }
 
-    /* WordChaos: finales, einheitliches Handy-Layout */
+    /* WordChaos: kompaktes Handy-Layout; Spielmechanik bleibt unverändert. */
+    #wc-layout-open,
+    #wc-layout-editor { display:none !important; }
+
     @media (max-width: 560px) {
       body:has(#screen-wordchaos.active) { height:100dvh; min-height:0; overflow:hidden; }
-      body:has(#screen-wordchaos.active) > main,
       body:has(#screen-wordchaos.active) main { min-height:0; }
-      header { flex:0 0 auto; }
-      body:has(#screen-wordchaos.active) main { flex:1 1 auto; min-height:0; }
       #screen-wordchaos {
-        flex:1 1 auto;
-        min-height:0;
-        height:auto;
         box-sizing:border-box;
-        padding:5px 8px max(5px, env(safe-area-inset-bottom));
+        height:calc(100dvh - 58px);
+        min-height:0;
+        padding:6px 9px max(6px, env(safe-area-inset-bottom));
         overflow:hidden;
       }
       #screen-wordchaos .wordchaos-wrap {
         display:grid;
-        grid-template-rows:auto auto minmax(180px,.92fr) minmax(0,1.08fr);
+        grid-template-rows:auto auto minmax(0, 1fr) auto;
         align-content:stretch;
         justify-items:stretch;
-        gap:5px;
+        gap:6px;
         width:100%;
         max-width:440px;
         height:100%;
         min-height:0;
+        margin:0 auto;
         overflow:hidden;
       }
       #screen-wordchaos .wordchaos-title {
         justify-self:center;
         margin:0;
-        font-size:clamp(1.45rem,6.5vw,1.85rem);
+        font-size:clamp(1.45rem,6.2vw,1.8rem);
         line-height:1;
       }
       #screen-wordchaos .wc-progress {
@@ -2224,13 +2224,14 @@
         grid-auto-flow:column;
         grid-template-columns:repeat(2,minmax(0,1fr));
         grid-template-rows:repeat(4,minmax(0,1fr));
+        align-items:center;
         width:100%;
         height:100%;
         min-height:0;
         margin:0;
         padding:3px 0;
-        column-gap:6px;
-        row-gap:5px;
+        column-gap:7px;
+        row-gap:6px;
       }
       #screen-wordchaos .wc-word {
         display:flex;
@@ -2245,12 +2246,12 @@
         overflow:hidden;
       }
       #screen-wordchaos .wc-letter-cell {
-        width:clamp(14px,4.7vw,19px) !important;
-        height:clamp(14px,4.7vw,19px) !important;
-        flex:0 0 clamp(14px,4.7vw,19px) !important;
+        width:clamp(15px,4.6vw,19px) !important;
+        height:clamp(15px,4.6vw,19px) !important;
+        flex:0 0 clamp(15px,4.6vw,19px) !important;
         min-width:0;
         border-radius:4px;
-        font-size:clamp(.62rem,2.9vw,.78rem);
+        font-size:clamp(.62rem,2.8vw,.76rem);
         line-height:1;
       }
       #screen-wordchaos .wc-wheel-area {
@@ -2269,16 +2270,16 @@
       #screen-wordchaos .wc-wheel {
         align-self:center;
         justify-self:center;
-        width:min(54vw,29svh,220px) !important;
-        max-width:220px;
+        width:min(52vw,25svh,210px) !important;
+        max-width:210px;
         max-height:100%;
         aspect-ratio:1;
         margin:0;
         flex:0 1 auto;
       }
       #screen-wordchaos .wc-letter {
-        width:clamp(37px,10vw,44px);
-        height:clamp(37px,10vw,44px);
+        width:clamp(37px,9.8vw,44px);
+        height:clamp(37px,9.8vw,44px);
         font-size:1.05rem;
       }
       #screen-wordchaos .wc-actions {
@@ -2292,9 +2293,9 @@
       #screen-wordchaos .wc-actions .btn-action {
         flex:1 1 0;
         min-width:0;
-        min-height:38px;
+        min-height:40px;
         padding:6px 4px;
-        font-size:clamp(.62rem,2.65vw,.74rem);
+        font-size:clamp(.62rem,2.6vw,.74rem);
         line-height:1.1;
         white-space:normal;
       }
@@ -2308,12 +2309,11 @@
         text-align:center;
       }
       #screen-wordchaos .wc-complete {
-        max-height:22svh;
+        max-height:20svh;
         overflow:auto;
         padding:7px;
       }
     }
-
 
 
 </style>
