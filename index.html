@@ -1569,8 +1569,14 @@
       body.game-active .keyboard {
         flex: 0 0 auto;
         gap: 3px;
-        margin-top: auto;
+        margin-top: 0;
       }
+      body.game-active .wordle-streamer-entry {
+        order: 2;
+        margin: 0 auto;
+      }
+      body.game-active .wordle-grid { order: 1; }
+      body.game-active .keyboard { order: 3; }
       body.game-active .keyboard-row { gap: 3px; }
       body.game-active .key-btn {
         height: clamp(27px, 4.5vh, 36px);
