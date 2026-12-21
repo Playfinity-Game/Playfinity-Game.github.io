@@ -472,13 +472,17 @@
     #screen-fivex .wordle-container {
       justify-content: flex-start;
       min-height: 0;
+      gap: 8px;
     }
+    /* FIVE-X: Eingabezeile direkt unter dem Spielbrett, Tastatur unmittelbar darunter. */
+    #screen-fivex .wordle-grid { order: 1; margin: 4px auto 0; }
+    #screen-fivex .wordle-streamer-entry { display: flex; order: 2; margin: 0 auto; }
     #screen-fivex .keyboard {
+      order: 3;
       flex: 0 0 auto;
-      margin-top: auto;
+      margin-top: 0;
     }
-    /* FIVE-X: Wort-Eingabezeile zusätzlich zur Bildschirmtastatur anzeigen. */
-    #screen-fivex .wordle-streamer-entry { display: flex; }
+    #screen-fivex .round-result { order: 4; }
 
     .wordle-streamer-entry {
       display: flex;
