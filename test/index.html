@@ -1973,6 +1973,133 @@
         font-size: .76rem;
       }
     }
+    /* WordChaos Mobile – festes, aufgeräumtes Layout ohne manuelles Nachjustieren. */
+    @media (max-width: 560px) {
+      #screen-wordchaos {
+        box-sizing: border-box;
+        height: calc(100dvh - 60px);
+        min-height: calc(100dvh - 60px);
+        padding: 7px 8px max(7px, env(safe-area-inset-bottom));
+        overflow: hidden;
+      }
+      #screen-wordchaos .wordchaos-wrap {
+        display: grid;
+        grid-template-rows: auto auto minmax(0, .92fr) minmax(0, 1.08fr);
+        align-content: stretch;
+        justify-items: stretch;
+        gap: 5px;
+        width: 100%;
+        max-width: 440px;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+      }
+      #screen-wordchaos .wordchaos-title {
+        justify-self: center;
+        margin: 0;
+        font-size: clamp(1.55rem, 7vw, 2rem);
+        line-height: 1;
+      }
+      #screen-wordchaos .wc-progress {
+        justify-self: center;
+        margin: 0;
+        font-size: .78rem;
+        line-height: 1.1;
+      }
+      #screen-wordchaos .wc-words {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(4, minmax(0, 1fr));
+        grid-auto-flow: column;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 4px 0;
+        column-gap: 8px;
+        row-gap: 6px;
+      }
+      #screen-wordchaos .wc-word {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+        height: 100%;
+        gap: 1px;
+        padding: 0;
+        overflow: hidden;
+      }
+      #screen-wordchaos .wc-letter-cell {
+        width: var(--wc-tile-size, 17px) !important;
+        height: var(--wc-tile-height, 25px) !important;
+        flex: 0 0 var(--wc-tile-size, 17px) !important;
+        min-width: 0;
+        border-radius: 4px;
+        font-size: clamp(.68rem, 3vw, .82rem);
+      }
+      #screen-wordchaos .wc-wheel-area {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto auto;
+        justify-items: center;
+        align-items: center;
+        width: 100%;
+        min-height: 0;
+        height: 100%;
+        margin: 0;
+        padding: 0 0 2px;
+        gap: 5px;
+        overflow: hidden;
+      }
+      #screen-wordchaos .wc-wheel {
+        align-self: center;
+        justify-self: center;
+        width: min(58vw, 25svh, 225px);
+        max-width: 225px;
+        max-height: 100%;
+        margin: 0;
+        flex: 0 1 auto;
+      }
+      #screen-wordchaos .wc-letter {
+        width: clamp(38px, 10.5vw, 45px);
+        height: clamp(38px, 10.5vw, 45px);
+        font-size: 1.08rem;
+      }
+      #screen-wordchaos .wc-actions {
+        display: flex;
+        width: 100%;
+        margin: 0;
+        gap: 6px;
+        flex-wrap: nowrap;
+        justify-content: stretch;
+      }
+      #screen-wordchaos .wc-actions .btn-action {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 40px;
+        padding: 6px 3px;
+        font-size: clamp(.62rem, 2.7vw, .76rem);
+        line-height: 1.1;
+        white-space: normal;
+      }
+      #screen-wordchaos .wc-status {
+        display: block;
+        width: 100%;
+        min-height: 15px;
+        margin: 0;
+        font-size: .68rem;
+        line-height: 1.1;
+        text-align: center;
+      }
+      #screen-wordchaos .wc-complete {
+        grid-column: 1;
+        max-height: 24svh;
+        overflow: auto;
+        padding: 8px;
+      }
+    }
+
     /* WordChaos: persönlicher Layout-Editor nur auf dieser Testseite */
     #wc-layout-open {
       position: fixed; right: 12px; top: 76px; z-index: 1200;
@@ -5498,7 +5625,7 @@
       const panel=document.getElementById('wc-layout-editor');
       const open=document.getElementById('wc-layout-open');
       if(!root||!panel||!open)return;
-      const defaults={tile:21,tileHeight:21,rowgap:6,colgap:7,down:8,wheel:68,wheelletters:42,buttons:-8,wordsX:0,wordsY:0,wordsScale:1,wheelX:0,wheelY:0,wheelScale:1,actionsX:0,actionsY:0,actionsScale:1};
+      const defaults={tile:17,tileHeight:25,rowgap:6,colgap:8,down:0,wheel:58,wheelletters:42,buttons:0,wordsX:0,wordsY:0,wordsScale:1,wheelX:0,wheelY:0,wheelScale:1,actionsX:0,actionsY:0,actionsScale:1};
       const controls={
         tile:['wc-edit-tile','wc-edit-tile-out','px'],
         tileHeight:['wc-edit-tile-height','wc-edit-tile-height-out','px'],
@@ -5510,7 +5637,7 @@
         buttons:['wc-edit-buttons','wc-edit-buttons-out','buttons']
       };
       let values={...defaults};
-      try{const saved=JSON.parse(localStorage.getItem('wordchaos-layout-v1')||'null');if(saved)values={...values,...saved};}catch(_){}
+      try{const saved=JSON.parse(localStorage.getItem('wordchaos-layout-v2')||'null');if(saved)values={...values,...saved};}catch(_){}
       function apply(){
         Object.entries(controls).forEach(([key,[id,out,unit]])=>{
           const input=document.getElementById(id); const output=document.getElementById(out);
@@ -5575,8 +5702,8 @@
 
       open.addEventListener('click',()=>{const wasHidden=panel.hidden;panel.hidden=!wasHidden;root.classList.toggle('wc-layout-direct-edit',wasHidden);open.setAttribute('aria-expanded',String(wasHidden));open.textContent=wasHidden?'✕ Editor schließen':'⚙ Layout';});
       document.getElementById('wc-layout-minimize').addEventListener('click',()=>{panel.hidden=true;open.textContent='⚙ Einstellungen';open.setAttribute('aria-expanded','false');});
-      document.getElementById('wc-layout-save').addEventListener('click',()=>{try{localStorage.setItem('wordchaos-layout-v1',JSON.stringify(values));}catch(_){}});
-      document.getElementById('wc-layout-reset').addEventListener('click',()=>{values={...defaults};try{localStorage.removeItem('wordchaos-layout-v1');}catch(_){}apply();});
+      document.getElementById('wc-layout-save').addEventListener('click',()=>{try{localStorage.setItem('wordchaos-layout-v2',JSON.stringify(values));}catch(_){}});
+      document.getElementById('wc-layout-reset').addEventListener('click',()=>{values={...defaults};try{localStorage.removeItem('wordchaos-layout-v2');}catch(_){}apply();});
       apply();
     })();
 
