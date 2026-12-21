@@ -2318,6 +2318,104 @@
     }
 
 
+
+    /* WordChaos: mobile final layout + current word preview */
+    #wc-found-count { display: none !important; }
+    .wc-progress { display: none !important; }
+    .wc-current {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid rgba(0,240,255,.45);
+      border-radius: 8px;
+      background: rgba(8,12,31,.72);
+      color: #fff;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    @media (min-width: 561px) {
+      .wc-current { display: none; }
+    }
+    @media (max-width: 560px) {
+      body:has(#screen-wordchaos.active) { height: 100dvh; overflow: hidden; }
+      #screen-wordchaos {
+        height: calc(100dvh - 58px) !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+        padding: 6px 10px max(6px, env(safe-area-inset-bottom)) !important;
+      }
+      #screen-wordchaos .wordchaos-wrap {
+        display: grid !important;
+        grid-template-rows: auto auto auto minmax(0, 1fr) !important;
+        gap: 6px !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+        transform: none !important;
+      }
+      #screen-wordchaos .wordchaos-title { margin: 0 !important; font-size: clamp(1.5rem, 6.4vw, 1.9rem) !important; }
+      #screen-wordchaos .wc-words {
+        display: grid !important;
+        grid-auto-flow: column !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(4, minmax(28px, auto)) !important;
+        column-gap: 10px !important;
+        row-gap: 6px !important;
+        margin: 0 !important;
+        transform: none !important;
+      }
+      #screen-wordchaos .wc-letter-cell {
+        width: clamp(22px, 6.2vw, 28px) !important;
+        height: clamp(22px, 6.2vw, 28px) !important;
+        flex: 0 0 clamp(22px, 6.2vw, 28px) !important;
+        font-size: clamp(.85rem, 3.4vw, 1rem) !important;
+      }
+      #screen-wordchaos .wc-current {
+        width: min(100%, 280px);
+        margin: 0 auto;
+        min-height: 34px;
+        font-size: 1rem;
+      }
+      #screen-wordchaos .wc-wheel-area {
+        display: grid !important;
+        grid-template-rows: minmax(0, 1fr) auto auto !important;
+        justify-items: center !important;
+        align-items: end !important;
+        min-height: 0 !important;
+        height: 100% !important;
+        margin: 0 !important;
+        gap: 6px !important;
+        overflow: hidden !important;
+      }
+      #screen-wordchaos .wc-wheel {
+        width: min(52vw, 28svh, 210px) !important;
+        max-width: 210px !important;
+        margin: 0 auto auto !important;
+        transform: none !important;
+      }
+      #screen-wordchaos .wc-letter {
+        width: clamp(36px, 10vw, 44px) !important;
+        height: clamp(36px, 10vw, 44px) !important;
+        font-size: 1.05rem !important;
+      }
+      #screen-wordchaos .wc-actions {
+        width: 100% !important;
+        margin: 0 !important;
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
+        transform: none !important;
+      }
+      #screen-wordchaos .wc-actions .btn-action {
+        flex: 1 1 0 !important;
+        min-height: 34px !important;
+        padding: 5px 4px !important;
+        font-size: clamp(.62rem, 2.6vw, .74rem) !important;
+      }
+      #screen-wordchaos .wc-status { min-height: 0 !important; margin: 0 !important; font-size: .66rem !important; }
+    }
 </style>
 </head>
 
@@ -2622,12 +2720,13 @@
         <h1 class="wordchaos-title"><span>WORD</span><span>CHAOS</span></h1>
         <div class="wc-progress" id="wc-found-count">0 / 8 Wörter</div>
         <div class="wc-words" id="wc-words" aria-label="Acht gesuchte Wörter in zwei Spalten"></div>
+        <div class="wc-current" id="wc-current" aria-live="polite">&nbsp;</div>
         <div class="wc-wheel-area">
           <div class="wc-wheel" id="wc-wheel" aria-label="Wortrad – bilde die 8 gesuchten Wörter durch Verbinden der Buchstaben"></div>
           <div class="wc-actions">
+            <button class="btn-action" id="wc-hint-button" type="button">💡 Tipp</button>
             <button class="btn-action" id="wc-shuffle" type="button">⟳ Neu mischen</button>
             <button class="btn-action" id="wc-clear" type="button">Auswahl löschen</button>
-            <button class="btn-action" id="wc-hint-button" type="button">💡 Tipp</button>
           </div>
           <div class="wc-status" id="wc-status" role="status" aria-live="polite"></div>
         <button id="wc-layout-open" type="button" aria-expanded="false">⚙ Layout</button>
