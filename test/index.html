@@ -2182,10 +2182,11 @@
 
     /* WordChaos: finales, einheitliches Handy-Layout */
     @media (max-width: 560px) {
-      body { height:100dvh; min-height:0; overflow:hidden; }
-      body > main, main { min-height:0; }
+      body:has(#screen-wordchaos.active) { height:100dvh; min-height:0; overflow:hidden; }
+      body:has(#screen-wordchaos.active) > main,
+      body:has(#screen-wordchaos.active) main { min-height:0; }
       header { flex:0 0 auto; }
-      main { flex:1 1 auto; min-height:0; }
+      body:has(#screen-wordchaos.active) main { flex:1 1 auto; min-height:0; }
       #screen-wordchaos {
         flex:1 1 auto;
         min-height:0;
