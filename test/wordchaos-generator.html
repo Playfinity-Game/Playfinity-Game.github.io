@@ -37,7 +37,7 @@ button:disabled{opacity:.5;cursor:not-allowed}.controls{display:flex;gap:10px;fl
 </div>
 <div class="panel">
 <h2>1. Rätsel prüfen</h2>
-<p class="muted">Der Generator lädt die deutsche WordChaos-Wortliste (3–7 Buchstaben) und baut daraus neue Rätsel. Jedes Lösungswort muss in der Liste stehen und technisch aus den Radbuchstaben bildbar sein. Die Wortliste ist keine Duden-Prüfung und kann laut Quelle einzelne Fehler enthalten.</p>
+<p class="muted">Der Generator lädt die deutsche WordChaos-Wortliste (3–7 Buchstaben), filtert bekannte Schimpfwörter, sexuelle Ausdrücke und diskriminierende Begriffe heraus und baut daraus neue Rätsel. Der automatische Filter ist eine Schutzmaßnahme, keine vollständige sprachliche oder gesellschaftliche Prüfung.</p>
 <div class="controls"><button id="generate" disabled>10 neue Rätsel aus Wortliste erstellen</button><button id="validate" disabled>Rätsel prüfen</button><button id="export" disabled>Geprüfte Rätsel exportieren (.json)</button></div>
 <div id="status" class="status muted">Deutsche Wortliste wird geladen …</div>
 </div>
@@ -48,7 +48,23 @@ let PUZZLES=[];
 let WORD_SET=new Set();
 let WORDS_BY_LENGTH={};
 let wordlistReady=false;
+// Konservativer Wortfilter: Treffer werden bereits beim Laden ausgeschlossen.
+// Teilstrings erfassen auch viele Zusammensetzungen und Flexionsformen.
+const BLOCKED_WORD_PARTS = [
+ 'arsch','anal','bastard','bimbo','bums',' bitch','bitch','bonze',
+ 'drecksau','fick','fotz','flitt','hackfress','hure','hurensohn',
+ 'kanak','kampflesb','kack','lümmel','milf','möse','muschi','neger',
+ 'nigger','nutte','onan','orgasm','penis','pimmel','piss','pisser',
+ 'popel','popp','porno','scheiss','schiss','schlampe','schwanz',
+ 'schwucht','titt','wichs','wixer','wixx','vögel','voegel',
+ 'spast','missgeburt','untermensch','mongo','transe','tussi','zicke',
+ 'flittchen','geil'
+];
 const $=id=>document.getElementById(id);
+function isFamilyFriendlyWord(word){
+ const normalized=word.toLowerCase();
+ return !BLOCKED_WORD_PARTS.some(part=>normalized.includes(part.trim()));
+}
 let validated=[];
 function counts(value){const out={};for(const ch of value)out[ch]=(out[ch]||0)+1;return out;}
 function canForm(word,wheel){const have=counts(wheel),need=counts(word);return Object.entries(need).every(([ch,n])=>(have[ch]||0)>=n);}
@@ -126,13 +142,14 @@ async function loadWordlist(){
   const response=await fetch('./wordchaos-woerter.txt');
   if(!response.ok)throw new Error('HTTP '+response.status);
   const raw=await response.text();
-  const words=raw.split(/\r?\n/).map(w=>w.trim()).filter(w=>/^[A-Z]{3,7}$/.test(w));
+  const sourceWords=raw.split(/\r?\n/).map(w=>w.trim()).filter(w=>/^[A-Z]{3,7}$/.test(w));
+  const words=sourceWords.filter(isFamilyFriendlyWord);
   WORD_SET=new Set(words);
   WORDS_BY_LENGTH={};
   for(const word of WORD_SET)(WORDS_BY_LENGTH[word.length]??=[]).push(word);
   wordlistReady=true;
   $('generate').disabled=false;$('validate').disabled=false;
-  $('status').textContent=WORD_SET.size.toLocaleString('de-DE')+' Wörter aus wordchaos-woerter.txt geladen. Bereit zum Erstellen.';
+  $('status').textContent=WORD_SET.size.toLocaleString('de-DE')+' unauffällige Wörter geladen ('+(sourceWords.length-WORD_SET.size).toLocaleString('de-DE')+' durch den Inhaltsfilter ausgeschlossen). Bereit zum Erstellen.';
  }catch(error){
   $('status').innerHTML='<span class="bad">Wortliste konnte nicht geladen werden: '+error.message+'. Generator bitte über die veröffentlichte Website öffnen.</span>';
  }
