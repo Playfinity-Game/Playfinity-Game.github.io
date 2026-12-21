@@ -94,7 +94,8 @@ function render(){
  });
 }
 function validateAll(){
- const failures=PUZZLES.map((p,i)=>validatePuzzle(p)?null:'Rätsel '+(i+1)+' ist ungültig: Regeln, Buchstabenhäufigkeit oder Wortlistenprüfung nicht erfüllt.').filter(Boolean);\n if(PUZZLES.length!==10)failures.unshift('Es müssen genau 10 Rätsel vorhanden sein; aktuell: '+PUZZLES.length+'.');
+ const failures=PUZZLES.map((p,i)=>validatePuzzle(p)?null:'Rätsel '+(i+1)+' ist ungültig: Regeln, Buchstabenhäufigkeit oder Wortlistenprüfung nicht erfüllt.').filter(Boolean);
+ if(PUZZLES.length!==10)failures.unshift('Es müssen genau 10 Rätsel vorhanden sein; aktuell: '+PUZZLES.length+'.');
  validated=failures.length?[]:PUZZLES.map(p=>({letters:[...p.letters],words:[...p.words]}));
  render();$('export').disabled=!validated.length;
  $('status').innerHTML=failures.length?'<span class="bad">'+failures.join(' ')+'</span>':'<span class="good">Alle 10 Rätsel sind geprüft: 8 Wörter, passende Buchstabenhäufigkeiten und jedes Wort in der deutschen Wortliste.</span>';
