@@ -37,7 +37,7 @@ button:disabled{opacity:.5;cursor:not-allowed}.controls{display:flex;gap:10px;fl
 </div>
 <div class="panel">
 <h2>1. Rätsel prüfen</h2>
-<p class="muted">Der Generator lädt die deutsche WordChaos-Wortliste (3–7 Buchstaben), filtert bekannte Schimpfwörter, sexuelle Ausdrücke und diskriminierende Begriffe heraus und baut daraus neue Rätsel. Der automatische Filter ist eine Schutzmaßnahme, keine vollständige sprachliche oder gesellschaftliche Prüfung.</p>
+<p class="muted">Der Generator lädt eine allgemeine Wortspielliste (3–7 Buchstaben) und filtert einige bekannte Schimpfwörter sowie diskriminierende Begriffe. Die Quelle enthält nachweislich auch seltene, zweifelhafte oder fehlerhafte Einträge. Deshalb sind erzeugte Rätsel NICHT sprachlich freigegeben und müssen vor dem Einsatz einzeln redaktionell geprüft werden.</p>
 <div class="controls"><button id="generate" disabled>100 neue Rätsel aus Wortliste erstellen</button><button id="validate" disabled>Rätsel prüfen</button><button id="export" disabled>Geprüfte Rätsel exportieren (.json)</button></div>
 <div id="status" class="status muted">Deutsche Wortliste wird geladen …</div>
 </div>
@@ -150,7 +150,7 @@ async function loadWordlist(){
   for(const word of WORD_SET)(WORDS_BY_LENGTH[word.length]??=[]).push(word);
   wordlistReady=true;
   $('generate').disabled=false;$('validate').disabled=false;
-  $('status').textContent=WORD_SET.size.toLocaleString('de-DE')+' unauffällige Wörter geladen ('+(sourceWords.length-WORD_SET.size).toLocaleString('de-DE')+' durch den Inhaltsfilter ausgeschlossen). Bereit zum Erstellen.';
+  $('status').textContent=WORD_SET.size.toLocaleString('de-DE')+' Wörter nach einfachem Inhaltsfilter geladen ('+(sourceWords.length-WORD_SET.size).toLocaleString('de-DE')+' durch den Inhaltsfilter ausgeschlossen). Bereit zum Erstellen.';
  }catch(error){
   $('status').innerHTML='<span class="bad">Wortliste konnte nicht geladen werden: '+error.message+'. Generator bitte über die veröffentlichte Website öffnen.</span>';
  }
