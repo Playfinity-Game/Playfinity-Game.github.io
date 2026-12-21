@@ -20,22 +20,24 @@ button:disabled{opacity:.5;cursor:not-allowed}.controls{display:flex;gap:10px;fl
 </style></head>
 <body><main>
 <h1>WordChaos – Rätselgenerator</h1>
-<p>10 neue, geprüfte Rätsel. Jedes enthält 12 Wörter in der festen Verteilung 3 lang, 5 mittel und 4 kurz.</p>
+<p>WordChaos-Rätsel nach den aktuellen Regeln. Jedes Rätsel enthält genau 8 Wörter mit fester Längenverteilung.</p>
 <div class="panel">
 <h2>Verbindliche Regeln</h2>
 <ul>
 <li>Genau 10 Buchstabenfelder im Rad; doppelte Buchstaben zählen einzeln.</li>
-<li>Genau 12 unterschiedliche Lösungswörter je Rätsel.</li>
-<li>3 lange Wörter (7–10 Buchstaben), 5 mittlere (5–6) und 4 kurze (2–4).</li>
-<li>Jedes Wort muss sich mit den vorhandenen Buchstabenhäufigkeiten bilden lassen.</li>
-<li>Alle 12 Wörter stehen einzeln waagerecht. Jeder Buchstabe hat ein eigenes Kästchen.</li>
-<li>Ungelöste Wörter zeigen Fragezeichen; gefundene Wörter werden vollständig aufgedeckt.</li>
+<li>Genau 8 unterschiedliche Lösungswörter je Rätsel.</li>
+<li>Die Verteilung lautet: 1 Wort mit 3 Buchstaben, 2 mit 4, 2 mit 5, 2 mit 6 und 1 mit 7 oder 8 Buchstaben.</li>
+<li>Es sind ausschließlich die 26 Großbuchstaben A–Z erlaubt. Keine Umlaute, kein ß, keine Akzente, Ziffern, Leerzeichen oder Sonderzeichen.</li>
+<li>Jedes Wort muss ein gültiges deutsches Wort sein und sich exakt aus den Radbuchstaben bilden lassen. Die Häufigkeit jedes Buchstabens muss eingehalten werden.</li>
+<li>Die Buchstabenfolge eines Lösungsworts ist verbindlich: Nur die richtige Reihenfolge zählt. Rückwärts geschriebene Wörter sind keine Treffer.</li>
+<li>Alle 8 Wörter stehen einzeln waagerecht. Jeder Buchstabe hat ein eigenes Kästchen.</li>
+<li>Nicht gefundene Wörter werden durch leere Kästchen dargestellt; gefundene Wörter werden vollständig aufgedeckt.</li>
 <li>Keine senkrechten Wörter und keine Kreuzungen.</li>
 </ul>
 </div>
 <div class="panel">
 <h2>1. Rätsel prüfen</h2>
-<p class="muted">Die zehn neuen Rätsel werden gegen sämtliche Regeln geprüft. Du kannst sie anschließend als JSON exportieren.</p>
+<p class="muted">Die Rätsel werden auf Buchstaben, Wortanzahl, Längenverteilung und Buchstabenhäufigkeit geprüft. Die sprachliche Gültigkeit muss zusätzlich anhand der deutschen Wortliste kontrolliert werden.</p>
 <div class="controls"><button id="validate">10 Rätsel prüfen</button><button id="export" disabled>Geprüfte Rätsel exportieren (.json)</button></div>
 <div id="status" class="status muted">Bereit zur Prüfung.</div>
 </div>
@@ -49,10 +51,14 @@ function counts(value){const out={};for(const ch of value)out[ch]=(out[ch]||0)+1
 function canForm(word,wheel){const have=counts(wheel),need=counts(word);return Object.entries(need).every(([ch,n])=>(have[ch]||0)>=n);}
 function validatePuzzle(p){
  const lengths=p.words.map(w=>w.length);
- return p.letters.length===10&&p.words.length===12&&new Set(p.words).size===12&&
- lengths.filter(n=>n>=7&&n<=10).length===3&&
- lengths.filter(n=>n>=5&&n<=6).length===5&&
- lengths.filter(n=>n>=2&&n<=4).length===4&&
+ const validLetters=typeof p.letters==='string'&&/^[A-Z]{10}$/.test(p.letters);
+ const validWords=Array.isArray(p.words)&&p.words.every(w=>typeof w==='string'&&/^[A-Z]{3,8}$/.test(w));
+ return validLetters&&validWords&&p.words.length===8&&new Set(p.words).size===8&&
+ lengths.filter(n=>n===3).length===1&&
+ lengths.filter(n=>n===4).length===2&&
+ lengths.filter(n=>n===5).length===2&&
+ lengths.filter(n=>n===6).length===2&&
+ lengths.filter(n=>n===7||n===8).length===1&&
  p.words.every(w=>canForm(w,p.letters));
 }
 function render(){
@@ -69,7 +75,7 @@ function render(){
  });
 }
 function validateAll(){
- const failures=PUZZLES.map((p,i)=>validatePuzzle(p)?null:'Rätsel '+(i+1)+' erfüllt die Regeln nicht.').filter(Boolean);
+ const failures=PUZZLES.map((p,i)=>validatePuzzle(p)?null:'Rätsel '+(i+1)+' erfüllt die aktuellen technischen Regeln nicht (10 A–Z-Buchstaben, 8 Wörter und korrekte Längenverteilung).' ).filter(Boolean);
  validated=failures.length?[]:PUZZLES.map(p=>({letters:[...p.letters],words:[...p.words]}));
  render();$('export').disabled=!validated.length;
  $('status').innerHTML=failures.length?'<span class="bad">'+failures.join(' ')+'</span>':'<span class="good">Alle 10 Rätsel erfüllen die Regeln: je 10 Radbuchstaben und 12 Wörter (3 lang, 5 mittel, 4 kurz).</span>';
