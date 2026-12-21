@@ -51,14 +51,14 @@ let wordlistReady=false;
 // Konservativer Wortfilter: Treffer werden bereits beim Laden ausgeschlossen.
 // Teilstrings erfassen auch viele Zusammensetzungen und Flexionsformen.
 const BLOCKED_WORD_PARTS = [
- 'arsch','anal','bastard','bimbo','bums',' bitch','bitch','bonze',
+ 'arsch','bastard','bimbo','bums','bitch',
  'drecksau','fick','fotz','flitt','hackfress','hure','hurensohn',
  'kanak','kampflesb','kack','lümmel','milf','möse','muschi','neger',
  'nigger','nutte','onan','orgasm','penis','pimmel','piss','pisser',
  'popel','popp','porno','scheiss','schiss','schlampe','schwanz',
  'schwucht','titt','wichs','wixer','wixx','vögel','voegel',
- 'spast','missgeburt','untermensch','mongo','transe','tussi','zicke',
- 'flittchen','geil'
+ 'spast','missgeburt','untermensch','transe','tussi','zicke',
+ 'flittchen'
 ];
 const $=id=>document.getElementById(id);
 function isFamilyFriendlyWord(word){
