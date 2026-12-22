@@ -5536,7 +5536,7 @@
             const storage = document.body.classList.contains('stream-mode') ? sessionStorage : localStorage;
             streamUsername = (storage.getItem('playfinity_tiktok_username_v1') || '').trim().replace(/^@/, '').toLowerCase();
           } catch (_) {}
-          if (streamUsername === 'danny_rhm') {
+          if (streamUsername === 'danny_rhm' || streamUsername === 'blackangel16051983') {
             const now = Date.now();
             if (now - (PlayfinityPlayerPresence.lastDodoAt || 0) >= 6000) {
               PlayfinityPlayerPresence.lastDodoAt = now;
