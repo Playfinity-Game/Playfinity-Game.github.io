@@ -1,0 +1,50 @@
+name: Download Twemoji assets for Guessmoji
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/download-twemoji.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Twemoji v17.0.3
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 \
+            https://github.com/jdecked/twemoji/archive/refs/tags/v17.0.3.tar.gz \
+            -o /tmp/twemoji.tar.gz
+          mkdir -p /tmp/twemoji-src
+          tar -xzf /tmp/twemoji.tar.gz -C /tmp/twemoji-src --strip-components=1
+          test -d /tmp/twemoji-src/assets/svg
+          mkdir -p assets/guessmoji/twemoji/svg
+          cp /tmp/twemoji-src/assets/svg/*.svg assets/guessmoji/twemoji/svg/
+          cp /tmp/twemoji-src/LICENSE-GRAPHICS assets/guessmoji/twemoji/LICENSE-GRAPHICS
+          cp /tmp/twemoji-src/LICENSE assets/guessmoji/twemoji/LICENSE
+          cat > assets/guessmoji/twemoji/README.md <<'EOF'
+          # Twemoji assets for Guessmoji
+
+          - Upstream: https://github.com/jdecked/twemoji
+          - Version: 17.0.3
+          - Source directory: assets/svg
+          - Graphics license: CC BY 4.0 (see LICENSE-GRAPHICS)
+          - Twemoji code license: MIT (see LICENSE)
+
+          These SVG files are vendored locally so Guessmoji can display emoji consistently
+          across devices without depending on a third-party emoji CDN. The game renderer
+          has not been changed by this asset import.
+          EOF
+          echo "Imported $(find assets/guessmoji/twemoji/svg -maxdepth 1 -name '*.svg' | wc -l) SVG files"
+      - name: Commit Twemoji assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/guessmoji/twemoji
+          git commit -m "Add Twemoji 17.0.3 assets for Guessmoji"
+          git push
