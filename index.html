@@ -3938,6 +3938,59 @@
       roundOpen:false, scores:new Map(), solvedPlayers:new Set(), correctPlayers:new Map(), used:new Set(), autoNext:null,
       puzzles:[],
       normalize(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').toLocaleLowerCase('de-DE').replace(/[^a-z0-9]/g,'');},
+      renderEmojis(node,value){
+        node.replaceChildren();
+        const base='./assets/guessmoji/twemoji/svg/';
+        const appendText=text=>{if(text)node.appendChild(document.createTextNode(text));};
+        const renderText=text=>{
+          let graphemes=[];
+          if(typeof Intl!=='undefined'&&Intl.Segmenter){
+            graphemes=Array.from(new Intl.Segmenter('de',{granularity:'grapheme'}).segment(text),part=>part.segment);
+          }else{
+            const points=Array.from(text);
+            let regionalCount=0;
+            points.forEach(point=>{
+              const cp=point.codePointAt(0);
+              const regional=cp>=0x1f1e6&&cp<=0x1f1ff;
+              const previous=graphemes.length?Array.from(graphemes[graphemes.length-1]).pop():'';
+              const previousCp=previous?previous.codePointAt(0):0;
+              const joins=graphemes.length&&(cp===0x200d||previousCp===0x200d||cp===0xfe0f||cp===0x20e3||(cp>=0x1f3fb&&cp<=0x1f3ff)||(regional&&regionalCount%2===1));
+              if(joins)graphemes[graphemes.length-1]+=point;else graphemes.push(point);
+              regionalCount=regional?regionalCount+1:0;
+            });
+          }
+          graphemes.forEach(grapheme=>{
+            if(grapheme==='+'||/^\\s+$/.test(grapheme)){appendText(grapheme);return;}
+            const points=Array.from(grapheme);
+            const exact=points.map(char=>char.codePointAt(0).toString(16)).join('-');
+            const canonical=points.filter(char=>char.codePointAt(0)!==0xfe0f).map(char=>char.codePointAt(0).toString(16)).join('-');
+            const img=document.createElement('img');
+            img.className='guessmoji-twemoji';
+            img.alt=grapheme;
+            img.setAttribute('role','img');
+            img.draggable=false;
+            img.decoding='async';
+            img.loading='eager';
+            img.style.cssText='display:inline-block;width:1.45em;height:1.45em;object-fit:contain;vertical-align:-0.24em;margin:0 .025em;';
+            img.src=base+canonical+'.svg';
+            img.onerror=()=>{
+              if(exact!==canonical&&!img.dataset.exactTried){img.dataset.exactTried='1';img.src=base+exact+'.svg';return;}
+              img.replaceWith(document.createTextNode(grapheme));
+            };
+            node.appendChild(img);
+          });
+        };
+        String(value||'').split(/(\\[ESEL\\]|\\[TISCH\\])/g).forEach(part=>{
+          if(part==='[ESEL]'||part==='[TISCH]'){
+            const img=document.createElement('img');
+            img.className='guessmoji-custom-emoji';
+            img.alt=part==='[ESEL]'?'Esel':'Tisch';
+            img.src=part==='[ESEL]'?'./assets/guessmoji-esel.svg':'./assets/guessmoji-tisch.svg';
+            img.decoding='async';
+            node.appendChild(img);
+          }else renderText(part);
+        });
+      },
       async loadPuzzles(){
         try {
           const response = await fetch('./guessmoji-puzzles.json', {cache:'no-store'});
@@ -4032,7 +4085,7 @@
         marker.style.color=level==='extrem'?'#ff4d8d':level==='schwer'?'#ff9cbd':'#9aa4c7';
         marker.hidden=false;
         const emojiNode=document.getElementById('guessmoji-emojis');
-        if(this.current.emojis.includes('[ESEL]')||this.current.emojis.includes('[TISCH]')){const safe=this.current.emojis.split(/(\\[ESEL\\]|\\[TISCH\\])/g).map(part=>part.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])));emojiNode.innerHTML=safe.map(part=>part==='[ESEL]'?'<img class="guessmoji-custom-emoji" src="./assets/guessmoji-esel.svg" alt="Esel">':part==='[TISCH]'?'<img class="guessmoji-custom-emoji" src="./assets/guessmoji-tisch.svg" alt="Tisch">':part).join('');}else{emojiNode.textContent=this.current.emojis;}
+        this.renderEmojis(emojiNode,this.current.emojis);
         this.updateTimer();
         document.getElementById('guessmoji-input').disabled=false;
         document.getElementById('guessmoji-guesses').innerHTML='';
