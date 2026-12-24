@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070814">
+<title>PLAYFINITY – Gewinn-Sound Test</title>
+<style>
+:root{color-scheme:dark;--cyan:#00f0ff;--pink:#ff007f;--purple:#b026ff;--green:#00ff9d;--gold:#ffd000;--bg:#070814;--muted:#9aa3c7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 15% 15%,rgba(176,38,255,.2),transparent 38%),radial-gradient(circle at 85% 85%,rgba(0,240,255,.16),transparent 42%),var(--bg);color:#f4f6ff;font:16px system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(620px,100%);text-align:center}
+.kicker{color:var(--cyan);font-size:.75rem;font-weight:900;letter-spacing:.22em}
+h1{margin:8px 0 6px;font-size:clamp(2rem,8vw,3.3rem);font-weight:1000;letter-spacing:.04em;background:linear-gradient(90deg,var(--cyan),#fff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:var(--muted);line-height:1.55}
+.stage{position:relative;min-height:240px;margin:26px 0 20px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(0,240,255,.28);border-radius:22px;background:linear-gradient(145deg,rgba(0,240,255,.07),rgba(176,38,255,.08)),rgba(12,15,37,.85);box-shadow:0 0 35px rgba(0,240,255,.08),inset 0 0 35px rgba(176,38,255,.06)}
+.win{opacity:.18;transform:scale(.82);transition:transform .35s cubic-bezier(.2,1.5,.4,1),opacity .25s}
+.win strong{display:block;font-size:clamp(2.5rem,11vw,4.7rem);font-weight:1000;letter-spacing:.04em;text-shadow:0 0 18px rgba(0,240,255,.55),0 0 36px rgba(255,0,127,.3)}
+.win span{display:block;margin-top:8px;color:var(--gold);font-weight:900;letter-spacing:.2em}
+.stage.playing .win{opacity:1;transform:scale(1)}
+.stage.playing{animation:glow 1.7s ease-out}
+@keyframes glow{0%{box-shadow:0 0 0 rgba(0,240,255,0)}35%{box-shadow:0 0 55px rgba(0,240,255,.25),inset 0 0 45px rgba(255,0,127,.14)}100%{box-shadow:0 0 25px rgba(0,240,255,.08)}}
+button{width:100%;min-height:54px;margin:7px 0;border:1px solid rgba(0,240,255,.65);border-radius:13px;padding:13px 18px;background:linear-gradient(100deg,rgba(0,240,255,.17),rgba(176,38,255,.2),rgba(255,0,127,.15));color:#fff;font-size:1rem;font-weight:900;cursor:pointer;box-shadow:0 0 18px rgba(0,240,255,.08)}
+button:active{transform:scale(.985)}
+button.secondary{min-height:46px;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.05);font-size:.9rem}
+.controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto;color:var(--muted);font-size:.88rem}
+.controls input{accent-color:var(--cyan);width:18px;height:18px}
+.note{font-size:.78rem;color:#7781a7;margin-top:18px}
+.confetti{position:absolute;top:-16px;width:9px;height:15px;opacity:0;pointer-events:none}
+.stage.playing .confetti{animation:fall 1.45s ease-out forwards}
+@keyframes fall{0%{opacity:0;transform:translateY(-10px) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translateY(270px) rotate(620deg)}}
+</style>
+</head>
+<body>
+<main>
+ <div class="kicker">PLAYFINITY • AUDIO LAB</div>
+ <h1>GEWINN-SOUND</h1>
+ <p>Ein eigener kurzer Arcade-Siegessound – direkt im Browser erzeugt, ohne externe Audiodatei oder fremde Musik.</p>
+ <section class="stage" id="stage" aria-live="polite">
+  <div class="win"><strong>GEWONNEN!</strong><span>★ LEVEL CLEAR ★</span></div>
+ </section>
+ <button id="playBoth" type="button">▶ Gewinn-Animation + Sound testen</button>
+ <button id="playSound" class="secondary" type="button">♪ Nur den Sound anhören</button>
+ <label class="controls"><input id="soundEnabled" type="checkbox" checked> Sound eingeschaltet</label>
+ <p class="note">Hinweis: Der Ton startet erst nach einem Klick – so funktionieren auch die Audio-Regeln von Handy-Browsern.</p>
+</main>
+<script>
+(()=>{
+ const stage=document.getElementById('stage');
+ const enabled=document.getElementById('soundEnabled');
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ let context=null;
+ function tone(frequency,start,duration,volume,wave='sine'){
+   const osc=context.createOscillator(),gain=context.createGain();
+   osc.type=wave;osc.frequency.setValueAtTime(frequency,start);
+   gain.gain.setValueAtTime(0.0001,start);
+   gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),start+.025);
+   gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+   osc.connect(gain);gain.connect(context.destination);
+   osc.start(start);osc.stop(start+duration+.03);
+ }
+ async function playSound(){
+   if(!enabled.checked)return;
+   if(!AudioContextClass){alert('Dieser Browser unterstützt leider keine Web-Audio-Ausgabe.');return;}
+   context=context||new AudioContextClass();
+   if(context.state==='suspended')await context.resume();
+   const now=context.currentTime;
+   // Originale, kurze Vier-Ton-Siegesfanfare mit weichem Bass und Glitzer-Obertönen.
+   const notes=[523.25,659.25,783.99,1046.5];
+   notes.forEach((f,i)=>{
+     const at=now+i*.19;
+     tone(f,at,.48,.12,'triangle');
+     tone(f*2,at+.018,.28,.025,'sine');
+   });
+   tone(130.81,now,.72,.09,'sine');
+   tone(196,now+.22,.62,.055,'triangle');
+ }
+ function animate(){
+   stage.classList.remove('playing');void stage.offsetWidth;stage.classList.add('playing');
+   stage.querySelectorAll('.confetti').forEach(el=>el.remove());
+   for(let i=0;i<30;i++){
+     const bit=document.createElement('i');bit.className='confetti';
+     bit.style.left=(Math.random()*100)+'%';
+     bit.style.background=['#00f0ff','#ff007f','#b026ff','#ffd000','#00ff9d'][i%5];
+     bit.style.animationDelay=(Math.random()*.32)+'s';
+     stage.appendChild(bit);
+   }
+   window.setTimeout(()=>stage.classList.remove('playing'),1900);
+ }
+ document.getElementById('playBoth').addEventListener('click',()=>{animate();playSound();});
+ document.getElementById('playSound').addEventListener('click',playSound);
+})();
+</script>
+</body>
+</html>
