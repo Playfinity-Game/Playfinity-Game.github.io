@@ -103,14 +103,8 @@ button:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.12)}
 <section id="dashboard" class="hidden">
 <div class="panel"><div class="row"><div><h2 style="margin:0">Kontrollzentrum</h2><p class="muted" style="margin:6px 0 0">Angemeldet · Testmodus</p></div><button id="logout" class="secondary">Ausloggen</button></div></div>
 <div class="panel"><div class="row"><h3>Spielzeit-Statistik</h3><span id="metricsState" class="pill">Lädt …</span></div><h4 style="margin:12px 0 6px;color:#b7a3ff">📊 Gesamt seit letztem Serverstart</h4><div class="grid"><div><small class="muted">Seitenaufrufe gesamt</small><h2 id="mViews">–</h2></div><div><small class="muted">Besucher gesamt</small><h2 id="mVisitors">–</h2></div><div><small class="muted">Gesamte Spielzeit</small><h2 id="mTotal">–</h2></div><div><small class="muted">Ø Spielzeit / Besuch</small><h2 id="mAverage">–</h2></div><div><small class="muted">Aktive Sitzungen</small><h2 id="mActive">–</h2></div><div><small class="muted">Längste Sitzung gesamt</small><h2 id="mLongest">–</h2></div></div><h4 style="margin:20px 0 6px;color:#b7a3ff">☀️ Heute · <span id="mDay">–</span></h4><div class="grid"><div><small class="muted">Seitenaufrufe heute</small><h2 id="mTodayViews">–</h2></div><div><small class="muted">Besucher heute</small><h2 id="mTodayVisitors">–</h2></div><div><small class="muted">Spielzeit heute</small><h2 id="mTodayTotal">–</h2></div><div><small class="muted">Ø Spielzeit / Besuch heute</small><h2 id="mTodayAverage">–</h2></div><div><small class="muted">Längste Sitzung heute</small><h2 id="mTodayLongest">–</h2></div></div></div>
-<div class="panel"><div class="row"><h3>Not-Aus</h3><span id="stopState" class="pill bad">Aktiv – gesperrt</span></div><div class="row"><button id="stop" class="danger">NOT-AUS aktivieren</button><button id="reenable" class="good">Testmodus freigeben</button></div></div>
-<div class="panel"><h3>Troll-Aktionen</h3><div class="grid">
-<button class="action" data-action="shake">📳 Bildschirm wackeln</button>
-<button class="action" data-action="flip">🙃 Spiel umdrehen</button>
-<button class="action" data-action="confetti">🎉 Konfetti-Explosion<small>Simulierter Effekt</small></button>
-<button class="action" data-action="freeze">🧊 Spiel einfrieren / freigeben<small>Simulierter Effekt</small></button>
-<button class="action" data-action="message">💬 Lustige Nachricht<small>Simulierter Effekt</small></button>
-</div><div id="message" role="status" aria-live="polite"></div></div>
+<div class="panel"><div class="row"><h3>Not-Aus</h3><span id="stopState" class="pill bad">Aktiv – gesperrt</span></div><div class="row"><button id="stop" class="danger">NOT-AUS aktivieren</button><button id="reenable" class="good">Testmodus freigeben</button></div><div id="message" role="status" aria-live="polite"></div></div>
+
 
 <div class="panel"><div class="row"><h3>⚔️ Aktuelle Battle-Lösungen</h3><span id="battleSolutionCount" class="pill">0 Battles</span></div><div id="battleSolutions"><p class="muted">Keine aktiven Battles.</p></div></div>
 <div class="panel"><div class="row"><h3>🔐 Aktuelle Spiellösungen</h3><span id="solutionCount" class="pill">0 Lösungen</span></div><div id="activeSolutions"><p class="muted">Noch keine aktive Lösung empfangen.</p></div></div>
