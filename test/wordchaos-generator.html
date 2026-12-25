@@ -37,7 +37,7 @@ button:disabled{opacity:.5;cursor:not-allowed}.controls{display:flex;gap:10px;fl
 </div>
 <div class="panel">
 <h2>1. Rätsel prüfen</h2>
-<p class="muted">Der Generator lädt eine allgemeine Wortspielliste (3–7 Buchstaben) und filtert einige bekannte Schimpfwörter sowie diskriminierende Begriffe. Die Quelle enthält nachweislich auch seltene, zweifelhafte oder fehlerhafte Einträge. Deshalb sind erzeugte Rätsel NICHT sprachlich freigegeben und müssen vor dem Einsatz einzeln redaktionell geprüft werden.</p>
+<p class="muted">Die Wortbasis wurde aus der CC0-Wortliste „spielwoerter“ erstellt (mindestens drei Wörterbuchquellen, A–Z, 3–7 Buchstaben); Abkürzungen, Eigennamen, Fachbegriffe und problematische Begriffe wurden zusätzlich herausgefiltert. Der Generator prüft Buchstabenhäufigkeit und Längenverteilung automatisch. Ungewöhnliche Wörter bitte vor Veröffentlichung redaktionell gegenlesen.</p>
 <div class="controls"><button id="generate" disabled>100 neue Rätsel aus Wortliste erstellen</button><button id="validate" disabled>Rätsel prüfen</button><button id="export" disabled>Geprüfte Rätsel exportieren (.json)</button></div>
 <div id="status" class="status muted">Deutsche Wortliste wird geladen …</div>
 </div>
@@ -106,37 +106,39 @@ function pickWords(wheel, length, count, used){
  const matches=(WORDS_BY_LENGTH[length]||[]).filter(w=>!used.has(w)&&canForm(w,wheel));
  return shuffle(matches).slice(0,count);
 }
-function makePuzzle(){
+function makePuzzle(usedBases=new Set()){
  const bases=shuffle(WORDS_BY_LENGTH[7]||[]);
- for(const base of bases.slice(0,350)){
+ for(const base of bases){
+  if(usedBases.has(base))continue;
   const wheel=base.split('');
-  const letters=[...base];
-  for(let i=0;i<3;i++) wheel.push(letters[Math.floor(Math.random()*letters.length)]);
-  const used=new Set([base]);
-  const words=[...pickWords(wheel.join(''),3,1,used)];
-  if(words.length!==1)continue;words.forEach(w=>used.add(w));
-  let ok=true;
-  for(const len of [4,5,6]){
-   const found=pickWords(wheel.join(''),len,2,used);
-   if(found.length!==2){ok=false;break;}
+  for(let i=0;i<3;i++)wheel.push(base[Math.floor(Math.random()*base.length)]);
+  const letters=wheel.join(''),used=new Set([base]),words=[];
+  let found=pickWords(letters,3,1,used);
+  if(found.length!==1)continue;
+  found.forEach(w=>{used.add(w);words.push(w);});
+  let valid=true;
+  for(const [length,count] of [[4,2],[5,2],[6,2]]){
+   found=pickWords(letters,length,count,used);
+   if(found.length!==count){valid=false;break;}
    found.forEach(w=>{used.add(w);words.push(w);});
   }
-  if(ok){words.push(base);return {letters:wheel.join(''),words};}
+  if(valid){words.push(base);return {letters,words};}
  }
  return null;
 }
 function generateAll(){
  if(!wordlistReady)return;
- const made=[];
- for(let i=0;i<100;i++){
-  let puzzle=null;
-  for(let attempt=0;attempt<30&&!puzzle;attempt++)puzzle=makePuzzle();
+ const made=[],usedBases=new Set(),signatures=new Set();
+ for(let attempts=0;attempts<3000&&made.length<100;attempts++){
+  const puzzle=makePuzzle(usedBases);
   if(!puzzle)break;
-  made.push(puzzle);
+  const signature=puzzle.letters+'|'+puzzle.words.join(',');
+  if(signatures.has(signature))continue;
+  made.push(puzzle);usedBases.add(puzzle.words[7]);signatures.add(signature);
  }
  PUZZLES=made;
  validateAll();
- if(made.length!==10)$('status').innerHTML='<span class="bad">Nur '+made.length+' von 100 Rätseln konnten aus der Wortliste zusammengestellt werden. Bitte erneut versuchen.</span>';
+ if(made.length!==100)$('status').innerHTML='<span class="bad">Nur '+made.length+' von 100 Rätseln konnten erstellt werden. Bitte erneut versuchen.</span>';
 }
 async function loadWordlist(){
  try{
