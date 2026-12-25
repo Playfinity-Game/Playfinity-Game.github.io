@@ -3272,7 +3272,7 @@
       },
       started:false,
       shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;},
-      nextPuzzle(){this.puzzleIndex=(this.puzzleIndex+1)%this.puzzles.length;this.reset();},
+      nextPuzzle(){this.puzzleIndex++;if(this.puzzleIndex>=this.puzzles.length){this.puzzles=this.shuffle([...this.puzzles]);this.puzzleIndex=0;}this.reset();},
       reset(){
         this.started=true;this.letters=[...this.puzzles[this.puzzleIndex].letters];this.words=this.puzzles[this.puzzleIndex].words;
         this.selected=[];this.found.clear();this.completed=false;this.hinted.clear();
