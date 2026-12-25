@@ -73,6 +73,28 @@ button:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.12)}
 @media(max-width:760px){body{padding:16px 10px}.panel{padding:14px;margin:10px 0}#dashboard>.panel:first-child{position:static}.streamer-card{grid-template-columns:1fr}.streamer-actions{justify-content:flex-start}.streamer-actions button{font-size:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.brand{text-align:center}.grid>div{padding:10px}.grid h2{font-size:18px}.player-columns{grid-template-columns:1fr}}
 
+
+/* Kompakte Sitzungen und Troll-Effekt-Overlay */
+.player-session{display:flex;align-items:center;gap:10px;padding:9px 2px}
+.player-session .player-avatar{width:30px;height:30px;flex-basis:30px;font-size:12px}
+.player-session .player-meta strong{font-size:13px}
+.player-session .player-meta small{font-size:11px}
+.streamer-card{grid-template-columns:minmax(210px,.8fr) minmax(0,1fr)}
+.streamer-actions{justify-content:flex-end;align-items:center}
+.streamer-actions .effects-open{font-weight:700;background:linear-gradient(135deg,#5945a7,#334b78);border:1px solid #9a83ee;color:#fff;padding:10px 14px;font-size:12px}
+.effects-dialog{width:min(560px,calc(100vw - 28px));max-height:min(80vh,720px);padding:22px;border:1px solid #8e7ae866;border-radius:20px;background:linear-gradient(145deg,#17233c,#0b1222);color:var(--text);box-shadow:0 28px 100px #000b}
+.effects-dialog::backdrop{background:#030712bb;backdrop-filter:blur(7px)}
+.effects-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.effects-dialog-head h2{margin:2px 0 4px;font-size:23px}
+.effects-dialog-head p{margin:0}
+.effects-eyebrow{font-size:10px;letter-spacing:.18em;color:#b9a8ff;font-weight:800}
+.effects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.effect-tile{min-height:62px;padding:10px 8px;border:1px solid #3b4b6c;border-radius:12px;background:#1a2a46;color:#f4f6ff;font-size:12px;line-height:1.3}
+.effect-tile:disabled{opacity:.45}
+.effect-tile:not(:disabled):hover{background:#354a70;border-color:#a78bfa}
+.effects-footnote{font-size:11px;color:#91a1bd;margin:16px 0 0}
+@media(max-width:620px){.streamer-card{grid-template-columns:1fr}.streamer-actions{justify-content:flex-start}.effects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.effects-dialog{padding:16px}}
+
 </style></head>
 <body><main>
 <header class="brand"><h1>PLAYFINITY</h1><p>TROLL ADMIN CONTROL</p></header>
@@ -96,6 +118,11 @@ button:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.12)}
 <div class="panel"><div class="row"><h3>🎮 Live-Spieler</h3><span id="playerCount" class="pill">0 aktiv</span></div><p class="note">Getrennt nach App und Browser · Live aktualisiert</p><div class="player-columns"><section class="player-column"><div class="row"><h4>📱 APP <span id="appPlayerCount" class="pill">0</span></h4></div><div id="appPlayers"><p class="muted">Keine App-Spieler.</p></div></section><section class="player-column"><div class="row"><h4>🌐 BROWSER <span id="browserPlayerCount" class="pill">0</span></h4></div><div id="browserPlayers"><p class="muted">Keine Browser-Spieler.</p></div></section></div></div>
 
 </section></main>
+<dialog id="streamerEffectsDialog" class="effects-dialog" aria-labelledby="effectsDialogTitle">
+ <div class="effects-dialog-head"><div><p class="effects-eyebrow">PLAYFINITY · LIVE CONTROL</p><h2 id="effectsDialogTitle">Troll-Effekte</h2><p id="effectsDialogSubtitle" class="muted"></p></div><button id="closeEffectsDialog" class="secondary" type="button" aria-label="Schließen">✕</button></div>
+ <div id="streamerEffectsGrid" class="effects-grid"></div>
+ <p class="effects-footnote">Wähle einen Effekt. Das Fenster schließt sich danach automatisch.</p>
+</dialog>
 <script>
 const $=s=>document.querySelector(s);let stopped=true;
 async function api(path,method='GET',body){const r=await fetch(path,{method,credentials:'same-origin',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined});let data={};try{data=await r.json()}catch{}if(!r.ok)throw new Error(data.error||'Anfrage fehlgeschlagen');return data}
@@ -106,6 +133,21 @@ const trollLabels={shake:'📳 Wackeln',confetti:'🎉 Konfetti',glitch:'🌀 Gl
 const streamerTrollLabels={shake:'📳 Wackeln',confetti:'🎉 Konfetti',glitch:'🌀 Glitch',fog:'🌫️ Nebel',invert:'🙃 Umkehren',pixel:'🟪 Pixel-Chaos',spin:'🌀 Drehwurm',ice:'🧊 Eiszeit',static:'📺 TV-Störung',googly:'👀 Glubschaugen',blackangel:'👑 ALBO – GIF-TROLL'};
 async function trollStreamer(username,action,button){button.disabled=true;try{const result=await api('/admin/streamer-action','POST',{username,action});$('#message').textContent='Effekt '+streamerTrollLabels[action]+' an @'+username+' gesendet ('+result.delivered+' Spielverbindung(en)).'}catch(error){$('#message').textContent=error.message}finally{button.disabled=stopped}}
 
+let selectedStreamer=null;
+function openStreamerEffects(username){
+ selectedStreamer=username;
+ $('#effectsDialogTitle').textContent='Troll-Effekte';
+ $('#effectsDialogSubtitle').textContent='Ziel: @'+username;
+ const grid=$('#streamerEffectsGrid');grid.innerHTML='';
+ for(const [action,label] of Object.entries(streamerTrollLabels)){
+  const button=document.createElement('button');button.type='button';button.className='effect-tile';button.textContent=label;button.disabled=stopped;
+  button.addEventListener('click',async()=>{button.disabled=true;try{const result=await api('/admin/streamer-action','POST',{username:selectedStreamer,action});$('#message').textContent='Effekt '+label+' an @'+selectedStreamer+' gesendet ('+result.delivered+' Spielverbindung(en)).';$('#streamerEffectsDialog').close()}catch(error){$('#message').textContent=error.message;button.disabled=stopped}});
+  grid.append(button);
+ }
+ const dialog=$('#streamerEffectsDialog');if(!dialog.open)dialog.showModal();
+}
+$('#closeEffectsDialog').addEventListener('click',()=>$('#streamerEffectsDialog').close());
+$('#streamerEffectsDialog').addEventListener('click',event=>{if(event.target===$('#streamerEffectsDialog'))$('#streamerEffectsDialog').close()});
 async function trollPlayer(playerId,action,button,prize){button.disabled=true;try{await api('/admin/troll-player','POST',{playerId,action,...(prize?{prize}: {})});$('#message').textContent=action==='washer'?'Gewinn-Troll „'+(prize||'Waschmaschine')+'“ wurde gesendet.':'Effekt '+trollLabels[action]+' wurde gezielt gesendet.'}catch(error){$('#message').textContent=error.message}finally{button.disabled=stopped}}
 function renderBattleSolutions(battles){
  const root=$('#battleSolutions');const items=(battles||[]);$('#battleSolutionCount').textContent=items.length+' Battle(s)';root.innerHTML='';
@@ -129,27 +171,13 @@ function renderPlayers(players){
   const root=$(rootId);root.innerHTML='';
   if(!items.length){root.innerHTML='<p class="muted">Aktuell niemand online.</p>';return}
   for(const player of items){
-   const row=document.createElement('article');row.className='player-card';
-   const head=document.createElement('div');head.className='player-head';
+   const row=document.createElement('article');row.className='player-card player-session';
    const avatar=document.createElement('div');avatar.className='player-avatar';avatar.textContent=String(player.name||'P').replace(/^@/,'').slice(0,1).toUpperCase();
    const info=document.createElement('div');info.className='player-meta';
    const name=document.createElement('strong');name.textContent=player.name||'Gastspieler';
    const game=gameLabels[player.game]||player.game||'Unbekannt';
    const details=document.createElement('small');details.textContent=game+' · '+(player.streamerUsername?'@'+player.streamerUsername:'Gast')+' · '+(player.active?'aktiv':'Hintergrund')+' · online '+onlineDuration(player.connectedAt);
-   info.append(name,details);head.append(avatar,info);row.append(head);
-   const actions=document.createElement('div');actions.className='player-actions';
-   for(const [action,label] of Object.entries(trollLabels)){
-    const button=document.createElement('button');button.type='button';button.className='secondary nudge';button.textContent=label;button.dataset.playerAction=action;button.disabled=stopped;button.title=label+' bei '+(player.name||'Spieler');
-    button.addEventListener('click',()=>trollPlayer(player.playerId,action,button));actions.append(button);
-   }
-   const prizeTools=document.createElement('div');prizeTools.className='player-actions';
-   const prizeSelect=document.createElement('select');prizeSelect.className='secondary nudge';prizeSelect.setAttribute('aria-label','Gewinn auswählen');
-   [['🧺 PLAYFINITY TURBO 9000','Waschmaschine'],['📱 iPhone','iPhone'],['🚗 Ferrari','Ferrari'],['🎮 PlayStation 5','PlayStation 5'],['💰 1 Million Euro','1 Million Euro'],['🏝️ Luxusurlaub','Luxusurlaub'],['🎁 Eigener Gewinn','custom']].forEach(([label,value])=>{const option=document.createElement('option');option.value=value;option.textContent=label;prizeSelect.append(option)});
-   const custom=document.createElement('input');custom.type='text';custom.maxLength=80;custom.placeholder='Eigener Gewinn …';custom.hidden=true;custom.style.cssText='max-width:130px;padding:6px 8px;font-size:11px';
-   prizeSelect.addEventListener('change',()=>{custom.hidden=prizeSelect.value!=='custom';if(!custom.hidden)custom.focus()});
-   const prizeButton=document.createElement('button');prizeButton.type='button';prizeButton.className='secondary nudge';prizeButton.textContent='🎁 Gewinn senden';prizeButton.dataset.prizeAction='true';prizeButton.disabled=stopped;
-   prizeButton.addEventListener('click',()=>{const prize=prizeSelect.value==='custom'?custom.value.trim():prizeSelect.value;if(!prize){$('#message').textContent='Bitte einen eigenen Gewinn eingeben.';custom.focus();return}trollPlayer(player.playerId,'washer',prizeButton,prize)});
-   prizeTools.append(prizeSelect,custom,prizeButton);actions.append(prizeTools);row.append(actions);root.append(row);
+   info.append(name,details);row.append(avatar,info);root.append(row);
   }
  }
  fill('#appPlayers',app);fill('#browserPlayers',browser);
@@ -160,30 +188,25 @@ function mergeStreamerConnections(connections, players){
  for(const item of connections||[]){
   const username=String(item.username||"").trim().replace(/^@/,"");
   if(!username) continue;
-  const key=username.toLowerCase();
+  const key=username.toLocaleLowerCase("de");
   const existing=groups.get(key);
   if(!existing){
-   groups.set(key,{...item,username,connectedPlayers:Number(item.connectedPlayers||0),chatEventsReceived:Number(item.chatEventsReceived||0),chatEventsForwarded:Number(item.chatEventsForwarded||0),chatClientDeliveries:Number(item.chatClientDeliveries||0)});
+   groups.set(key,{...item,username,connectionCount:1,connectedPlayers:Number(item.connectedPlayers||0),chatEventsReceived:Number(item.chatEventsReceived||0),chatEventsForwarded:Number(item.chatEventsForwarded||0),chatClientDeliveries:Number(item.chatClientDeliveries||0)});
    continue;
   }
+  existing.connectionCount++;
   existing.connectedPlayers+=Number(item.connectedPlayers||0);
   existing.chatEventsReceived+=Number(item.chatEventsReceived||0);
   existing.chatEventsForwarded+=Number(item.chatEventsForwarded||0);
   existing.chatClientDeliveries+=Number(item.chatClientDeliveries||0);
-  const oldTime=Date.parse(existing.lastEventAt||0)||0;
-  const newTime=Date.parse(item.lastEventAt||0)||0;
-  if(newTime>=oldTime){
-   for(const field of ["lastEventAt","lastEventType","lastChatAt","lastConnectorError","lastConnectorErrorAt","viewerCount"]) {
-    if(item[field]!==undefined&&item[field]!==null) existing[field]=item[field];
-   }
-  } else if(existing.viewerCount==null&&item.viewerCount!=null) existing.viewerCount=item.viewerCount;
+  const oldTime=Date.parse(existing.lastEventAt||0)||0,newTime=Date.parse(item.lastEventAt||0)||0;
+  if(newTime>=oldTime) for(const field of ["lastEventAt","lastEventType","lastChatAt","lastConnectorError","lastConnectorErrorAt","viewerCount"]) if(item[field]!==undefined&&item[field]!==null) existing[field]=item[field];
  }
  for(const player of players||[]){
   const rawName=player.streamerUsername||(String(player.name||"").startsWith("@")?player.name:"");
-  const username=String(rawName).trim().replace(/^@/,"");
-  const key=username.toLowerCase();
-  if(!username||groups.has(key)) continue;
-  groups.set(key,{username,connectedPlayers:1,viewerCount:null,chatEventsReceived:0,chatEventsForwarded:0,chatClientDeliveries:0});
+  const username=String(rawName).trim().replace(/^@/,""),key=username.toLocaleLowerCase("de");
+  if(!username||groups.has(key))continue;
+  groups.set(key,{username,connectionCount:0,connectedPlayers:1,viewerCount:null,chatEventsReceived:0,chatEventsForwarded:0,chatClientDeliveries:0});
  }
  return [...groups.values()].sort((a,b)=>a.username.localeCompare(b.username,"de"));
 }
@@ -192,7 +215,7 @@ async function refreshLive(){
   const data=await api('/admin/live-connections');
   const players=data.players||[];
   const rows=mergeStreamerConnections(Array.isArray(data.connections)?data.connections:[],players);
-  $('#liveCount').textContent=rows.length+' Streamer';
+  $('#liveCount').textContent=rows.length+' Streamer · '+rows.reduce((n,x)=>n+Number(x.connectionCount||0),0)+' Verbindungen';
   const root=$('#liveConnections');root.innerHTML='';
   if(!rows.length){root.innerHTML='<p class="muted">Noch keine aktiven LIVE-Verbindungen.</p>'}
   else for(const item of rows){
@@ -206,13 +229,11 @@ async function refreshLive(){
    if(item.lastConnectorError)lines.push('Verbindungsfehler: '+item.lastConnectorError+' · '+diagnosticTime(item.lastConnectorErrorAt));
    details.textContent=lines.join('\n');info.append(title,details);
    const actions=document.createElement('div');actions.className='streamer-actions';
+   const openEffects=document.createElement('button');openEffects.className='secondary effects-open';openEffects.type='button';openEffects.textContent='🎭 Troll-Effekte · '+Object.keys(streamerTrollLabels).length;
+   openEffects.addEventListener('click',()=>openStreamerEffects(item.username));
    const nudge=document.createElement('button');nudge.className='secondary nudge';nudge.textContent='👀 Anstupsen';
    nudge.addEventListener('click',async()=>{nudge.disabled=true;try{const result=await api('/admin/nudge','POST',{username:item.username});$('#message').textContent=result.delivered?'Hinweis an @'+item.username+' gesendet.':'Für @'+item.username+' ist gerade kein Spiel-Fenster verbunden.'}catch(error){$('#message').textContent=error.message}finally{nudge.disabled=false}});
-   actions.append(nudge);
-   for(const [action,label] of Object.entries(streamerTrollLabels)){
-    const effect=document.createElement('button');effect.className='secondary nudge';effect.textContent=label;effect.dataset.streamerAction=action;effect.disabled=stopped;effect.title=label+' bei @'+item.username;
-    effect.addEventListener('click',()=>trollStreamer(item.username,action,effect));actions.append(effect);
-   }
+   actions.append(openEffects,nudge);
    row.append(info,actions);root.appendChild(row);
   }
   renderPlayers(players);renderBattleSolutions(data.battles);
