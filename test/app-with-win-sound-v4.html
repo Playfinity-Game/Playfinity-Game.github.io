@@ -3268,7 +3268,7 @@
           document.getElementById('wc-next').addEventListener('click',()=>this.nextPuzzle());
           this.initialized=true;
         }
-        if(!this.started)this.reset();
+        if(!this.started){this.puzzles=this.shuffle([...this.puzzles]);this.reset();}
       },
       started:false,
       shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;},
