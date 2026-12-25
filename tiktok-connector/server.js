@@ -336,7 +336,7 @@ const server = http.createServer(async (request, response) => {
       catch (error) { return sendJson(response, error.statusCode || 400, { error: "Ungültige Anfrage." }); }
       const username = normalizeUsername(body.username);
       const action = typeof body.action === "string" ? body.action : "";
-      if (!username || !["shake","confetti","glitch","fog","invert","pixel","spin","ice","static","googly","blackangel"].includes(action)) return sendJson(response, 400, { error: "Ungültiger Streamer oder Troll-Effekt." });
+      if (!username || !["shake","confetti","glitch","fog","invert","pixel","spin","ice","static","googly","albo","blackangel"].includes(action)) return sendJson(response, 400, { error: "Ungültiger Streamer oder Troll-Effekt." });
       const bridgeToken = process.env.ADMIN_DATA_BRIDGE_TOKEN;
       if (!bridgeToken) return sendJson(response, 503, { error: "Produktionsdaten sind noch nicht verbunden." });
       try {
