@@ -34,6 +34,45 @@ button{padding:8px 11px;border-radius:9px;font-size:13px}.row{gap:8px}.note{font
 .player-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
 .player-actions button{padding:6px 8px;font-size:11px}
 @media(max-width:620px){.player-columns{grid-template-columns:1fr}}
+
+/* PLAYFINITY Admin Refresh · aufgeräumtes Dashboard */
+:root{--bg:#080d19;--panel:#111a2c;--line:#263752;--text:#f4f7ff;--muted:#91a1bd;--accent:#a78bfa;--cyan:#4dd7e8}
+body{padding:28px 20px;background:radial-gradient(900px 480px at 50% -120px,#29305b 0%,#10182b 52%,#080d19 100%);background-attachment:fixed}
+main{max-width:1180px}
+.brand{text-align:left;margin:0 0 22px;padding:4px 2px 18px;border-bottom:1px solid #ffffff16}
+.brand h1{font-size:clamp(25px,4vw,34px);letter-spacing:.18em;color:#e8e2ff}
+.brand p{font-size:11px;letter-spacing:.22em;margin:5px 0 0;color:#9eacd0}
+.panel{background:linear-gradient(145deg,#141f35f5,#0f1729f5);border:1px solid #ffffff16;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 36px #0003}
+#dashboard>.panel:first-child{position:sticky;top:10px;z-index:5;backdrop-filter:blur(16px);background:#111a2ceF;border-color:#8c78d944}
+#dashboard>.panel:first-child h2{font-size:21px;letter-spacing:-.02em}
+#dashboard>.panel:first-child p{font-size:12px}
+.panel h3{font-size:15px;letter-spacing:.01em}
+.panel h4{color:#c4b5fd!important}
+.grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.grid>div{background:#0b1425;border:1px solid #ffffff12;border-radius:12px;padding:13px}
+.grid h2{font-size:22px;font-variant-numeric:tabular-nums}
+.grid small{font-size:11px;letter-spacing:.01em}
+button{transition:transform .15s ease,filter .15s ease,border-color .15s ease}
+button:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.12)}
+.action{min-height:54px;border-radius:12px;background:#1a2944;border-color:#344967}
+.action small{display:block}
+.pill{background:#263651;color:#c5d1e8;padding:5px 10px}
+.player-columns{gap:14px}
+.player-column{background:#0b1425;border-color:#ffffff16;border-radius:14px;padding:14px}
+.player-card{padding:14px 0}
+.player-avatar{width:38px;height:38px;flex-basis:38px}
+.player-actions{gap:7px}
+.player-actions button{border:1px solid #344967;background:#1b2b47;border-radius:9px;padding:7px 9px}
+.streamer-card{display:grid;grid-template-columns:minmax(230px, .85fr) minmax(0,1.5fr);align-items:center;gap:16px;padding:16px;margin:10px 0;border:1px solid #ffffff14;border-radius:14px;background:#0b1425}
+.streamer-info strong{font-size:17px;color:#e9e5ff}
+.streamer-diagnostics{display:block;white-space:pre-line;line-height:1.55;margin-top:6px;color:#9eacc6;font-size:11px}
+.streamer-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.streamer-actions button{margin:0;padding:7px 9px;font-size:11px;border:1px solid #344967;background:#1b2b47;border-radius:9px}
+#message{padding:10px 12px;border-radius:10px;background:#0a1424;border:1px solid #ffffff12}
+.solution-row{padding:12px 0}
+@media(max-width:760px){body{padding:16px 10px}.panel{padding:14px;margin:10px 0}#dashboard>.panel:first-child{position:static}.streamer-card{grid-template-columns:1fr}.streamer-actions{justify-content:flex-start}.streamer-actions button{font-size:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.brand{text-align:center}.grid>div{padding:10px}.grid h2{font-size:18px}.player-columns{grid-template-columns:1fr}}
+
 </style></head>
 <body><main>
 <header class="brand"><h1>PLAYFINITY</h1><p>TROLL ADMIN CONTROL</p></header>
@@ -116,7 +155,72 @@ function renderPlayers(players){
  fill('#appPlayers',app);fill('#browserPlayers',browser);
 }
 function diagnosticTime(value){return value?new Date(value).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}):'–'}
-async function refreshLive(){try{const data=await api('/admin/live-connections');const players=data.players||[];const rows=Array.isArray(data.connections)?data.connections:[];const knownNames=new Set(rows.map(item=>String(item.username||'').replace(/^@/,'').toLowerCase()));for(const player of players){const rawName=player.streamerUsername||(String(player.name||'').startsWith('@')?player.name:'');const username=String(rawName).trim().replace(/^@/,'');const key=username.toLowerCase();if(username&& !knownNames.has(key)){rows.push({username,connectedPlayers:1,viewerCount:null});knownNames.add(key)}}$('#liveCount').textContent=rows.length+' verbunden';const root=$('#liveConnections');root.innerHTML='';if(!rows.length){root.innerHTML='<p class="muted">Noch keine aktiven LIVE-Verbindungen.</p>'}else for(const item of rows){const row=document.createElement('div');row.className='streamer';const info=document.createElement('div');const title=document.createElement('strong');title.textContent='@'+item.username;const viewers=item.viewerCount==null?'Zuschauerzahl noch nicht empfangen':Number(item.viewerCount).toLocaleString('de-DE')+' Zuschauer';const details=document.createElement('small');details.style.whiteSpace='pre-line';const eventLabels={chat:'Chat',gift:'Geschenk',like:'Like',follow:'Follow',share:'Share',member:'Beitritt',roomUser:'Zuschauer-Update'};const lines=[viewers+' · '+Number(item.connectedPlayers||0)+' Spielverbindung(en)','Letztes TikTok-Ereignis: '+(eventLabels[item.lastEventType]||item.lastEventType||'noch keines')+' · '+diagnosticTime(item.lastEventAt),'Chat empfangen: '+Number(item.chatEventsReceived||0),'Chat weitergeleitet: '+Number(item.chatEventsForwarded||0)+' · Zustellungen: '+Number(item.chatClientDeliveries||0),'Letzter Chat: '+diagnosticTime(item.lastChatAt)];if(item.lastConnectorError)lines.push('Verbindungsfehler: '+item.lastConnectorError+' · '+diagnosticTime(item.lastConnectorErrorAt));details.textContent=lines.join('\n');info.append(title,details);const actions=document.createElement('div');actions.style.cssText='display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:70%';const nudge=document.createElement('button');nudge.className='secondary nudge';nudge.textContent='👀 Anstupsen';nudge.addEventListener('click',async()=>{nudge.disabled=true;try{const result=await api('/admin/nudge','POST',{username:item.username});$('#message').textContent=result.delivered?'Hinweis an @'+item.username+' gesendet.':'Für @'+item.username+' ist gerade kein Spiel-Fenster verbunden.'}catch(error){$('#message').textContent=error.message}finally{nudge.disabled=false}});actions.append(nudge);for(const [action,label] of Object.entries(streamerTrollLabels)){const effect=document.createElement('button');effect.className='secondary nudge';effect.textContent=label;effect.dataset.streamerAction=action;effect.disabled=stopped;effect.title=label+' bei @'+item.username;effect.addEventListener('click',()=>trollStreamer(item.username,action,effect));actions.append(effect)}row.append(info,actions);root.appendChild(row)}renderPlayers(players);renderBattleSolutions(data.battles)}catch(error){const message='Fehler: '+(error.message||'Live-Daten konnten nicht geladen werden.');$('#liveConnections').textContent=message;$('#activePlayers').textContent=message;$('#activeSolutions').textContent=message}}
+function mergeStreamerConnections(connections, players){
+ const groups=new Map();
+ for(const item of connections||[]){
+  const username=String(item.username||"").trim().replace(/^@/,"");
+  if(!username) continue;
+  const key=username.toLowerCase();
+  const existing=groups.get(key);
+  if(!existing){
+   groups.set(key,{...item,username,connectedPlayers:Number(item.connectedPlayers||0),chatEventsReceived:Number(item.chatEventsReceived||0),chatEventsForwarded:Number(item.chatEventsForwarded||0),chatClientDeliveries:Number(item.chatClientDeliveries||0)});
+   continue;
+  }
+  existing.connectedPlayers+=Number(item.connectedPlayers||0);
+  existing.chatEventsReceived+=Number(item.chatEventsReceived||0);
+  existing.chatEventsForwarded+=Number(item.chatEventsForwarded||0);
+  existing.chatClientDeliveries+=Number(item.chatClientDeliveries||0);
+  const oldTime=Date.parse(existing.lastEventAt||0)||0;
+  const newTime=Date.parse(item.lastEventAt||0)||0;
+  if(newTime>=oldTime){
+   for(const field of ["lastEventAt","lastEventType","lastChatAt","lastConnectorError","lastConnectorErrorAt","viewerCount"]) {
+    if(item[field]!==undefined&&item[field]!==null) existing[field]=item[field];
+   }
+  } else if(existing.viewerCount==null&&item.viewerCount!=null) existing.viewerCount=item.viewerCount;
+ }
+ for(const player of players||[]){
+  const rawName=player.streamerUsername||(String(player.name||"").startsWith("@")?player.name:"");
+  const username=String(rawName).trim().replace(/^@/,"");
+  const key=username.toLowerCase();
+  if(!username||groups.has(key)) continue;
+  groups.set(key,{username,connectedPlayers:1,viewerCount:null,chatEventsReceived:0,chatEventsForwarded:0,chatClientDeliveries:0});
+ }
+ return [...groups.values()].sort((a,b)=>a.username.localeCompare(b.username,"de"));
+}
+async function refreshLive(){
+ try{
+  const data=await api('/admin/live-connections');
+  const players=data.players||[];
+  const rows=mergeStreamerConnections(Array.isArray(data.connections)?data.connections:[],players);
+  $('#liveCount').textContent=rows.length+' Streamer';
+  const root=$('#liveConnections');root.innerHTML='';
+  if(!rows.length){root.innerHTML='<p class="muted">Noch keine aktiven LIVE-Verbindungen.</p>'}
+  else for(const item of rows){
+   const row=document.createElement('article');row.className='streamer streamer-card';
+   const info=document.createElement('div');info.className='streamer-info';
+   const title=document.createElement('strong');title.textContent='@'+item.username;
+   const viewers=item.viewerCount==null?'Zuschauerzahl noch nicht empfangen':Number(item.viewerCount).toLocaleString('de-DE')+' Zuschauer';
+   const details=document.createElement('small');details.className='streamer-diagnostics';
+   const eventLabels={chat:'Chat',gift:'Geschenk',like:'Like',follow:'Follow',share:'Share',member:'Beitritt',roomUser:'Zuschauer-Update'};
+   const lines=[viewers+' · '+Number(item.connectedPlayers||0)+' Spielverbindung(en)','Letztes TikTok-Ereignis: '+(eventLabels[item.lastEventType]||item.lastEventType||'noch keines')+' · '+diagnosticTime(item.lastEventAt),'Chat empfangen: '+Number(item.chatEventsReceived||0),'Chat weitergeleitet: '+Number(item.chatEventsForwarded||0)+' · Zustellungen: '+Number(item.chatClientDeliveries||0),'Letzter Chat: '+diagnosticTime(item.lastChatAt)];
+   if(item.lastConnectorError)lines.push('Verbindungsfehler: '+item.lastConnectorError+' · '+diagnosticTime(item.lastConnectorErrorAt));
+   details.textContent=lines.join('\\n');info.append(title,details);
+   const actions=document.createElement('div');actions.className='streamer-actions';
+   const nudge=document.createElement('button');nudge.className='secondary nudge';nudge.textContent='👀 Anstupsen';
+   nudge.addEventListener('click',async()=>{nudge.disabled=true;try{const result=await api('/admin/nudge','POST',{username:item.username});$('#message').textContent=result.delivered?'Hinweis an @'+item.username+' gesendet.':'Für @'+item.username+' ist gerade kein Spiel-Fenster verbunden.'}catch(error){$('#message').textContent=error.message}finally{nudge.disabled=false}});
+   actions.append(nudge);
+   for(const [action,label] of Object.entries(streamerTrollLabels)){
+    const effect=document.createElement('button');effect.className='secondary nudge';effect.textContent=label;effect.dataset.streamerAction=action;effect.disabled=stopped;effect.title=label+' bei @'+item.username;
+    effect.addEventListener('click',()=>trollStreamer(item.username,action,effect));actions.append(effect);
+   }
+   row.append(info,actions);root.appendChild(row);
+  }
+  renderPlayers(players);renderBattleSolutions(data.battles);
+ }catch(error){
+  const message='Fehler: '+(error.message||'Live-Daten konnten nicht geladen werden.');
+  $('#liveConnections').textContent=message;$('#activeSolutions').textContent=message;
+ }
+}
 async function refreshMetrics(){const state=$('#metricsState');state.textContent='Lädt …';try{const r=await fetch('https://playfinity-game-github-io.onrender.com/api/metrics',{cache:'no-store',signal:AbortSignal.timeout(7000)});if(!r.ok)throw new Error('HTTP '+r.status);const m=await r.json();const fmt=n=>Number(n||0).toLocaleString('de-DE',{maximumFractionDigits:1});$('#mViews').textContent=fmt(m.pageViews);$('#mVisitors').textContent=fmt(m.uniqueVisitors);$('#mTotal').textContent=fmt(m.totalPlayMinutes)+' Min.';$('#mAverage').textContent=fmt(m.averagePlayMinutesPerVisit)+' Min.';$('#mActive').textContent=fmt(m.activeSessions);$('#mLongest').textContent=fmt(m.longestSessionMinutes)+' Min.';$('#mDay').textContent=m.day||'heute';$('#mTodayViews').textContent=fmt(m.todayPageViews);$('#mTodayVisitors').textContent=fmt(m.todayUniqueVisitors);$('#mTodayTotal').textContent=fmt(m.todayPlayMinutes)+' Min.';$('#mTodayAverage').textContent=fmt(m.todayAveragePlayMinutesPerVisit)+' Min.';$('#mTodayLongest').textContent=fmt(m.todayLongestSessionMinutes)+' Min.';state.textContent='Live · seit Serverstart'}catch(e){state.textContent='Fehler: '+(e.name==='TimeoutError'?'Zeitüberschreitung':'Statistik nicht erreichbar');console.warn('Playtime metrics:',e)}}
 async function refresh(){const s=await api('/admin/status');stopped=s.emergencyStop;render()}
 $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();$('#loginMessage').textContent='';try{await api('/admin/login','POST',{password:$('#password').value});$('#password').value='';await refresh()}catch(err){$('#loginMessage').textContent=err.message}});
