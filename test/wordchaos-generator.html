@@ -66,6 +66,8 @@ function isFamilyFriendlyWord(word){
  return !BLOCKED_WORD_PARTS.some(part=>normalized.includes(part.trim()));
 }
 let validated=[];
+const EXISTING_BASES = new Set(["GAUKELN","MATROSE","EINSTIG","TRINKER","LESERIN","KLOSETT","DARKNET","VERLIES","DERIVAT","SARDINE","MATINEE","SPANIER","NEBELIG","RHENIUM","AMATEUR","ROTBLAU","DURABLE","GEIFERN","TIROLER","NADELIG","MEMBRAN","OPULENT","GERMANE","SICHERN","EHRGEIZ","ERAHNEN","BENGALI","JAMMERN","ROUTINE","TEMPLER","SCHEREN","STIFTEN","ABSTIEG","ASTFREI","AMNESIE","MANCHER","FETISCH","COUNTER","FLIRTEN","MELANOM","ANREDEN","BENOTEN","ZIESELN","STEIGER","SNIPERN","HORREND","MAKRELE","REALIST","WISCHER","GESTIRN","TEILUNG","TRENDIG","TAUCHEN","ESTRICH","BERICHT","BRANDEN","DOSSIER","EISKALT","SPOTTEN","TROPFEN","GESICHT","ZURATEN","BEITELN","FURCHEN","GRINSEN","KREISEL","DISKANT","DESKTOP","JUSTAGE","FESTUNG","MONTEUR","SEMINAR","FURZEND","ISEGRIM","SPINETT","TEQUILA","BATIKEN","NIEDRIG","PREISEN","ESKORTE","SCHURKE","LETTNER","GELBTON","RISALIT","MESSING","KORSETT","TADELND","NAHTLOS","REKLAME","FLEISCH","BEITRAG","PSALTER","PLATINE","STAPELN","RANDLOS","SPATELN","ERHABEN","SWINGER","SCHWEIN","REVISOR"].map(w=>w));
+
 function counts(value){const out={};for(const ch of value)out[ch]=(out[ch]||0)+1;return out;}
 function canForm(word,wheel){const have=counts(wheel),need=counts(word);return Object.entries(need).every(([ch,n])=>(have[ch]||0)>=n);}
 function validatePuzzle(p){
@@ -128,7 +130,7 @@ function makePuzzle(usedBases=new Set()){
 }
 function generateAll(){
  if(!wordlistReady)return;
- const made=[],usedBases=new Set(),signatures=new Set();
+ const made=[],usedBases=new Set(EXISTING_BASES),signatures=new Set();
  for(let attempts=0;attempts<3000&&made.length<100;attempts++){
   const puzzle=makePuzzle(usedBases);
   if(!puzzle)break;
@@ -161,7 +163,7 @@ $('generate').addEventListener('click',generateAll);
 $('validate').addEventListener('click',validateAll);
 $('export').addEventListener('click',()=>{
  const blob=new Blob([JSON.stringify(validated,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='wordchaos-10-neue-raetsel.json';a.click();URL.revokeObjectURL(url);
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='wordchaos-100-neue-raetsel.json';a.click();URL.revokeObjectURL(url);
 });
 loadWordlist();
 </script></body></html>
