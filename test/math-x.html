@@ -14,15 +14,21 @@
 }
 *{box-sizing:border-box}
 html{min-height:100%;background:transparent!important}
-body{margin:0;min-height:100vh;background:transparent!important;color:var(--text-main);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:18px 14px 30px}
-.app{width:100%;max-width:660px;align-self:flex-start;background:linear-gradient(145deg,rgba(18,20,44,.94),rgba(8,10,27,.91));border:1px solid rgba(0,240,255,.28);border-radius:22px;padding:20px 20px 22px;position:relative;isolation:isolate;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 42px rgba(0,0,0,.28),0 0 28px rgba(0,240,255,.08);overflow:hidden}
-.app:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--neon-cyan),var(--neon-purple),var(--neon-pink));opacity:.95}
+body{margin:0;min-height:100vh;min-height:100dvh;position:relative;isolation:isolate;background-color:#050816!important;background-image:radial-gradient(circle at 15% 15%,rgba(176,38,255,.14) 0%,transparent 40%),radial-gradient(circle at 85% 85%,rgba(0,240,255,.12) 0%,transparent 40%),radial-gradient(circle at 50% 50%,rgba(255,0,127,.06) 0%,transparent 60%);color:var(--text-main);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;align-items:stretch;padding:18px 14px 30px;overflow-x:hidden}
+.orb-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(85px);opacity:.30;animation:pfFloatOrb 16s ease-in-out infinite alternate}
+.orb--cyan{width:280px;height:280px;background:#00f5d4;top:10%;left:-70px}
+.orb--purple{width:320px;height:320px;background:#9b5de5;top:42%;right:-90px;animation-delay:-5s}
+.orb--pink{width:260px;height:260px;background:#f15bb5;bottom:5%;left:16%;animation-delay:-9s}
+@keyframes pfFloatOrb{0%{transform:translate(0,0) scale(1)}50%{transform:translate(28px,-24px) scale(1.08)}100%{transform:translate(-20px,22px) scale(.96)}}
+.app{z-index:1;width:100%;max-width:760px;min-height:calc(100dvh - 48px);align-self:stretch;background:linear-gradient(145deg,rgba(22,25,52,.88),rgba(13,15,34,.91));border:1px solid var(--border-glow);border-radius:18px;padding:clamp(16px,3vw,24px);position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:0 12px 42px rgba(0,0,0,.28);overflow:hidden}
+.app:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--neon-cyan),var(--neon-purple),var(--neon-pink),transparent);opacity:.95}
+.app:after{content:"PLAYFINITY";position:absolute;z-index:-1;left:50%;top:48%;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(2rem,10vw,6rem);font-weight:1000;letter-spacing:.045em;color:transparent;background:linear-gradient(100deg,#a900ff 0%,#00eaff 48%,#d000ff 100%);-webkit-background-clip:text;background-clip:text;opacity:.09;filter:drop-shadow(0 0 12px rgba(0,234,255,.3));pointer-events:none}
 .mathx-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 15px;border-bottom:1px solid rgba(0,240,255,.16)}
 .mathx-brand{min-width:0}
 .mathx-eyebrow{font-size:10px;font-weight:850;letter-spacing:.2em;color:var(--neon-cyan);text-transform:uppercase;margin-bottom:5px}
-.mathx-title{font-size:clamp(25px,6vw,34px);line-height:1;font-weight:950;letter-spacing:.045em}
-.mathx-title span:first-child{color:var(--neon-cyan);text-shadow:0 0 16px rgba(0,240,255,.28)}
-.mathx-title span:last-child{color:var(--neon-pink);text-shadow:0 0 16px rgba(255,0,127,.25)}
+.mathx-title{font-size:clamp(25px,6vw,34px);line-height:1;font-weight:950;letter-spacing:.045em;background:linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 20px rgba(0,240,255,.18);animation:pfLogoColorFlow 7s ease-in-out infinite alternate}
+@keyframes pfLogoColorFlow{from{background-position:0% 50%}to{background-position:100% 50%}}
 .mathx-subtitle{font-size:12px;color:var(--text-muted);margin-top:7px}
 .mathx-tag{flex:0 0 auto;border:1px solid rgba(176,38,255,.42);background:rgba(176,38,255,.12);color:#d8a8ff;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
 .mathx-instructions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 2px}
@@ -50,11 +56,13 @@ body{margin:0;min-height:100vh;background:transparent!important;color:var(--text
 .action{width:100%;border:0;border-radius:10px;padding:14px 18px;font-size:15px;font-weight:900;color:#000;background:linear-gradient(135deg,var(--neon-cyan),#0077ff);box-shadow:none;cursor:pointer;transition:all .2s}
 .action:hover{box-shadow:0 0 15px rgba(0,240,255,.4);transform:translateY(-1px)}
 .footer{text-align:center;color:#58617f;font-size:10px;letter-spacing:.13em;margin-top:22px}
-@media(max-width:600px){body{padding:10px 8px 18px}.app{padding:16px 10px 18px;border-radius:17px;gap:12px}.mathx-header{padding-bottom:12px}.mathx-tag{font-size:9px;padding:6px 8px}.mathx-subtitle{font-size:11px}.guess-row{gap:4px}.board{gap:5px}.cell{border-radius:6px}.key{height:44px;font-size:15px}.keyrow{gap:4px}}
+@media(max-width:600px){body{padding:10px 8px 18px}.app{min-height:calc(100dvh - 28px);padding:16px 10px 18px;border-radius:17px;gap:12px}.mathx-header{padding-bottom:12px}.mathx-tag{font-size:9px;padding:6px 8px}.mathx-subtitle{font-size:11px}.guess-row{gap:4px}.board{gap:5px}.cell{border-radius:6px}.key{height:44px;font-size:15px}.keyrow{gap:4px}}
 
+@media(prefers-reduced-motion:reduce){.orb,.mathx-title{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="orb-bg" aria-hidden="true"><div class="orb orb--cyan"></div><div class="orb orb--purple"></div><div class="orb orb--pink"></div></div>
 <main class="app">
 <header class="mathx-header">
  <div class="mathx-brand">
