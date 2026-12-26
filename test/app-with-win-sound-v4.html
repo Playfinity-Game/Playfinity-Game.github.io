@@ -5661,6 +5661,9 @@
       }
     }
 
+    // MathX im eingebetteten iframe greift auf das gemeinsame Gewinnfenster zu.
+    window.showPlayfinityWinner = showPlayfinityWinner;
+
     function hideCorrectAnswerOverlay() {
       document.getElementById('pf-winner-overlay')?.classList.remove('active');
       const overlay = document.getElementById('correct-answer-overlay');
