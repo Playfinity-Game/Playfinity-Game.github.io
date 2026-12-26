@@ -6843,6 +6843,9 @@
         if(this.found.has(match)){document.getElementById('wc-status').textContent='Dieses Wort hast du bereits gefunden.';this.clearSelection();return;}
         this.found.add(match);this.hinted.delete(match);this.renderWords();this.updateProgress();
         document.getElementById('wc-status').textContent='Richtig! '+match+' gefunden.';this.clearSelection();this.showHit('Du',match);
+        if(typeof PlayfinityScores!=='undefined'&&PlayfinityScores.awardGame){
+          PlayfinityScores.awardGame('wordchaos','local-wordchaos-player','Lokaler Spieler',5,'wordchaos-local-'+this.puzzleIndex+'-'+match+'-'+Date.now(),'correct-word');
+        }
         if(!this.completed&&this.found.size===this.words.length){
           this.completed=true;document.getElementById('wc-complete').classList.add('visible');
           showPlayfinityWinner({game:'WORDCHAOS',winner:'Lokaler Spieler',meta:'Alle acht Wörter gefunden!',onNext:()=>this.nextPuzzle()});
