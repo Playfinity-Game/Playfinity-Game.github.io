@@ -121,17 +121,22 @@ function submit(){
  const guess=grid[row].join(''),error=validate(guess);if(error){invalid(error);return;}
  const colors=colorGuess(guess);paint(guess,colors);
  const won=guess===solution;setTimeout(()=>{
-  if(won){finished=true;streak++;const earned=100+(ROWS-row-1)*25;score+=earned;$('score').textContent=score;$('streak').textContent=streak;showEnd(true,earned);}
+  if(won){finished=true;streak++;const earned=100+(ROWS-row-1)*25;score+=earned;if($('score'))$('score').textContent=score;if($('streak'))$('streak').textContent=streak;showEnd(true,earned);}
   else if(row===ROWS-1){finished=true;streak=0;$('streak').textContent=streak;showEnd(false,0);}
   else{row++;col=0;say('');}
  },8*75+360);
 }
 function invalid(message){say(message);const line=$('row'+row);line.classList.remove('shake');void line.offsetWidth;line.classList.add('shake');}
 function showEnd(won,earned){
+ const sharedWinner=window.parent!==window&&window.parent.showPlayfinityWinner;
+ if(typeof sharedWinner==='function'){
+  sharedWinner({game:'MATH X',winner:won?'Stark gelöst!':'Runde beendet',answer:solution,meta:won?'+'+earned+' Punkte • Streak: '+streak:'Keine Punkte • Streak zurückgesetzt',onNext:newRound});
+  return;
+ }
  $('trophy').textContent=won?'🏆':'💡';$('modalTitle').textContent=won?'Stark gelöst!':'Runde beendet';$('modalText').textContent=won?'Du hast die Gleichung geknackt. Saubere Mathe-Action!':'Diesmal nicht – in der nächsten Runde knackst du sie.';$('answer').textContent=solution;$('earned').textContent='+'+earned;$('streakResult').textContent=streak;$('overlay').classList.add('show');
 }
 function newRound(){
- solution=makeEquation();row=0;col=0;finished=false;grid=Array.from({length:ROWS},()=>Array(COLS).fill(''));Object.keys(keyStates).forEach(k=>delete keyStates[k]);round++;$('round').textContent=round;$('message').textContent='';$('overlay').classList.remove('show');renderBoard();buildKeyboard();
+ solution=makeEquation();row=0;col=0;finished=false;grid=Array.from({length:ROWS},()=>Array(COLS).fill(''));Object.keys(keyStates).forEach(k=>delete keyStates[k]);round++;if($('round'))$('round').textContent=round;$('message').textContent='';$('overlay').classList.remove('show');renderBoard();buildKeyboard();
 }
 document.addEventListener('keydown',e=>{if($('overlay').classList.contains('show')){if(e.key==='Enter')newRound();return;}if(e.key==='Enter'){e.preventDefault();press('ENTER');}else if(e.key==='Backspace'){e.preventDefault();press('⌫');}else if(/^[0-9+\-*/=]$/.test(e.key)){e.preventDefault();press(e.key);}});
 $('next').addEventListener('click',newRound);
