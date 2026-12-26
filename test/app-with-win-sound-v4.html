@@ -6259,7 +6259,32 @@ function colorGuess(guess){
  return colors;
 }
 function paint(guess,colors){
- for(let i=0;i<8;i++){const cell=$('cell-'+row+'-'+i);setTimeout(()=>{cell.classList.add('reveal',colors[i]);},i*75);const k=guess[i],old=keyStates[k]||'';if((keyRanks[colors[i]]||0)>(keyRanks[old]||0)){keyStates[k]=colors[i];const button=[...document.querySelectorAll('.mathx-key')].find(x=>x.dataset.key===k);if(button){button.classList.remove('correct','present','absent');button.classList.add(colors[i]);}}}
+ // Das Gleichheitszeichen steht bei jeder gültigen MATH-X-Gleichung an Position 5.
+ if(guess[5]==='='&&solution[5]==='=')colors[5]='correct';
+ const palettes={
+  cell:{correct:['#087e59','var(--neon-green)','#fff'],present:['#80600d','var(--neon-gold)','#fff'],absent:['#252842','#343956','#d4d8e6']},
+  key:{correct:['var(--neon-green)','var(--neon-green)','#000'],present:['var(--neon-gold)','var(--neon-gold)','#000'],absent:['#252842','#343956','#aab0c2']}
+ };
+ function applyColor(el,state,type){
+  if(!el)return;
+  const values=palettes[type][state];
+  el.classList.remove('correct','present','absent');
+  el.classList.add(state);
+  // Inline-Styles sichern die sichtbare Farbe auch gegen nachgelagerte Testdesign-CSS-Regeln.
+  el.style.setProperty('background-color',values[0],'important');
+  el.style.setProperty('border-color',values[1],'important');
+  el.style.setProperty('color',values[2],'important');
+ }
+ for(let i=0;i<8;i++){
+  const cell=$('cell-'+row+'-'+i),state=colors[i];
+  setTimeout(()=>{applyColor(cell,state,'cell');if(cell)cell.classList.add('reveal');},i*75);
+  const k=guess[i],previous=keyStates[k]||'';
+  if((keyRanks[state]||0)>(keyRanks[previous]||0)){
+   keyStates[k]=state;
+   const button=[...document.querySelectorAll('.mathx-key')].find(x=>x.dataset.key===k);
+   applyColor(button,state,'key');
+  }
+ }
 }
 function submit(){
  if(col!==8){invalid('Dein Versuch muss genau 8 Zeichen haben.');return;}
