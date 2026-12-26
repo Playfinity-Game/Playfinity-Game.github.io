@@ -6859,7 +6859,7 @@
         const status=document.getElementById('wc-status');if(status)status.textContent=name+' ('+platform+') hat '+word+' gefunden!';
         const playerKey=String(user?.id||user?.username||name);
         if(typeof PlayfinityScores!=='undefined'&&PlayfinityScores.awardGame){
-          PlayfinityScores.awardGame('wordchaos',playerKey,name,1,'wordchaos-'+this.puzzleIndex+'-'+word,'correct-word');
+          PlayfinityScores.awardGame('wordchaos',playerKey,name,5,'wordchaos-'+this.puzzleIndex+'-'+word,'correct-word');
         }
         if(this.found.size===this.words.length){
           this.completed=true;document.getElementById('wc-complete').classList.add('visible');
