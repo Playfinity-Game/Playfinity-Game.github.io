@@ -6874,7 +6874,7 @@
     };
 
     const WordfinityGame = {
-      initialized:false, puzzle:null, guesses:[], roundToken:0, won:false,
+      initialized:false, puzzle:null, guesses:[], roundToken:0, won:false, attemptsSinceHint:0,
       lastChatGuess:null, lastKeywordEffectAt:0, extraWords:[],
       usedTargets:new Set(), puzzleDeck:[],
       // Wordfinity führt mehrteilige Einträge für die Eingabe als ein zusammenhängendes Wort.
@@ -6936,7 +6936,7 @@
         ['wordfinity-category','wordfinity-letter','wordfinity-hint'].forEach(id=>{
           const node=document.getElementById(id);
           if(node){
-            node.disabled=!this.puzzle;
+            node.disabled=!this.puzzle||(id==='wordfinity-hint'&&this.attemptsSinceHint<50);
             node.title=node.getAttribute('aria-label')||'';
             node.classList.remove('is-revealed');
             if(id==='wordfinity-category')node.innerHTML="<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#20C9B7\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"filter: drop-shadow(0 0 6px rgba(32, 201, 183, 0.7)); flex-shrink: 0;\" aria-hidden=\"true\"><path d=\"M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z\"></path><line x1=\"7\" y1=\"7\" x2=\"7.01\" y2=\"7\"></line></svg><small>Kategorie</small>";
@@ -7104,7 +7104,7 @@
       },
       async newRound(){
         const token=++this.roundToken;
-        this.puzzle=null;this.guesses=[];this.extraWords=[];this.won=false;
+        this.puzzle=null;this.guesses=[];this.extraWords=[];this.won=false;this.attemptsSinceHint=0;
         this.setControls(false);
         this.resetHintDisplays();
         document.getElementById('wordfinity-status').textContent='Rätsel-Auswahl wird geladen …';
@@ -7172,6 +7172,7 @@
         }
         const previous=this.guesses.find(item=>item.word===word);
         if(previous)return false;
+        if(!options.isHint){this.attemptsSinceHint++;const hintButton=document.getElementById('wordfinity-hint');if(hintButton)hintButton.disabled=this.attemptsSinceHint<50;}
         const preparedRank=this.puzzle.woerter.indexOf(word)+1;
         let rank=preparedRank;
         if(rank===0){
@@ -7259,6 +7260,7 @@
       },
       showHint(){
         if(!this.puzzle||this.won)return;
+        if(this.attemptsSinceHint<50){document.getElementById('wordfinity-status').textContent='Ein Tipp wird nach 50 eingegebenen Wörtern freigeschaltet.';return;}
         const alreadyUsed=new Set(this.guesses.map(item=>item.rank));
         const bestRank=this.guesses.reduce((best,item)=>Math.min(best,item.rank),Infinity);
         const hasGuess=Number.isFinite(bestRank);
@@ -7280,8 +7282,9 @@
           document.getElementById('wordfinity-status').textContent='Kein neuer Tipp verfügbar.';
           return;
         }
+        this.attemptsSinceHint=0;
         const tipText=hintWord+' (#'+selectedRank+')';
-        const hintButton=document.getElementById('wordfinity-hint');if(hintButton)hintButton.dataset.streamTip=tipText;
+        const hintButton=document.getElementById('wordfinity-hint');if(hintButton){hintButton.dataset.streamTip=tipText;hintButton.disabled=true;}
         reportStreamSolution('wordfinity',this.puzzle.target,{category:this.puzzle.kategorie,firstLetter:Array.from(this.puzzle.target)[0]?.toLocaleUpperCase('de-DE')||'',tip:tipText});
       }
     };
