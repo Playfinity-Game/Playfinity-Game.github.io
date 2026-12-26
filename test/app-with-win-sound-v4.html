@@ -6314,7 +6314,7 @@ function newRound(){
 }
 document.addEventListener('keydown',e=>{if(!document.getElementById('screen-mathx')?.classList.contains('active'))return;if($('overlay').classList.contains('show')){if(e.key==='Enter')newRound();return;}if(e.key==='Enter'){e.preventDefault();press('ENTER');}else if(e.key==='Backspace'){e.preventDefault();press('⌫');}else if(/^[0-9+\-*/=]$/.test(e.key)){e.preventDefault();press(e.key);}});
 $('next').addEventListener('click',newRound);
-renderBoard();buildKeyboard();$('round').textContent=round;
+renderBoard();buildKeyboard();if($('round'))$('round').textContent=round;
 
 return {init(){if(initialized)return;initialized=true;solution=makeEquation();renderBoard();buildKeyboard();}};
 })();
