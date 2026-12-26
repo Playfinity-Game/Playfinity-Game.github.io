@@ -3266,6 +3266,7 @@
           document.getElementById('wc-shuffle').addEventListener('click',()=>{this.letters=this.shuffle([...this.letters]);this.clearSelection();this.renderWheel();});
           document.getElementById('wc-hint-button').addEventListener('click',()=>this.showHint());
           document.getElementById('wc-next').addEventListener('click',()=>this.nextPuzzle());
+          this.puzzleIndex=Math.floor(Math.random()*this.puzzles.length);
           this.initialized=true;
         }
         if(!this.started)this.reset();
