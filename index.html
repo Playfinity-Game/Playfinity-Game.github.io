@@ -6928,7 +6928,7 @@
       },
       setControls(enabled){
         ['wordfinity-input','wordfinity-submit','wordfinity-category','wordfinity-letter','wordfinity-hint'].forEach(id=>{
-          const node=document.getElementById(id);if(node)node.disabled=!enabled||this.won;
+          const node=document.getElementById(id);if(node)node.disabled=!enabled||this.won||(id==='wordfinity-hint'&&this.attemptsSinceHint<50);
         });
       },
       resetHintDisplays(){
