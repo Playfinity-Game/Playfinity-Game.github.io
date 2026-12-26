@@ -2512,6 +2512,16 @@
       }
     }
 
+/* WordChaos: dreisekündige Fundmeldung direkt in der Eingabezeile */
+#screen-wordchaos .wc-current.wc-hit {
+  color:#00ffb3 !important;
+  border-color:rgba(0,255,179,.85) !important;
+  background:rgba(0,48,38,.92) !important;
+  letter-spacing:.02em !important;
+  font-size:clamp(.72rem,2.7vw,.96rem) !important;
+  text-shadow:0 0 12px rgba(0,255,179,.4);
+}
+
 /* WordChaos Desktop: aktuelle Buchstaben-Wortzeile wieder anzeigen */
 @media (min-width:561px) {
   #screen-wordchaos .wc-current {
@@ -3252,7 +3262,7 @@
      * Diese Verteilung ist die Vorgabe beim Erstellen/Austauschen der Rätselsets.
      */
     const WordChaosGame = {
-      initialized:false, letters:[], selected:[], found:new Set(), completed:false, hinted:new Map(),
+      initialized:false, letters:[], selected:[], found:new Set(), completed:false, hinted:new Map(), hitTimer:null,
       puzzleIndex:0, puzzles:[{"letters":"KLEINRDER","words":["EIN","KERN","LIED","KLEIN","LINDE","KINDER","RINDER","KLEINER"]},{"letters":"SCHALTEREN","words":["ALT","LAST","RAST","LASER","SACHE","LACHST","LERNST","SCHALTER"]},{"letters":"FENSTERBAU","words":["AUS","FEST","BAUE","FASER","STERN","BAUERN","FARBEN","FENSTER"]},{"letters":"GEBILDET","words":["EID","BILD","GELD","GEBET","DIEBE","GEBIET","BILDET","GEBILDE"]},{"letters":"WANDERUNG","words":["WEG","WAND","RAND","WAGEN","DAUER","WUNDER","WANDER","WANDERN"]},{"letters":"ANLEITUNGE","words":["EIN","EILT","LAGE","ANGEL","TUNEN","LEITEN","LUNGEN","LEITUNG"]},{"letters":"GESUNDENIT","words":["EIN","SEIT","SIND","DIESE","SENDE","GESUND","STUDIE","GESUNDEN"]},{"letters":"STREIKEN","words":["EIN","REIS","KERN","STEIN","KREIS","STREIK","KISTEN","STREIKEN"]},{"letters":"SPIELERN","words":["EIS","SEIL","REIN","SPIEL","SPEER","SPIELE","REISEN","SPIELERN"]},{"letters":"FRUCHTBAR","words":["HUT","BUCH","RAUF","BRAUT","BRUCH","FRACHT","BRAUCH","BRAUCHT"]}],
       normalize(value){return String(value||'').toLocaleUpperCase('de-DE').replace(/[^A-ZÄÖÜ]/g,'');},
       init(){
@@ -3322,7 +3332,24 @@
       addLetter(index){if(!Number.isInteger(index)||index<0||index>=this.letters.length||this.selected.includes(index))return;this.selected.push(index);const tile=document.querySelector('.wc-letter[data-index="'+index+'"]');if(tile)tile.classList.add('selected');this.updateLine();this.updateCurrent();},
       clearSelection(){this.selected=[];document.querySelectorAll('.wc-letter.selected').forEach(tile=>tile.classList.remove('selected'));this.updateLine();this.updateCurrent();},
       updateLine(){const line=document.querySelector('#wc-wheel .wc-connect-line polyline');if(!line)return;const points=this.selected.map(index=>{const angle=(-90+index*(360/this.letters.length))*Math.PI/180;return (50+Math.cos(angle)*37)+','+(50+Math.sin(angle)*37);});line.setAttribute('points',points.join(' '));},
-      updateCurrent(){const el=document.getElementById('wc-current');if(el)el.textContent=this.selected.map(index=>this.letters[index]).join('')||' ';},
+      updateCurrent(){const el=document.getElementById('wc-current');if(el&&!this.hitTimer)el.textContent=this.selected.map(index=>this.letters[index]).join('')||' ';},
+      showHit(winner,word){
+        const el=document.getElementById('wc-current');if(!el)return;
+        if(this.hitTimer)window.clearTimeout(this.hitTimer);
+        el.textContent='🏆 '+(winner||'Lokaler Spieler')+' hat '+word+' gefunden!';
+        el.classList.add('wc-hit');
+        this.hitTimer=window.setTimeout(()=>{this.hitTimer=null;el.classList.remove('wc-hit');this.updateCurrent();},3000);
+      },
+      handleChat(user,text){
+        const word=this.normalize(text);
+        if(!word||!this.words?.includes(word)||this.found.has(word))return;
+        this.found.add(word);this.hinted.delete(word);this.renderWords();this.updateProgress();
+        this.showHit(user?.name||'Zuschauer',word);
+        if(!this.completed&&this.found.size===this.words.length){
+          this.completed=true;document.getElementById('wc-complete').classList.add('visible');
+          showPlayfinityWinner({game:'WORDCHAOS',winner:user?.name||'Zuschauer',meta:'Alle acht Wörter gefunden!',onNext:()=>this.nextPuzzle()});
+        }
+      },
       submitSelection(){
         const word=this.selected.map(index=>this.letters[index]).join('');
         const match=this.words.find(w=>w===word);
@@ -3983,6 +4010,8 @@
           WordleGame.submitGuess(text.toUpperCase(), user);
         } else if (screen === 'guesswhat' && /^-?\d+(?:[.,]\d+)?$/.test(text)) {
           PriceIsRightGame.submitChatGuess(Number(text.replace(',', '.')), user);
+        } else if (screen === 'wordchaos' && text.trim()) {
+          WordChaosGame.handleChat(user,text);
         } else if (screen === 'wordfinity' && text.trim()) {
           WordfinityGame.submitGuess(text, user?.name || 'LIVE-Chat', {source:'chat',playerId:user?.id||''});
         } else if (screen === 'hangmann' && text.trim()) {
