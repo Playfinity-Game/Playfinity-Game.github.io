@@ -16,7 +16,7 @@
   }
   let html = await res.text();
   const end = html.lastIndexOf('</body>');
-  html = html.slice(0, end) + '<link rel="stylesheet" href="/test/design-neu.css?v=1">' + html.slice(end);
+  html = html.slice(0, end) + '<link rel="stylesheet" href="/test/design-neu.css?v=2"><script src="/test/design-neu.js?v=2"></scr' + 'ipt>' + html.slice(end);
   document.open();
   document.write(html);
   document.close();
