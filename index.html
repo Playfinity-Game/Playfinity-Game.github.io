@@ -117,7 +117,7 @@
     .pf-rank-category svg{width:68px;height:68px;overflow:visible;filter:drop-shadow(0 0 5px rgba(0,240,255,.35)) drop-shadow(0 0 7px rgba(255,42,133,.28))}
     .pf-rank-category strong{font-size:.95rem;letter-spacing:.02em}
     .pf-rank-category small{font-size:.68rem;color:var(--text-muted);text-align:center}
-    .pf-rank-back{margin:0 0 10px;border:1px solid rgba(0,240,255,.25);background:rgba(0,240,255,.07);color:var(--neon-cyan);border-radius:9px;padding:8px 12px;cursor:pointer}
+    .pf-rank-back{margin:0 0 10px;border:1px solid rgba(0,240,255,.25);background:rgba(0,240,255,.07);color:var(--neon-cyan);border-radius:9px;padding:8px 12px;cursor:pointer}.pf-streamer-rank-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:7px 0;padding:13px;border:1px solid rgba(0,240,255,.2);border-radius:11px;background:rgba(0,240,255,.045);color:var(--text-main);text-align:left;cursor:pointer}.pf-streamer-rank-row:hover{border-color:var(--neon-cyan);background:rgba(0,240,255,.09)}.pf-streamer-rank-row small{display:block;color:var(--text-muted);font-size:.72rem;margin-top:3px}.pf-streamer-rank-row b{color:var(--neon-cyan);white-space:nowrap}
     @media(max-width:380px){.pf-rank-categories{gap:8px}.pf-rank-category{min-height:124px;padding:10px}.pf-rank-category svg{width:58px;height:58px}}
     .pf-settings-intro{color:var(--text-muted);font-size:.84rem;margin:0 0 12px}.pf-settings-games{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pf-settings-games button{border:1px solid rgba(0,240,255,.22);border-radius:11px;background:linear-gradient(135deg,rgba(0,240,255,.07),rgba(255,42,133,.06));color:#fff;padding:14px 12px;text-align:left;font-weight:850;cursor:pointer}.pf-settings-games button span{float:right;color:var(--neon-cyan)}.pf-settings-title{color:var(--neon-cyan);margin:12px 0}.pf-settings-back{border:1px solid rgba(0,240,255,.25);background:rgba(0,240,255,.07);color:var(--neon-cyan);border-radius:8px;padding:8px 11px;cursor:pointer}.pf-setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.88rem}.pf-setting-row input[type=checkbox],.pf-settings-general input{width:19px;height:19px;accent-color:var(--neon-cyan)}.pf-setting-row select{max-width:145px;background:#0b0d20;color:#fff;border:1px solid rgba(176,38,255,.4);border-radius:8px;padding:7px}.pf-settings-general{display:grid;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:.86rem}.pf-settings-general label{display:flex;align-items:center;gap:9px}.pf-settings-general button{border:1px solid rgba(255,0,127,.35);background:rgba(255,0,127,.08);color:#ff9cbd;border-radius:8px;padding:9px;cursor:pointer}
     .app-menu{display:none;position:fixed;top:68px;right:14px;z-index:180;width:min(300px,calc(100vw - 28px));max-height:calc(100dvh - 82px);box-sizing:border-box;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-gutter:stable;padding:12px;background:rgba(10,12,28,.98);border:1px solid var(--border-glow);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);backdrop-filter:blur(16px);flex-direction:column;gap:6px}
@@ -3821,7 +3821,7 @@
       function hideWin(){if(autoNextTimeout){clearTimeout(autoNextTimeout);autoNextTimeout=null;}if(autoNextInterval){clearInterval(autoNextInterval);autoNextInterval=null;}if(winOverlay)winOverlay.classList.remove("active");if(fireworksRoot)fireworksRoot.innerHTML="";}
       function launchFireworks(){if(!fireworksRoot)return;fireworksRoot.innerHTML="";const colors=["#00f0ff","#ff007f","#ffd000","#b026ff","#00ff9d","#ffffff"];const bursts=[{x:20,y:28,delay:0},{x:78,y:24,delay:180},{x:50,y:12,delay:360},{x:34,y:48,delay:560},{x:68,y:46,delay:740}];bursts.forEach(burst=>{const group=document.createElement("div");group.className="pd-firework-burst";group.style.left=burst.x+"%";group.style.top=burst.y+"%";for(let i=0;i<22;i++){const spark=document.createElement("span");spark.className="pd-firework-spark";spark.style.setProperty("--spark-angle",(i*360/22)+"deg");spark.style.setProperty("--spark-distance",(-48-Math.random()*58)+"px");spark.style.setProperty("--spark-delay",(burst.delay+Math.random()*100)+"ms");spark.style.setProperty("--spark-color",colors[Math.floor(Math.random()*colors.length)]);group.appendChild(spark);}fireworksRoot.appendChild(group);});}
       function playVictorySound(){try{const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass)return;const context=new AudioContextClass();const now=context.currentTime;const master=context.createGain();master.gain.setValueAtTime(.0001,now);master.gain.exponentialRampToValueAtTime(.16,now+.04);master.gain.exponentialRampToValueAtTime(.0001,now+2.15);master.connect(context.destination);[523.25,659.25,783.99,1046.5,1318.51].forEach((frequency,index)=>{const oscillator=context.createOscillator();const gain=context.createGain();const start=now+.08+index*.19;oscillator.type="sine";oscillator.frequency.setValueAtTime(frequency,start);gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.7,start+.035);gain.gain.exponentialRampToValueAtTime(.0001,start+.42);oscillator.connect(gain);gain.connect(master);oscillator.start(start);oscillator.stop(start+.45);});setTimeout(()=>context.close().catch(()=>{}),2500);}catch(error){console.warn("[PlayDuko] Siegesound konnte nicht abgespielt werden.",error);}}
-      function handleChat(text,user){const match=String(text||"").match(/^\s*([A-I])([1-9])\s+([1-9])\s*$/i);if(roundWon||!match||!currentPuzzle||PlayfinityRouter.currentScreen!=="playduko")return false;const r=match[1].toUpperCase().charCodeAt(0)-65,c=Number(match[2])-1,n=Number(match[3]),i=r*9+c;if(currentPuzzle.p[i]!=="0"||String(n)!==currentPuzzle.s[i])return false;const nextGrid=grid.slice();nextGrid[i]=n;grid=nextGrid;lastChatPlayer=String(user?.name||user?.nickname||user?.uniqueId||user?.unique_id||user?.username||"Zuschauer");const playerKey=String(user?.id||user?.uniqueId||user?.unique_id||user?.username||user?.name||'');PlayfinityScores.award(lastChatPlayer,1);PlayfinityScores.awardGame('playdoku',playerKey,lastChatPlayer,1,'playdoku-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),'correct-number');selected=-1;pendingNumber=null;hintedIndex=-1;checked=false;renderNumbers();render();checkForWin();return true;}
+      function handleChat(text,user){const match=String(text||"").match(/^\s*([A-I])([1-9])\s+([1-9])\s*$/i);if(roundWon||!match||!currentPuzzle||PlayfinityRouter.currentScreen!=="playduko")return false;const r=match[1].toUpperCase().charCodeAt(0)-65,c=Number(match[2])-1,n=Number(match[3]),i=r*9+c;if(currentPuzzle.p[i]!=="0"||String(n)!==currentPuzzle.s[i])return false;const nextGrid=grid.slice();nextGrid[i]=n;grid=nextGrid;lastChatPlayer=String(user?.name||user?.nickname||user?.uniqueId||user?.unique_id||user?.username||"Zuschauer");const playerKey=String(user?.id||user?.uniqueId||user?.unique_id||user?.username||user?.name||'');const eventId='playdoku-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);PlayfinityScores.award(lastChatPlayer,1,eventId,'correct-number',playerKey);PlayfinityScores.awardGame('playdoku',playerKey,lastChatPlayer,1,eventId,'correct-number');selected=-1;pendingNumber=null;hintedIndex=-1;checked=false;renderNumbers();render();checkForWin();return true;}
       return {init,handleChat,showHint,fresh};
     })();
 
@@ -6202,7 +6202,35 @@
     const PlayfinityScores = {
       url:'https://vfandcnxeiuakxmjewmr.supabase.co',
       key:'sb_publishable_xKoGwElLMCcZ42q-Q5jbmA_uhllFi1H',
-      async award(playerName,points){
+      getCurrentStreamer(){
+        try{
+          const tiktokStorage=TikTokConnector.getUsernameStorage();
+          const tiktokUsername=String(tiktokStorage.getItem(TikTokConnector.savedUsernameKey)||'').trim().replace(/^@/,'').toLowerCase();
+          const tiktokDisplay=String(tiktokStorage.getItem(TikTokConnector.displayNameKey)||'').trim();
+          const twitchUsername=String(localStorage.getItem('playfinity_twitch_username_v1')||'').trim().replace(/^@/,'').toLowerCase();
+          const twitchDisplay=String(localStorage.getItem('playfinity_twitch_display_name_v1')||'').trim();
+          if(activeLiveSource==='twitch'&&twitchUsername)return {key:twitchUsername,name:twitchDisplay||'@'+twitchUsername};
+          if((activeLiveSource==='tiktok'||TikTokConnector.connected)&&tiktokUsername)return {key:tiktokUsername,name:tiktokDisplay||'@'+tiktokUsername};
+          if(TwitchConnector.connected&&twitchUsername)return {key:twitchUsername,name:twitchDisplay||'@'+twitchUsername};
+        }catch(_){}
+        return null;
+      },
+      async awardStreamer(playerName,points,eventId,awardKey,playerKey){
+        const streamer=this.getCurrentStreamer();
+        const name=String(playerName||'').trim().replace(/^@/,'').slice(0,40);
+        const key=String(playerKey||name).trim().replace(/^@/,'').slice(0,80).toLowerCase();
+        if(!streamer||!name||!key||!eventId||!awardKey||![1,3,5,10].includes(Number(points)))return false;
+        try{
+          const response=await fetch(this.url+'/rest/v1/rpc/award_streamer_rangliste_points',{
+            method:'POST',
+            headers:{'apikey':this.key,'Authorization':'Bearer '+this.key,'Content-Type':'application/json'},
+            body:JSON.stringify({p_streamer_key:streamer.key,p_streamer_name:streamer.name,p_player_key:key,p_display_name:name,p_points:Number(points),p_event_id:String(eventId),p_award_key:String(awardKey)})
+          });
+          if(!response.ok)throw new Error('Streamer-Punkte konnten nicht gespeichert werden ('+response.status+').');
+          return await response.json();
+        }catch(error){console.error('[PLAYFINITY Streamer-Rangliste]',error);return false;}
+      },
+      async award(playerName,points,eventId,awardKey,playerKey){
         const name=String(playerName||'').trim().replace(/^@/,'').slice(0,40);
         if(!name||![1,3,5,10].includes(Number(points)))return false;
         try{
@@ -6226,7 +6254,9 @@
             body:JSON.stringify({p_game_key:gameKey,p_player_key:key,p_display_name:name,p_points:Number(points),p_event_id:eventId,p_award_key:awardKey})
           });
           if(!response.ok)throw new Error('Spielpunkte konnten nicht gespeichert werden ('+response.status+').');
-          return await response.json();
+          const result=await response.json();
+          await this.awardStreamer(name,points,eventId,awardKey,key);
+          return result;
         }catch(error){console.error('[PLAYFINITY '+gameKey+' Punkte]',error);return false;}
       },
       async awardGuessmoji(player,points,roundId,awardKey){
@@ -6277,6 +6307,7 @@
             body:JSON.stringify({p_player_key:playerKey,p_display_name:displayName,p_points:Number(points),p_round_id:roundId,p_award_key:awardKey})
           });
           if(!response.ok)throw new Error('Hangman-Punkte konnten nicht gespeichert werden ('+response.status+').');
+          await this.awardStreamer(displayName,points,String(roundId)+'-'+String(awardKey),String(awardKey),playerKey);
           return true;
         }catch(error){console.error('[PLAYFINITY Hangman] Punkte konnten nicht gespeichert werden:',error);return false;}
       },
@@ -6322,7 +6353,7 @@
           '<button class="pf-rank-category" type="button" data-rank-game="wordfinity" aria-label="Wordfinity Rangliste"><svg viewBox="0 0 100 100" role="img" aria-label="Unendlichkeitszeichen"><defs><linearGradient id="pfRankGradient2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#ff2a85"/></linearGradient></defs><path d="M50 50C35 32 27 25 17 31C4 39 10 65 25 68C36 70 43 59 50 50C57 41 65 30 77 32C93 35 94 63 78 68C66 72 58 60 50 50Z" fill="none" stroke="url(#pfRankGradient2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Wordfinity</strong></button>'+
           '<button class="pf-rank-category" type="button" data-rank-game="hangman" aria-label="Hangman Rangliste"><svg viewBox="0 0 100 100" role="img" aria-label="A mit drei Rate-Strichen und Herz"><defs><linearGradient id="pfRankGradient3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#ff2a85"/></linearGradient></defs><path d="M22 78L42 27Q45 20 49 27L69 78M31 58H60M12 88H32M39 88H59M66 88H88M70 19C70 10 83 10 84 19C85 10 98 10 97 20C96 28 84 35 84 35S70 28 70 19Z" transform="translate(-4 0)" fill="none" stroke="url(#pfRankGradient3)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Hangman</strong></button>'+
           '<button class="pf-rank-category" type="button" data-rank-game="guesswhat" aria-label="GuessWhat Rangliste"><svg viewBox="0 0 100 100" role="img" aria-label="Sprechblase mit Fragezeichen"><defs><linearGradient id="pfRankGradient4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#ff2a85"/></linearGradient></defs><path d="M15 17Q15 10 23 10H77Q85 10 85 18V65Q85 73 77 73H58L77 91L72 73H23Q15 73 15 65Z" fill="none" stroke="url(#pfRankGradient4)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 34C39 21 61 20 61 35C61 43 50 45 50 54M50 63V64" fill="none" stroke="url(#pfRankGradient4)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>GuessWhat</strong></button><button class="pf-rank-category" type="button" data-rank-game="guessmoji" aria-label="Guessmoji Rangliste"><svg viewBox="0 0 100 100" role="img" aria-label="Emoji-Rätsel"><defs><linearGradient id="pfRankGradient5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#ff2a85"/></linearGradient></defs><circle cx="50" cy="50" r="34" fill="none" stroke="url(#pfRankGradient5)" stroke-width="3.5"/><path d="M36 42h.1M64 42h.1M37 61q13 12 26 0" fill="none" stroke="url(#pfRankGradient5)" stroke-width="5" stroke-linecap="round"/></svg><strong>GUESSMOJI</strong></button>'+
-          '<button class="pf-rank-category" type="button" data-rank-game="fivex" aria-label="FIVE-X Rangliste"><svg viewBox="0 0 100 100" role="img" aria-label="Fünf Buchstaben-Kacheln mit X"><defs><linearGradient id="pfRankGradient6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#ff2a85"/></linearGradient></defs><rect x="10" y="24" width="22" height="22" rx="4" fill="none" stroke="url(#pfRankGradient6)" stroke-width="3.5"/><rect x="39" y="24" width="22" height="22" rx="4" fill="none" stroke="url(#pfRankGradient6)" stroke-width="3.5"/><rect x="68" y="24" width="22" height="22" rx="4" fill="none" stroke="url(#pfRankGradient6)" stroke-width="3.5"/><rect x="24" y="54" width="22" height="22" rx="4" fill="none" stroke="url(#pfRankGradient6)" stroke-width="3.5"/><rect x="54" y="54" width="22" height="22" rx="4" fill="none" stroke="url(#pfRankGradient6)" stroke-width="3.5"/><path d="M44 28l12 14m0-14L44 42" stroke="url(#pfRankGradient6)" stroke-width="3.5" stroke-linecap="round"/></svg><strong>FIVE-X</strong></button></div>');
+          '<button class="pf-rank-category" type="button" data-rank-game="fivex" aria-label="FIVE-X Rangliste"><svg viewBox="0 0 100 100" role="img" aria-label="Fünf Buchstaben-Kacheln mit X"><defs><linearGradient id="pfRankGradient6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#ff2a85"/></linearGradient></defs><rect x="10" y="24" width="22" height="22" rx="4" fill="none" stroke="url(#pfRankGradient6)" stroke-width="3.5"/><rect x="39" y="24" width="22" height="22" rx="4" fill="none" stroke="url(#pfRankGradient6)" stroke-width="3.5"/><rect x="68" y="24" width="22" height="22" rx="4" fill="none" stroke="url(#pfRankGradient6)" stroke-width="3.5"/><rect x="24" y="54" width="22" height="22" rx="4" fill="none" stroke="url(#pfRankGradient6)" stroke-width="3.5"/><rect x="54" y="54" width="22" height="22" rx="4" fill="none" stroke="url(#pfRankGradient6)" stroke-width="3.5"/><path d="M44 28l12 14m0-14L44 42" stroke="url(#pfRankGradient6)" stroke-width="3.5" stroke-linecap="round"/></svg><strong>FIVE-X</strong></button><button class="pf-rank-category" type="button" data-rank-streamers="true" aria-label="Streamer-Rangliste"><svg viewBox="0 0 100 100" role="img" aria-label="Streamer-Community"><defs><linearGradient id="pfRankGradient7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#ff2a85"/></linearGradient></defs><circle cx="50" cy="34" r="13" fill="none" stroke="url(#pfRankGradient7)" stroke-width="4"/><circle cx="22" cy="43" r="9" fill="none" stroke="url(#pfRankGradient7)" stroke-width="3"/><circle cx="78" cy="43" r="9" fill="none" stroke="url(#pfRankGradient7)" stroke-width="3"/><path d="M24 82c0-17 10-27 26-27s26 10 26 27M5 82c0-12 6-20 17-22m73 22c0-12-6-20-17-22" fill="none" stroke="url(#pfRankGradient7)" stroke-width="4" stroke-linecap="round"/></svg><strong>Streamer-Rangliste</strong><small>Streamer anklicken · Community ansehen</small></button></div>');
         const content=document.getElementById('modal-content');
         if(!content)return;
         content.querySelectorAll('[data-rank-game]').forEach(button=>button.addEventListener('click',()=>{
@@ -6330,6 +6361,49 @@
           if(game==='hangman'){this.showHangmann();return;}
           this.showGame(game);
         }));
+        content.querySelector('[data-rank-streamers]')?.addEventListener('click',()=>this.showStreamers());
+      },
+      async topStreamers(){
+        const response=await fetch(this.url+'/rest/v1/rpc/get_streamer_leaderboard',{
+          method:'POST',headers:{'apikey':this.key,'Authorization':'Bearer '+this.key,'Content-Type':'application/json'},body:'{}'
+        });
+        if(!response.ok)throw new Error('Streamer-Rangliste konnte nicht geladen werden ('+response.status+').');
+        const rows=await response.json();if(!Array.isArray(rows))throw new Error('Ungültige Streamer-Ranglisten-Antwort.');return rows;
+      },
+      async topStreamerPlayers(streamerKey){
+        const response=await fetch(this.url+'/rest/v1/rpc/get_streamer_players',{
+          method:'POST',headers:{'apikey':this.key,'Authorization':'Bearer '+this.key,'Content-Type':'application/json'},body:JSON.stringify({p_streamer_key:streamerKey})
+        });
+        if(!response.ok)throw new Error('Community-Rangliste konnte nicht geladen werden ('+response.status+').');
+        const rows=await response.json();if(!Array.isArray(rows))throw new Error('Ungültige Community-Ranglisten-Antwort.');return rows;
+      },
+      async showStreamers(){
+        showModal('🏆 STREAMER-RANGLISTE','<p>Die Streamer-Communities werden geladen …</p>');
+        const content=document.getElementById('modal-content');if(!content)return;
+        try{
+          const rows=await this.topStreamers();
+          const render=rows.length?rows.map((row,index)=>'<button type="button" class="pf-streamer-rank-row" data-streamer-key="'+CommunityBoard.escape(row.streamer_key)+'" data-streamer-name="'+CommunityBoard.escape(row.streamer_name)+'"><span><b>#'+(index+1)+' · '+CommunityBoard.escape(row.streamer_name)+'</b><small>'+Number(row.player_count||0)+' Spieler</small></span><strong>'+Number(row.points||0)+' Punkte ›</strong></button>').join(''):'<p class="pf-leaderboard-note">Noch keine Streamer-Punkte gesammelt. Die Rangliste füllt sich mit neuen Punkten aus aktiven Streams.</p>';
+          content.innerHTML=render+'<div class="pf-leaderboard-note">Die bisherige Community-Gesamtrangliste bleibt unverändert. Hier zählen nur Punkte, die ab jetzt einem Streamer zugeordnet werden.</div><button class="pf-rank-back" id="pf-streamers-back" type="button">‹ Zurück zu den Ranglisten</button>';
+          content.querySelectorAll('[data-streamer-key]').forEach(button=>button.addEventListener('click',()=>this.showStreamerPlayers(button.dataset.streamerKey,button.dataset.streamerName)));
+          document.getElementById('pf-streamers-back')?.addEventListener('click',()=>this.showCategories());
+        }catch(error){
+          content.innerHTML='<p>Die Streamer-Rangliste ist gerade nicht erreichbar. Bitte versuche es gleich noch einmal.</p><button class="pf-rank-back" id="pf-streamers-back" type="button">‹ Zurück</button>';
+          document.getElementById('pf-streamers-back')?.addEventListener('click',()=>this.showCategories());
+          console.error('[PLAYFINITY Streamer-Rangliste]',error);
+        }
+      },
+      async showStreamerPlayers(streamerKey,streamerName){
+        showModal('🏆 '+CommunityBoard.escape(streamerName)+' · COMMUNITY','<p>Die Spieler-Punkte werden geladen …</p>');
+        const content=document.getElementById('modal-content');if(!content)return;
+        try{
+          const rows=await this.topStreamerPlayers(streamerKey);
+          content.innerHTML=(rows.length?'<ol class="pf-leaderboard-list">'+rows.map((row,index)=>'<li><span class="pf-leaderboard-rank">#'+(index+1)+'</span><b>'+CommunityBoard.escape(row.display_name||row.player_key)+'</b><span class="pf-leaderboard-points">'+Number(row.points||0)+' Punkte</span></li>').join('')+'</ol>':'<p class="pf-leaderboard-note">Dieser Streamer hat noch keine zugeordneten Punkte.</p>')+'<button class="pf-rank-back" id="pf-streamer-players-back" type="button">‹ Zurück zur Streamer-Rangliste</button>';
+          document.getElementById('pf-streamer-players-back')?.addEventListener('click',()=>this.showStreamers());
+        }catch(error){
+          content.innerHTML='<p>Die Community-Rangliste dieses Streamers ist gerade nicht erreichbar.</p><button class="pf-rank-back" id="pf-streamer-players-back" type="button">‹ Zurück</button>';
+          document.getElementById('pf-streamer-players-back')?.addEventListener('click',()=>this.showStreamers());
+          console.error('[PLAYFINITY Streamer-Community]',error);
+        }
       },
       showCategoryComingSoon(game){
         const labels={playdoku:'Playdoku',wordfinity:'Wordfinity',guesswhat:'GuessWhat',guessmoji:'GUESSMOJI'};
@@ -7591,13 +7665,13 @@
       const winnerPoints=gameLabel==='WORDFINITY'?10:gameLabel==='FIVE-X'?5:gameLabel==='GUESSWHAT'?10:3;
       const helperPoints=gameLabel==='GUESSWHAT'?5:1;
       if(winner&&winner!=='Lokaler Spieler'&&gameLabel!=='HANGMAN'&&gameLabel!=='PLAYDUKO'){
-        PlayfinityScores.award(winner,winnerPoints);
+        PlayfinityScores.award(winner,winnerPoints,eventId,'winner',winner);
         if(gameKey)PlayfinityScores.awardGame(gameKey,winner,winner,winnerPoints,eventId,'winner');
       }
       if(Array.isArray(helpers))helpers.forEach((item,index)=>{
         if(item.player&&item.player!==winner){
           const points=Number(item.points)||helperPoints;
-          PlayfinityScores.award(item.player,points);
+          PlayfinityScores.award(item.player,points,eventId,'helper-'+(index+1),item.player);
           if(gameKey)PlayfinityScores.awardGame(gameKey,item.player,item.player,points,eventId,'helper-'+(index+1));
         }
       });
