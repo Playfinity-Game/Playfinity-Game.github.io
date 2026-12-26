@@ -2643,6 +2643,15 @@
                     </div>
                     <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-pink)">Test-Runde starten ›</span></div>
                   </div>
+          <!-- MATH X – mathematisches Worträtsel -->
+                  <div class="game-card card-purple mathx-card" onclick="PlayfinityRouter.go('mathx')" aria-label="MATH X starten">
+                    <div>
+                      <div class="card-badge" style="color:var(--neon-cyan)">Mathe-Rätsel</div>
+                      <div class="card-title"><span style="color:#00f0ff">MATH</span><span style="color:#ff2a85"> X</span></div>
+                      <div class="card-desc">Finde die geheime gültige Gleichung – 8 Zeichen, 6 Versuche. Im Wordle-Stil.</div>
+                    </div>
+                    <div class="card-footer"><span class="btn-play-card" style="color:#b026ff">Jetzt knobeln ›</span></div>
+                  </div>
           <!-- GUESSMOJI Card -->
                   <div class="game-card card-guessmoji" onclick="PlayfinityRouter.go('guessmoji')">
                     <div>
@@ -2868,6 +2877,11 @@
           <button class="btn-action btn-block" id="wc-next" type="button" style="margin-top:12px">Nächste Runde spielen ↻</button>
         </div>
       </div>
+    </section>
+
+    <!-- SCREEN MATH X: eigenständiges Spiel innerhalb der Test-App -->
+    <section class="screen" id="screen-mathx" style="padding:0;max-width:none;overflow:hidden">
+      <iframe title="MATH X – Mathe-Rätsel" src="./math-x.html" style="display:block;width:100%;height:calc(100dvh - 64px);min-height:520px;border:0;background:#070814"></iframe>
     </section>
 
     <!-- SCREEN 5: GUESSWHAT -->
