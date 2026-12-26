@@ -7103,6 +7103,8 @@
         return deck;
       },
       async newRound(){
+        // Ein manueller Rundenstart muss den noch wartenden Auto-Next-Timer entfernen.
+        PauseController.clear('wordfinity','autoNext');
         const token=++this.roundToken;
         this.puzzle=null;this.guesses=[];this.extraWords=[];this.won=false;this.attemptsSinceHint=0;
         this.setControls(false);
