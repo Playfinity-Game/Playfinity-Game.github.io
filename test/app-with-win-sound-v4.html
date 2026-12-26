@@ -2512,14 +2512,45 @@
       }
     }
 
-/* WordChaos: dreisekündige Fundmeldung direkt in der Eingabezeile */
-#screen-wordchaos .wc-current.wc-hit {
-  color:#00ffb3 !important;
-  border-color:rgba(0,255,179,.85) !important;
-  background:rgba(0,48,38,.92) !important;
-  letter-spacing:.02em !important;
-  font-size:clamp(.72rem,2.7vw,.96rem) !important;
-  text-shadow:0 0 12px rgba(0,255,179,.4);
+/* WordChaos: schwebende Fundmeldung direkt über dem gefundenen Wortkästchen */
+.wc-winner-float {
+  position:fixed;
+  z-index:9999;
+  transform:translate(-50%,0);
+  max-width:min(86vw,320px);
+  padding:8px 13px;
+  border:1px solid rgba(255,208,0,.8);
+  border-radius:999px;
+  background:linear-gradient(135deg,rgba(37,25,5,.97),rgba(67,37,8,.96));
+  color:#fff4c2;
+  font:900 clamp(.76rem,2.8vw,.98rem)/1.2 system-ui,sans-serif;
+  letter-spacing:.01em;
+  white-space:nowrap;
+  text-align:center;
+  box-shadow:0 0 16px rgba(255,190,40,.35),0 5px 18px rgba(0,0,0,.35);
+  pointer-events:none;
+  animation:wcWinnerBalloon 3s cubic-bezier(.18,.68,.28,1) forwards;
+}
+.wc-winner-float::after {
+  content:'';
+  position:absolute;
+  left:50%;
+  bottom:-7px;
+  width:10px;
+  height:10px;
+  background:rgba(67,37,8,.96);
+  border-right:1px solid rgba(255,208,0,.65);
+  border-bottom:1px solid rgba(255,208,0,.65);
+  transform:translateX(-50%) rotate(45deg);
+}
+@keyframes wcWinnerBalloon {
+  0% { opacity:0; transform:translate(-50%,8px) scale(.82); }
+  12% { opacity:1; transform:translate(-50%,-4px) scale(1); }
+  72% { opacity:1; }
+  100% { opacity:0; transform:translate(calc(-50% + 13px),-112px) scale(.94); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .wc-winner-float { animation-duration:3s; }
 }
 
 /* WordChaos Desktop: aktuelle Buchstaben-Wortzeile wieder anzeigen */
@@ -3262,7 +3293,7 @@
      * Diese Verteilung ist die Vorgabe beim Erstellen/Austauschen der Rätselsets.
      */
     const WordChaosGame = {
-      initialized:false, letters:[], selected:[], found:new Set(), completed:false, hinted:new Map(), hitTimer:null,
+      initialized:false, letters:[], selected:[], found:new Set(), completed:false, hinted:new Map(), hitElement:null,
       puzzleIndex:0, puzzles:[{"letters":"KLEINRDER","words":["EIN","KERN","LIED","KLEIN","LINDE","KINDER","RINDER","KLEINER"]},{"letters":"SCHALTEREN","words":["ALT","LAST","RAST","LASER","SACHE","LACHST","LERNST","SCHALTER"]},{"letters":"FENSTERBAU","words":["AUS","FEST","BAUE","FASER","STERN","BAUERN","FARBEN","FENSTER"]},{"letters":"GEBILDET","words":["EID","BILD","GELD","GEBET","DIEBE","GEBIET","BILDET","GEBILDE"]},{"letters":"WANDERUNG","words":["WEG","WAND","RAND","WAGEN","DAUER","WUNDER","WANDER","WANDERN"]},{"letters":"ANLEITUNGE","words":["EIN","EILT","LAGE","ANGEL","TUNEN","LEITEN","LUNGEN","LEITUNG"]},{"letters":"GESUNDENIT","words":["EIN","SEIT","SIND","DIESE","SENDE","GESUND","STUDIE","GESUNDEN"]},{"letters":"STREIKEN","words":["EIN","REIS","KERN","STEIN","KREIS","STREIK","KISTEN","STREIKEN"]},{"letters":"SPIELERN","words":["EIS","SEIL","REIN","SPIEL","SPEER","SPIELE","REISEN","SPIELERN"]},{"letters":"FRUCHTBAR","words":["HUT","BUCH","RAUF","BRAUT","BRUCH","FRACHT","BRAUCH","BRAUCHT"]}],
       normalize(value){return String(value||'').toLocaleUpperCase('de-DE').replace(/[^A-ZÄÖÜ]/g,'');},
       init(){
@@ -3285,8 +3316,8 @@
       shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;},
       nextPuzzle(){this.puzzleIndex=(this.puzzleIndex+1)%this.puzzles.length;this.reset();},
       reset(){
-        if(this.hitTimer){window.clearTimeout(this.hitTimer);this.hitTimer=null;}
-        document.getElementById('wc-current')?.classList.remove('wc-hit');
+        if(this.hitElement){this.hitElement.remove();this.hitElement=null;}
+        document.querySelectorAll('.wc-winner-float').forEach(el=>el.remove());
         this.started=true;this.letters=[...this.puzzles[this.puzzleIndex].letters];this.words=this.puzzles[this.puzzleIndex].words;
         this.selected=[];this.found.clear();this.completed=false;this.hinted.clear();
         document.getElementById('wc-complete').classList.remove('visible');
@@ -3336,11 +3367,20 @@
       updateLine(){const line=document.querySelector('#wc-wheel .wc-connect-line polyline');if(!line)return;const points=this.selected.map(index=>{const angle=(-90+index*(360/this.letters.length))*Math.PI/180;return (50+Math.cos(angle)*37)+','+(50+Math.sin(angle)*37);});line.setAttribute('points',points.join(' '));},
       updateCurrent(){const el=document.getElementById('wc-current');if(el&&!this.hitTimer)el.textContent=this.selected.map(index=>this.letters[index]).join('')||' ';},
       showHit(winner,word){
-        const el=document.getElementById('wc-current');if(!el)return;
-        if(this.hitTimer)window.clearTimeout(this.hitTimer);
-        el.textContent='🏆 '+(winner||'Lokaler Spieler')+' hat '+word+' gefunden!';
-        el.classList.add('wc-hit');
-        this.hitTimer=window.setTimeout(()=>{this.hitTimer=null;el.classList.remove('wc-hit');this.updateCurrent();},3000);
+        const index=this.words.indexOf(word);
+        const target=document.getElementById('wc-words')?.children[index];
+        if(!target)return;
+        if(this.hitElement){this.hitElement.remove();this.hitElement=null;}
+        const rect=target.getBoundingClientRect();
+        const bubble=document.createElement('div');
+        bubble.className='wc-winner-float';
+        bubble.setAttribute('aria-live','polite');
+        bubble.textContent='🎈 '+(winner||'Lokaler Spieler')+' hat’s gefunden!';
+        bubble.style.left=(rect.left+rect.width/2)+'px';
+        bubble.style.top=Math.max(8,rect.top-12)+'px';
+        bubble.addEventListener('animationend',()=>{if(this.hitElement===bubble)this.hitElement=null;bubble.remove();},{once:true});
+        this.hitElement=bubble;
+        document.body.appendChild(bubble);
       },
       handleChat(user,text){
         const word=this.normalize(text);
