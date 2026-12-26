@@ -1916,6 +1916,12 @@
         border-radius: 3px;
         font-size: clamp(.72rem, 3vw, .9rem);
       }
+
+      #screen-wordchaos .wc-current.wc-hit {
+        width:100%; max-width:100%; padding:0 5px; font-size:clamp(.62rem,2.7vw,.82rem);
+        letter-spacing:0; border-color:rgba(0,255,170,.65); color:#65ffd0;
+        background:rgba(0,90,70,.22); text-align:center; white-space:nowrap;
+      }
       #screen-wordchaos .wc-wheel-area {
         display: flex;
         flex: 1 1 0;
@@ -3321,7 +3327,9 @@
       addLetter(index){if(!Number.isInteger(index)||index<0||index>=this.letters.length||this.selected.includes(index))return;this.selected.push(index);const tile=document.querySelector('.wc-letter[data-index="'+index+'"]');if(tile)tile.classList.add('selected');this.updateLine();this.updateCurrent();},
       clearSelection(){this.selected=[];document.querySelectorAll('.wc-letter.selected').forEach(tile=>tile.classList.remove('selected'));this.updateLine();this.updateCurrent();},
       updateLine(){const line=document.querySelector('#wc-wheel .wc-connect-line polyline');if(!line)return;const points=this.selected.map(index=>{const angle=(-90+index*(360/this.letters.length))*Math.PI/180;return (50+Math.cos(angle)*37)+','+(50+Math.sin(angle)*37);});line.setAttribute('points',points.join(' '));},
-      updateCurrent(){const el=document.getElementById('wc-current');if(el)el.textContent=this.selected.map(index=>this.letters[index]).join('')||' ';},
+      updateCurrent(){const el=document.getElementById('wc-current');if(!el||this.hitMessageUntil>Date.now())return;el.classList.remove('wc-hit');el.textContent=this.selected.map(index=>this.letters[index]).join('')||' ';},
+      showHit(user,word,source='tikfinity'){const el=document.getElementById('wc-current');if(!el)return;clearTimeout(this.hitMessageTimer);const platform=source==='twitch'?'Twitch':'TikTok';const name=String(user?.name||'Zuschauer');el.classList.add('wc-hit');el.textContent=(platform==='Twitch'?'▣':'♪')+' '+platform+' · '+name+' hat „'+word+'“ gefunden!';this.hitMessageUntil=Date.now()+2800;this.hitMessageTimer=setTimeout(()=>{this.hitMessageUntil=0;this.updateCurrent();},2800);},
+      handleChat(user,text,source='tikfinity'){if(this.completed||!user?.id)return;const guess=this.normalize(text);if(!guess)return;const match=this.words.find(word=>word===guess);if(!match||this.found.has(match))return;this.found.add(match);this.hinted.delete(match);this.renderWords();this.updateProgress();this.showHit(user,match,source);if(!this.completed&&this.found.size===this.words.length){this.completed=true;document.getElementById('wc-complete').classList.add('visible');showPlayfinityWinner({game:'WORDCHAOS',winner:String(user.name||'LIVE-Spieler'),meta:'Alle acht Wörter gefunden!',onNext:()=>this.nextPuzzle()});}},
       submitSelection(){
         const word=this.selected.map(index=>this.letters[index]).join('');
         const match=this.words.find(w=>w===word);
@@ -3977,6 +3985,7 @@
         // Eigene Nachrichten des Streamers sind keine Zuschauer-Tipps.
         if (screen === 'guesswhat' && this.isStreamerChatMessage(user)) return;
         if (screen === 'lastchat') { LastChatStanding.handleChat(user, text); }
+        else if (screen === 'wordchaos' && text.trim()) { WordChaosGame.handleChat(user, text, source); }
         else if (screen === 'guessmoji' && text.trim()) { GuessmojiGame.submitGuess(text, user, {source:'chat'}); }
         else if (screen === 'fivex' && /^[A-Za-zÄÖÜäöüß]{5}$/.test(text)) {
           WordleGame.submitGuess(text.toUpperCase(), user);
