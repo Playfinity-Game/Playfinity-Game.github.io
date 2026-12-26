@@ -6191,7 +6191,7 @@ let solution='',row=0,col=0,grid=Array.from({length:ROWS},()=>Array(COLS).fill('
 const keyRanks={correct:3,present:2,absent:1},keyStates={};
 function evalExpr(s){
  let i=0, tokens=[];
- while(i<s.length){let start=i;while(i<s.length&&/[0-9]/.test(s[i]))i++;if(i===start)return null;let n=s.slice(start,i);if(n.length>1&&n[0]==='0')return null;tokens.push(Number(n));if(i<s.length){if(!OPS.includes(s[i]))return null;tokens.push(s[i++]);}}
+ while(i<s.length){let start=i;while(i<s.length&&/[0-9]/.test(s[i]))i++;if(i===start)return null;let n=s.slice(start,i);tokens.push(Number(n));if(i<s.length){if(!OPS.includes(s[i]))return null;tokens.push(s[i++]);}}
  if(tokens.length%2!==1)return null;
  let vals=[tokens[0]],ops=[];
  for(let j=1;j<tokens.length;j+=2){let op=tokens[j],n=tokens[j+1];if(op==='*')vals[vals.length-1]*=n;else if(op==='/'){if(n===0)return null;let v=vals[vals.length-1]/n;if(!Number.isFinite(v))return null;vals[vals.length-1]=v;}else{ops.push(op);vals.push(n);}}
@@ -6200,7 +6200,7 @@ function evalExpr(s){
 }
 function makeEquation(){
  for(let tries=0;tries<30000;tries++){
-  const count=Math.random()<.58?2:3, nums=Array.from({length:count},()=>String(1+Math.floor(Math.random()*99))),ops=Array.from({length:count-1},()=>OPS[Math.floor(Math.random()*OPS.length)]);
+  const count=Math.random()<.58?2:3, nums=Array.from({length:count},()=>{const n=String(1+Math.floor(Math.random()*99));return count===2?n.padStart(2,'0'):n;}),ops=Array.from({length:count-1},()=>OPS[Math.floor(Math.random()*OPS.length)]);
   const expr=nums.map((n,i)=>i?ops[i-1]+n:n).join(''),result=evalExpr(expr),eq=expr+'='+result;
   if(result!==null&&result>=0&&result<=999&&eq.length===8&&!eq.includes('=undefined'))return eq;
  }
