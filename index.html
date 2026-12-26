@@ -3371,6 +3371,7 @@
               hangman:{title:'⚔️ Hangman',items:[['Kategorie anzeigen','playfinity_hangmann_auto_category',false],['Automatisch weiter','playfinity_hangmann_auto_next',true],['Weiter nach','playfinity_hangmann_next_delay',10000,'select',[['3000','3 Sekunden'],['5000','5 Sekunden'],['7000','7 Sekunden'],['10000','10 Sekunden']]]]},
               guesswhat:{title:'🤔 GUESSWHAT',items:[['Timer aktivieren','playfinity_guesswhat_timer_enabled',true],['Zeitlimit','playfinity_guesswhat_timer',15000,'select',[['10000','10 Sekunden'],['15000','15 Sekunden'],['20000','20 Sekunden'],['30000','30 Sekunden'],['45000','45 Sekunden'],['60000','60 Sekunden']]],['Automatisch weiter','playfinity_priceisright_auto_next',true],['Weiter nach','playfinity_guesswhat_next_delay',7000,'select',[['3000','3 Sekunden'],['5000','5 Sekunden'],['7000','7 Sekunden'],['10000','10 Sekunden']]]]},
               wordfinity:{title:'🔤 Wordfinity',items:[['Automatisch weiter','playfinity_wordfinity_auto_next',true],['Kategorie anzeigen','playfinity_wordfinity_auto_category',false],['Weiter nach','playfinity_wordfinity_next_delay',7000,'select',[['3000','3 Sekunden'],['5000','5 Sekunden'],['7000','7 Sekunden'],['10000','10 Sekunden']]]]},
+              wordchaos:{title:'🌀 WordChaos',items:[['Automatisch nächste Runde nach 7 Sekunden','playfinity_wordchaos_auto_next',true]]},
               guessmoji:{title:'🧩 GUESSMOJI',items:[['Timer aktivieren','playfinity_guessmoji_timer_enabled',true],['Zeitlimit','playfinity_guessmoji_duration',20,'select', [['10','10 Sekunden'],['15','15 Sekunden'],['20','20 Sekunden'],['30','30 Sekunden'],['45','45 Sekunden'],['60','60 Sekunden']]],['Automatisch weiter','playfinity_guessmoji_auto_next',false],['Weiter nach','playfinity_guessmoji_next_delay',5000,'select',[['3000','3 Sekunden'],['5000','5 Sekunden'],['7000','7 Sekunden'],['10000','10 Sekunden']]]]},
               playdoku:{title:'🔢 Playdoku',items:[['Fehler anzeigen','playfinity_playdoku_show_errors',true],['Timer anzeigen','playfinity_playdoku_show_timer',false],['Automatisch nächste Runde starten (nach 5 Sekunden)','playfinity_playdoku_auto_next',false]]},
               fivex:{title:'🔠 FIVE-X',items:[['Automatisch weiter','playfinity_wordle_auto_next',true],['Weiter nach','playfinity_fivex_next_delay',7000,'select',[['3000','3 Sekunden'],['5000','5 Sekunden'],['7000','7 Sekunden'],['10000','10 Sekunden']]]]}
@@ -7616,8 +7617,15 @@
         helpersNode.style.display='block';
       }else helpersNode.style.display='none';
       next.textContent='Nächste Runde ›';
-      next.onclick=()=>{overlay.classList.remove('active');onNext();};
+      if(window.__pfWordChaosAutoNextTimeout){clearTimeout(window.__pfWordChaosAutoNextTimeout);window.__pfWordChaosAutoNextTimeout=null;}
+      next.onclick=()=>{if(window.__pfWordChaosAutoNextTimeout){clearTimeout(window.__pfWordChaosAutoNextTimeout);window.__pfWordChaosAutoNextTimeout=null;}overlay.classList.remove('active');onNext();};
       overlay.classList.add('active');
+      if(gameLabel==='WORDCHAOS'&&localStorage.getItem('playfinity_wordchaos_auto_next')!=='false'){
+        window.__pfWordChaosAutoNextTimeout=setTimeout(()=>{
+          window.__pfWordChaosAutoNextTimeout=null;
+          if(PlayfinityRouter.currentScreen==='wordchaos'&&overlay.classList.contains('active'))next.click();
+        },7000);
+      }
       try{
         if(typeof window.confetti==='function'){
           window.confetti({particleCount:110,spread:78,origin:{y:.62},colors:['#fbbf24','#38bdf8','#c084fc','#ffffff']});
