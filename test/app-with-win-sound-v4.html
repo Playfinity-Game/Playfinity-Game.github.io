@@ -6198,13 +6198,38 @@ function evalExpr(s){
  let result=vals[0];for(let j=0;j<ops.length;j++)result=ops[j]==='+'?result+vals[j+1]:result-vals[j+1];
  return Number.isSafeInteger(result)?result:null;
 }
-function makeEquation(){
- for(let tries=0;tries<30000;tries++){
-  const count=Math.random()<.58?2:3, nums=Array.from({length:count},()=>{const n=String(1+Math.floor(Math.random()*99));return count===2?n.padStart(2,'0'):n;}),ops=Array.from({length:count-1},()=>OPS[Math.floor(Math.random()*OPS.length)]);
-  const expr=nums.map((n,i)=>i?ops[i-1]+n:n).join(''),result=evalExpr(expr),eq=expr+'='+result;
-  if(result!==null&&result>=0&&result<=999&&eq.length===8&&!eq.includes('=undefined'))return eq;
+const MATHX_SEEN_KEY='mathx-played-equations-v2';
+let equationPool=null,playedEquations=new Set();
+try{const saved=JSON.parse(localStorage.getItem(MATHX_SEEN_KEY)||'[]');if(Array.isArray(saved))playedEquations=new Set(saved.filter(x=>typeof x==='string'&&/^\d{2}[+*/-]\d{2}=\d{2}$/.test(x)));}catch(_){}
+function getEquationPool(){
+ if(equationPool)return equationPool;
+ equationPool=[];
+ for(let a=0;a<=99;a++)for(let b=0;b<=99;b++)for(const op of OPS){
+  const left=String(a).padStart(2,'0'),right=String(b).padStart(2,'0');
+  const result=evalExpr(left+op+right);
+  if(result!==null&&Number.isInteger(result)&&result>=0&&result<=99){
+   equationPool.push(left+op+right+'='+String(result).padStart(2,'0'));
+  }
  }
- return '12+34=46';
+ return equationPool;
+}
+function makeEquation(){
+ const pool=getEquationPool();
+ if(playedEquations.size>=pool.length)playedEquations.clear();
+ const start=Math.floor(Math.random()*pool.length);
+ for(let offset=0;offset<pool.length;offset++){
+  const candidate=pool[(start+offset)%pool.length];
+  if(!playedEquations.has(candidate)){
+   playedEquations.add(candidate);
+   try{localStorage.setItem(MATHX_SEEN_KEY,JSON.stringify([...playedEquations]));}catch(_){}
+   return candidate;
+  }
+ }
+ playedEquations.clear();
+ const candidate=pool[start];
+ playedEquations.add(candidate);
+ try{localStorage.setItem(MATHX_SEEN_KEY,JSON.stringify([...playedEquations]));}catch(_){}
+ return candidate;
 }
 function renderBoard(){
  $('board').innerHTML='';
@@ -6230,11 +6255,11 @@ function updateCell(r,c){const el=$('cell-'+r+'-'+c);if(el){el.textContent=grid[
 function validate(s){
  if(s.length!==8)return 'Bitte gib genau 8 Zeichen ein.';
  if((s.match(/=/g)||[]).length!==1)return 'Die Gleichung braucht genau ein Gleichheitszeichen.';
- const parts=s.split('=');if(!parts[0]||!parts[1]||!/^\d+$/.test(parts[1]))return 'Rechts vom = muss nur das Ergebnis stehen.';
- if(parts[1].length>1&&parts[1][0]==='0')return 'Keine führenden Nullen im Ergebnis.';
- if(!/^[0-9]+(?:[+*/-][0-9]+)+$/.test(parts[0]))return 'Nutze Zahlen und gültige Rechenzeichen.';
- const result=evalExpr(parts[0]);if(result===null)return 'Ungültige Rechnung – prüfe Division und Zahlen.';
- if(String(result)!==parts[1])return 'Die Rechnung ist mathematisch nicht korrekt.';
+ const parts=s.split('=');
+ if(!/^\d{2}$/.test(parts[1]))return 'Das Ergebnis muss genau zwei Ziffern haben.';
+ if(!/^\d{2}[+*/-]\d{2}$/.test(parts[0]))return 'Nutze genau zwei zweistellige Zahlen und ein Rechenzeichen.';
+ const result=evalExpr(parts[0]);if(result===null||result<0||result>99)return 'Ungültige Rechnung – prüfe Division und Zahlen.';
+ if(String(result).padStart(2,'0')!==parts[1])return 'Die Rechnung ist mathematisch nicht korrekt.';
  return '';
 }
 function colorGuess(guess){
@@ -6270,7 +6295,7 @@ function newRound(){
 }
 document.addEventListener('keydown',e=>{if(!document.getElementById('screen-mathx')?.classList.contains('active'))return;if($('overlay').classList.contains('show')){if(e.key==='Enter')newRound();return;}if(e.key==='Enter'){e.preventDefault();press('ENTER');}else if(e.key==='Backspace'){e.preventDefault();press('⌫');}else if(/^[0-9+\-*/=]$/.test(e.key)){e.preventDefault();press(e.key);}});
 $('next').addEventListener('click',newRound);
-solution=makeEquation();renderBoard();buildKeyboard();$('round').textContent=round;
+renderBoard();buildKeyboard();$('round').textContent=round;
 
 return {init(){if(initialized)return;initialized=true;solution=makeEquation();renderBoard();buildKeyboard();}};
 })();
