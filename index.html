@@ -474,6 +474,20 @@
       .wc-wheel{width:min(56vw,190px)}
     }
 
+    /* WordChaos Mobile: Rätselkästchen wie auf der Testseite größer und flexibel. */
+    @media(max-width:560px){
+      #screen-wordchaos .wc-letter-cell{
+        box-sizing:border-box;
+        width:clamp(16px,5.6vw,22px) !important;
+        height:clamp(22px,5.8vw,25px) !important;
+        flex:1 1 0 !important;
+        min-width:0;
+        max-width:22px;
+        font-size:clamp(.72rem,3.2vw,.9rem) !important;
+        line-height:1;
+      }
+    }
+
 
 
     /* ==========================================================================
