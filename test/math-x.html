@@ -36,7 +36,7 @@ function evalExpr(s){
  while(i<s.length){let start=i;while(i<s.length&&/[0-9]/.test(s[i]))i++;if(i===start)return null;let n=s.slice(start,i);if(n.length>1&&n[0]==='0')return null;tokens.push(Number(n));if(i<s.length){if(!OPS.includes(s[i]))return null;tokens.push(s[i++]);}}
  if(tokens.length%2!==1)return null;
  let vals=[tokens[0]],ops=[];
- for(let j=1;j<tokens.length;j+=2){let op=tokens[j],n=tokens[j+1];if(op==='*')vals[vals.length-1]*=n;else if(op==='/'){if(n===0)return null;let v=vals[vals.length-1]/n;if(!Number.isInteger(v))return null;vals[vals.length-1]=v;}else{ops.push(op);vals.push(n);}}
+ for(let j=1;j<tokens.length;j+=2){let op=tokens[j],n=tokens[j+1];if(op==='*')vals[vals.length-1]*=n;else if(op==='/'){if(n===0)return null;let v=vals[vals.length-1]/n;if(!Number.isFinite(v))return null;vals[vals.length-1]=v;}else{ops.push(op);vals.push(n);}}
  let result=vals[0];for(let j=0;j<ops.length;j++)result=ops[j]==='+'?result+vals[j+1]:result-vals[j+1];
  return Number.isSafeInteger(result)?result:null;
 }
