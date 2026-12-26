@@ -61,19 +61,3 @@ body:not(.stream-mode) .app-menu>[data-menu-action="profile"]{--ic:url("data:ima
 body:not(.stream-mode) .app-menu>[data-menu-action="settings"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20d%3D%27M4%207h10M18%207h2M14%205v4h4V5zM4%2017h2M10%2017h10M6%2015v4h4v-4z%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E")}
 body:not(.stream-mode) .app-menu>[data-menu-action="help"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20d%3D%27M12%203a9%209%200%201%200%200%2018%209%209%200%200%200%200-18zM9.5%209.5a2.5%202.5%200%201%201%203.5%202.3c-.8.4-1%201-1%201.7M12%2017h.01%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E")}
 @media(prefers-reduced-motion:reduce){.app-menu,#screen-menu .game-card{animation:none!important;transition:none!important}}
-
-/* WordChaos am Desktop: zwei Spalten, alles auf einen Bildschirm */
-@media (min-width:900px) and (min-height:520px){
-#screen-wordchaos.active{display:flex!important;align-items:center;justify-content:center;height:calc(100dvh - 64px)!important;min-height:0!important;padding:16px 28px!important;overflow:hidden!important}
-#screen-wordchaos .wordchaos-wrap{display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"title title" "words current" "words wheel";align-content:center;column-gap:28px;row-gap:12px;width:100%!important;max-width:1180px!important;height:auto!important;min-height:0!important;margin:0 auto!important}
-#screen-wordchaos .wordchaos-title{grid-area:title;margin:0!important;transform:none!important;font-size:clamp(2rem,6vh,3.2rem)!important;text-align:center}
-#screen-wordchaos .wc-words{grid-area:words;align-self:stretch;align-content:center;margin:0!important;transform:none!important;padding:18px!important;border:1px solid rgba(255,255,255,.1);border-radius:22px;background:rgba(17,22,48,.72);grid-template-columns:auto auto!important;justify-content:space-evenly;column-gap:20px!important;row-gap:clamp(8px,2.4vh,20px)!important;grid-template-rows:repeat(4,auto)!important}
-#screen-wordchaos .wc-word{width:auto!important;max-width:none!important;overflow:visible!important;min-height:0!important;gap:4px!important}
-#screen-wordchaos .wc-letter-cell{width:clamp(22px,min(2.5vw,5.4vh),42px)!important;height:clamp(22px,min(2.5vw,5.4vh),42px)!important;flex:0 0 clamp(22px,min(2.5vw,5.4vh),42px)!important;font-size:clamp(.9rem,2.6vh,1.35rem)!important;border-radius:8px!important}
-#screen-wordchaos .wc-current{grid-area:current;display:block!important;border:0!important;background:none!important;box-shadow:none!important;min-height:1.5em;margin:0!important;text-align:center;font-size:1.5rem;font-weight:900;letter-spacing:.2em}
-#screen-wordchaos .wc-wheel-area{grid-area:wheel;display:flex;flex-direction:column;align-items:center;gap:14px!important;margin:0!important}
-#screen-wordchaos .wc-wheel{width:min(34vw,calc(100dvh - 330px),430px)!important;margin:0!important;transform:none!important}
-#screen-wordchaos .wc-letter{width:clamp(38px,7.5vh,62px)!important;height:clamp(38px,7.5vh,62px)!important;font-size:clamp(1rem,3vh,1.55rem)!important}
-#screen-wordchaos .wc-actions{transform:none!important;margin:0!important;gap:10px!important}
-#screen-wordchaos #wc-layout-open{display:none!important}
-}
