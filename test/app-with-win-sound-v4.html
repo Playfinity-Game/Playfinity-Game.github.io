@@ -3285,6 +3285,8 @@
       shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;},
       nextPuzzle(){this.puzzleIndex=(this.puzzleIndex+1)%this.puzzles.length;this.reset();},
       reset(){
+        if(this.hitTimer){window.clearTimeout(this.hitTimer);this.hitTimer=null;}
+        document.getElementById('wc-current')?.classList.remove('wc-hit');
         this.started=true;this.letters=[...this.puzzles[this.puzzleIndex].letters];this.words=this.puzzles[this.puzzleIndex].words;
         this.selected=[];this.found.clear();this.completed=false;this.hinted.clear();
         document.getElementById('wc-complete').classList.remove('visible');
@@ -3357,7 +3359,7 @@
         if(!match){document.getElementById('wc-status').textContent='';this.clearSelection();return;}
         if(this.found.has(match)){document.getElementById('wc-status').textContent='Dieses Wort hast du bereits gefunden.';this.clearSelection();return;}
         this.found.add(match);this.hinted.delete(match);this.renderWords();this.updateProgress();
-        document.getElementById('wc-status').textContent='Richtig! '+match+' gefunden.';this.clearSelection();
+        document.getElementById('wc-status').textContent='';this.clearSelection();this.showHit('Lokaler Spieler',match);
         if(!this.completed&&this.found.size===this.words.length){
           this.completed=true;document.getElementById('wc-complete').classList.add('visible');
           showPlayfinityWinner({game:'WORDCHAOS',winner:'Lokaler Spieler',meta:'Alle acht Wörter gefunden!',onNext:()=>this.nextPuzzle()});
