@@ -13,16 +13,10 @@
  --text-main:#f0f4ff;--text-muted:#8b93b5;--border-glow:rgba(0,240,255,.25);
 }
 *{box-sizing:border-box}
-html{min-height:100%;background:transparent}
-body{margin:0;min-height:100vh;background:transparent;color:var(--text-main);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:22px 14px 36px}
+html{min-height:100%;background:transparent!important}
+body{margin:0;min-height:100vh;background:transparent!important;color:var(--text-main);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:22px 14px 36px}
 .app{width:100%;max-width:620px;align-self:flex-start;background:transparent;border:0;border-radius:0;padding:4px 0 18px;position:relative;isolation:isolate;display:flex;flex-direction:column;gap:14px}
-header{text-align:center;margin:0;padding:0}
-.brand,.sub{display:none}
-.logo{display:flex;justify-content:center;gap:9px;font-size:clamp(2rem,7vw,3rem);font-weight:950;letter-spacing:1px;line-height:1.05;margin:0;color:var(--neon-cyan);text-shadow:0 0 16px rgba(0,240,255,.28)}
-.logo span:last-child{color:var(--neon-pink);text-shadow:0 0 16px rgba(255,0,127,.25)}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin:0;gap:10px;flex-wrap:wrap;color:var(--text-muted);font-size:.8rem;font-weight:800}
 .pill{border:0;background:transparent;border-radius:0;padding:0;color:var(--text-muted);font-size:inherit}
-.stats{display:flex;gap:18px;flex-wrap:wrap}.stats strong{color:var(--neon-cyan);font-size:.9rem;margin-left:4px}.stats .streak strong{color:var(--neon-pink)}
 .board{display:grid;grid-template-rows:repeat(6,1fr);gap:7px;margin:0 auto 17px;width:min(100%,392px)}
 .guess-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
 .cell{aspect-ratio:1;border:1px solid rgba(0,240,255,.25);border-radius:8px;background:rgba(18,20,44,.28);display:grid;place-items:center;font-size:clamp(18px,5vw,25px);font-weight:850;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:border-color .15s,background .2s}
@@ -45,14 +39,12 @@ header{text-align:center;margin:0;padding:0}
 .action{width:100%;border:0;border-radius:10px;padding:14px 18px;font-size:15px;font-weight:900;color:#000;background:linear-gradient(135deg,var(--neon-cyan),#0077ff);box-shadow:none;cursor:pointer;transition:all .2s}
 .action:hover{box-shadow:0 0 15px rgba(0,240,255,.4);transform:translateY(-1px)}
 .footer{text-align:center;color:#58617f;font-size:10px;letter-spacing:.13em;margin-top:22px}
-@media(max-width:600px){body{padding:12px 9px 22px}.app{padding:4px 0 18px;border-radius:0}.topbar{gap:6px}.pill{padding:7px 9px;font-size:11px}.stats{gap:5px}.guess-row{gap:4px}.board{gap:5px}.cell{border-radius:6px}.key{height:44px;font-size:15px}.keyrow{gap:4px}}
+@media(max-width:600px){body{padding:12px 9px 22px}.app{padding:4px 0 18px;border-radius:0}.guess-row{gap:4px}.board{gap:5px}.cell{border-radius:6px}.key{height:44px;font-size:15px}.keyrow{gap:4px}}
 
 </style>
 </head>
 <body>
 <main class="app">
-<header><div class="logo"><span>MATH</span><span>X</span></div></header>
-<div class="topbar"><div class="pill">RUNDE <strong id="round">1</strong></div><div class="stats"><div class="pill">PUNKTE <strong id="score">0</strong></div><div class="pill streak">STREAK <strong id="streak">0</strong> 🔥</div></div></div>
 <section class="board" id="board" aria-label="Rätselraster"></section>
 <div class="message" id="message" aria-live="polite"></div>
 <section class="keyboard" id="keyboard" aria-label="Bildschirmtastatur"></section>
