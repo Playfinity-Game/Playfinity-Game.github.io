@@ -6240,6 +6240,8 @@
             body:JSON.stringify({p_spielername:name,p_punkte:Number(points)})
           });
           if(!response.ok)throw new Error('Punkte konnten nicht gespeichert werden ('+response.status+').');
+          const streamerEventId=String(eventId||('community-'+Date.now()+'-'+Math.random().toString(36).slice(2,10)));
+          await this.awardStreamer(name,points,streamerEventId,String(awardKey||'community'),playerKey||name);
           return true;
         }catch(error){console.error('[PLAYFINITY Rangliste] Punkte konnten nicht gespeichert werden:',error);return false;}
       },
