@@ -2539,6 +2539,9 @@
 </style>
 <style id="wordchaos-screen-isolation">
     /* WordChaos darf nie aus seinem eigenen Screen heraus über andere Spiele ragen. */
+    /* Ältere Mobile-Regeln setzen den Screen direkt auf display:flex. */
+    #screen-wordchaos:not(.active) { display:none !important; }
+    #screen-wordchaos.active { display:flex !important; }
     #screen-wordchaos { position:relative; isolation:isolate; z-index:0; }
     #screen-wordchaos #wc-layout-open { position:absolute; z-index:10; }
     #screen-wordchaos #wc-layout-editor { position:absolute; z-index:11; }
