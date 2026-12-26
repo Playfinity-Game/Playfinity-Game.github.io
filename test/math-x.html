@@ -14,8 +14,19 @@
 }
 *{box-sizing:border-box}
 html{min-height:100%;background:transparent!important}
-body{margin:0;min-height:100vh;background:transparent!important;color:var(--text-main);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:22px 14px 36px}
-.app{width:100%;max-width:620px;align-self:flex-start;background:transparent;border:0;border-radius:0;padding:4px 0 18px;position:relative;isolation:isolate;display:flex;flex-direction:column;gap:14px}
+body{margin:0;min-height:100vh;background:transparent!important;color:var(--text-main);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:18px 14px 30px}
+.app{width:100%;max-width:660px;align-self:flex-start;background:linear-gradient(145deg,rgba(18,20,44,.94),rgba(8,10,27,.91));border:1px solid rgba(0,240,255,.28);border-radius:22px;padding:20px 20px 22px;position:relative;isolation:isolate;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 42px rgba(0,0,0,.28),0 0 28px rgba(0,240,255,.08);overflow:hidden}
+.app:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--neon-cyan),var(--neon-purple),var(--neon-pink));opacity:.95}
+.mathx-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 15px;border-bottom:1px solid rgba(0,240,255,.16)}
+.mathx-brand{min-width:0}
+.mathx-eyebrow{font-size:10px;font-weight:850;letter-spacing:.2em;color:var(--neon-cyan);text-transform:uppercase;margin-bottom:5px}
+.mathx-title{font-size:clamp(25px,6vw,34px);line-height:1;font-weight:950;letter-spacing:.045em}
+.mathx-title span:first-child{color:var(--neon-cyan);text-shadow:0 0 16px rgba(0,240,255,.28)}
+.mathx-title span:last-child{color:var(--neon-pink);text-shadow:0 0 16px rgba(255,0,127,.25)}
+.mathx-subtitle{font-size:12px;color:var(--text-muted);margin-top:7px}
+.mathx-tag{flex:0 0 auto;border:1px solid rgba(176,38,255,.42);background:rgba(176,38,255,.12);color:#d8a8ff;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.mathx-instructions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 2px}
+.mathx-instructions span{border:1px solid rgba(0,240,255,.16);background:rgba(0,240,255,.055);border-radius:999px;padding:6px 10px;color:#b9c4e6;font-size:10px;font-weight:750;letter-spacing:.06em}
 .pill{border:0;background:transparent;border-radius:0;padding:0;color:var(--text-muted);font-size:inherit}
 .board{display:grid;grid-template-rows:repeat(6,1fr);gap:7px;margin:0 auto 17px;width:min(100%,392px)}
 .guess-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
@@ -39,12 +50,21 @@ body{margin:0;min-height:100vh;background:transparent!important;color:var(--text
 .action{width:100%;border:0;border-radius:10px;padding:14px 18px;font-size:15px;font-weight:900;color:#000;background:linear-gradient(135deg,var(--neon-cyan),#0077ff);box-shadow:none;cursor:pointer;transition:all .2s}
 .action:hover{box-shadow:0 0 15px rgba(0,240,255,.4);transform:translateY(-1px)}
 .footer{text-align:center;color:#58617f;font-size:10px;letter-spacing:.13em;margin-top:22px}
-@media(max-width:600px){body{padding:12px 9px 22px}.app{padding:4px 0 18px;border-radius:0}.guess-row{gap:4px}.board{gap:5px}.cell{border-radius:6px}.key{height:44px;font-size:15px}.keyrow{gap:4px}}
+@media(max-width:600px){body{padding:10px 8px 18px}.app{padding:16px 10px 18px;border-radius:17px;gap:12px}.mathx-header{padding-bottom:12px}.mathx-tag{font-size:9px;padding:6px 8px}.mathx-subtitle{font-size:11px}.guess-row{gap:4px}.board{gap:5px}.cell{border-radius:6px}.key{height:44px;font-size:15px}.keyrow{gap:4px}}
 
 </style>
 </head>
 <body>
 <main class="app">
+<header class="mathx-header">
+ <div class="mathx-brand">
+  <div class="mathx-eyebrow">PLAYFINITY · LOGIK &amp; ZAHLEN</div>
+  <div class="mathx-title"><span>MATH</span> <span>X</span></div>
+  <div class="mathx-subtitle">Knacke die geheime Gleichung.</div>
+ </div>
+ <div class="mathx-tag">Mathe-Rätsel</div>
+</header>
+<div class="mathx-instructions"><span>8 ZEICHEN</span><span>6 VERSUCHE</span><span>WORDLE-STYLE</span></div>
 <section class="board" id="board" aria-label="Rätselraster"></section>
 <div class="message" id="message" aria-live="polite"></div>
 <section class="keyboard" id="keyboard" aria-label="Bildschirmtastatur"></section>
