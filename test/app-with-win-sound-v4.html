@@ -6268,7 +6268,7 @@ function showEnd(won,earned){
 function newRound(){
  solution=makeEquation();row=0;col=0;finished=false;grid=Array.from({length:ROWS},()=>Array(COLS).fill(''));Object.keys(keyStates).forEach(k=>delete keyStates[k]);round++;if($('round'))$('round').textContent=round;$('message').textContent='';$('overlay').classList.remove('show');renderBoard();buildKeyboard();
 }
-document.addEventListener('keydown',e=>{if($('overlay').classList.contains('show')){if(e.key==='Enter')newRound();return;}if(e.key==='Enter'){e.preventDefault();press('ENTER');}else if(e.key==='Backspace'){e.preventDefault();press('⌫');}else if(/^[0-9+\-*/=]$/.test(e.key)){e.preventDefault();press(e.key);}});
+document.addEventListener('keydown',e=>{if(!document.getElementById('screen-mathx')?.classList.contains('active'))return;if($('overlay').classList.contains('show')){if(e.key==='Enter')newRound();return;}if(e.key==='Enter'){e.preventDefault();press('ENTER');}else if(e.key==='Backspace'){e.preventDefault();press('⌫');}else if(/^[0-9+\-*/=]$/.test(e.key)){e.preventDefault();press(e.key);}});
 $('next').addEventListener('click',newRound);
 solution=makeEquation();renderBoard();buildKeyboard();$('round').textContent=round;
 
