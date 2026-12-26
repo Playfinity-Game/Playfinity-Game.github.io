@@ -6795,7 +6795,7 @@
           .map(word=>({word,positions:[...word].map((_,index)=>index).filter(index=>!(this.hinted.get(word)||new Set()).has(index))}))
           .filter(entry=>entry.positions.length>0);
         if(!candidates.length){
-          document.getElementById('wc-status').textContent='Es gibt keinen weiteren Buchstaben-Tipp.';
+          document.getElementById('wc-status').textContent='';
           return;
         }
         const choice=candidates[Math.floor(Math.random()*candidates.length)];
@@ -6803,7 +6803,7 @@
         if(!this.hinted.has(choice.word))this.hinted.set(choice.word,new Set());
         this.hinted.get(choice.word).add(position);
         this.renderWords();
-        document.getElementById('wc-status').textContent='Tipp: Der Buchstabe „'+choice.word[position]+'“ wurde aufgedeckt.';
+        document.getElementById('wc-status').textContent='';
       },
       renderWheel(){
         const wheel=document.getElementById('wc-wheel');wheel.innerHTML='';
