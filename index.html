@@ -6940,7 +6940,7 @@
             node.title=node.getAttribute('aria-label')||'';
             node.classList.remove('is-revealed');
             if(id==='wordfinity-category')node.innerHTML="<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#20C9B7\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"filter: drop-shadow(0 0 6px rgba(32, 201, 183, 0.7)); flex-shrink: 0;\" aria-hidden=\"true\"><path d=\"M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z\"></path><line x1=\"7\" y1=\"7\" x2=\"7.01\" y2=\"7\"></line></svg><small>Kategorie</small>";
-            if(id==='wordfinity-letter')node.innerHTML="<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"filter: drop-shadow(0 0 6px rgba(112, 71, 235, 0.7)); flex-shrink: 0;\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" stroke=\"#7047EB\" fill=\"rgba(112, 71, 235, 0.15)\" /><path d=\"M9 16l3-8 3 8\" stroke=\"#FFFFFF\" /><path d=\"M10 14h4\" stroke=\"#FFFFFF\" /></svg><small>Buchstabe</small>";
+            if(id==='wordfinity-letter'){delete node.dataset.revealedCount;node.setAttribute('aria-label','Anfangsbuchstaben anzeigen');node.innerHTML="<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"filter: drop-shadow(0 0 6px rgba(112, 71, 235, 0.7)); flex-shrink: 0;\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" stroke=\"#7047EB\" fill=\"rgba(112, 71, 235, 0.15)\" /><path d=\"M9 16l3-8 3 8\" stroke=\"#FFFFFF\" /><path d=\"M10 14h4\" stroke=\"#FFFFFF\" /></svg><small>Buchstabe</small>";}
             if(id==='wordfinity-hint')node.innerHTML='<span>💡</span><small>Tipp</small>';
           }
         });
@@ -7184,7 +7184,7 @@
         this.guesses.sort((a,b)=>a.rank-b.rank);
         const bestRank=this.guesses.reduce((best,item)=>Math.min(best,item.rank),Infinity);
         if(bestRank<=500)this.showCategory(true);
-        if(bestRank<=10)this.showFirstLetter(true);
+        
         if(options.source==='chat'){
           this.lastChatGuess={word,rank,player:displayName,platform:typeof playerName==='object'?(playerName.platform||'unknown'):'local'};
           this.renderLastChatGuess();
@@ -7255,19 +7255,24 @@
         // Automatische Freigabe zeigt die Hilfe, lässt den manuellen Button aber aktiv.
         if(!autoReveal)button.disabled=true;
       },
-      showFirstLetter(autoReveal=false){
-        if(!this.puzzle)return;
-        const first=Array.from(this.puzzle.target||'')[0]?.toLocaleUpperCase('de-DE')||'';
+      showFirstLetter(){
+        if(!this.puzzle||this.won)return;
+        const letters=Array.from(this.puzzle.target||'').join('').toLocaleUpperCase('de-DE');
         const button=document.getElementById('wordfinity-letter');
-        if(!button)return;
-        if(!button.classList.contains('is-revealed')){
-          reportStreamSolution('wordfinity',this.puzzle.target,{category:this.puzzle.kategorie,firstLetter:first,tip:document.getElementById('wordfinity-hint')?.dataset.streamTip||''});
+        if(!button||!letters)return;
+        const revealed=Math.min(Number(button.dataset.revealedCount)||0,letters.length);
+        if(revealed>=letters.length){button.disabled=true;return;}
+        if(revealed===0){
+          reportStreamSolution('wordfinity',this.puzzle.target,{category:this.puzzle.kategorie,firstLetter:letters[0],tip:document.getElementById('wordfinity-hint')?.dataset.streamTip||''});
           button.classList.add('is-revealed');
-          button.innerHTML="<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"filter: drop-shadow(0 0 6px rgba(112, 71, 235, 0.7)); flex-shrink: 0;\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" stroke=\"#7047EB\" fill=\"rgba(112, 71, 235, 0.15)\" /><path d=\"M9 16l3-8 3 8\" stroke=\"#FFFFFF\" /><path d=\"M10 14h4\" stroke=\"#FFFFFF\" /></svg><small>Buchstabe</small><strong>"+this.escape(first)+'</strong>';
-          button.title='Anfangsbuchstabe: '+first;
         }
-        // Automatische Freigabe zeigt die Hilfe, lässt den manuellen Button aber aktiv.
-        if(!autoReveal)button.disabled=true;
+        const nextCount=revealed+1;
+        const prefix=letters.slice(0,nextCount);
+        button.dataset.revealedCount=String(nextCount);
+        button.innerHTML="<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"filter: drop-shadow(0 0 6px rgba(112, 71, 235, 0.7)); flex-shrink: 0;\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" stroke=\"#7047EB\" fill=\"rgba(112, 71, 235, 0.15)\" /><path d=\"M9 16l3-8 3 8\" stroke=\"#FFFFFF\" /><path d=\"M10 14h4\" stroke=\"#FFFFFF\" /></svg><small>Buchstabe</small><strong>"+this.escape(prefix)+'</strong>';
+        button.title='Anfang des Lösungswortes: '+prefix;
+        button.setAttribute('aria-label','Buchstaben anzeigen: '+prefix);
+        button.disabled=nextCount>=letters.length;
       },
       showHint(){
         if(!this.puzzle||this.won)return;
