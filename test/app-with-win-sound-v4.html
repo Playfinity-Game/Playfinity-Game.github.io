@@ -5675,7 +5675,7 @@
       }
     }
 
-    function showPlayfinityWinner({game='WORDCHAOS',winner='Lokaler Spieler',answer='',meta='',onNext=()=>{}}={}) {
+    function showPlayfinityWinner({game='WORDCHAOS',winner='Lokaler Spieler',answer='',answerLabel='LÖSUNGSWORT',meta='',onNext=()=>{}}={}) {
       const overlay=document.getElementById('pf-winner-overlay');
       const brand=document.getElementById('pf-winner-brand');
       const crown=document.getElementById('pf-winner-crown');
@@ -5689,7 +5689,7 @@
       brand.textContent='PLAYFINITY • '+String(game).toUpperCase();
       if(crown)crown.textContent='♛';
       name.textContent=winner||'Lokaler Spieler';
-      answerNode.textContent=answer?'LÖSUNGSWORT: '+answer:'';
+      answerNode.textContent=answer?answerLabel+': '+answer:'';
       answerNode.style.display=answer?'block':'none';
       metaNode.textContent=meta||'Runde gewonnen';
       helpersNode.innerHTML='';
@@ -6177,7 +6177,7 @@
 window.MathXGame=(()=>{let initialized=false;
 
 const $=id=>document.getElementById('mathx-'+id), OPS=['+','-','*','/'], ROWS=6,COLS=8;
-let solution='',row=0,col=0,grid=Array.from({length:ROWS},()=>Array(COLS).fill('')),finished=false,score=0,streak=0,round=1;
+let solution='',row=0,col=0,grid=Array.from({length:ROWS},()=>Array(COLS).fill('')),finished=false,revealing=false,score=0,streak=0,round=1;
 const keyRanks={correct:3,present:2,absent:1},keyStates={};
 function evalExpr(s){
  let i=0, tokens=[];
@@ -6235,7 +6235,7 @@ function buildKeyboard(){
 }
 function say(t){$('message').textContent=t;}
 function press(k){
- if(finished)return;
+ if(finished||revealing)return;
  if(k==='ENTER'){submit();return;}
  if(k==='⌫'){if(col>0){col--;grid[row][col]='';updateCell(row,col);}return;}
  if(!/^[0-9+\-*/=]$/.test(k)||col>=COLS)return;
@@ -6293,8 +6293,8 @@ function paint(guess,colors){
 function submit(){
  if(col!==8){invalid('Dein Versuch muss genau 8 Zeichen haben.');return;}
  const guess=grid[row].join(''),error=validate(guess);if(error){invalid(error);return;}
- const colors=colorGuess(guess);paint(guess,colors);
- const won=guess===solution;setTimeout(()=>{
+ const colors=colorGuess(guess);paint(guess,colors);revealing=true;
+ const won=guess===solution;setTimeout(()=>{revealing=false;
   if(won){finished=true;streak++;const earned=100+(ROWS-row-1)*25;score+=earned;showEnd(true,earned);}
   else if(row===ROWS-1){finished=true;streak=0;showEnd(false,0);}
   else{row++;col=0;say('');}
@@ -6304,7 +6304,7 @@ function invalid(message){say(message);const line=$('row'+row);line.classList.re
 function showEnd(won,earned){
  const sharedWinner=window.showPlayfinityWinner;
  if(typeof sharedWinner==='function'){
-  sharedWinner({game:'MATH X',winner:won?'Stark gelöst!':'Runde beendet',answer:solution,meta:won?'+'+earned+' Punkte • Streak: '+streak:'Keine Punkte • Streak zurückgesetzt',onNext:newRound});
+  sharedWinner({game:'MATH X',answerLabel:'LÖSUNG',winner:won?'Stark gelöst!':'Runde beendet',answer:solution,meta:won?'+'+earned+' Punkte • Streak: '+streak:'Keine Punkte • Streak zurückgesetzt',onNext:newRound});
   return;
  }
  $('trophy').textContent=won?'🏆':'💡';$('modalTitle').textContent=won?'Stark gelöst!':'Runde beendet';$('modalText').textContent=won?'Du hast die Gleichung geknackt. Saubere Mathe-Action!':'Diesmal nicht – in der nächsten Runde knackst du sie.';$('answer').textContent=solution;$('earned').textContent='+'+earned;$('streakResult').textContent=streak;$('overlay').classList.add('show');
