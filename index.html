@@ -137,7 +137,7 @@
     .tiktok-connector-note{font-size:.68rem;line-height:1.4;color:var(--text-muted)}
     .live-provider-card{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid rgba(0,240,255,.2);border-radius:9px;background:rgba(0,240,255,.035)}
     .live-provider-twitch{border-color:rgba(145,70,255,.3);background:rgba(145,70,255,.045)}
-    .live-provider-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;letter-spacing:.04em}
+    .live-brand-icon{width:24px;height:24px;display:inline-block;vertical-align:-5px;flex:none}.live-brand-tiktok{position:absolute;inset:0}.live-provider-heading strong{position:relative;display:inline-flex;align-items:center;gap:8px}.live-brand-tiktok-shadow{opacity:.9}.live-brand-tiktok-main{position:relative}.live-provider-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;letter-spacing:.04em}
     .live-provider-state{font-size:.58rem;font-weight:800;letter-spacing:.06em;color:var(--neon-green);white-space:nowrap}
     .live-provider-twitch .live-provider-state{color:#b89aff}
     .app-menu .live-provider-twitch button:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.35)}
@@ -2718,10 +2718,10 @@
     <button data-menu-action="home" id="menu-home-action">⌂ &nbsp; Startseite</button>
     <button data-menu-action="leaderboard">🏆 &nbsp; Community-Ranglisten</button>
     <button data-menu-action="streamer-leaderboard">🎥 &nbsp; Streamer-Rangliste</button>
-    <button data-menu-action="connect" aria-expanded="false" aria-controls="tiktok-connector-panel">🔴 &nbsp; LIVE-Plattform verbinden</button>
+    <button data-menu-action="connect" aria-expanded="false" aria-controls="tiktok-connector-panel">🔗 &nbsp; LIVE-Plattform verbinden</button>
     <div id="tiktok-connector-panel" class="tiktok-connector-panel" hidden>
       <section class="live-provider-card" aria-label="TikTok LIVE Verbindung">
-        <div class="live-provider-heading"><strong>🔴 TIKTOK LIVE</strong></div>
+        <div class="live-provider-heading"><strong><svg class="live-brand-icon live-brand-tiktok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#25F4EE" d="M12.5 2h3.1c.2 2.5 1.6 4.3 4.4 4.5v3.2c-1.6.1-3.1-.4-4.4-1.3v6.8a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.3a3 3 0 1 0 1.9 2.8V2z" transform="translate(-1 0)"/></svg><svg class="live-brand-icon live-brand-tiktok live-brand-tiktok-shadow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FE2C55" d="M12.5 2h3.1c.2 2.5 1.6 4.3 4.4 4.5v3.2c-1.6.1-3.1-.4-4.4-1.3v6.8a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.3a3 3 0 1 0 1.9 2.8V2z" transform="translate(1 0)"/></svg><svg class="live-brand-icon live-brand-tiktok-main" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.5 2h3.1c.2 2.5 1.6 4.3 4.4 4.5v3.2c-1.6.1-3.1-.4-4.4-1.3v6.8a6.2 6.2 0 1 1-6.2-6.2c.4 0 .8 0 1.2.1v3.3a3 3 0 1 0 1.9 2.8V2z"/></svg> TIKTOK LIVE</strong></div>
         <label for="tiktok-username">TikTok-Benutzername</label>
         <input id="tiktok-username" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@deinname" maxlength="25">
         <button type="button" id="tiktok-connect-button">Mit TikTok LIVE verbinden</button>
@@ -2731,7 +2731,7 @@
         <p id="tiktok-connector-status" role="status" aria-live="polite">Noch nicht mit TikTok LIVE verbunden.</p>
       </section>
       <section class="live-provider-card live-provider-twitch" aria-label="Twitch LIVE Verbindung">
-        <div class="live-provider-heading"><strong>🟣 TWITCH LIVE</strong></div>
+        <div class="live-provider-heading"><strong><svg class="live-brand-icon live-brand-twitch" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#9146FF" d="M4 2h18v13l-5 5h-4l-3 3v-3H5V5l-1 0z"/><path fill="#fff" d="M8 6h2v7H8zm6 0h2v7h-2z"/><path fill="#9146FF" d="M7 4h13v10l-4 4h-4l-2 2v-2H7z"/></svg> TWITCH LIVE</strong></div>
         <button type="button" id="twitch-connect-button">Mit Twitch verbinden</button>
         <button type="button" id="twitch-disconnect-button" hidden>Verbindung trennen</button>
         <label class="live-follower-mode" for="twitch-followers-only"><input type="checkbox" id="twitch-followers-only" disabled> <span>Follower-Modus</span></label>
