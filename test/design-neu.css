@@ -1,0 +1,30 @@
+/* Testdesign "Neon-Arcade". Rückgängig: diese Datei und die drei Zeilen in test/index.html entfernen. */
+#screen-menu .game-card{--c:#00f5d4;--i:"🎮"}
+body:not(.stream-mode) #screen-menu .launcher-title{font-size:clamp(2.6rem,11vw,5rem);font-style:italic;transform:skewY(-3deg);filter:drop-shadow(4px 4px 0 rgba(255,0,127,.45)) drop-shadow(-3px -2px 0 rgba(0,240,255,.35))}
+body:not(.stream-mode) #screen-menu .launcher-line{height:8px;transform:skewX(-35deg);width:min(320px,75%)}
+body:not(.stream-mode) #screen-menu .category-title{display:inline-block;padding:6px 18px;border-radius:4px 16px;background:linear-gradient(100deg,#00f5d4,#9b5de5,#f15bb5);color:#070a18;transform:rotate(-2deg);box-shadow:5px 5px 0 rgba(255,255,255,.12)}
+body:not(.stream-mode) #screen-menu .game-card{position:relative;height:auto!important;max-height:none!important;aspect-ratio:auto!important;overflow:hidden;min-height:230px;border:2px solid var(--c);border-radius:30px 8px;background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--c) 45%,transparent),transparent 62%),linear-gradient(160deg,#151b3d,#090c1e);box-shadow:7px 7px 0 color-mix(in srgb,var(--c) 35%,transparent);transition:transform .25s,box-shadow .25s}
+body:not(.stream-mode) #screen-menu .game-card:nth-child(even){border-radius:8px 30px}
+body:not(.stream-mode) #screen-menu .game-card:hover,body:not(.stream-mode) #screen-menu .game-card.is-active{transform:translateY(-6px) rotate(-1.5deg);border-color:var(--c);box-shadow:10px 12px 0 color-mix(in srgb,var(--c) 45%,transparent),0 0 34px color-mix(in srgb,var(--c) 55%,transparent)}
+body:not(.stream-mode) #screen-menu .game-card::after{content:var(--i);position:absolute;inset:auto auto -14px -6px;width:auto;height:auto;background:none;font-size:6.5rem;line-height:1;opacity:.2;transform:rotate(-14deg);pointer-events:none;transition:.3s}
+body:not(.stream-mode) #screen-menu .game-card:hover::after,body:not(.stream-mode) #screen-menu .game-card.is-active::after{opacity:.45;transform:rotate(6deg) scale(1.12)}
+body:not(.stream-mode) #screen-menu .card-title{font-size:1.7rem;font-style:italic}
+body:not(.stream-mode) #screen-menu .btn-play-card{display:inline-block;background:var(--c);color:#070a18!important;border-radius:999px;padding:8px 18px;font-weight:900}
+#screen-menu .game-card.card-purple{--c:#b14cff}#screen-menu .game-card.card-gold{--c:#ffc93c}#screen-menu .game-card.card-pink{--c:#ff4da0}#screen-menu .game-card.card-guessmoji{--c:#ff7a45}
+#screen-menu .game-card[onclick*="'fivex'"]{--i:"🟩"}#screen-menu .game-card[onclick*="'wordfinity'"]{--i:"🧠"}#screen-menu .game-card[onclick*="'hangmann'"]{--i:"🪢"}#screen-menu .game-card.card-pink{--i:"🌀"}#screen-menu .game-card.card-guessmoji{--i:"🤔"}#screen-menu .game-card.dealfinity-card{--i:"💰"}#screen-menu .game-card.mathx-card{--i:"➗"}
+
+/* Burger-Menü als seitliche Spielkonsole */
+@keyframes dnIn{from{transform:translateX(105%)}}
+@keyframes dnPop{from{opacity:0;transform:scale(.6) rotate(-6deg)}}
+body:not(.stream-mode) .menu-toggle{border-radius:50%;background:linear-gradient(135deg,#00f5d4,#9b5de5,#f15bb5);color:#070a18;border:0;transition:transform .3s}
+body:not(.stream-mode) .menu-toggle[aria-expanded="true"]{transform:rotate(90deg)}
+body:not(.stream-mode) .app-menu.open{display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:12px;top:68px;right:0;bottom:0;width:min(380px,92vw);max-height:none;overflow-y:auto;padding:18px 16px 30px;border-radius:32px 0 0 0;border:0;border-left:3px solid #00f5d4;background:linear-gradient(170deg,#161a45,#0a0c20 55%,#2a0c33);box-shadow:0 0 0 100vmax rgba(3,4,12,.6),-10px 0 45px rgba(0,245,212,.3);animation:dnIn .35s cubic-bezier(.2,.9,.3,1.15)}
+body:not(.stream-mode) .app-menu>button{--c:#00f5d4;min-height:92px;display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid color-mix(in srgb,var(--c) 60%,transparent);border-radius:22px 6px;background:color-mix(in srgb,var(--c) 13%,transparent);box-shadow:4px 4px 0 color-mix(in srgb,var(--c) 30%,transparent);animation:dnPop .35s .12s backwards}
+body:not(.stream-mode) .app-menu>button:hover{background:color-mix(in srgb,var(--c) 32%,transparent);transform:translateY(-3px)}
+body:not(.stream-mode) .app-menu>[data-menu-action="leaderboard"]{--c:#ffc93c;animation-delay:.17s}
+body:not(.stream-mode) .app-menu>[data-menu-action="connect"]{--c:#ff4da0;grid-column:1/-1;animation-delay:.22s}
+body:not(.stream-mode) .app-menu>[data-menu-action="profile"]{--c:#b14cff;animation-delay:.27s}
+body:not(.stream-mode) .app-menu>[data-menu-action="settings"]{--c:#5aa9ff;animation-delay:.32s}
+body:not(.stream-mode) .app-menu>[data-menu-action="help"]{--c:#ff7a45;grid-column:1/-1;min-height:64px;animation-delay:.37s}
+body:not(.stream-mode) .app-menu>.tiktok-connector-panel,body:not(.stream-mode) .app-menu>.menu-status{grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){.app-menu,.app-menu>button{animation:none!important;transition:none!important}}

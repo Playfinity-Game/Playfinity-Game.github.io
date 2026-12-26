@@ -14,7 +14,9 @@
     document.body.textContent = 'Wiederherstellung fehlgeschlagen: ' + res.status;
     return;
   }
-  const html = await res.text();
+  let html = await res.text();
+  const end = html.lastIndexOf('</body>');
+  html = html.slice(0, end) + '<link rel="stylesheet" href="/test/design-neu.css?v=1">' + html.slice(end);
   document.open();
   document.write(html);
   document.close();
