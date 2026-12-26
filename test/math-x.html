@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070814">
+<title>MATH X – PLAYFINITY</title>
+<style>
+:root{color-scheme:dark;--bg:#070814;--panel:#11142b;--panel2:#171b38;--cyan:#00f0ff;--pink:#ff2a85;--green:#35d995;--yellow:#f6c94b;--gray:#596078;--muted:#929bb9;--line:rgba(133,154,220,.2)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,rgba(0,240,255,.13),transparent 42%),radial-gradient(ellipse at 100% 80%,rgba(176,38,255,.1),transparent 35%),var(--bg);color:#f3f5ff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:22px 14px 36px}
+.app{width:min(100%,520px)}header{text-align:center;margin:4px 0 20px}.brand{font-size:12px;letter-spacing:.28em;color:var(--cyan);font-weight:900}.logo{font-size:clamp(36px,10vw,54px);font-weight:1000;letter-spacing:.06em;line-height:1.05;margin:6px 0;background:linear-gradient(100deg,#fff 15%,var(--cyan) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 32px rgba(0,240,255,.13)}.sub{color:var(--muted);font-size:13px}.topbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 16px;gap:8px}.pill{border:1px solid var(--line);background:rgba(17,20,43,.75);border-radius:12px;padding:8px 12px;color:#cbd2ee;font-size:12px}.stats{display:flex;gap:8px}.stats strong{color:#fff;font-size:15px;margin-left:4px}.board{display:grid;grid-template-rows:repeat(6,1fr);gap:7px;margin:0 auto 17px;width:min(100%,392px)}.guess-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.cell{aspect-ratio:1;border:1px solid rgba(135,151,204,.32);border-radius:9px;background:linear-gradient(145deg,rgba(23,27,56,.95),rgba(12,15,34,.95));display:grid;place-items:center;font-size:clamp(18px,5vw,25px);font-weight:850;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:border-color .15s,background .2s}.cell.filled{border-color:rgba(0,240,255,.62);animation:pop .09s ease-out}.cell.reveal{animation:flip .48s ease both}.cell.correct{background:#167a5a;border-color:#35d995;color:white}.cell.present{background:#a77b19;border-color:#f6c94b;color:white}.cell.absent{background:#34394d;border-color:#454c65;color:#d4d8e6}@keyframes pop{50%{transform:scale(1.08)}}@keyframes flip{0%{transform:rotateX(0)}48%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}.shake{animation:shake .34s ease}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.message{height:25px;text-align:center;font-size:13px;color:var(--yellow);font-weight:650;margin:-5px 0 8px}.keyboard{display:grid;gap:7px;max-width:440px;margin:auto}.keyrow{display:flex;justify-content:center;gap:5px}.key{height:48px;min-width:0;flex:1;border:1px solid rgba(139,153,204,.22);border-radius:9px;background:linear-gradient(180deg,#252a4b,#191d37);color:#f3f5ff;font-size:17px;font-weight:800;box-shadow:0 3px 0 #0b0d1d;cursor:pointer;touch-action:manipulation}.key.wide{flex:1.65;font-size:12px}.key.correct{background:#167a5a;border-color:#35d995}.key.present{background:#a77b19;border-color:#f6c94b}.key.absent{background:#34394d;border-color:#454c65;color:#aab0c2}.key:active{transform:translateY(2px);box-shadow:0 1px 0 #0b0d1d}.hint{text-align:center;color:#7f88a8;font-size:11px;margin:16px 0 0;line-height:1.5}.overlay{position:fixed;inset:0;background:rgba(3,5,16,.78);backdrop-filter:blur(9px);display:none;place-items:center;padding:18px;z-index:5}.overlay.show{display:grid}.modal{width:min(100%,390px);border:1px solid rgba(0,240,255,.42);border-radius:22px;background:linear-gradient(145deg,#191e3e,#0d1025);padding:27px 22px;text-align:center;box-shadow:0 0 45px rgba(0,240,255,.17),0 0 90px rgba(255,42,133,.1);animation:rise .35s ease}@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}.trophy{font-size:44px}.modal h2{margin:8px 0;color:var(--cyan);font-size:26px}.modal p{color:#c3cae4;line-height:1.55}.answer{font-size:24px;letter-spacing:.16em;font-weight:900;color:#fff;margin:14px 0}.result-stats{display:flex;justify-content:center;gap:24px;margin:16px 0}.result-stats strong{display:block;font-size:22px;color:#fff}.result-stats span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.action{width:100%;border:0;border-radius:12px;padding:14px 18px;font-size:15px;font-weight:900;color:#06101b;background:linear-gradient(100deg,var(--cyan),#79ffe0);box-shadow:0 0 24px rgba(0,240,255,.2);cursor:pointer}.secondary{margin-top:9px;background:transparent;color:#aab3d2;border:1px solid var(--line);box-shadow:none}.footer{text-align:center;color:#58617f;font-size:10px;letter-spacing:.13em;margin-top:22px}
+@media(max-width:380px){body{padding:14px 9px 25px}.guess-row{gap:4px}.board{gap:5px}.cell{border-radius:7px}.key{height:44px;font-size:15px}.keyrow{gap:4px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="brand">PLAYFINITY ORIGINAL</div><div class="logo">MATH X</div><div class="sub">6 Versuche · 8 Zeichen · 1 Gleichung</div></header>
+<div class="topbar"><div class="pill">RUNDE <strong id="round">1</strong></div><div class="stats"><div class="pill">PUNKTE <strong id="score">0</strong></div><div class="pill">STREAK <strong id="streak">0</strong> 🔥</div></div></div>
+<section class="board" id="board" aria-label="Rätselraster"></section>
+<div class="message" id="message" aria-live="polite"></div>
+<section class="keyboard" id="keyboard" aria-label="Bildschirmtastatur"></section>
+<p class="hint">Finde die mathematisch korrekte Gleichung. Punkt vor Strich gilt.<br>Enter = prüfen · ⌫ = löschen · Tastatur am Gerät wird unterstützt.</p>
+<div class="footer">PLAYFINITY · THINK FAST. SOLVE SMART.</div>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal"><div class="trophy" id="trophy">🏆</div><h2 id="modalTitle">Stark gelöst!</h2><p id="modalText"></p><div class="answer" id="answer"></div><div class="result-stats"><div><strong id="earned">+0</strong><span>Punkte</span></div><div><strong id="streakResult">0</strong><span>Streak</span></div></div><button class="action" id="next">Nächste Runde</button></div>
+</div>
+<script>
+(()=> {
+const $=id=>document.getElementById(id), OPS=['+','-','*','/'], ROWS=6,COLS=8;
+let solution='',row=0,col=0,grid=Array.from({length:ROWS},()=>Array(COLS).fill('')),finished=false,score=0,streak=0,round=1;
+const keyRanks={correct:3,present:2,absent:1},keyStates={};
+function evalExpr(s){
+ let i=0, tokens=[];
+ while(i<s.length){let start=i;while(i<s.length&&/[0-9]/.test(s[i]))i++;if(i===start)return null;let n=s.slice(start,i);if(n.length>1&&n[0]==='0')return null;tokens.push(Number(n));if(i<s.length){if(!OPS.includes(s[i]))return null;tokens.push(s[i++]);}}
+ if(tokens.length%2!==1)return null;
+ let vals=[tokens[0]],ops=[];
+ for(let j=1;j<tokens.length;j+=2){let op=tokens[j],n=tokens[j+1];if(op==='*')vals[vals.length-1]*=n;else if(op==='/'){if(n===0)return null;let v=vals[vals.length-1]/n;if(!Number.isInteger(v))return null;vals[vals.length-1]=v;}else{ops.push(op);vals.push(n);}}
+ let result=vals[0];for(let j=0;j<ops.length;j++)result=ops[j]==='+'?result+vals[j+1]:result-vals[j+1];
+ return Number.isSafeInteger(result)?result:null;
+}
+function makeEquation(){
+ for(let tries=0;tries<30000;tries++){
+  const count=Math.random()<.58?2:3, nums=Array.from({length:count},()=>String(1+Math.floor(Math.random()*99))),ops=Array.from({length:count-1},()=>OPS[Math.floor(Math.random()*OPS.length)]);
+  const expr=nums.map((n,i)=>i?ops[i-1]+n:n).join(''),result=evalExpr(expr),eq=expr+'='+result;
+  if(result!==null&&result>=0&&result<=999&&eq.length===8&&!eq.includes('=undefined'))return eq;
+ }
+ return '12+34=46';
+}
+function renderBoard(){
+ $('board').innerHTML='';
+ for(let r=0;r<ROWS;r++){const line=document.createElement('div');line.className='guess-row';line.id='row'+r;
+  for(let c=0;c<COLS;c++){const cell=document.createElement('div');cell.className='cell';cell.id='cell-'+r+'-'+c;cell.textContent=grid[r][c];if(grid[r][c])cell.classList.add('filled');line.append(cell);}
+  $('board').append(line);
+ }
+}
+function buildKeyboard(){
+ const rows=[['1','2','3','4','5','6','7','8','9','0'],['+','-','*','/','='],['⌫','ENTER']];
+ $('keyboard').innerHTML='';
+ rows.forEach((items,idx)=>{const line=document.createElement('div');line.className='keyrow';items.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='key'+(k==='ENTER'||k==='⌫'?' wide':'');b.textContent=k;b.dataset.key=k;b.addEventListener('click',()=>press(k));line.append(b);});$('keyboard').append(line);});
+}
+function say(t){$('message').textContent=t;}
+function press(k){
+ if(finished)return;
+ if(k==='ENTER'){submit();return;}
+ if(k==='⌫'){if(col>0){col--;grid[row][col]='';updateCell(row,col);}return;}
+ if(!/^[0-9+\-*/=]$/.test(k)||col>=COLS)return;
+ grid[row][col]=k;updateCell(row,col);col++;
+}
+function updateCell(r,c){const el=$('cell-'+r+'-'+c);if(el){el.textContent=grid[r][c];el.classList.toggle('filled',!!grid[r][c]);}}
+function validate(s){
+ if(s.length!==8)return 'Bitte gib genau 8 Zeichen ein.';
+ if((s.match(/=/g)||[]).length!==1)return 'Die Gleichung braucht genau ein Gleichheitszeichen.';
+ const parts=s.split('=');if(!parts[0]||!parts[1]||!/^\d+$/.test(parts[1]))return 'Rechts vom = muss nur das Ergebnis stehen.';
+ if(parts[1].length>1&&parts[1][0]==='0')return 'Keine führenden Nullen im Ergebnis.';
+ if(!/^[0-9]+(?:[+*/-][0-9]+)+$/.test(parts[0]))return 'Nutze Zahlen und gültige Rechenzeichen.';
+ const result=evalExpr(parts[0]);if(result===null)return 'Ungültige Rechnung – prüfe Division und Zahlen.';
+ if(String(result)!==parts[1])return 'Die Rechnung ist mathematisch nicht korrekt.';
+ return '';
+}
+function colorGuess(guess){
+ const target=solution.split(''),g=guess.split(''),colors=Array(8).fill('absent'),remaining={};
+ for(let i=0;i<8;i++)if(g[i]===target[i]){colors[i]='correct';target[i]=null;}else if(target[i])remaining[target[i]]=(remaining[target[i]]||0)+1;
+ for(let i=0;i<8;i++)if(colors[i]!=='correct'&&remaining[g[i]]>0){colors[i]='present';remaining[g[i]]--;}
+ return colors;
+}
+function paint(guess,colors){
+ for(let i=0;i<8;i++){const cell=$('cell-'+row+'-'+i);setTimeout(()=>{cell.classList.add('reveal',colors[i]);},i*75);const k=guess[i],old=keyStates[k]||'';if((keyRanks[colors[i]]||0)>(keyRanks[old]||0)){keyStates[k]=colors[i];const button=[...document.querySelectorAll('.key')].find(x=>x.dataset.key===k);if(button){button.classList.remove('correct','present','absent');button.classList.add(colors[i]);}}}
+}
+function submit(){
+ if(col!==8){invalid('Dein Versuch muss genau 8 Zeichen haben.');return;}
+ const guess=grid[row].join(''),error=validate(guess);if(error){invalid(error);return;}
+ const colors=colorGuess(guess);paint(guess,colors);
+ const won=guess===solution;setTimeout(()=>{
+  if(won){finished=true;streak++;const earned=100+(ROWS-row-1)*25;score+=earned;$('score').textContent=score;$('streak').textContent=streak;showEnd(true,earned);}
+  else if(row===ROWS-1){finished=true;streak=0;$('streak').textContent=streak;showEnd(false,0);}
+  else{row++;col=0;say('');}
+ },8*75+360);
+}
+function invalid(message){say(message);const line=$('row'+row);line.classList.remove('shake');void line.offsetWidth;line.classList.add('shake');}
+function showEnd(won,earned){
+ $('trophy').textContent=won?'🏆':'💡';$('modalTitle').textContent=won?'Stark gelöst!':'Runde beendet';$('modalText').textContent=won?'Du hast die Gleichung geknackt. Saubere Mathe-Action!':'Diesmal nicht – in der nächsten Runde knackst du sie.';$('answer').textContent=solution;$('earned').textContent='+'+earned;$('streakResult').textContent=streak;$('overlay').classList.add('show');
+}
+function newRound(){
+ solution=makeEquation();row=0;col=0;finished=false;grid=Array.from({length:ROWS},()=>Array(COLS).fill(''));Object.keys(keyStates).forEach(k=>delete keyStates[k]);round++;$('round').textContent=round;$('message').textContent='';$('overlay').classList.remove('show');renderBoard();buildKeyboard();
+}
+document.addEventListener('keydown',e=>{if($('overlay').classList.contains('show')){if(e.key==='Enter')newRound();return;}if(e.key==='Enter'){e.preventDefault();press('ENTER');}else if(e.key==='Backspace'){e.preventDefault();press('⌫');}else if(/^[0-9+\-*/=]$/.test(e.key)){e.preventDefault();press(e.key);}});
+$('next').addEventListener('click',newRound);
+solution=makeEquation();renderBoard();buildKeyboard();$('round').textContent=round;
+})();
+</script>
+</body>
+</html>
