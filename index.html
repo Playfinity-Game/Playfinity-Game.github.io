@@ -2678,10 +2678,17 @@
     if(style) style.remove();
     document.querySelectorAll('#pf-xmas-snow,.pf-xmas-flyover,#pf-xmas-lottie-flyover,.pf-xmas-tree-flyer,.pf-xmas-card-lights').forEach(function(node){node.remove();});
   }
+  function removeWhenDomIsReady(){
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', removeChristmasDecor, { once:true });
+    } else {
+      removeChristmasDecor();
+    }
+  }
   if(Date.now() >= expiry){
-    removeChristmasDecor();
+    removeWhenDomIsReady();
   } else {
-    window.setTimeout(removeChristmasDecor, expiry-Date.now());
+    window.setTimeout(removeWhenDomIsReady, expiry-Date.now());
   }
 })();
 </script>
@@ -8408,6 +8415,7 @@
 <script>
 (function(){
   function addChristmasDecor(){
+    if(document.body.classList.contains('pf-xmas-expired')) return;
     document.querySelectorAll('#screen-menu .game-card').forEach(function(card){
       if(!card.querySelector('.pf-xmas-card-lights')){
         var lights=document.createElement('span');
