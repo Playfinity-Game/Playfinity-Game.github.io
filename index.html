@@ -2665,69 +2665,6 @@
   body.game-active.pf-xmas-effects-off #pf-xmas-lottie-flyover{display:none!important}
 
 </style>
-
-  <link rel="stylesheet" href="/test/design-neu.css?v=5" media="(min-width: 561px)">
-  <style id="playfinity-desktop-test-design">
-    /* Nur Desktop: Kopfzeile wie auf der Testseite. */
-    @media (min-width: 561px) {
-      header { z-index: 600; }
-      header .brand {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        z-index: 1;
-        white-space: nowrap;
-      }
-      header .logo-text {
-        background: linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5);
-        background-size: 250% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        color: transparent;
-        text-shadow: 0 0 20px rgba(0,240,255,.25);
-        animation: pfLogoColorFlow 7s ease-in-out infinite alternate;
-      }
-      header .menu-toggle {
-        margin-left: auto;
-        flex-shrink: 0;
-        position: relative;
-        z-index: 2;
-      }
-      #menu-toggle { margin-left: auto; flex-shrink: 0; }
-      body.game-active #menu-toggle { margin-left: 0; }
-      #pause-toggle { margin-left: auto; margin-right: 8px; flex-shrink: 0; }
-
-      /* Aktuell beim Ziehen/Verbinden ausgewählte Buchstaben sichtbar anzeigen. */
-      #screen-wordchaos .wc-current {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        width: min(100%,300px);
-        min-height: 36px;
-        margin: 0 auto;
-        padding: 6px 14px;
-        border: 1px solid rgba(0,240,255,.4);
-        border-radius: 8px;
-        background: rgba(8,12,31,.68);
-        color: #fff;
-        font-size: 1.05rem;
-        font-weight: 900;
-        letter-spacing: .14em;
-        line-height: 1.2;
-        text-align: center;
-      }
-    }
-    @keyframes pfLogoColorFlow {
-      from { background-position: 0% 50%; }
-      to { background-position: 100% 50%; }
-    }
-  </style>
-
 </head>
 
 <body>
@@ -8585,13 +8522,5 @@
   else startSleighFlybys();
 })();
 </script>
-
-  <script id="playfinity-desktop-menu-labels">
-    if (window.matchMedia('(min-width: 561px)').matches && !document.body.classList.contains('stream-mode')) {
-      document.querySelectorAll('.app-menu > button[data-menu-action]:not([data-menu-action="streamer-leaderboard"])')
-        .forEach(button => { button.textContent = button.textContent.replace(/^[^\p{L}]+/u, ''); });
-    }
-  </script>
-
 </body>
 </html>
