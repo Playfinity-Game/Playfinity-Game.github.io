@@ -137,7 +137,7 @@
     .tiktok-connector-note{font-size:.68rem;line-height:1.4;color:var(--text-muted)}
     .live-provider-card{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid rgba(0,240,255,.2);border-radius:9px;background:rgba(0,240,255,.035)}
     .live-provider-twitch{border-color:rgba(145,70,255,.3);background:rgba(145,70,255,.045)}
-    .live-brand-icon{display:inline-block;vertical-align:middle;flex:none;object-fit:contain}.live-brand-tiktok-original{width:20px;height:24px}.live-brand-twitch-original{width:34px;height:24px}.live-provider-heading strong{display:inline-flex;align-items:center;gap:8px}.live-provider-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;letter-spacing:.04em}
+    .live-brand-icon{display:inline-block;vertical-align:middle;flex:none;object-fit:contain}.live-brand-tiktok-original,.live-brand-twitch-original{width:28px;height:28px;border-radius:7px;object-fit:cover}.live-provider-heading strong{display:inline-flex;align-items:center;gap:8px}.live-provider-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;letter-spacing:.04em}
     .live-provider-state{font-size:.58rem;font-weight:800;letter-spacing:.06em;color:var(--neon-green);white-space:nowrap}
     .live-provider-twitch .live-provider-state{color:#b89aff}
     .app-menu .live-provider-twitch button:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.35)}
@@ -2721,7 +2721,7 @@
     <button data-menu-action="connect" aria-expanded="false" aria-controls="tiktok-connector-panel">🔗 &nbsp; LIVE-Plattform verbinden</button>
     <div id="tiktok-connector-panel" class="tiktok-connector-panel" hidden>
       <section class="live-provider-card" aria-label="TikTok LIVE Verbindung">
-        <div class="live-provider-heading"><strong><img class="live-brand-icon live-brand-tiktok-original" src="https://upload.wikimedia.org/wikipedia/commons/7/7f/TikTok_Logo.svg" alt="TikTok-Logo" loading="eager"> TIKTOK LIVE</strong></div>
+        <div class="live-provider-heading"><strong><img class="live-brand-icon live-brand-tiktok-original" src="https://appicon-cdn.lumiora.ai/icons/2f7f3a717789ece6121c0bca1c79189b1162e4f7c74d4f36d56c6e550d427a04/512.webp" alt="TikTok-Logo" loading="eager"> TIKTOK LIVE</strong></div>
         <label for="tiktok-username">TikTok-Benutzername</label>
         <input id="tiktok-username" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@deinname" maxlength="25">
         <button type="button" id="tiktok-connect-button">Mit TikTok LIVE verbinden</button>
@@ -2731,7 +2731,7 @@
         <p id="tiktok-connector-status" role="status" aria-live="polite">Noch nicht mit TikTok LIVE verbunden.</p>
       </section>
       <section class="live-provider-card live-provider-twitch" aria-label="Twitch LIVE Verbindung">
-        <div class="live-provider-heading"><strong><img class="live-brand-icon live-brand-twitch-original" src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Twitch_logo_2019.svg" alt="Twitch-Logo" loading="eager"> TWITCH LIVE</strong></div>
+        <div class="live-provider-heading"><strong><img class="live-brand-icon live-brand-twitch-original" src="https://appicon-cdn.lumiora.ai/icons/569fddea31aea56ff6aa3265c14634503cc07b9d9c1df447062ed73ffa106c78/512.webp" alt="Twitch-Logo" loading="eager"> TWITCH LIVE</strong></div>
         <button type="button" id="twitch-connect-button">Mit Twitch verbinden</button>
         <button type="button" id="twitch-disconnect-button" hidden>Verbindung trennen</button>
         <label class="live-follower-mode" for="twitch-followers-only"><input type="checkbox" id="twitch-followers-only" disabled> <span>Follower-Modus</span></label>
