@@ -8589,7 +8589,7 @@
   <script id="playfinity-desktop-menu-labels">
     if (window.matchMedia('(min-width: 561px)').matches && !document.body.classList.contains('stream-mode')) {
       document.querySelectorAll('.app-menu > button[data-menu-action]:not([data-menu-action="streamer-leaderboard"])')
-        .forEach(button => { button.textContent = button.textContent.replace(/^[^\\p{L}]+/u, ''); });
+        .forEach(button => { button.textContent = button.textContent.replace(/^[^\p{L}]+/u, ''); });
     }
   </script>
 
