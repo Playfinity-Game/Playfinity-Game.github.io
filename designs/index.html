@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b18"><title>PLAYFINITY · Design-Labor</title>
+<style>
+:root{color-scheme:dark;--bg:#080a16;--panel:#12172a;--card:#171e35;--line:#34405e;--text:#f4f6ff;--muted:#a2acc8;--a:#8b5cf6;--b:#21d4fd;--glow:rgba(139,92,246,.3);font-family:Inter,system-ui,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#252052 0,transparent 36%),radial-gradient(ellipse at 90% 20%,#12334a 0,transparent 32%),var(--bg);color:var(--text);min-height:100vh}
+body[data-theme=glass]{--bg:#091522;--panel:rgba(19,39,58,.68);--card:rgba(255,255,255,.09);--line:rgba(178,224,255,.3);--a:#7dd3fc;--b:#a78bfa;--glow:rgba(125,211,252,.22)}
+body[data-theme=arcade]{--bg:#170b1c;--panel:#25112b;--card:#31163a;--line:#753b78;--a:#ff4db8;--b:#ffe45e;--glow:rgba(255,77,184,.28)}
+body[data-theme=mono]{--bg:#101216;--panel:#1b2028;--card:#242b35;--line:#414b59;--a:#cbd5e1;--b:#94a3b8;--glow:rgba(203,213,225,.12)}
+header{max-width:1180px;margin:auto;padding:28px 22px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-weight:1000;letter-spacing:.13em;font-size:clamp(24px,4vw,38px)}.brand span{color:var(--b)}.tag{color:var(--muted);font-size:12px;letter-spacing:.16em;margin-top:5px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);font-size:12px}
+main{max-width:1180px;margin:auto;padding:12px 22px 60px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:18px 0 24px}.intro h1{font-size:clamp(25px,4vw,40px);margin:0 0 8px}.intro p{margin:0;color:var(--muted);max-width:660px;line-height:1.55}.themes,.tabs{display:flex;gap:9px;flex-wrap:wrap}.choice,.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 15px;border-radius:12px;cursor:pointer;font-weight:750}.choice[aria-pressed=true],.tab[aria-selected=true]{border-color:var(--a);box-shadow:0 0 0 2px var(--glow);background:var(--card)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:32px 0 14px;gap:12px}.section-head h2{font-size:16px;letter-spacing:.14em;margin:0}.section-head small{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.game-card{position:relative;overflow:hidden;min-height:190px;padding:18px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,var(--card),var(--panel));box-shadow:0 12px 30px #0003;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}.game-card:before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;right:-48px;top:-55px;background:var(--a);filter:blur(55px);opacity:.38}.game-card:hover{transform:translateY(-3px);border-color:var(--a)}.game-card>*{position:relative}.category{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--b);font-weight:900}.game-card h3{font-size:25px;letter-spacing:.02em;margin:12px 0 7px}.game-card p{color:var(--muted);font-size:13px;line-height:1.45;margin:0}.fake-btn{display:inline-block;margin-top:18px;padding:8px 12px;border-radius:10px;background:linear-gradient(100deg,var(--a),var(--b));color:#080a16;font-size:11px;font-weight:1000;letter-spacing:.08em;width:max-content}
+.preview{margin-top:14px;padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,var(--panel),#080a16aa);box-shadow:0 20px 55px #0005}.preview-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.preview-top h2{margin:0;font-size:20px}.mock{max-width:720px;margin:26px auto 8px;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:clamp(18px,4vw,34px);text-align:center;box-shadow:0 0 45px var(--glow)}.mock h3{font-size:clamp(27px,6vw,43px);margin:0 0 8px;letter-spacing:.04em}.mock .sub{color:var(--muted);font-size:13px;margin-bottom:22px}.tiles{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:16px auto}.tile{width:clamp(38px,8vw,52px);height:clamp(42px,8vw,56px);display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-weight:900;font-size:20px}.tile.hit{background:#167c67;border-color:#37d9ad}.tile.near{background:#9a6a18;border-color:#f6c453}.tile.empty{opacity:.5}.mock-btn{border:0;border-radius:12px;padding:12px 19px;background:linear-gradient(100deg,var(--a),var(--b));color:#080a16;font-weight:950;letter-spacing:.06em}.mock-input{max-width:360px;width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);margin:8px}.note{font-size:12px;color:var(--muted);text-align:center;margin:18px 0 0}.hide{display:none!important}
+@media(min-width:800px){body[data-theme=glass] .game-card{backdrop-filter:blur(18px)}body[data-theme=arcade] .game-card{border-radius:7px;box-shadow:5px 5px 0 #0008}body[data-theme=mono] .game-card{border-radius:12px;box-shadow:none}}
+</style></head>
+<body data-theme="neon">
+<header><div><div class="brand">PLAY<span>FINITY</span></div><div class="tag">DESIGN LAB · NUR VORSCHAU</div></div><div class="pill">Keine Spiellogik · Keine Spielstände · Keine Änderungen am Original</div></header>
+<main>
+<div class="intro"><div><h1>Dein neues Playfinity-Lookbook</h1><p>Teste verschiedene Stile für die Spielkarten und die Oberflächen deiner Spiele. Alles hier ist eine optische Musteransicht – die echten Spiele und die Hauptseite bleiben unangetastet.</p></div></div>
+<div class="section-head"><h2>① DESIGNSTIL WÄHLEN</h2><small>Ändert Karten und Spielvorschau gleichzeitig</small></div>
+<div class="themes" role="group" aria-label="Designstil">
+<button class="choice" data-theme="neon" aria-pressed="true">⚡ Neon Gaming</button><button class="choice" data-theme="glass" aria-pressed="false">💎 Glassmorphism</button><button class="choice" data-theme="arcade" aria-pressed="false">🕹️ Arcade Retro</button><button class="choice" data-theme="mono" aria-pressed="false">◼ Minimal Dark</button>
+</div>
+<div class="section-head"><h2>② SPIELKARTEN – MENÜVORSCHAU</h2><small>Statische Musterkarten</small></div>
+<div class="cards" id="cards"></div>
+<div class="section-head"><h2>③ SPIELOBERFLÄCHEN – DESIGNVORSCHAU</h2><small>Spiel wählen, um die Oberfläche anzusehen</small></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<section class="preview"><div class="preview-top"><h2 id="preview-title">FIVE X</h2><span class="pill">DEMO · NICHT SPIELBAR</span></div><div class="mock" id="mock"></div><p class="note">Diese Vorschau simuliert nur das Aussehen. Es werden keine echten Spielrunden gestartet, keine Daten gespeichert und keine Originaldateien eingebunden.</p></section>
+</main>
+<script>
+const games=[
+{id:'fivex',name:'FIVE X',cat:'WORTRÄTSEL',desc:'Errate das geheime Wort mit fünf Buchstaben.',kind:'word'},
+{id:'wordfinity',name:'WORDFINITY',cat:'WORTRÄTSEL',desc:'Finde das geheime Wort und nähere dich der Lösung.',kind:'wordfinity'},
+{id:'hangmann',name:'HANGMAN',cat:'BUCHSTABEN-RÄTSEL',desc:'Knack das geheime Wort.',kind:'hang'},
+{id:'guessmoji',name:'GUESSMOJI',cat:'EMOJI-RÄTSEL',desc:'Errate Begriffe anhand von Emoji-Hinweisen.',kind:'emoji'},
+{id:'wordchaos',name:'WORDCHAOS',cat:'WORTRÄTSEL',desc:'Finde Wörter aus einem Buchstabenmix.',kind:'chaos'},
+{id:'battle',name:'BATTLE ARENA',cat:'QUIZ & SHOW',desc:'Streamer und Live-Chats im Duell.',kind:'battle'},
+{id:'lastchat',name:'PLAYFINITY MILLIONÄR',cat:'QUIZSHOW',desc:'Beantworte Fragen und kämpfe dich nach oben.',kind:'quiz'},
+{id:'guesswhat',name:'GUESS WHAT',cat:'LOGIK & ZAHLEN',desc:'Schätze Fakten, Rekorde und Gaming-Wissen.',kind:'guess'},
+{id:'playduko',name:'PLAYDOKU',cat:'ZAHLENSPIEL',desc:'Das Zahlenraster als modernes Puzzle.',kind:'sudoku'},
+{id:'megasize',name:'MEGASIZE',cat:'SCHÄTZSPIEL',desc:'Vergleiche Größen und schätze richtig.',kind:'size'}
+];
+const cards=document.querySelector('#cards'),tabs=document.querySelector('#tabs'),mock=document.querySelector('#mock');
+games.forEach((g,i)=>{const card=document.createElement('article');card.className='game-card';card.innerHTML='<div><div class="category">'+g.cat+'</div><h3>'+g.name+'</h3><p>'+g.desc+'</p></div><span class="fake-btn">VORSCHAU ANSEHEN ↗</span>';card.addEventListener('click',()=>selectGame(g.id));cards.append(card);
+const b=document.createElement('button');b.className='tab';b.textContent=g.name;b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0?'true':'false');b.addEventListener('click',()=>selectGame(g.id));b.dataset.id=g.id;tabs.append(b)});
+function selectGame(id){const g=games.find(x=>x.id===id);document.querySelector('#preview-title').textContent=g.name;tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id?'true':'false'));let html='';
+if(g.kind==='word'||g.kind==='wordfinity')html='<h3>'+g.name+'</h3><div class="sub">Finde das gesuchte Wort</div><div class="tiles">'+(g.kind==='word'?'<span class="tile hit">P</span><span class="tile near">L</span><span class="tile">A</span><span class="tile">Y</span><span class="tile">S</span>':'<span class="tile hit">W</span><span class="tile">O</span><span class="tile near">R</span><span class="tile">T</span>')+'</div><input class="mock-input" placeholder="Dein Wort …" disabled><br><button class="mock-btn" disabled>ABSENDEN</button>';
+if(g.kind==='hang')html='<h3>HANGMAN</h3><div class="sub">Errate das Wort</div><div style="font-size:65px;margin:12px">♙</div><div class="tiles"><span class="tile">_</span><span class="tile">A</span><span class="tile">_</span><span class="tile">_</span><span class="tile">E</span></div><div class="sub">A B C D E F G H I</div>';
+if(g.kind==='emoji')html='<h3>GUESSMOJI</h3><div class="sub">Was ist gesucht?</div><div style="font-size:54px;margin:20px">🌙 🧀 🚀</div><input class="mock-input" placeholder="Deine Lösung …" disabled>';
+if(g.kind==='chaos')html='<h3>WORDCHAOS</h3><div class="sub">Finde Wörter aus dem Buchstabenrad</div><div class="tiles"><span class="tile">A</span><span class="tile">R</span><span class="tile">T</span><span class="tile">E</span><span class="tile">N</span><span class="tile">S</span></div><input class="mock-input" placeholder="Wort bilden …" disabled>';
+if(g.kind==='battle')html='<h3>⚔ BATTLE ARENA</h3><div class="sub">TEAM CYAN · GEGEN · TEAM PINK</div><div class="tiles"><span class="tile hit">3</span><span class="tile">:</span><span class="tile near">2</span></div><button class="mock-btn" disabled>ARENA BEITRETEN</button>';
+if(g.kind==='quiz')html='<h3>QUIZSHOW</h3><div class="sub">Frage für 8.000 Punkte</div><p>Welcher Planet ist als roter Planet bekannt?</p><div class="tiles"><span class="tile">A</span><span class="tile">B</span><span class="tile">C</span><span class="tile">D</span></div><button class="mock-btn" disabled>ANTWORT AUSWÄHLEN</button>';
+if(g.kind==='guess')html='<h3>GUESS WHAT</h3><div class="sub">Wie viele …?</div><div style="font-size:50px;margin:16px">🌍</div><input class="mock-input" placeholder="Dein Tipp …" disabled><br><button class="mock-btn" disabled>TIPP ABGEBEN</button>';
+if(g.kind==='sudoku')html='<h3>PLAYDOKU</h3><div class="sub">Dein Zahlenraster</div><div class="tiles">'+Array.from({length:9},(_,i)=>'<span class="tile">'+([1,2,3,4,5,6,7,8,9][i])+'</span>').join('')+'</div><button class="mock-btn" disabled>NEUES RÄTSEL</button>';
+if(g.kind==='size')html='<h3>MEGASIZE</h3><div class="sub">Welche Form ist größer?</div><div style="display:flex;justify-content:center;align-items:end;gap:50px;height:110px"><div style="font-size:54px">🪐</div><div style="font-size:36px">🌕</div></div><button class="mock-btn" disabled>GRÖSSE EINLOGGEN</button>';
+mock.innerHTML=html}
+document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>{document.body.dataset.theme=b.dataset.theme;document.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))}));
+selectGame('fivex');
+</script></body></html>
