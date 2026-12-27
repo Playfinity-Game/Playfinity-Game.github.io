@@ -46,7 +46,7 @@ function apply() {
   const doc = frame.contentDocument;
   if (!doc || !doc.getElementById('screen-menu')) return;
   if (!doc.getElementById('pf-design-themes')) {
-    for (const [id, href] of [['pf-design-covers', '/designs/covers.css?v=1'], ['pf-design-themes', '/designs/themes.css?v=1'], ['pf-design-bg', '/designs/backgrounds.css?v=1']]) {
+    for (const [id, href] of [['pf-design-covers', '/designs/covers.css?v=2'], ['pf-design-themes', '/designs/themes.css?v=2'], ['pf-design-bg', '/designs/backgrounds.css?v=2']]) {
       const link = doc.createElement('link');
       link.id = id; link.rel = 'stylesheet'; link.href = href;
       doc.head.appendChild(link);
@@ -71,6 +71,8 @@ function save() {
   apply();
 }
 frame.addEventListener('load', apply);
+// Nicht erst auf das vollständige Laden warten (langsame Bilder oder Server)
+setInterval(apply, 500);
 apply();
 </script>
 </body>
