@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('embed')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BOSSFINITY – PLAYFINITY</title>
 <style>
@@ -67,6 +68,18 @@ label{font-size:.75rem;font-weight:800;letter-spacing:.1em;color:var(--muted);di
 @keyframes in{from{transform:translateY(-6px);opacity:0}}
 #result{display:flex;flex-direction:column;gap:12px;text-align:center}
 #resTitle{font-size:2rem;font-weight:900}
+/* Eingebettet im Playfinity-Design (Kopfzeile, Menü und Hintergrund kommen von der App) */
+html.embed,.embed body{background:transparent!important}
+.embed body{--pink:#b026ff;--purple:#00b8ff}
+.embed header{justify-content:center;position:relative}
+.embed header a{display:none}
+.embed header .icon-btn{position:absolute;right:0}
+.embed .logo{font-size:2rem;color:var(--cyan)}
+.embed .logo span{color:#b026ff}
+.embed .wrap{min-height:100vh}
+.embed #start h1{display:none}
+.embed button.big{background:linear-gradient(90deg,#00b8ff,#b026ff)}
+.embed .card{background:rgba(12,14,32,.82);border-color:rgba(0,240,255,.22)}
 </style>
 </head>
 <body>
