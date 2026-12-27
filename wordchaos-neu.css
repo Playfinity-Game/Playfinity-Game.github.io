@@ -47,8 +47,12 @@
   }
 }
 
-/* Desktop: Spielbereich mittig und passend zur Bildschirmhöhe */
+/* Desktop: Größe passend zur Bildschirmhöhe */
 @media (min-width: 900px){
   #screen-wordchaos#screen-wordchaos.active{padding-top:8px!important}
-  #screen-wordchaos#screen-wordchaos.active .wordchaos-wrap{--u:min(1vw,.67dvh,9px);max-width:max(560px,calc(var(--u)*92))!important;margin:auto!important}
+  #screen-wordchaos#screen-wordchaos.active .wordchaos-wrap{--u:min(1vw,.67dvh,9px);max-width:max(560px,calc(var(--u)*92))!important}
 }
+
+/* Alle Bildschirme: Spiel ganz oben, direkt unter der Kopfzeile */
+#screen-wordchaos#screen-wordchaos.active{justify-content:flex-start!important;padding-top:8px!important}
+#screen-wordchaos#screen-wordchaos.active .wordchaos-wrap{justify-content:flex-start!important;margin:0 auto!important;transform:none!important}
