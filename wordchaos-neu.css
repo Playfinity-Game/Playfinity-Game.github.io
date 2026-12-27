@@ -46,3 +46,9 @@
     transform:none!important;
   }
 }
+
+/* Desktop: Spielbereich mittig und passend zur Bildschirmhöhe */
+@media (min-width: 900px){
+  #screen-wordchaos#screen-wordchaos.active{padding-top:8px!important}
+  #screen-wordchaos#screen-wordchaos.active .wordchaos-wrap{--u:min(1vw,.67dvh,9px);max-width:max(560px,calc(var(--u)*92))!important;margin:auto!important}
+}
