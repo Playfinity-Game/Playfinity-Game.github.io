@@ -61,3 +61,50 @@ body:not(.stream-mode) .app-menu>[data-menu-action="profile"]{--ic:url("data:ima
 body:not(.stream-mode) .app-menu>[data-menu-action="settings"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20d%3D%27M4%207h10M18%207h2M14%205v4h4V5zM4%2017h2M10%2017h10M6%2015v4h4v-4z%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E")}
 body:not(.stream-mode) .app-menu>[data-menu-action="help"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20d%3D%27M12%203a9%209%200%201%200%200%2018%209%209%200%200%200%200-18zM9.5%209.5a2.5%202.5%200%201%201%203.5%202.3c-.8.4-1%201-1%201.7M12%2017h.01%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E")}
 @media(prefers-reduced-motion:reduce){.app-menu,#screen-menu .game-card{animation:none!important;transition:none!important}}
+
+
+/* PLAYFINITY TEST · RETRO CYBER × STUDIO EDITORIAL */
+body:not(.stream-mode){--pf-ink:#090b16;--pf-panel:#111827;--pf-line:rgba(119,226,239,.22);--pf-cyan:#62f3e5;--pf-violet:#a78bfa;--pf-amber:#ffc66d}
+body:not(.stream-mode){background-color:var(--pf-ink);background-image:linear-gradient(rgba(98,243,229,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(98,243,229,.025) 1px,transparent 1px),radial-gradient(ellipse at 12% 0%,rgba(127,75,210,.2),transparent 42%),radial-gradient(ellipse at 88% 18%,rgba(34,180,180,.12),transparent 38%);background-size:32px 32px,32px 32px,auto,auto}
+body:not(.stream-mode) header{min-height:70px;padding:12px clamp(14px,3vw,34px);background:rgba(8,12,23,.88);border-bottom:1px solid rgba(98,243,229,.28);box-shadow:0 8px 30px rgba(0,0,0,.24)}
+body:not(.stream-mode) .logo-text{font-size:clamp(1.05rem,3vw,1.42rem);letter-spacing:.16em;background:linear-gradient(100deg,#e9fffb 5%,#62f3e5 48%,#c4a4ff 95%);-webkit-background-clip:text;background-clip:text}
+body:not(.stream-mode) #menu-toggle{width:44px;height:42px;border:1px solid rgba(98,243,229,.48);border-radius:12px;background:linear-gradient(145deg,rgba(98,243,229,.15),rgba(167,139,250,.13));color:#dffffb;font-size:1.35rem;box-shadow:inset 0 0 18px rgba(98,243,229,.07),0 0 18px rgba(98,243,229,.08);transition:.2s}
+body:not(.stream-mode) #menu-toggle:hover,body:not(.stream-mode) #menu-toggle[aria-expanded=true]{background:rgba(98,243,229,.22);border-color:var(--pf-cyan);box-shadow:0 0 22px rgba(98,243,229,.2)}
+body:not(.stream-mode) #screen-menu{max-width:1220px;padding:clamp(12px,2.4vw,28px)}
+body:not(.stream-mode) #screen-menu .launcher-heading{position:relative;text-align:left;margin:clamp(16px,4vw,42px) 8px 30px;padding:18px 20px 20px;border:1px solid rgba(98,243,229,.2);border-left:3px solid var(--pf-cyan);border-radius:4px 18px 4px 18px;background:linear-gradient(110deg,rgba(18,28,44,.88),rgba(18,22,38,.42));box-shadow:inset 0 0 35px rgba(98,243,229,.035),0 16px 38px rgba(0,0,0,.18)}
+body:not(.stream-mode) #screen-menu .launcher-title{font-size:clamp(2rem,7vw,3.55rem);font-weight:950;letter-spacing:.055em;background:linear-gradient(100deg,#fff 0%,#8df8eb 48%,#c3a5ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:none;animation:none}
+body:not(.stream-mode) #screen-menu .launcher-heading::after{content:"RETRO ARCADE · MODERN PLAY";display:block;margin-top:8px;color:#93a6b8;font-size:.68rem;font-weight:800;letter-spacing:.22em}
+body:not(.stream-mode) #screen-menu .launcher-line{display:none}
+body:not(.stream-mode) #screen-menu .category-section{margin:0 0 34px}
+body:not(.stream-mode) #screen-menu .category-header{display:flex;align-items:center;gap:12px;padding:0 8px;margin-bottom:4px}
+body:not(.stream-mode) #screen-menu .category-title{font-size:.76rem;letter-spacing:.2em;color:#d9e8ef;font-weight:900}
+body:not(.stream-mode) #screen-menu .category-header::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(98,243,229,.38),rgba(167,139,250,.08),transparent)}
+body:not(.stream-mode) #screen-menu .row-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;overflow:visible;padding:14px 8px 4px}
+body:not(.stream-mode) #screen-menu .row-track>.game-card{position:relative;width:auto;max-width:none;min-width:0;min-height:250px;height:auto;padding:0 0 16px;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;border:1px solid rgba(151,181,203,.18);border-radius:5px 18px 5px 18px;background:linear-gradient(150deg,rgba(23,32,49,.98),rgba(10,16,29,.98));box-shadow:0 10px 26px rgba(0,0,0,.28);transform:none;transition:transform .22s,border-color .22s,box-shadow .22s}
+body:not(.stream-mode) #screen-menu .row-track>.game-card::before{content:"";position:static;display:block;flex:none;width:auto;height:126px;margin:0 0 15px;opacity:1;background:center/cover no-repeat;border-bottom:1px solid rgba(98,243,229,.18)}
+body:not(.stream-mode) #screen-menu .row-track>.game-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(98,243,229,.055),transparent 36%,rgba(167,139,250,.055));opacity:1}
+body:not(.stream-mode) #screen-menu .row-track>.game-card:hover,body:not(.stream-mode) #screen-menu .row-track>.game-card:focus-visible{transform:translateY(-5px);border-color:rgba(98,243,229,.7);box-shadow:0 18px 36px rgba(0,0,0,.42),0 0 22px rgba(98,243,229,.09)}
+body:not(.stream-mode) #screen-menu .game-card>*{padding-left:17px;padding-right:17px;z-index:2}
+body:not(.stream-mode) #screen-menu .card-badge{display:block;width:max-content;max-width:100%;margin:0 0 7px;padding:4px 8px;border:1px solid rgba(98,243,229,.2);border-radius:3px;background:rgba(98,243,229,.07);font-size:.61rem;letter-spacing:.13em;color:#83eee1!important}
+body:not(.stream-mode) #screen-menu .card-title,body:not(.stream-mode) #screen-menu .card-title span{color:#f3f6ff!important;text-shadow:none;font-style:normal}
+body:not(.stream-mode) #screen-menu .card-title{font-size:1.28rem;font-weight:950;letter-spacing:.045em;margin-bottom:7px}
+body:not(.stream-mode) #screen-menu .card-desc{color:#a7b5c8;font-size:.82rem;line-height:1.48}
+body:not(.stream-mode) #screen-menu .card-footer{margin-top:auto;padding-top:16px;justify-content:flex-start}
+body:not(.stream-mode) #screen-menu .btn-play-card{display:block;width:100%;text-align:center;padding:10px 12px;border:1px solid rgba(98,243,229,.25);border-radius:4px 11px 4px 11px;background:linear-gradient(100deg,rgba(98,243,229,.12),rgba(167,139,250,.12))!important;color:#e8fffc!important;font-size:.76rem;font-weight:900;letter-spacing:.09em}
+body:not(.stream-mode) #screen-menu .game-card:hover .btn-play-card{background:linear-gradient(100deg,#62f3e5,#b9a2ff)!important;color:#071019!important;border-color:transparent}
+body:not(.stream-mode) .app-menu{top:76px;right:clamp(12px,3vw,30px);width:min(350px,calc(100vw - 24px));padding:14px;border:1px solid rgba(98,243,229,.32);border-radius:6px 18px 6px 18px;background:linear-gradient(155deg,rgba(16,25,41,.99),rgba(8,13,25,.99));box-shadow:0 24px 70px rgba(0,0,0,.68),0 0 28px rgba(98,243,229,.08);backdrop-filter:blur(22px);gap:7px}
+body:not(.stream-mode) .app-menu::before{content:"PLAYFINITY CONTROL DECK";display:block;padding:7px 10px 12px;color:#78eadd;font-size:.67rem;font-weight:950;letter-spacing:.2em;border-bottom:1px solid rgba(98,243,229,.18);margin-bottom:4px}
+body:not(.stream-mode) .app-menu>button[data-menu-action]{position:relative;display:flex;align-items:center;min-height:45px;padding:11px 13px 11px 42px;border:1px solid transparent;border-radius:4px 11px 4px 11px;background:rgba(255,255,255,.035);color:#e8eef8;font-size:.84rem;font-weight:800;letter-spacing:.015em;transition:.18s}
+body:not(.stream-mode) .app-menu>button[data-menu-action]::before{position:absolute;left:14px;width:17px;text-align:center;color:#75eadd;font-size:1rem}
+body:not(.stream-mode) .app-menu>button[data-menu-action="home"]::before{content:"⌂"}
+body:not(.stream-mode) .app-menu>button[data-menu-action="leaderboard"]::before{content:"✧"}
+body:not(.stream-mode) .app-menu>button[data-menu-action="connect"]::before{content:"●";color:#ff718f}
+body:not(.stream-mode) .app-menu>button[data-menu-action="profile"]::before{content:"◉"}
+body:not(.stream-mode) .app-menu>button[data-menu-action="settings"]::before{content:"⚙"}
+body:not(.stream-mode) .app-menu>button[data-menu-action="help"]::before{content:"?"}
+body:not(.stream-mode) .app-menu>button[data-menu-action="profile"]{margin-top:5px;border-top:1px solid rgba(98,243,229,.14)}
+body:not(.stream-mode) .app-menu>button[data-menu-action]:hover{border-color:rgba(98,243,229,.3);background:rgba(98,243,229,.09);color:#9ff9ee;transform:translateX(2px)}
+body:not(.stream-mode) .app-menu .tiktok-connector-panel{border-color:rgba(98,243,229,.22);background:rgba(98,243,229,.045);border-radius:5px 12px 5px 12px;margin:2px 0 6px}
+body:not(.stream-mode) .app-menu .menu-status{margin-top:5px;padding:12px 10px 5px;border-top:1px solid rgba(98,243,229,.15);font-size:.72rem;color:#a6bac8}
+@media(max-width:560px){body:not(.stream-mode) #screen-menu .row-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding-left:2px;padding-right:2px}body:not(.stream-mode) #screen-menu .row-track>.game-card{min-height:238px}body:not(.stream-mode) #screen-menu .row-track>.game-card::before{height:104px}body:not(.stream-mode) #screen-menu .game-card>*{padding-left:12px;padding-right:12px}body:not(.stream-mode) .app-menu{top:70px;right:10px}}
+@media(prefers-reduced-motion:reduce){body:not(.stream-mode) #screen-menu .game-card,body:not(.stream-mode) #menu-toggle{transition:none!important}}
