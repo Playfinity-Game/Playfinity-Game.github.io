@@ -1,0 +1,6 @@
+/* Hintergründe, nur auf der Startseite */
+body[data-bg]:has(#screen-menu.active) .orb-bg{display:none!important}
+body[data-bg="aurora"]:has(#screen-menu.active){background:radial-gradient(90% 55% at 15% 0%,#0f766eaa,transparent 70%),radial-gradient(80% 55% at 90% 20%,#6d28d9aa,transparent 70%),radial-gradient(90% 60% at 50% 105%,#be185d88,transparent 70%),#060a1c!important;background-attachment:fixed!important}
+body[data-bg="sterne"]:has(#screen-menu.active){background:radial-gradient(1.5px 1.5px at 30px 40px,#fffe,transparent 100%) 0 0/190px 190px,radial-gradient(1px 1px at 110px 150px,#fffa,transparent 100%) 0 0/170px 170px,radial-gradient(1px 1px at 160px 20px,#fff8,transparent 100%) 0 0/230px 230px,radial-gradient(2px 2px at 70px 210px,#fffc,transparent 100%) 0 0/310px 310px,radial-gradient(1px 1px at 200px 120px,#fff9,transparent 100%) 0 0/260px 260px,linear-gradient(#02030d,#0b1030 60%,#1b1240)!important;background-attachment:fixed!important}
+body[data-bg="gitter"]:has(#screen-menu.active){background:linear-gradient(#22e6ff2b 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#22e6ff2b 1px,transparent 1px) 0 0/44px 44px,linear-gradient(#0a0620 45%,#3b0d52 80%,#8a1f63)!important;background-attachment:fixed!important}
+body[data-bg="schlicht"]:has(#screen-menu.active){background:#0b0e17!important;background-attachment:fixed!important}

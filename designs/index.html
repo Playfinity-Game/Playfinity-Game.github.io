@@ -9,6 +9,7 @@
 html,body{margin:0;height:100%;background:#050816;font-family:system-ui,sans-serif}
 body{display:flex;flex-direction:column;height:100dvh}
 iframe{flex:1;width:100%;border:0;min-height:0}
+nav span{align-self:center;flex:0 0 92px;color:#9aa4c4;font-size:.75rem;font-weight:700}
 nav{display:flex;gap:8px;overflow-x:auto;padding:8px;background:#0d1122;border-top:1px solid #ffffff22}
 button{flex:1 0 auto;padding:10px 14px;border:1px solid #ffffff33;border-radius:10px;background:#171d36;color:#fff;font:700 .85rem system-ui,sans-serif;cursor:pointer}
 button[aria-pressed="true"]{background:#5eead4;border-color:#5eead4;color:#04121a}
@@ -17,22 +18,35 @@ button[aria-pressed="true"]{background:#5eead4;border-color:#5eead4;color:#04121
 <body>
 <iframe id="seite" title="PLAYFINITY Vorschau" src="/" allow="autoplay; fullscreen; clipboard-write"></iframe>
 <nav aria-label="Design wählen">
+  <span>Karten/Menü</span>
   <button data-d="0">Original</button>
   <button data-d="1">1 · Kacheln</button>
   <button data-d="2">2 · Kino</button>
   <button data-d="3">3 · Arcade</button>
   <button data-d="4">4 · Liste</button>
 </nav>
+<nav aria-label="Hintergrund wählen">
+  <span>Hintergrund</span>
+  <button data-h="0">Original</button>
+  <button data-h="aurora">Aurora</button>
+  <button data-h="sterne">Sterne</button>
+  <button data-h="gitter">Neon-Gitter</button>
+  <button data-h="schlicht">Schlicht</button>
+</nav>
 <script>
 const frame = document.getElementById('seite');
 const buttons = [...document.querySelectorAll('button[data-d]')];
-let design = new URLSearchParams(location.search).get('d') || '1';
+const backgrounds = [...document.querySelectorAll('button[data-h]')];
+const params = new URLSearchParams(location.search);
+let design = params.get('d') || '1';
+let background = params.get('h') || '0';
 function apply() {
   buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.d === design));
+  backgrounds.forEach(b => b.setAttribute('aria-pressed', b.dataset.h === background));
   const doc = frame.contentDocument;
   if (!doc || !doc.getElementById('screen-menu')) return;
   if (!doc.getElementById('pf-design-themes')) {
-    for (const [id, href] of [['pf-design-covers', '/designs/covers.css?v=1'], ['pf-design-themes', '/designs/themes.css?v=1']]) {
+    for (const [id, href] of [['pf-design-covers', '/designs/covers.css?v=1'], ['pf-design-themes', '/designs/themes.css?v=1'], ['pf-design-bg', '/designs/backgrounds.css?v=1']]) {
       const link = doc.createElement('link');
       link.id = id; link.rel = 'stylesheet'; link.href = href;
       doc.head.appendChild(link);
@@ -41,12 +55,21 @@ function apply() {
   doc.getElementById('pf-design-covers').disabled = design === '0';
   if (design === '0') doc.body.removeAttribute('data-design');
   else doc.body.dataset.design = design;
+  if (background === '0') doc.body.removeAttribute('data-bg');
+  else doc.body.dataset.bg = background;
 }
 buttons.forEach(b => b.onclick = () => {
   design = b.dataset.d;
-  history.replaceState(null, '', '?d=' + design);
-  apply();
+  save();
 });
+backgrounds.forEach(b => b.onclick = () => {
+  background = b.dataset.h;
+  save();
+});
+function save() {
+  history.replaceState(null, '', '?d=' + design + '&h=' + background);
+  apply();
+}
 frame.addEventListener('load', apply);
 apply();
 </script>
