@@ -1,0 +1,42 @@
+/* Testdesign "Hell & Bunt" (Bento). Rückgängig: in test/index.html wieder design-neu.css?v=5 und design-neu.js?v=5 laden. */
+body:not(.stream-mode):has(#screen-menu.active){background:#f3f1ea!important}
+body:not(.stream-mode):has(#screen-menu.active) .orb-bg{display:none!important}
+body:not(.stream-mode):has(#screen-menu.active) header{background:#f3f1eaee!important;border-bottom:2px solid #15132b14!important;box-shadow:none!important}
+body:not(.stream-mode) #screen-menu{max-width:1100px;margin:0 auto}
+body:not(.stream-mode) #screen-menu .launcher-heading{text-align:left;margin:22px 8px 22px}
+body:not(.stream-mode) #screen-menu .launcher-title{margin:0;font-size:0!important;background:none!important;animation:none!important;filter:none!important;transform:none!important}
+body:not(.stream-mode) #screen-menu .launcher-title::after{content:"Was spielen wir heute?";display:block;font-size:clamp(2rem,8vw,3.4rem);line-height:1.02;font-weight:950;letter-spacing:-.03em;color:#15132b;-webkit-text-fill-color:#15132b}
+body:not(.stream-mode) #screen-menu .launcher-line{width:72px;height:8px;margin:14px 0 0;background:#ff5a4e!important;animation:none!important}
+body:not(.stream-mode) #screen-menu .category-section{margin-bottom:26px}
+body:not(.stream-mode) #screen-menu .category-title{color:#15132b!important;font-size:1.15rem;letter-spacing:0;text-shadow:none!important;text-transform:none}
+body:not(.stream-mode) #screen-menu .see-all-btn{display:none!important}
+body:not(.stream-mode) #screen-menu .row-track{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible!important;height:auto!important;max-height:none!important;padding:6px 6px 8px!important}
+body:not(.stream-mode) #screen-menu .row-track>.game-card{--c:#2f6bff;--t:#fff;position:relative!important;box-sizing:border-box;display:flex!important;flex-direction:column;width:auto!important;max-width:none!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:10px!important;overflow:hidden;border:0!important;border-radius:26px!important;background:var(--c)!important;box-shadow:0 8px 0 #15132b1f!important;backdrop-filter:none!important;animation:none!important;transform:none;transition:transform .15s}
+body:not(.stream-mode) #screen-menu .row-track>.game-card:hover{transform:translateY(-4px) rotate(-.6deg)}
+body:not(.stream-mode) #screen-menu .row-track>.game-card:active{transform:scale(.97)}
+body:not(.stream-mode) #screen-menu .row-track>.game-card:nth-child(5n+2){--c:#7a3cf0}
+body:not(.stream-mode) #screen-menu .row-track>.game-card:nth-child(5n+3){--c:#ffc53d;--t:#15132b}
+body:not(.stream-mode) #screen-menu .row-track>.game-card:nth-child(5n+4){--c:#ff5a4e}
+body:not(.stream-mode) #screen-menu .row-track>.game-card:nth-child(5n){--c:#0f9d76}
+body:not(.stream-mode) #screen-menu .row-track>.game-card:first-child{grid-column:1/-1}
+body:not(.stream-mode) #screen-menu .row-track>.game-card::before{content:""!important;position:static!important;display:block!important;flex:none;width:100%!important;height:auto!important;aspect-ratio:200/130;margin:0 0 10px!important;border-radius:18px;opacity:1!important;filter:none!important;animation:none!important;transform:none!important;background-size:cover!important;background-position:center!important;background-color:#15132b}
+body:not(.stream-mode) #screen-menu .row-track>.game-card:first-child::before{aspect-ratio:200/90}
+body:not(.stream-mode) #screen-menu .row-track>.game-card::after{display:none!important}
+body:not(.stream-mode) #screen-menu .card-badge,body:not(.stream-mode) #screen-menu .card-desc{display:none!important}
+body:not(.stream-mode) #screen-menu .game-card:first-child .card-desc{display:block!important;margin:4px 0 0!important;font-size:.9rem!important;color:var(--t)!important;opacity:.9}
+body:not(.stream-mode) #screen-menu .card-title{margin:0 4px!important;font-size:clamp(1rem,4.4vw,1.5rem)!important;line-height:1.1;font-weight:950;color:var(--t)!important;text-shadow:none!important;overflow-wrap:anywhere}
+body:not(.stream-mode) #screen-menu .card-title span{color:var(--t)!important;text-shadow:none!important}
+body:not(.stream-mode) #screen-menu .card-footer{margin:auto 0 0!important;padding:10px 4px 2px!important;border:0!important}
+body:not(.stream-mode) #screen-menu .btn-play-card{display:inline-block;padding:8px 14px!important;border:0!important;border-radius:999px;background:#fff!important;color:#15132b!important;font-weight:900;font-size:.8rem!important;box-shadow:none!important}
+@media(min-width:800px){
+ body:not(.stream-mode) #screen-menu .row-track{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ body:not(.stream-mode) #screen-menu .row-track>.game-card:first-child{grid-column:span 2;grid-row:span 2}
+ body:not(.stream-mode) #screen-menu .row-track>.game-card:first-child::before{aspect-ratio:auto;flex:1;min-height:180px}
+}
+/* Menü: weiße Karte, die aus der Ecke aufspringt */
+body:not(.stream-mode) .app-menu{top:70px!important;right:10px!important;width:min(340px,calc(100vw - 20px))!important;padding:12px!important;gap:8px;border:2px solid #15132b!important;border-radius:28px!important;background:#fff!important;box-shadow:0 10px 0 #15132b,0 30px 60px #0007!important}
+body:not(.stream-mode) .app-menu.open{animation:hell-pop .22s cubic-bezier(.2,1.4,.4,1);transform-origin:top right}
+body:not(.stream-mode) .app-menu>button{padding:14px!important;border:0!important;border-radius:999px!important;background:#f3f1ea!important;color:#15132b!important;font-weight:800!important;box-shadow:none!important;text-shadow:none!important}
+body:not(.stream-mode) .app-menu>button:hover,body:not(.stream-mode) .app-menu>button:focus-visible{background:#15132b!important;color:#fff!important}
+@keyframes hell-pop{from{transform:scale(.6);opacity:0}}
+@media(min-width:800px){body:not(.stream-mode) #screen-menu .row-track>.game-card:first-child::before{background-size:contain!important;background-repeat:no-repeat!important;background-color:#0f7f74!important}}
