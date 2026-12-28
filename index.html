@@ -3428,7 +3428,7 @@
      for(let i=0;i<8;i++){const cell=$('mx-cell-'+row+'-'+i);setTimeout(()=>{cell.classList.add('reveal',colors[i]);},i*75);const k=guess[i],old=keyStates[k]||'';if((keyRanks[colors[i]]||0)>(keyRanks[old]||0)){keyStates[k]=colors[i];const button=[...document.querySelectorAll('#screen-mathx .key')].find(x=>x.dataset.key===k);if(button){button.classList.remove('correct','present','absent');button.classList.add(colors[i]);}}}
     }
     function processGuess(guess,user=null){
-     if(finished||processing||row>=ROWS)return false;
+     if(finished||processing)return false;
      const error=validate(guess);
      if(error){if(!user)invalid(error);return false;}
      processing=true;grid[row]=guess.split('');col=8;renderBoard();
@@ -3446,8 +3446,7 @@
         PlayfinityScores.awardGame('mathx',playerKey,winnerName||'LIVE-Zuschauer',10,eventId,'correct-equation');
        }
        showEnd(true,earned,winnerName||'');
-      }else if(row===ROWS-1){finished=true;streak=0;$('mx-streak').textContent=streak;showEnd(false,0);}
-      else{row++;col=0;say('');processing=false;}
+      }else{if(row<ROWS-1)row++;col=0;say('');processing=false;}
      },8*75+360);
      return true;
     }
