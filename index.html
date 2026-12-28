@@ -3391,8 +3391,8 @@
     }
     function renderBoard(){
      $('mx-board').innerHTML='';
-     for(let r=0;r<ROWS;r++){const line=document.createElement('div');line.className='guess-row';line.id='row'+r;
-      for(let c=0;c<COLS;c++){const cell=document.createElement('div');cell.className='cell';cell.id='cell-'+r+'-'+c;cell.textContent=grid[r][c];if(grid[r][c])cell.classList.add('filled');line.append(cell);}
+     for(let r=0;r<ROWS;r++){const line=document.createElement('div');line.className='guess-row';line.id='mx-row'+r;
+      for(let c=0;c<COLS;c++){const cell=document.createElement('div');cell.className='cell';cell.id='mx-cell-'+r+'-'+c;cell.textContent=grid[r][c];if(grid[r][c])cell.classList.add('filled');line.append(cell);}
       $('mx-board').append(line);
      }
     }
@@ -3409,7 +3409,7 @@
      if(!/^[0-9+\-*/=]$/.test(k)||col>=COLS)return;
      grid[row][col]=k;updateCell(row,col);col++;
     }
-    function updateCell(r,c){const el=$('cell-'+r+'-'+c);if(el){el.textContent=grid[r][c];el.classList.toggle('filled',!!grid[r][c]);}}
+    function updateCell(r,c){const el=$('mx-cell-'+r+'-'+c);if(el){el.textContent=grid[r][c];el.classList.toggle('filled',!!grid[r][c]);}}
     function validate(s){
      if(s.length!==8)return 'Bitte gib genau 8 Zeichen ein.';
      if((s.match(/=/g)||[]).length!==1)return 'Die Gleichung braucht genau ein Gleichheitszeichen.';
@@ -3427,7 +3427,7 @@
      return colors;
     }
     function paint(guess,colors){
-     for(let i=0;i<8;i++){const cell=$('cell-'+row+'-'+i);setTimeout(()=>{cell.classList.add('reveal',colors[i]);},i*75);const k=guess[i],old=keyStates[k]||'';if((keyRanks[colors[i]]||0)>(keyRanks[old]||0)){keyStates[k]=colors[i];const button=[...document.querySelectorAll('#screen-mathx .key')].find(x=>x.dataset.key===k);if(button){button.classList.remove('correct','present','absent');button.classList.add(colors[i]);}}}
+     for(let i=0;i<8;i++){const cell=$('mx-cell-'+row+'-'+i);setTimeout(()=>{cell.classList.add('reveal',colors[i]);},i*75);const k=guess[i],old=keyStates[k]||'';if((keyRanks[colors[i]]||0)>(keyRanks[old]||0)){keyStates[k]=colors[i];const button=[...document.querySelectorAll('#screen-mathx .key')].find(x=>x.dataset.key===k);if(button){button.classList.remove('correct','present','absent');button.classList.add(colors[i]);}}}
     }
     function submit(){
      if(col!==8){invalid('Dein Versuch muss genau 8 Zeichen haben.');return;}
@@ -3439,7 +3439,7 @@
       else{row++;col=0;say('');}
      },8*75+360);
     }
-    function invalid(message){say(message);const line=$('row'+row);line.classList.remove('shake');void line.offsetWidth;line.classList.add('shake');}
+    function invalid(message){say(message);const line=$('mx-row'+row);line.classList.remove('shake');void line.offsetWidth;line.classList.add('shake');}
     function showEnd(won,earned){
      const sharedWinner=window.parent!==window&&window.parent.showPlayfinityWinner;
      if(typeof sharedWinner==='function'){
