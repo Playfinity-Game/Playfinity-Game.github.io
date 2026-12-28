@@ -3408,7 +3408,7 @@
     function renderBoard(){
      $('mx-board').innerHTML='';
      for(let r=0;r<ROWS;r++){const line=document.createElement('div');line.className='mathx-guess-row';line.id='mx-row'+r;
-      for(let c=0;c<COLS;c++){const cell=document.createElement('div');cell.className='mathx-cell';cell.id='mx-cell-'+r+'-'+c;cell.textContent=grid[r][c];if(grid[r][c])cell.classList.add('filled');if(r<row&&rowColors[r][c])cell.classList.add('reveal',rowColors[r][c]);line.append(cell);}
+      for(let c=0;c<COLS;c++){const cell=document.createElement('div');cell.className='mathx-cell';cell.id='mx-cell-'+r+'-'+c;cell.textContent=grid[r][c];if(grid[r][c])cell.classList.add('filled');if(rowColors[r][c])cell.classList.add('reveal',rowColors[r][c]);line.append(cell);}
       $('mx-board').append(line);
      }
     }
