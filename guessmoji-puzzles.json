@@ -154,13 +154,6 @@
       "aliases": []
     },
     {
-      "emojis": "🏜️ + 🌵",
-      "answer": "Wüstenkaktus",
-      "category": "Tiere & Natur",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
       "emojis": "🏜️ + 🦂",
       "answer": "Wüstenskorpion",
       "category": "Tiere & Natur",
@@ -1204,7 +1197,7 @@
       "aliases": []
     },
     {
-      "emojis": "🧹 + 🚛",
+      "emojis": "🗑️ + 🚛",
       "answer": "Müllwagen",
       "category": "Alltag & Gegenstände",
       "difficulty": "normal",
@@ -1460,7 +1453,10 @@
       "answer": "Federmäppchen",
       "category": "Alltag & Gegenstände",
       "difficulty": "schwer",
-      "aliases": []
+      "aliases": [
+        "Mäppchen",
+        "Federtasche"
+      ]
     },
     {
       "emojis": "✂️ + 📄",
@@ -1579,7 +1575,9 @@
       "answer": "Holland",
       "category": "Länder & Orte",
       "difficulty": "normal",
-      "aliases": []
+      "aliases": [
+        "Niederlande"
+      ]
     },
     {
       "emojis": "🍁 + 🇨🇦",
@@ -1628,7 +1626,10 @@
       "answer": "Amerika",
       "category": "Länder & Orte",
       "difficulty": "normal",
-      "aliases": []
+      "aliases": [
+        "USA",
+        "Vereinigte Staaten"
+      ]
     },
     {
       "emojis": "🏺 + 🇬🇷",
@@ -1648,14 +1649,7 @@
       "emojis": "🐖 + 🏰",
       "answer": "Hamburg",
       "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "⛪ + 🏙️",
-      "answer": "Köln",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
+      "difficulty": "extrem",
       "aliases": []
     },
     {
@@ -1669,33 +1663,12 @@
       "emojis": "🦁 + 🏙️",
       "answer": "Singapur",
       "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🏞️ + 🌉",
-      "answer": "Innsbruck",
-      "category": "Länder & Orte",
       "difficulty": "extrem",
       "aliases": []
     },
     {
       "emojis": "🧂 + 🏰",
       "answer": "Salzburg",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🚢 + 🌉",
-      "answer": "Kiel",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🎶 + 🎻",
-      "answer": "Wien",
       "category": "Länder & Orte",
       "difficulty": "normal",
       "aliases": []
@@ -1726,27 +1699,6 @@
       "answer": "Wolfsburg",
       "category": "Länder & Orte",
       "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🌊 + 🌉",
-      "answer": "Saarbrücken",
-      "category": "Länder & Orte",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
-      "emojis": "🌊 + 🌳",
-      "answer": "Meerbusch",
-      "category": "Länder & Orte",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
-      "emojis": "🏔️ + 🏘️",
-      "answer": "Oberstdorf",
-      "category": "Länder & Orte",
-      "difficulty": "schwer",
       "aliases": []
     },
     {
@@ -2079,8 +2031,10 @@
       "emojis": "🤠 + 🐎",
       "answer": "Red Dead Redemption",
       "category": "Games",
-      "difficulty": "extrem",
-      "aliases": []
+      "difficulty": "schwer",
+      "aliases": [
+        "Red Dead"
+      ]
     },
     {
       "emojis": "🚗 + 🔫",
@@ -2163,7 +2117,10 @@
       "answer": "Batman: Arkham Knight",
       "category": "Games",
       "difficulty": "schwer",
-      "aliases": []
+      "aliases": [
+        "Batman",
+        "Arkham Knight"
+      ]
     },
     {
       "emojis": "🍄 + 🧟",
@@ -2212,7 +2169,9 @@
       "answer": "Cyberpunk 2077",
       "category": "Games",
       "difficulty": "schwer",
-      "aliases": []
+      "aliases": [
+        "Cyberpunk"
+      ]
     },
     {
       "emojis": "🏝️ + 🦝",
@@ -2241,7 +2200,7 @@
       "emojis": "🎢 + 🎡",
       "answer": "RollerCoaster Tycoon",
       "category": "Games",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
@@ -2255,7 +2214,7 @@
       "emojis": "🏛️ + 🌍",
       "answer": "Civilization",
       "category": "Games",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Sid Meier's Civilization"
       ]
@@ -2271,7 +2230,7 @@
       "emojis": "⭐ + 🛸",
       "answer": "StarCraft",
       "category": "Games",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
@@ -2405,7 +2364,7 @@
       "emojis": "🦊 + 🥭",
       "answer": "Crash Bandicoot",
       "category": "Games",
-      "difficulty": "normal",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
@@ -2421,14 +2380,14 @@
       "emojis": "🏴‍☠️ + 🦜",
       "answer": "Sea of Thieves",
       "category": "Games",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
       "emojis": "🥷 + 🗡️",
       "answer": "Assassin’s Creed",
       "category": "Games",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
@@ -2449,35 +2408,39 @@
       "emojis": "🏎️ + 🏁",
       "answer": "Gran Turismo",
       "category": "Games",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
       "emojis": "🚓 + 🏎️",
       "answer": "Need for Speed",
       "category": "Games",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": []
     },
     {
       "emojis": "🌾 + 🚜",
       "answer": "LandwirtschaftsSimulator",
       "category": "Games",
-      "difficulty": "extrem",
-      "aliases": []
+      "difficulty": "schwer",
+      "aliases": [
+        "LS"
+      ]
     },
     {
       "emojis": "🚛 + 🛣️",
       "answer": "Euro Truck Simulator",
       "category": "Games",
-      "difficulty": "extrem",
-      "aliases": []
+      "difficulty": "schwer",
+      "aliases": [
+        "Euro Truck"
+      ]
     },
     {
       "emojis": "✈️ + 🌍",
       "answer": "Microsoft Flight Simulator",
       "category": "Games",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": [
         "Flight Simulator"
       ]
@@ -2872,7 +2835,9 @@
       "answer": "Wassermotorrad",
       "category": "Fahrzeuge",
       "difficulty": "schwer",
-      "aliases": []
+      "aliases": [
+        "Jetski"
+      ]
     },
     {
       "emojis": "❄️ + 🛵",
@@ -3075,7 +3040,9 @@
       "answer": "Wellenreiten",
       "category": "Sport & Freizeit",
       "difficulty": "schwer",
-      "aliases": []
+      "aliases": [
+        "Surfen"
+      ]
     },
     {
       "emojis": "💨 + 🏄",
@@ -3283,13 +3250,6 @@
     {
       "emojis": "🎸 + 🏫",
       "answer": "Musikschule",
-      "category": "Sport & Freizeit",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🎨 + 📚",
-      "answer": "Malkurs",
       "category": "Sport & Freizeit",
       "difficulty": "normal",
       "aliases": []
@@ -3604,17 +3564,20 @@
       "emojis": "🦁 + 🧙 + 🚪",
       "answer": "Die Chroniken von Narnia",
       "category": "Filme & Serien",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
-        "Narnia"
+        "Narnia",
+        "Chroniken von Narnia"
       ]
     },
     {
       "emojis": "🍫 + 🏭 + 🎩",
       "answer": "Charlie und die Schokoladenfabrik",
       "category": "Filme & Serien",
-      "difficulty": "extrem",
-      "aliases": []
+      "difficulty": "schwer",
+      "aliases": [
+        "Schokoladenfabrik"
+      ]
     },
     {
       "emojis": "👠 + 🎃 + 🕛",
@@ -3687,7 +3650,7 @@
       "emojis": "👽 + 🚲 + 🌕",
       "answer": "E.T. – Der Außerirdische",
       "category": "Filme & Serien",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "ET"
       ]
@@ -3717,14 +3680,14 @@
       "emojis": "🏎️ + ⏱️ + ⚡",
       "answer": "Zurück in die Zukunft",
       "category": "Filme & Serien",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
       "emojis": "🎭 + 💰 + 🇪🇸",
       "answer": "Haus des Geldes",
       "category": "Filme & Serien",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "La Casa de Papel"
       ]
@@ -3733,7 +3696,7 @@
       "emojis": "🚲 + 👾 + 🙃",
       "answer": "Stranger Things",
       "category": "Filme & Serien",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
@@ -3749,14 +3712,14 @@
       "emojis": "🟥 + 👒",
       "answer": "Rotkäppchen",
       "category": "Märchen & Figuren",
-      "difficulty": "schwer",
+      "difficulty": "normal",
       "aliases": []
     },
     {
       "emojis": "🌹 + 😴",
       "answer": "Dornröschen",
       "category": "Märchen & Figuren",
-      "difficulty": "schwer",
+      "difficulty": "normal",
       "aliases": []
     },
     {
@@ -3784,14 +3747,14 @@
       "emojis": "👢 + 🐱",
       "answer": "Der gestiefelte Kater",
       "category": "Märchen & Figuren",
-      "difficulty": "schwer",
+      "difficulty": "normal",
       "aliases": []
     },
     {
       "emojis": "👠 + 🎃 + 🕛",
       "answer": "Aschenputtel",
       "category": "Märchen & Figuren",
-      "difficulty": "schwer",
+      "difficulty": "normal",
       "aliases": [
         "Cinderella"
       ]
@@ -3858,7 +3821,7 @@
       "emojis": "🐺 + 7️⃣ + 🐐",
       "answer": "Der Wolf und die sieben Geißlein",
       "category": "Märchen & Figuren",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Die sieben Geißlein"
       ]
@@ -3867,7 +3830,7 @@
       "emojis": "[ESEL] + 🐕 + 🐈 + 🐓",
       "answer": "Die Bremer Stadtmusikanten",
       "category": "Märchen & Figuren",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Bremer Stadtmusikanten"
       ]
@@ -3876,14 +3839,17 @@
       "emojis": "🫛 + 🛏️ + 👸",
       "answer": "Die Prinzessin auf der Erbse",
       "category": "Märchen & Figuren",
-      "difficulty": "extrem",
-      "aliases": []
+      "difficulty": "schwer",
+      "aliases": [
+        "Prinzessin auf der Erbse",
+        "Prinzessin Erbse"
+      ]
     },
     {
       "emojis": "✂️ + 🧵 + 💪",
       "answer": "Das tapfere Schneiderlein",
       "category": "Märchen & Figuren",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
@@ -3897,14 +3863,14 @@
       "emojis": "❄️ + 👸",
       "answer": "Die Schneekönigin",
       "category": "Märchen & Figuren",
-      "difficulty": "schwer",
+      "difficulty": "normal",
       "aliases": []
     },
     {
       "emojis": "🐀 + 🪈",
       "answer": "Der Rattenfänger von Hameln",
       "category": "Märchen & Figuren",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Rattenfänger"
       ]
@@ -3913,7 +3879,7 @@
       "emojis": "🪄 + 🪔",
       "answer": "Aladin und die Wunderlampe",
       "category": "Märchen & Figuren",
-      "difficulty": "schwer",
+      "difficulty": "normal",
       "aliases": [
         "Aladdin"
       ]
@@ -3922,7 +3888,7 @@
       "emojis": "🐷 + 🐷 + 🐷 + 🐺",
       "answer": "Die drei kleinen Schweinchen",
       "category": "Märchen & Figuren",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": [
         "Drei kleine Schweinchen"
       ]
@@ -3960,7 +3926,7 @@
       "emojis": "🦟 + 🐘",
       "answer": "Aus einer Mücke einen Elefanten machen",
       "category": "Redewendungen",
-      "difficulty": "schwer",
+      "difficulty": "normal",
       "aliases": [
         "Mücke zum Elefanten machen",
         "Aus Mücken Elefanten machen"
@@ -3970,7 +3936,7 @@
       "emojis": "🦊 + 🐇 + 🌙",
       "answer": "Wo sich Fuchs und Hase gute Nacht sagen",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Fuchs und Hase sagen sich gute Nacht",
         "Wo Fuchs und Hase sich gute Nacht sagen"
@@ -3980,7 +3946,7 @@
       "emojis": "🌧️ + 👶 + 🐶",
       "answer": "Es regnet junge Hunde",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Es regnet Hunde",
         "Junge Hunde regnen"
@@ -3990,7 +3956,7 @@
       "emojis": "🐟 + 💧 + 😊",
       "answer": "Sich wie ein Fisch im Wasser fühlen",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Wie ein Fisch im Wasser fühlen",
         "Fisch im Wasser",
@@ -4001,7 +3967,7 @@
       "emojis": "🐻 + 🍽️",
       "answer": "Bärenhunger",
       "category": "Redewendungen",
-      "difficulty": "schwer",
+      "difficulty": "normal",
       "aliases": [
         "Bärenhunger haben",
         "Einen Bärenhunger haben"
@@ -4011,7 +3977,7 @@
       "emojis": "❌️ + 🐴 + 🪑",
       "answer": "Auf das falsche Pferd setzen",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Falsches Pferd setzen",
         "Aufs falsche Pferd setzen",
@@ -4022,7 +3988,7 @@
       "emojis": "🐦 + ✋ + 🕊️ + 🏠",
       "answer": "Ein Spatz in der Hand ist besser als eine Taube auf dem Dach",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Spatz in der Hand",
         "Besser den Spatz in der Hand als die Taube auf dem Dach",
@@ -4035,7 +4001,7 @@
       "emojis": "🍎 + 🌳",
       "answer": "Der Apfel fällt nicht weit vom Stamm",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Apfel fällt nicht weit vom Stamm"
       ]
@@ -4044,7 +4010,7 @@
       "emojis": "🔨 + 🔩 + 🎯",
       "answer": "Den Nagel auf den Kopf treffen",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Nagel auf den Kopf treffen",
         "Voll ins Schwarze treffen"
@@ -4054,7 +4020,7 @@
       "emojis": "🛢️ + 🔥",
       "answer": "Öl ins Feuer gießen",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": [
         "Noch Öl ins Feuer gießen",
         "Öl ins Feuer"
@@ -4064,7 +4030,7 @@
       "emojis": "💧 + 🔥 + 🪨",
       "answer": "Ein Tropfen auf den heißen Stein",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Tropfen auf den heißen Stein",
         "Ein Tropfen auf dem heißen Stein"
@@ -4074,7 +4040,7 @@
       "emojis": "🧊 + 🔨",
       "answer": "Das Eis brechen",
       "category": "Redewendungen",
-      "difficulty": "schwer",
+      "difficulty": "normal",
       "aliases": [
         "Eis brechen",
         "Das Eis ist gebrochen"
@@ -4084,7 +4050,7 @@
       "emojis": "🌧️ + ☀️",
       "answer": "Nach Regen folgt Sonnenschein",
       "category": "Redewendungen",
-      "difficulty": "schwer",
+      "difficulty": "normal",
       "aliases": [
         "Nach Regen kommt Sonnenschein"
       ]
@@ -4093,7 +4059,7 @@
       "emojis": "☁️ + 7️⃣ + 😍",
       "answer": "Auf Wolke sieben",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": [
         "Auf Wolke 7 schweben",
         "Wolke sieben",
@@ -4105,7 +4071,7 @@
       "emojis": "🌅 + 🐦 + 🪱",
       "answer": "Der frühe Vogel fängt den Wurm",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Früher Vogel fängt den Wurm"
       ]
@@ -4114,7 +4080,7 @@
       "emojis": "🤐 + 🥇",
       "answer": "Reden ist Silber, Schweigen ist Gold",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Schweigen ist Gold",
         "Reden ist Silber"
@@ -4124,7 +4090,7 @@
       "emojis": "🥣 + 🔥 + 🗣️",
       "answer": "Um den heißen Brei herumreden",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Um den heißen Brei reden",
         "Heißen Brei herumreden"
@@ -4144,7 +4110,7 @@
       "emojis": "🚂 + 💨 + 🛑",
       "answer": "Der Zug ist abgefahren",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Zug ist abgefahren",
         "Der Zug ist schon abgefahren"
@@ -4154,7 +4120,7 @@
       "emojis": "💡 + 🧠",
       "answer": "Mir geht ein Licht auf",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Ein Licht geht mir auf",
         "Licht aufgegangen",
@@ -4166,7 +4132,7 @@
       "emojis": "🐊 + 😭",
       "answer": "Krokodilstränen",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": [
         "Krokodilstränen weinen"
       ]
@@ -4175,7 +4141,7 @@
       "emojis": "🍀 + 🍄",
       "answer": "Glückspilz",
       "category": "Redewendungen",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": [
         "Ein Glückspilz",
         "Ein Glückspilz sein"
@@ -4185,49 +4151,51 @@
       "emojis": "👑 + 🐝",
       "answer": "Queen",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": []
     },
     {
       "emojis": "🐞 + 🎸",
       "answer": "The Beatles",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": []
     },
     {
       "emojis": "🪨 + 🔄 + 👅",
       "answer": "The Rolling Stones",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
       "emojis": "❄️ + 🐒",
       "answer": "Arctic Monkeys",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
       "emojis": "🔴 + 🔥 + 🌶️",
       "answer": "Red Hot Chili Peppers",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
-      "aliases": []
+      "difficulty": "schwer",
+      "aliases": [
+        "Chili Peppers"
+      ]
     },
     {
       "emojis": "🔫 + 🌹",
       "answer": "Guns N’ Roses",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": []
     },
     {
       "emojis": "💭 + 🐉",
       "answer": "Imagine Dragons",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
@@ -4241,7 +4209,7 @@
       "emojis": "🌲 + 📅",
       "answer": "Green Day",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
@@ -4255,7 +4223,7 @@
       "emojis": "⚡ + 🔌",
       "answer": "AC/DC",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
@@ -4269,14 +4237,14 @@
       "emojis": "📻 + 🗣️",
       "answer": "Radiohead",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
       "emojis": "🏝️ + 🌴 + 👦 + 👦",
       "answer": "The Beach Boys",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": [
         "Beach Boys"
       ]
@@ -4285,21 +4253,21 @@
       "emojis": "🔙 + 🛣️ + 👦 + 👦",
       "answer": "Backstreet Boys",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
       "emojis": "🌶️ + 👧",
       "answer": "Spice Girls",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": []
     },
     {
       "emojis": "🖤 + 👁️ + 🫛",
       "answer": "Black Eyed Peas",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
@@ -4334,14 +4302,14 @@
       "emojis": "🦍 + 🎶",
       "answer": "Gorillaz",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": []
     },
     {
       "emojis": "🐝 + 🐝",
       "answer": "Bee Gees",
       "category": "Bands & Künstler",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": []
     },
     {
@@ -4362,7 +4330,7 @@
       "emojis": "🟡 + 🤿",
       "answer": "Yellow Submarine",
       "category": "Bekannte Songs",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": []
     },
     {
@@ -4383,21 +4351,21 @@
       "emojis": "☔ + 💜",
       "answer": "Purple Rain",
       "category": "Bekannte Songs",
-      "difficulty": "schwer",
+      "difficulty": "normal",
       "aliases": []
     },
     {
       "emojis": "🚀 + 👨",
       "answer": "Rocket Man",
       "category": "Bekannte Songs",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": []
     },
     {
       "emojis": "🔥 + 💍",
       "answer": "Ring of Fire",
       "category": "Bekannte Songs",
-      "difficulty": "schwer",
+      "difficulty": "normal",
       "aliases": []
     },
     {
@@ -4462,7 +4430,7 @@
       "emojis": "❄️ + 👸 + 🎤",
       "answer": "Let It Go",
       "category": "Bekannte Songs",
-      "difficulty": "normal",
+      "difficulty": "schwer",
       "aliases": [
         "Let It Go (Frozen)"
       ]
@@ -4480,7 +4448,7 @@
       "emojis": "☀️ + 🏖️ + 6️⃣9️⃣",
       "answer": "Summer of ’69",
       "category": "Bekannte Songs",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
@@ -4510,35 +4478,37 @@
       "emojis": "🌊 + 🌉",
       "answer": "Bridge Over Troubled Water",
       "category": "Bekannte Songs",
-      "difficulty": "extrem",
+      "difficulty": "schwer",
       "aliases": []
     },
     {
       "emojis": "🛣️ + 😈",
       "answer": "Highway to Hell",
       "category": "Bekannte Songs",
-      "difficulty": "schwer",
+      "difficulty": "normal",
       "aliases": []
     },
     {
       "emojis": "🪜 + ☁️",
       "answer": "Stairway to Heaven",
       "category": "Bekannte Songs",
-      "difficulty": "extrem",
-      "aliases": []
+      "difficulty": "schwer",
+      "aliases": [
+        "Stairway"
+      ]
     },
     {
       "emojis": "🦅 + 🏨",
       "answer": "Hotel California",
       "category": "Bekannte Songs",
-      "difficulty": "extrem",
+      "difficulty": "normal",
       "aliases": []
     },
     {
       "emojis": "🍭 + 🍬",
       "answer": "Sugar Sugar",
       "category": "Bekannte Songs",
-      "difficulty": "schwer",
+      "difficulty": "normal",
       "aliases": [
         "Sugar, Sugar"
       ]

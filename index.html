@@ -4276,6 +4276,7 @@
       initialized:false, round:0, totalRounds:700, current:null, timer:null, timerEndAt:0, timerPauseAt:0, remaining:20, duration:20, roundId:'',
       roundOpen:false, scores:new Map(), solvedPlayers:new Set(), correctPlayers:new Map(), used:new Set(), autoNext:null,
       puzzles:[],
+      answerKeys(value){const text=String(value||'').normalize('NFC').trim(),short=text.replace(/^(der|die|das|the|ein|eine)\s+/i,'');const umlaut=t=>t.replace(/ä/gi,'ae').replace(/ö/gi,'oe').replace(/ü/gi,'ue');return [text,short,umlaut(text),umlaut(short)].map(t=>this.normalize(t)).filter(Boolean);},
       normalize(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').toLocaleLowerCase('de-DE').replace(/[^a-z0-9]/g,'');},
       renderEmojis(node,value){
         node.replaceChildren();
@@ -4466,7 +4467,7 @@
         if(!this.active||PlayfinityRouter.currentScreen!=='guessmoji'||!this.roundOpen||!this.current||PauseController.paused)return false;
         const guess=this.normalize(value);if(!guess)return false;
         const identity=player||{id:'unknown',name:'Zuschauer'};
-        const correct=guess===this.normalize(this.current.answer)||(this.current.aliases||[]).some(alias=>guess===this.normalize(alias));
+        const guessKeys=this.answerKeys(value);const correct=[this.current.answer,...(this.current.aliases||[])].some(answer=>this.answerKeys(answer).some(key=>guessKeys.includes(key)));
         // Mehrwort-Nachrichten nur anzeigen, wenn sie das aktuelle Rätsel tatsächlich lösen.
         // So bleiben Redewendungen und andere mehrteilige Lösungen erlaubt, normale Chat-Sätze verschwinden.
         if(options.source==='chat' && /\s/u.test(String(value||'').trim()) && !correct)return false;
