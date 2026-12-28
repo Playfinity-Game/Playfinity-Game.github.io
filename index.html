@@ -7913,7 +7913,7 @@
       const eventId=gameKey?gameKey+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,10):'';
       const winnerPoints=gameLabel==='WORDFINITY'?10:gameLabel==='FIVE-X'?5:gameLabel==='GUESSWHAT'?10:3;
       const helperPoints=gameLabel==='GUESSWHAT'?5:1;
-      if(winner&&winner!=='Lokaler Spieler'&&gameLabel!=='HANGMAN'&&gameLabel!=='PLAYDUKO'&&gameLabel!=='WORDCHAOS'){
+      if(winner&&winner!=='Lokaler Spieler'&&gameLabel!=='HANGMAN'&&gameLabel!=='PLAYDUKO'&&gameLabel!=='WORDCHAOS'&&gameLabel!=='MATH X'){
         PlayfinityScores.award(winner,winnerPoints,eventId,'winner',winner);
         if(gameKey)PlayfinityScores.awardGame(gameKey,winner,winner,winnerPoints,eventId,'winner');
       }
