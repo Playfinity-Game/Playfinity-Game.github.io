@@ -92,7 +92,7 @@ button:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.12)}
 .effect-tile{min-height:62px;padding:10px 8px;border:1px solid #3b4b6c;border-radius:12px;background:#1a2a46;color:#f4f6ff;font-size:12px;line-height:1.3}
 .effect-tile:disabled{opacity:.45}
 .effect-tile:not(:disabled):hover{background:#354a70;border-color:#a78bfa}
-.effects-footnote{font-size:11px;color:#91a1bd;margin:16px 0 0}
+.effects-footnote{font-size:11px;color:#91a1bd;margin:16px 0 0}.prize-panel{margin-top:18px;padding:14px;border:1px solid #8e7ae855;border-radius:14px;background:#0b1425}.prize-panel h3{margin:0 0 10px;color:#e9e2ff;font-size:14px}.prize-panel select,.prize-panel input{width:100%;margin:5px 0;padding:10px;border:1px solid #344967;border-radius:9px;background:#111d32;color:#f4f7ff;font:inherit}.prize-panel button{width:100%;margin-top:7px;background:linear-gradient(135deg,#a78bfa,#4dd7e8);color:#101629;font-weight:800}
 @media(max-width:620px){.streamer-card{grid-template-columns:1fr}.streamer-actions{justify-content:flex-start}.effects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.effects-dialog{padding:16px}}
 
 </style></head>
@@ -115,7 +115,8 @@ button:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.12)}
 <dialog id="streamerEffectsDialog" class="effects-dialog" aria-labelledby="effectsDialogTitle">
  <div class="effects-dialog-head"><div><p class="effects-eyebrow">PLAYFINITY · LIVE CONTROL</p><h2 id="effectsDialogTitle">Troll-Effekte</h2><p id="effectsDialogSubtitle" class="muted"></p></div><button id="closeEffectsDialog" class="secondary" type="button" aria-label="Schließen">✕</button></div>
  <div id="streamerEffectsGrid" class="effects-grid"></div>
- <p class="effects-footnote">Wähle einen Effekt. Das Fenster schließt sich danach automatisch.</p>
+ <section id="streamerPrizeControls" class="prize-panel"></section>
+ <p class="effects-footnote">Wähle einen Effekt oder sende einen Gewinn-Troll an ein aktives Spiel-Fenster.</p>
 </dialog>
 <script>
 const $=s=>document.querySelector(s);let stopped=true;
@@ -128,6 +129,8 @@ const streamerTrollLabels={shake:'📳 Wackeln',confetti:'🎉 Konfetti',glitch:
 async function trollStreamer(username,action,button){button.disabled=true;try{const result=await api('/admin/streamer-action','POST',{username,action});$('#message').textContent='Effekt '+streamerTrollLabels[action]+' an @'+username+' gesendet ('+result.delivered+' Spielverbindung(en)).'}catch(error){$('#message').textContent=error.message}finally{button.disabled=stopped}}
 
 let selectedStreamer=null;
+let latestLivePlayers=[];
+function isFreshActivePlayer(player){const seen=typeof player?.lastSeenAt==="number"?player.lastSeenAt:Date.parse(player?.lastSeenAt||"");return player?.active===true&&Number.isFinite(seen)&&Date.now()-seen<=60000;}
 function openStreamerEffects(username){
  selectedStreamer=username;
  $('#effectsDialogTitle').textContent='Troll-Effekte';
@@ -138,6 +141,19 @@ function openStreamerEffects(username){
   button.addEventListener('click',async()=>{button.disabled=true;try{const result=await api('/admin/streamer-action','POST',{username:selectedStreamer,action});$('#message').textContent='Effekt '+label+' an @'+selectedStreamer+' gesendet ('+result.delivered+' Spielverbindung(en)).';$('#streamerEffectsDialog').close()}catch(error){$('#message').textContent=error.message;button.disabled=stopped}});
   grid.append(button);
  }
+ const prizeRoot=$('#streamerPrizeControls');prizeRoot.innerHTML='';
+ const prizeTitle=document.createElement('h3');prizeTitle.textContent='🎁 Gewinn-Troll · einzelnes Spiel-Fenster';prizeRoot.append(prizeTitle);
+ const targets=latestLivePlayers.filter(player=>String(player.streamerUsername||'').toLowerCase()===String(username||'').toLowerCase());
+ const targetSelect=document.createElement('select');
+ if(targets.length){for(const player of targets){const option=document.createElement('option');option.value=player.playerId;option.textContent=(player.name||'Spieler')+' · '+(gameLabels[player.game]||player.game||'Spiel');targetSelect.append(option);}}
+ else{const option=document.createElement('option');option.value='';option.textContent='Kein aktiver Spieler bei diesem Streamer';targetSelect.append(option);}
+ const prizeSelect=document.createElement('select');
+ [['🧺 PLAYFINITY TURBO 9000','PLAYFINITY TURBO 9000'],['📱 iPhone','iPhone'],['🚗 Ferrari','Ferrari'],['🎮 PlayStation 5','PlayStation 5'],['💰 1 Million Euro','1 Million Euro'],['🏝️ Luxusurlaub','Luxusurlaub'],['🎁 Eigener Gewinn','custom']].forEach(([label,value])=>{const option=document.createElement('option');option.value=value;option.textContent=label;prizeSelect.append(option);});
+ const customPrize=document.createElement('input');customPrize.type='text';customPrize.maxLength=80;customPrize.placeholder='Eigener Gewinn …';customPrize.hidden=true;
+ prizeSelect.addEventListener('change',()=>{customPrize.hidden=prizeSelect.value!=='custom';if(!customPrize.hidden)customPrize.focus();});
+ const sendPrize=document.createElement('button');sendPrize.type='button';sendPrize.textContent='🎁 Gewinn-Troll senden';sendPrize.disabled=stopped||!targets.length;
+ sendPrize.addEventListener('click',async()=>{const prize=prizeSelect.value==='custom'?customPrize.value.trim():prizeSelect.value;if(!targetSelect.value){$('#message').textContent='Kein aktives Spiel-Fenster ausgewählt.';return;}if(!prize){$('#message').textContent='Bitte einen eigenen Gewinn eingeben.';customPrize.focus();return;}await trollPlayer(targetSelect.value,'washer',sendPrize,prize);});
+ prizeRoot.append(targetSelect,prizeSelect,customPrize,sendPrize);
  const dialog=$('#streamerEffectsDialog');if(!dialog.open)dialog.showModal();
 }
 $('#closeEffectsDialog').addEventListener('click',()=>$('#streamerEffectsDialog').close());
@@ -209,7 +225,8 @@ function mergeStreamerConnections(connections, players){
 async function refreshLive(){
  try{
   const data=await api('/admin/live-connections');
-  const players=data.players||[];
+  const players=(Array.isArray(data.players)?data.players:[]).filter(isFreshActivePlayer);
+  latestLivePlayers=players;
   const rows=mergeStreamerConnections(Array.isArray(data.connections)?data.connections:[],players);
   $('#liveCount').textContent=rows.length+' Streamer · '+rows.reduce((n,x)=>n+Number(x.connectionCount||0),0)+' Verbindungen';
   const root=$('#liveConnections');root.innerHTML='';
