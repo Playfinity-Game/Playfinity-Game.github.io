@@ -3427,21 +3427,45 @@
     function paint(guess,colors){
      for(let i=0;i<8;i++){const cell=$('mx-cell-'+row+'-'+i);setTimeout(()=>{cell.classList.add('reveal',colors[i]);},i*75);const k=guess[i],old=keyStates[k]||'';if((keyRanks[colors[i]]||0)>(keyRanks[old]||0)){keyStates[k]=colors[i];const button=[...document.querySelectorAll('#screen-mathx .key')].find(x=>x.dataset.key===k);if(button){button.classList.remove('correct','present','absent');button.classList.add(colors[i]);}}}
     }
-    function submit(){
-     if(col!==8){invalid('Dein Versuch muss genau 8 Zeichen haben.');return;}
-     const guess=grid[row].join(''),error=validate(guess);if(error){invalid(error);return;}
+    function processGuess(guess,user=null){
+     if(finished||row>=ROWS)return false;
+     const error=validate(guess);
+     if(error){if(!user)invalid(error);return false;}
+     grid[row]=guess.split('');col=8;renderBoard();
      const colors=colorGuess(guess);paint(guess,colors);
-     const won=guess===solution;setTimeout(()=>{
-      if(won){finished=true;streak++;const earned=100+(ROWS-row-1)*25;score+=earned;$('mx-score').textContent=score;$('mx-streak').textContent=streak;showEnd(true,earned);}
-      else if(row===ROWS-1){finished=true;streak=0;$('mx-streak').textContent=streak;showEnd(false,0);}
+     const won=guess===solution;
+     const winnerName=String(user?.name||user?.nickname||user?.username||'').trim().slice(0,40);
+     const playerKey=String(user?.id||user?.username||user?.uniqueId||winnerName||'').trim();
+     setTimeout(()=>{
+      if(won){
+       finished=true;streak++;const earned=100+(ROWS-row-1)*25;score+=earned;
+       $('mx-score').textContent=score;$('mx-streak').textContent=streak;
+       if(user&&playerKey&&typeof PlayfinityScores!=='undefined'){
+        const eventId='mathx-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+        PlayfinityScores.award(winnerName||'LIVE-Zuschauer',5,eventId,'mathx-correct-equation',playerKey);
+        PlayfinityScores.awardGame('mathx',playerKey,winnerName||'LIVE-Zuschauer',5,eventId,'correct-equation');
+       }
+       showEnd(true,earned,winnerName||'');
+      }else if(row===ROWS-1){finished=true;streak=0;$('mx-streak').textContent=streak;showEnd(false,0);}
       else{row++;col=0;say('');}
      },8*75+360);
+     return true;
+    }
+    function submit(){
+     if(col!==8){invalid('Dein Versuch muss genau 8 Zeichen haben.');return;}
+     processGuess(grid[row].join(''));
+    }
+    function handleChat(user,text){
+     if(!initialized||finished||PlayfinityRouter.currentScreen!=='mathx')return false;
+     const guess=String(text||'').trim().replace(/\s+/g,'');
+     if(guess.length!==8||!/^[0-9+*/=\-]+$/.test(guess))return false;
+     return processGuess(guess,user);
     }
     function invalid(message){say(message);const line=$('mx-row'+row);line.classList.remove('shake');void line.offsetWidth;line.classList.add('shake');}
-    function showEnd(won,earned){
+    function showEnd(won,earned,winnerName=''){
      const sharedWinner=window.parent!==window&&window.parent.showPlayfinityWinner;
      if(typeof sharedWinner==='function'){
-      sharedWinner({game:'MATH X',winner:won?'Stark gelöst!':'Runde beendet',answer:solution,meta:won?'+'+earned+' Punkte • Streak: '+streak:'Keine Punkte • Streak zurückgesetzt',onNext:newRound});
+      sharedWinner({game:'MATH X',winner:won?(winnerName||'Stark gelöst!'):'Runde beendet',answer:solution,meta:won?'+'+(winnerName?'5':earned)+' Punkte • Streak: '+streak:'Keine Punkte • Streak zurückgesetzt',onNext:newRound});
       return;
      }
      $('mx-trophy').textContent=won?'🏆':'💡';$('mx-modalTitle').textContent=won?'Stark gelöst!':'Runde beendet';$('mx-modalText').textContent=won?'Du hast die Gleichung geknackt. Saubere Mathe-Action!':'Diesmal nicht – in der nächsten Runde knackst du sie.';$('mx-answer').textContent=solution;$('mx-earned').textContent='+'+earned;$('mx-streakResult').textContent=streak;$('mx-overlay').classList.add('show');
@@ -3452,7 +3476,7 @@
     document.addEventListener('keydown',e=>{if(PlayfinityRouter.currentScreen!=='mathx')return;if($('mx-overlay').classList.contains('show')){if(e.key==='Enter')newRound();return;}if(e.key==='Enter'){e.preventDefault();press('ENTER');}else if(e.key==='Backspace'){e.preventDefault();press('⌫');}else if(/^[0-9+\-*/=]$/.test(e.key)){e.preventDefault();press(e.key);}});
     $('mx-next').addEventListener('click',newRound);
     function init(){if(initialized)return;initialized=true;solution=makeEquation();renderBoard();buildKeyboard();$('mx-round').textContent=round;}
-    return {init,newRound};
+    return {init,newRound,handleChat};
     })();
 
     const PlayfinityRouter = {
@@ -5892,6 +5916,9 @@
           // HANGMAN: Unicode-Buchstaben (einschließlich ẞ) als Einzelbuchstaben,
           // vollständige Kommentare als Lösungsversuch behandeln.
           HangmannGame.handleChatMessage(chatUser,text);
+        } else if (screen === 'mathx') {
+          // MATH X: TikTok- und Twitch-Chat dürfen jede gültige 8-Zeichen-Gleichung versuchen.
+          MathXGame.handleChat(chatUser,text);
         }
       }
     };
@@ -7881,7 +7908,7 @@
       const next=document.getElementById('pf-winner-next');
       if(!overlay)return;
       const gameLabel=String(game||'').toUpperCase();
-      const gameKeys={'PLAYDUKO':'playdoku','PLAYDOKU':'playdoku','WORDFINITY':'wordfinity','GUESSWHAT':'guesswhat','GUESSMOJI':'guessmoji','FIVE-X':'fivex','WORDCHAOS':'wordchaos'};
+      const gameKeys={'PLAYDUKO':'playdoku','PLAYDOKU':'playdoku','WORDFINITY':'wordfinity','GUESSWHAT':'guesswhat','GUESSMOJI':'guessmoji','FIVE-X':'fivex','WORDCHAOS':'wordchaos','MATH X':'mathx'};
       const gameKey=gameKeys[gameLabel]||'';
       const eventId=gameKey?gameKey+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,10):'';
       const winnerPoints=gameLabel==='WORDFINITY'?10:gameLabel==='FIVE-X'?5:gameLabel==='GUESSWHAT'?10:3;
