@@ -3434,14 +3434,24 @@
      grid[row][col]=k;updateCell(row,col);col++;
     }
     function updateCell(r,c){const el=$('mx-cell-'+r+'-'+c);if(el){el.textContent=grid[r][c];el.classList.toggle('filled',!!grid[r][c]);}}
+    function normalizeGuess(s){
+     const raw=String(s||'').trim().replace(/\s+/g,'');
+     if(raw.length===8)return raw;
+     const parts=raw.split('=');
+     if(parts.length!==2||!parts[0]||!/^\d+$/.test(parts[1]))return raw;
+     const left=parts[0].replace(/\d+/g,n=>n.padStart(2,'0'));
+     let right=parts[1];
+     if((left+'='+right).length===7)right=right.padStart(2,'0');
+     const normalized=left+'='+right;
+     return normalized.length===8?normalized:raw;
+    }
     function validate(s){
      if(s.length!==8)return 'Bitte gib genau 8 Zeichen ein.';
      if((s.match(/=/g)||[]).length!==1)return 'Die Gleichung braucht genau ein Gleichheitszeichen.';
      const parts=s.split('=');if(!parts[0]||!parts[1]||!/^\d+$/.test(parts[1]))return 'Rechts vom = muss nur das Ergebnis stehen.';
-     if(parts[1].length>1&&parts[1][0]==='0')return 'Keine führenden Nullen im Ergebnis.';
      if(!/^[0-9]+(?:[+*/-][0-9]+)+$/.test(parts[0]))return 'Nutze Zahlen und gültige Rechenzeichen.';
      const result=evalExpr(parts[0]);if(result===null)return 'Ungültige Rechnung – prüfe Division und Zahlen.';
-     if(String(result)!==parts[1])return 'Die Rechnung ist mathematisch nicht korrekt.';
+     if(result!==Number(parts[1]))return 'Die Rechnung ist mathematisch nicht korrekt.';
      return '';
     }
     function colorGuess(guess){
@@ -3455,6 +3465,8 @@
     }
     function processGuess(guess,user=null){
      if(finished||processing)return false;
+     guess=normalizeGuess(guess);
+     if(needsNewRow)startNextGuess();
      const error=validate(guess);
      if(error){if(!user)invalid(error);return false;}
      processing=true;grid[row]=guess.split('');col=8;renderBoard();
@@ -3479,13 +3491,12 @@
      return true;
     }
     function submit(){
-     if(col!==8){invalid('Dein Versuch muss genau 8 Zeichen haben.');return;}
-     processGuess(grid[row].join(''));
+     processGuess(grid[row].slice(0,col).join(''));
     }
     function handleChat(user,text){
      if(!initialized||finished||PlayfinityRouter.currentScreen!=='mathx')return false;
      const guess=String(text||'').trim().replace(/\s+/g,'');
-     if(guess.length!==8||!/^[0-9+*/=\-]+$/.test(guess))return false;
+     if(!/^[0-9+*/=\-]+$/.test(guess))return false;
      return processGuess(guess,user);
     }
     function invalid(message){say(message);const line=$('mx-row'+row);line.classList.remove('mathx-shake');void line.offsetWidth;line.classList.add('mathx-shake');}
