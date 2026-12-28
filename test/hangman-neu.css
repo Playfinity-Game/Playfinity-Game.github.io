@@ -14,17 +14,17 @@
 .pf-geist .pf-ghost,.pf-seil .pf-stars,.pf-flucht .pf-tongue,.pf-ballon .pf-balloons{display:inline}
 .pf-seil .hangmann-rope,.pf-flucht .hangmann-rope,.pf-ballon .hangmann-rope{opacity:0}
 
-/* 1 · Geist */
-.pf-geist #hangmann-person{animation:pf-blass 1.2s forwards}
-.pf-geist .pf-ghost{animation:pf-geist 3.2s ease-out forwards}
-@keyframes pf-blass{to{opacity:.25}}
-@keyframes pf-geist{0%{transform:translate(0,30px);opacity:0}20%{opacity:1}45%{transform:translate(16px,-4px)}70%{transform:translate(-12px,-30px)}100%{transform:translate(4px,-55px);opacity:.9}}
+/* 1 · Geist: die Figur steigt als Engel aus dem Männchen nach oben */
+.pf-geist #hangmann-person{animation:pf-blass 1s forwards}
+.pf-geist .pf-ghost{animation:pf-geist 3.4s ease-in forwards}
+@keyframes pf-blass{to{opacity:.22}}
+@keyframes pf-geist{0%{transform:translate(0,0);opacity:0}15%{opacity:.95}30%{transform:translate(0,-10px)}55%{transform:translate(8px,-55px);opacity:.9}100%{transform:translate(-6px,-250px);opacity:0}}
 
-/* 2 · Seil reißt */
-.pf-seil #hangmann-person,.pf-seil .pf-stars{animation:pf-plumps 1.1s cubic-bezier(.5,0,.8,.6) forwards}
-.pf-seil .pf-stars{animation:pf-plumps 1.1s forwards,pf-funkeln .5s 1.1s 8 alternate}
-@keyframes pf-plumps{0%{transform:translateY(0)}55%{transform:translateY(30px)}70%{transform:translateY(14px) rotate(0)}85%,100%{transform:translateY(30px)}}
-@keyframes pf-funkeln{to{translate:8px -5px;opacity:.5}}
+/* 2 · Seil reißt: fällt herunter, bleibt liegen, dann Sterne */
+.pf-seil #hangmann-person{transform-box:view-box;transform-origin:160px 127px;animation:pf-sturz 1.3s cubic-bezier(.5,0,.8,.7) forwards}
+.pf-seil .pf-stars{opacity:0;animation:pf-funkeln .5s 1.3s 10 alternate forwards}
+@keyframes pf-sturz{0%{transform:translate(0,0) rotate(0)}40%{transform:translate(0,30px) rotate(0)}75%{transform:translate(-8px,54px) rotate(90deg)}85%{transform:translate(-8px,42px) rotate(90deg)}100%{transform:translate(-8px,52px) rotate(90deg)}}
+@keyframes pf-funkeln{from{opacity:1;transform:translate(0,0)}to{opacity:.45;transform:translate(-6px,5px)}}
 
 /* 3 · Flucht */
 .pf-flucht #hangmann-person,.pf-flucht .pf-tongue{animation:pf-flucht 3.4s ease-in forwards}
@@ -33,3 +33,34 @@
 /* 4 · Luftballons */
 .pf-ballon #hangmann-person,.pf-ballon .pf-balloons{animation:pf-hoch 3.6s ease-in forwards}
 @keyframes pf-hoch{0%{transform:translate(0,0)}25%{transform:translate(0,-6px)}45%{transform:translate(8px,-18px)}70%{transform:translate(28px,-90px);opacity:1}100%{transform:translate(50px,-290px);opacity:0}}
+
+/* Flucht: keine Tränen und kein trauriger Mund */
+.pf-flucht .hangmann-waterfall,.pf-flucht [data-part="9"]{display:none}
+
+/* Handy: alles passt ohne Scrollen auf den Bildschirm */
+@media(max-width:700px){
+ #screen-hangmann#screen-hangmann.active{box-sizing:border-box;height:calc(100dvh - 64px);min-height:0!important;padding:6px 8px!important;zoom:1!important;overflow:hidden;display:flex!important;flex-direction:column}
+ #screen-hangmann#screen-hangmann .hangmann-wrap{display:grid;grid-template-columns:auto 1fr;grid-auto-rows:auto;grid-template-rows:auto auto minmax(70px,1fr);gap:5px 8px;flex:1;min-height:0;align-content:stretch}
+ #screen-hangmann#screen-hangmann .hangmann-wrap>*{grid-column:1/-1;margin:0!important;min-height:0}
+ #screen-hangmann#screen-hangmann .hangmann-title{grid-column:1;grid-row:1;font-size:1.5rem;align-self:center}
+ #screen-hangmann#screen-hangmann .hangmann-top{grid-column:2;grid-row:1;justify-content:flex-end;align-self:center}
+ #screen-hangmann#screen-hangmann .hangmann-pill{padding:4px 10px;font-size:.75rem}
+ #screen-hangmann#screen-hangmann .hangmann-reveal{grid-row:2;padding:5px 8px;font-size:.85rem}
+ #screen-hangmann#screen-hangmann .hangmann-stage{grid-row:3;height:100%;min-height:0;padding:4px;box-sizing:border-box;display:flex;justify-content:center}
+ #screen-hangmann#screen-hangmann .hangmann-svg{height:100%;width:100%;min-height:0;max-height:240px;align-self:center}
+ #screen-hangmann#screen-hangmann .hangmann-category{padding:4px 8px;font-size:.78rem}
+ #screen-hangmann#screen-hangmann .hangmann-word{row-gap:4px;column-gap:4px}
+ #screen-hangmann#screen-hangmann .hangmann-slot{width:20px;min-width:0;height:26px;font-size:1.1rem}
+ #screen-hangmann#screen-hangmann .hangmann-status{font-size:.75rem;line-height:1.2}
+ #screen-hangmann#screen-hangmann .hangmann-solution-form input,#screen-hangmann#screen-hangmann .hangmann-solution-form button{min-height:0;height:36px;padding-top:0;padding-bottom:0;font-size:.85rem}
+ #screen-hangmann#screen-hangmann .hangmann-keyboard{gap:4px}
+ #screen-hangmann#screen-hangmann .hangmann-keyrow{gap:3px}
+ #screen-hangmann#screen-hangmann .hangmann-key{height:clamp(30px,5.2dvh,42px);min-height:0;padding:0}
+ #screen-hangmann#screen-hangmann .hangmann-actions{gap:6px}
+ #screen-hangmann#screen-hangmann .hangmann-actions button{min-height:0;height:34px;padding:0 10px;font-size:.78rem}
+}
+.pf-seil .hangmann-waterfall{display:none}
+@media(max-width:700px){
+ #screen-hangmann#screen-hangmann .hangmann-stage{position:relative;overflow:visible}
+ #screen-hangmann#screen-hangmann .hangmann-svg{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);max-height:none}
+}
