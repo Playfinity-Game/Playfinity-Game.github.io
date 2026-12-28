@@ -3456,12 +3456,14 @@
      const playerKey=String(user?.id||user?.username||user?.uniqueId||winnerName||'').trim();
      setTimeout(()=>{
       if(won){
-       finished=true;streak++;const earned=100+(ROWS-row-1)*25;score+=earned;
+       finished=true;streak++;const earned=10;score+=earned;
        $('mx-score').textContent=score;$('mx-streak').textContent=streak;
-       if(user&&playerKey&&typeof PlayfinityScores!=='undefined'){
+       if(typeof PlayfinityScores!=='undefined'){
+        const displayName=winnerName||'Lokaler Spieler';
+        const rankingKey=playerKey||'mathx-local-player';
         const eventId='mathx-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
-        PlayfinityScores.award(winnerName||'LIVE-Zuschauer',10,eventId,'mathx-correct-equation',playerKey);
-        PlayfinityScores.awardGame('mathx',playerKey,winnerName||'LIVE-Zuschauer',10,eventId,'correct-equation');
+        PlayfinityScores.award(displayName,10,eventId,'mathx-correct-equation',rankingKey);
+        PlayfinityScores.awardGame('mathx',rankingKey,displayName,10,eventId,'correct-equation');
        }
        showEnd(true,earned,winnerName||'');
       }else{grid.unshift(Array(COLS).fill(''));grid.pop();rowColors.unshift(Array(COLS).fill(''));rowColors.pop();row=0;col=0;renderBoard();say('');processing=false;}
@@ -7957,13 +7959,20 @@
       }else helpersNode.style.display='none';
       next.textContent='Nächste Runde ›';
       if(window.__pfWordChaosAutoNextTimeout){clearTimeout(window.__pfWordChaosAutoNextTimeout);window.__pfWordChaosAutoNextTimeout=null;}
-      next.onclick=()=>{if(window.__pfWordChaosAutoNextTimeout){clearTimeout(window.__pfWordChaosAutoNextTimeout);window.__pfWordChaosAutoNextTimeout=null;}overlay.classList.remove('active');onNext();};
+      next.onclick=()=>{if(window.__pfWordChaosAutoNextTimeout){clearTimeout(window.__pfWordChaosAutoNextTimeout);window.__pfWordChaosAutoNextTimeout=null;}if(window.__pfMathXAutoNextTimeout){clearTimeout(window.__pfMathXAutoNextTimeout);window.__pfMathXAutoNextTimeout=null;}overlay.classList.remove('active');onNext();};
       overlay.classList.add('active');
       playPlayfinityWinSound();
       if(gameLabel==='WORDCHAOS'&&localStorage.getItem('playfinity_wordchaos_auto_next')!=='false'){
         window.__pfWordChaosAutoNextTimeout=setTimeout(()=>{
           window.__pfWordChaosAutoNextTimeout=null;
           if(PlayfinityRouter.currentScreen==='wordchaos'&&overlay.classList.contains('active'))next.click();
+        },7000);
+      }
+      if(gameLabel==='MATH X'){
+        if(window.__pfMathXAutoNextTimeout)clearTimeout(window.__pfMathXAutoNextTimeout);
+        window.__pfMathXAutoNextTimeout=setTimeout(()=>{
+          window.__pfMathXAutoNextTimeout=null;
+          if(PlayfinityRouter.currentScreen==='mathx'&&overlay.classList.contains('active'))next.click();
         },7000);
       }
       try{
