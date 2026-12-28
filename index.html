@@ -3398,12 +3398,13 @@
      return Number.isSafeInteger(result)?result:null;
     }
     function makeEquation(){
+     const resultDigits=Math.random()<.5?2:3;
      for(let tries=0;tries<30000;tries++){
       const count=Math.random()<.58?2:3, nums=Array.from({length:count},()=>String(1+Math.floor(Math.random()*99))),ops=Array.from({length:count-1},()=>OPS[Math.floor(Math.random()*OPS.length)]);
-      const expr=nums.map((n,i)=>i?ops[i-1]+n:n).join(''),result=evalExpr(expr),eq=expr+'='+result;
-      if(result!==null&&result>=0&&result<=999&&eq.length===8&&!eq.includes('=undefined'))return eq;
+      const expr=nums.map((n,i)=>i?ops[i-1]+n:n).join(''),result=evalExpr(expr),resultText=String(result),eq=expr+'='+resultText;
+      if(result!==null&&result>=0&&result<=999&&resultText.length===resultDigits&&eq.length===8)return eq;
      }
-     return '12+34=46';
+     return resultDigits===2?'12+34=46':'1+99=100';
     }
     function renderBoard(){
      $('mx-board').innerHTML='';
