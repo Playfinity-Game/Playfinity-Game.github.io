@@ -2560,20 +2560,45 @@
     .lcs-solo-time-actions button:last-child{border-color:var(--neon-cyan);background:linear-gradient(100deg,#06445a,#39205c);color:#fff;box-shadow:0 0 16px rgba(0,240,255,.16)}
 
 
-/* MATH X – isolated embedded game styles */
-#screen-mathx{--bg-card:rgba(18,20,44,.95);--bg-card-soft:rgba(18,20,44,.62);--neon-cyan:#00f0ff;--neon-pink:#ff007f;--neon-purple:#b026ff;--neon-green:#00ff9d;--neon-gold:#ffd000;--text-main:#f0f4ff;--text-muted:#8b93b5;--border-glow:rgba(0,240,255,.25);position:relative;isolation:isolate;overflow:hidden;padding:18px 10px 28px;}
-#screen-mathx .mx-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;color:#aab5d5;font-size:10px;font-weight:800;letter-spacing:.08em}
-#screen-mathx .mx-stats span{border:1px solid rgba(0,240,255,.15);border-radius:999px;padding:6px 10px;background:rgba(0,240,255,.045)}
-#screen-mathx .mx-stats strong{color:#fff;margin-left:4px}
-#screen-mathx{
- color-scheme:dark;
- --bg-dark:#070814;--bg-card:rgba(18,20,44,.85);--bg-card-soft:rgba(18,20,44,.62);
- --neon-cyan:#00f0ff;--neon-pink:#ff007f;--neon-purple:#b026ff;--neon-green:#00ff9d;--neon-gold:#ffd000;
- --text-main:#f0f4ff;--text-muted:#8b93b5;--border-glow:rgba(0,240,255,.25);
-}#screen-mathx *{box-sizing:border-box}#screen-mathx .mx-orb-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}#screen-mathx .orb{position:absolute;border-radius:50%;filter:blur(85px);opacity:.30;animation:mx-pfFloatOrb 16s ease-in-out infinite alternate}#screen-mathx .orb--cyan{width:280px;height:280px;background:#00f5d4;top:10%;left:-70px}#screen-mathx .orb--purple{width:320px;height:320px;background:#9b5de5;top:42%;right:-90px;animation-delay:-5s}#screen-mathx .orb--pink{width:260px;height:260px;background:#f15bb5;bottom:5%;left:16%;animation-delay:-9s}@keyframes mx-pfFloatOrb{0%{transform:translate(0,0) scale(1)}50%{transform:translate(28px,-24px) scale(1.08)}100%{transform:translate(-20px,22px) scale(.96)}}#screen-mathx .mx-shell{z-index:1;width:100%;max-width:760px;min-height:calc(100dvh - 48px);align-self:stretch;background:linear-gradient(145deg,rgba(22,25,52,.88),rgba(13,15,34,.91));border:1px solid var(--border-glow);border-radius:18px;padding:clamp(16px,3vw,24px);position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:0 12px 42px rgba(0,0,0,.28);overflow:hidden}#screen-mathx .mx-shell:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--neon-cyan),var(--neon-purple),var(--neon-pink),transparent);opacity:.95}#screen-mathx .mx-shell:after{content:"PLAYFINITY";position:absolute;z-index:-1;left:50%;top:48%;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(2rem,10vw,6rem);font-weight:1000;letter-spacing:.045em;color:transparent;background:linear-gradient(100deg,#a900ff 0%,#00eaff 48%,#d000ff 100%);-webkit-background-clip:text;background-clip:text;opacity:.09;filter:drop-shadow(0 0 12px rgba(0,234,255,.3));pointer-events:none}#screen-mathx .mathx-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 15px;border-bottom:1px solid rgba(0,240,255,.16)}#screen-mathx .mathx-brand{min-width:0}#screen-mathx .mathx-eyebrow{font-size:10px;font-weight:850;letter-spacing:.2em;color:var(--neon-cyan);text-transform:uppercase;margin-bottom:5px}#screen-mathx .mathx-title{font-size:clamp(25px,6vw,34px);line-height:1;font-weight:950;letter-spacing:.045em;background:linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 20px rgba(0,240,255,.18);animation:mx-pfLogoColorFlow 7s ease-in-out infinite alternate}@keyframes mx-pfLogoColorFlow{from{background-position:0% 50%}to{background-position:100% 50%}}#screen-mathx .mathx-subtitle{font-size:12px;color:var(--text-muted);margin-top:7px}#screen-mathx .mathx-tag{flex:0 0 auto;border:1px solid rgba(176,38,255,.42);background:rgba(176,38,255,.12);color:#d8a8ff;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}#screen-mathx .mathx-instructions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 2px}#screen-mathx .mathx-instructions span{border:1px solid rgba(0,240,255,.16);background:rgba(0,240,255,.055);border-radius:999px;padding:6px 10px;color:#b9c4e6;font-size:10px;font-weight:750;letter-spacing:.06em}#screen-mathx .pill{border:0;background:transparent;border-radius:0;padding:0;color:var(--text-muted);font-size:inherit}#screen-mathx .board{display:grid;grid-template-rows:repeat(6,1fr);gap:7px;margin:0 auto 17px;width:min(100%,392px)}#screen-mathx .guess-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}#screen-mathx .cell{aspect-ratio:1;border:1px solid rgba(0,240,255,.25);border-radius:8px;background:rgba(18,20,44,.28);display:grid;place-items:center;font-size:clamp(18px,5vw,25px);font-weight:850;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:border-color .15s,background .2s}#screen-mathx .cell.filled{border-color:rgba(0,240,255,.72);animation:mx-pop .09s ease-out}#screen-mathx .cell.reveal{animation:mx-flip .48s ease both}#screen-mathx .cell.correct{background:#087e59;border-color:var(--neon-green);color:white}#screen-mathx .cell.present{background:#80600d;border-color:var(--neon-gold);color:white}#screen-mathx .cell.absent{background:#252842;border-color:#343956;color:#d4d8e6}@keyframes mx-pop{50%{transform:scale(1.08)}}@keyframes mx-flip{0%{transform:rotateX(0)}48%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}#screen-mathx .shake{animation:mx-shake .34s ease}@keyframes mx-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}#screen-mathx .message{height:25px;text-align:center;font-size:13px;color:var(--neon-gold);font-weight:650;margin:-5px 0 8px}#screen-mathx .keyboard{display:grid;gap:7px;max-width:440px;margin:auto}#screen-mathx .keyrow{display:flex;justify-content:center;gap:5px}#screen-mathx .key{height:48px;min-width:0;flex:1;border:1px solid rgba(0,240,255,.2);border-radius:8px;background:rgba(25,29,55,.48);color:var(--text-main);font-size:17px;font-weight:800;box-shadow:0 3px 0 #0b0d1d;cursor:pointer;touch-action:manipulation}#screen-mathx .key.wide{flex:1.65;font-size:12px}#screen-mathx .key.correct{background:#087e59;border-color:var(--neon-green)}#screen-mathx .key.present{background:#80600d;border-color:var(--neon-gold)}#screen-mathx .key.absent{background:#252842;border-color:#343956;color:#aab0c2}#screen-mathx .key:active{transform:translateY(2px);box-shadow:0 1px 0 #0b0d1d}#screen-mathx .overlay{position:absolute;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:none;place-items:center;padding:18px;z-index:5}#screen-mathx .overlay.show{display:grid}#screen-mathx .modal{width:min(100%,440px);border:1px solid var(--neon-cyan);border-radius:16px;background:var(--bg-card);padding:24px;text-align:center;box-shadow:0 0 30px rgba(0,240,255,.3);animation:mx-rise .35s ease}@keyframes mx-rise{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}#screen-mathx .trophy{font-size:44px}#screen-mathx .modal h2{margin:8px 0;color:var(--text-main);font-size:24px}#screen-mathx .modal p{color:#c3cae4;line-height:1.55}#screen-mathx .answer{font-size:24px;letter-spacing:.16em;font-weight:900;color:#fff;margin:14px 0}#screen-mathx .result-stats{display:flex;justify-content:center;gap:24px;margin:16px 0}#screen-mathx .result-stats strong{display:block;font-size:22px;color:#fff}#screen-mathx .result-stats span{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em}#screen-mathx .action{width:100%;border:0;border-radius:10px;padding:14px 18px;font-size:15px;font-weight:900;color:#000;background:linear-gradient(135deg,var(--neon-cyan),#0077ff);box-shadow:none;cursor:pointer;transition:all .2s}#screen-mathx .action:hover{box-shadow:0 0 15px rgba(0,240,255,.4);transform:translateY(-1px)}#screen-mathx .footer{text-align:center;color:#58617f;font-size:10px;letter-spacing:.13em;margin-top:22px}@media(max-width:600px){#screen-mathx .mx-shell{min-height:calc(100dvh - 28px);padding:16px 10px 18px;border-radius:17px;gap:12px}#screen-mathx .mathx-header{padding-bottom:12px}#screen-mathx .mathx-tag{font-size:9px;padding:6px 8px}#screen-mathx .mathx-subtitle{font-size:11px}#screen-mathx .guess-row{gap:4px}#screen-mathx .board{gap:5px}#screen-mathx .cell{border-radius:6px}#screen-mathx .key{height:44px;font-size:15px}#screen-mathx .keyrow{gap:4px}}@media(prefers-reduced-motion:reduce){#screen-mathx .orb,#screen-mathx .mathx-title{animation:none!important}}
-
-
-#screen-mathx .mathx-stats{display:none!important}
+/* MATH X – nativer PLAYFINITY-Spielbildschirm */
+#screen-mathx .mathx-wrap{width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(8px,1.8vh,14px);align-items:center}
+#screen-mathx .mathx-heading{width:100%;display:flex;align-items:center;justify-content:center;padding:2px 0 6px;background:transparent;border:0;border-bottom:0;backdrop-filter:none;position:static;top:auto;z-index:auto;box-shadow:none}
+#screen-mathx .mathx-title{font-size:clamp(2rem,7vw,2.7rem);line-height:1;font-weight:950;letter-spacing:.045em;text-align:center}
+#screen-mathx .mathx-title .mathx-word{color:#00f0ff}
+#screen-mathx .mathx-title .mathx-x{color:#ff2a85}
+#screen-mathx .mathx-board{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;margin:0 auto 2px;width:min(100%,392px)}
+#screen-mathx .mathx-guess-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#screen-mathx .mathx-cell{aspect-ratio:1;border:1px solid rgba(0,240,255,.25);border-radius:7px;background:rgba(18,20,44,.48);display:grid;place-items:center;font-size:clamp(17px,4.8vw,24px);font-weight:850;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:border-color .15s,background .2s}
+#screen-mathx .mathx-cell.filled{border-color:rgba(0,240,255,.72);animation:mathx-pop .09s ease-out}
+#screen-mathx .mathx-cell.reveal{animation:mathx-flip .48s ease both}
+#screen-mathx .mathx-cell.correct{background:#087e59;border-color:var(--neon-green);color:white}
+#screen-mathx .mathx-cell.present{background:#80600d;border-color:var(--neon-gold);color:white}
+#screen-mathx .mathx-cell.absent{background:#252842;border-color:#343956;color:#d4d8e6}
+@keyframes mathx-pop{50%{transform:scale(1.08)}}@keyframes mathx-flip{0%{transform:rotateX(0)}48%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+#screen-mathx .mathx-shake{animation:mathx-shake .34s ease}@keyframes mathx-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#screen-mathx .mathx-message{min-height:22px;text-align:center;font-size:.8rem;color:var(--neon-gold);font-weight:650}
+#screen-mathx .mathx-keyboard{display:grid;gap:6px;width:min(100%,440px);margin:0 auto}
+#screen-mathx .mathx-keyrow{display:flex;justify-content:center;gap:5px}
+#screen-mathx .mathx-key{height:clamp(40px,6vh,48px);min-width:0;flex:1;border:1px solid rgba(0,240,255,.25);border-radius:8px;background:linear-gradient(145deg,rgba(28,32,68,.9),rgba(18,20,44,.92));color:var(--text-main);font-size:clamp(14px,3vw,17px);font-weight:800;box-shadow:0 3px 0 #0b0d1d;cursor:pointer;touch-action:manipulation}
+#screen-mathx .mathx-key.wide{flex:1.65;font-size:.72rem}
+#screen-mathx .mathx-key.correct{background:var(--neon-green);border-color:var(--neon-green);color:#000}
+#screen-mathx .mathx-key.present{background:var(--neon-gold);border-color:var(--neon-gold);color:#000}
+#screen-mathx .mathx-key.absent{background:#252842;border-color:#343956;color:#aab0c2}
+#screen-mathx .mathx-key:active{transform:translateY(2px);box-shadow:0 1px 0 #0b0d1d}
+#screen-mathx .mathx-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:none;place-items:center;padding:18px;z-index:700}
+#screen-mathx .mathx-overlay.show{display:grid}
+#screen-mathx .mathx-modal{width:min(100%,440px);border:1px solid var(--neon-cyan);border-radius:16px;background:var(--bg-card);padding:24px;text-align:center;box-shadow:0 0 30px rgba(0,240,255,.3);animation:mathx-rise .35s ease}
+@keyframes mathx-rise{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+#screen-mathx .mathx-trophy{font-size:2.7rem}
+#screen-mathx .mathx-modal h2{margin:8px 0;color:var(--text-main);font-size:1.5rem}
+#screen-mathx .mathx-modal p{color:#c3cae4;line-height:1.55}
+#screen-mathx .mathx-answer{font-size:1.5rem;letter-spacing:.16em;font-weight:900;color:#fff;margin:14px 0}
+#screen-mathx .mathx-result-stats{display:flex;justify-content:center;gap:24px;margin:16px 0}
+#screen-mathx .mathx-result-stats strong{display:block;font-size:22px;color:#fff}
+#screen-mathx .mathx-result-stats span{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em}
+#screen-mathx .mathx-action{width:100%;border:0;border-radius:10px;padding:13px 18px;font-size:15px;font-weight:900;color:#000;background:linear-gradient(135deg,var(--neon-cyan),#0077ff);cursor:pointer}
+@media(max-width:600px){#screen-mathx{padding:8px 12px 12px}#screen-mathx .mathx-wrap{gap:clamp(6px,1.2vh,10px)}#screen-mathx .mathx-heading{padding-bottom:9px}#screen-mathx .mathx-tag{font-size:.58rem;padding:6px 8px}#screen-mathx .mathx-subtitle{font-size:.7rem}#screen-mathx .mathx-board{gap:4px;width:min(100%,330px)}#screen-mathx .mathx-guess-row{gap:4px}#screen-mathx .mathx-cell{border-radius:5px}#screen-mathx .mathx-keyboard{gap:4px}#screen-mathx .mathx-keyrow{gap:4px}}
+@media(prefers-reduced-motion:reduce){#screen-mathx .mathx-title,#screen-mathx .mathx-cell{animation:none!important;transition:none!important}}
 </style>
 
 
@@ -2948,25 +2973,18 @@
 
     <!-- SCREEN: MATH X -->
     <section class="screen" id="screen-mathx">
-<div class="orb-bg" aria-hidden="true"><div class="orb orb--cyan"></div><div class="orb orb--purple"></div><div class="orb orb--pink"></div></div>
-<main class="app">
-<header class="mathx-header">
- <div class="mathx-brand">
-  <div class="mathx-eyebrow">PLAYFINITY · LOGIK &amp; ZAHLEN</div>
-  <div class="mathx-title"><span>MATH</span> <span>X</span></div>
-  <div class="mathx-subtitle">Knacke die geheime Gleichung.</div>
- </div>
- <div class="mathx-tag">Mathe-Rätsel</div>
-</header>
-<div class="mathx-instructions"><span>8 ZEICHEN</span><span>UNBEGRENZTE VERSUCHE</span><span>WORDLE-STYLE</span></div>
-<div class="mathx-stats" aria-hidden="true"><span>RUNDE <strong id="mx-round">1</strong></span><span>PUNKTE <strong id="mx-score">0</strong></span><span>STREAK <strong id="mx-streak">0</strong></span></div>
-<section class="board" id="mx-board" aria-label="Rätselraster"></section>
-<div class="message" id="mx-message" aria-live="polite"></div>
-<section class="keyboard" id="mx-keyboard" aria-label="Bildschirmtastatur"></section>
-</main>
-<div class="overlay" id="mx-overlay" role="dialog" aria-modal="true" aria-labelledby="mx-modalTitle">
-<div class="modal"><div class="trophy" id="mx-trophy">🏆</div><h2 id="mx-modalTitle">Stark gelöst!</h2><p id="mx-modalText"></p><div class="answer" id="mx-answer"></div><div class="result-stats"><div><strong id="mx-earned">+0</strong><span>Punkte</span></div><div><strong id="mx-streakResult">0</strong><span>Streak</span></div></div><button class="action" id="mx-next">Nächste Runde</button></div>
-</div>
+      <div class="mathx-wrap">
+        <header class="mathx-heading">
+          <div class="mathx-title"><span class="mathx-word">MATH</span><span class="mathx-x">X</span></div>
+        </header>
+        <section class="mathx-board" id="mx-board" aria-label="Rätselraster"></section>
+        <div class="mathx-message" id="mx-message" aria-live="polite"></div>
+        <section class="mathx-keyboard" id="mx-keyboard" aria-label="Bildschirmtastatur"></section>
+      </div>
+      <div hidden><span id="mx-round">1</span><span id="mx-score">0</span><span id="mx-streak">0</span></div>
+      <div class="mathx-overlay" id="mx-overlay" role="dialog" aria-modal="true" aria-labelledby="mx-modalTitle">
+        <div class="mathx-modal"><div class="mathx-trophy" id="mx-trophy">🏆</div><h2 id="mx-modalTitle">Stark gelöst!</h2><p id="mx-modalText"></p><div class="mathx-answer" id="mx-answer"></div><div class="mathx-result-stats"><div><strong id="mx-earned">+0</strong><span>Punkte</span></div><div><strong id="mx-streakResult">0</strong><span>Streak</span></div></div><button class="mathx-action" id="mx-next" type="button">Nächste Runde</button></div>
+      </div>
     </section>
 
 
@@ -3389,15 +3407,15 @@
     }
     function renderBoard(){
      $('mx-board').innerHTML='';
-     for(let r=0;r<ROWS;r++){const line=document.createElement('div');line.className='guess-row';line.id='mx-row'+r;
-      for(let c=0;c<COLS;c++){const cell=document.createElement('div');cell.className='cell';cell.id='mx-cell-'+r+'-'+c;cell.textContent=grid[r][c];if(grid[r][c])cell.classList.add('filled');line.append(cell);}
+     for(let r=0;r<ROWS;r++){const line=document.createElement('div');line.className='mathx-guess-row';line.id='mx-row'+r;
+      for(let c=0;c<COLS;c++){const cell=document.createElement('div');cell.className='mathx-cell';cell.id='mx-cell-'+r+'-'+c;cell.textContent=grid[r][c];if(grid[r][c])cell.classList.add('filled');line.append(cell);}
       $('mx-board').append(line);
      }
     }
     function buildKeyboard(){
      const rows=[['1','2','3','4','5','6','7','8','9','0'],['+','-','*','/','='],['⌫','ENTER']];
      $('mx-keyboard').innerHTML='';
-     rows.forEach((items,idx)=>{const line=document.createElement('div');line.className='keyrow';items.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='key'+(k==='ENTER'||k==='⌫'?' wide':'');b.textContent=k;b.dataset.key=k;b.addEventListener('click',()=>press(k));line.append(b);});$('mx-keyboard').append(line);});
+     rows.forEach((items,idx)=>{const line=document.createElement('div');line.className='mathx-keyrow';items.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='mathx-key'+(k==='ENTER'||k==='⌫'?' wide':'');b.textContent=k;b.dataset.key=k;b.addEventListener('click',()=>press(k));line.append(b);});$('mx-keyboard').append(line);});
     }
     function say(t){$('mx-message').textContent=t;}
     function press(k){
@@ -3425,7 +3443,7 @@
      return colors;
     }
     function paint(guess,colors){
-     for(let i=0;i<8;i++){const cell=$('mx-cell-'+row+'-'+i);setTimeout(()=>{cell.classList.add('reveal',colors[i]);},i*75);const k=guess[i],old=keyStates[k]||'';if((keyRanks[colors[i]]||0)>(keyRanks[old]||0)){keyStates[k]=colors[i];const button=[...document.querySelectorAll('#screen-mathx .key')].find(x=>x.dataset.key===k);if(button){button.classList.remove('correct','present','absent');button.classList.add(colors[i]);}}}
+     for(let i=0;i<8;i++){const cell=$('mx-cell-'+row+'-'+i);setTimeout(()=>{cell.classList.add('reveal',colors[i]);},i*75);const k=guess[i],old=keyStates[k]||'';if((keyRanks[colors[i]]||0)>(keyRanks[old]||0)){keyStates[k]=colors[i];const button=[...document.querySelectorAll('#screen-mathx .mathx-key')].find(x=>x.dataset.key===k);if(button){button.classList.remove('correct','present','absent');button.classList.add(colors[i]);}}}
     }
     function processGuess(guess,user=null){
      if(finished||processing)return false;
@@ -3460,7 +3478,7 @@
      if(guess.length!==8||!/^[0-9+*/=\-]+$/.test(guess))return false;
      return processGuess(guess,user);
     }
-    function invalid(message){say(message);const line=$('mx-row'+row);line.classList.remove('shake');void line.offsetWidth;line.classList.add('shake');}
+    function invalid(message){say(message);const line=$('mx-row'+row);line.classList.remove('mathx-shake');void line.offsetWidth;line.classList.add('mathx-shake');}
     function showEnd(won,earned,winnerName=''){
      const sharedWinner=window.parent!==window&&window.parent.showPlayfinityWinner;
      if(typeof sharedWinner==='function'){
