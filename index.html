@@ -3464,7 +3464,7 @@
         PlayfinityScores.awardGame('mathx',playerKey,winnerName||'LIVE-Zuschauer',10,eventId,'correct-equation');
        }
        showEnd(true,earned,winnerName||'');
-      }else{if(row<ROWS-1){row++;}else{grid.shift();grid.push(Array(COLS).fill(''));rowColors.shift();rowColors.push(Array(COLS).fill(''));renderBoard();}col=0;say('');processing=false;}
+      }else{grid.unshift(Array(COLS).fill(''));grid.pop();rowColors.unshift(Array(COLS).fill(''));rowColors.pop();row=0;col=0;renderBoard();say('');processing=false;}
      },8*75+360);
      return true;
     }
