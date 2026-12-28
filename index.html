@@ -3473,18 +3473,20 @@
      processing=true;grid[row]=guess.split('');col=8;renderBoard();
      const colors=colorGuess(guess);rowColors[row]=colors.slice();paint(guess,colors);
      const won=guess===solution;
-     const winnerName=String(user?.name||user?.nickname||user?.username||'').trim().slice(0,40);
-     const playerKey=String(user?.id||user?.username||user?.uniqueId||winnerName||'').trim();
-     setTimeout(()=>{
+     const winnerName=String(user?.name||user?.nickname||user?.displayName||user?.username||user?.uniqueId||'').trim().replace(/^@/,'').slice(0,40);
+     const playerKey=[user?.id,user?.userId,user?.uniqueId,user?.username,user?.login,user?.nickname,user?.name].map(v=>String(v||'').trim().replace(/^@/,'')).find(v=>v&&v.toLowerCase()!=='unknown')||'';
+     setTimeout(async()=>{
       if(won){
        finished=true;streak++;const earned=10;score+=earned;
        $('mx-score').textContent=score;$('mx-streak').textContent=streak;
-       if(typeof PlayfinityScores!=='undefined'){
-        const displayName=winnerName||'Lokaler Spieler';
-        const rankingKey=playerKey||'mathx-local-player';
+       if(typeof PlayfinityScores!=='undefined'&&user&&playerKey){
+        const displayName=winnerName||playerKey;
         const eventId='mathx-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
-        PlayfinityScores.award(displayName,10,eventId,'mathx-correct-equation',rankingKey);
-        PlayfinityScores.awardGame('mathx',rankingKey,displayName,10,eventId,'correct-equation');
+        PlayfinityScores.award(displayName,10,eventId,'mathx-correct-equation',playerKey);
+        const saved=await PlayfinityScores.awardGame('mathx',playerKey,displayName,10,eventId,'correct-equation');
+        if(saved!==true)console.error('[PLAYFINITY MATH X] Die 10 Ranglistenpunkte wurden nicht bestätigt.',{playerKey,displayName,saved});
+       }else if(user){
+        console.warn('[PLAYFINITY MATH X] Spieler konnte keiner Ranglisten-ID zugeordnet werden.',user);
        }
        showEnd(true,earned,winnerName||'');
       }else{row=0;col=0;needsNewRow=true;say('');processing=false;}
