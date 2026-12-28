@@ -3935,6 +3935,501 @@
       "u": "Zentimeter",
       "exp": "Ein großer Koala erreicht ungefähr 80 Zentimeter Körperlänge.",
       "source": "https://www.britannica.com/animal/koala"
+    },
+    {
+      "id": "gw-neu-001",
+      "cat": "Allgemeinwissen",
+      "q": "Wie viele Farben hat die olympische Flagge auf den fünf Ringen?",
+      "a": 5,
+      "u": "Farben",
+      "exp": "Die Ringe sind blau, gelb, schwarz, grün und rot.",
+      "source": "https://de.wikipedia.org/wiki/Olympische_Ringe"
+    },
+    {
+      "id": "gw-neu-002",
+      "cat": "Allgemeinwissen",
+      "q": "Wie viele Sterne hat die Flagge der USA?",
+      "a": 50,
+      "u": "Sterne",
+      "exp": "Jeder Stern steht für einen Bundesstaat.",
+      "source": "https://de.wikipedia.org/wiki/Flagge_der_Vereinigten_Staaten"
+    },
+    {
+      "id": "gw-neu-003",
+      "cat": "Allgemeinwissen",
+      "q": "Wie viele Streifen hat die Flagge der USA?",
+      "a": 13,
+      "u": "Streifen",
+      "exp": "Die Streifen stehen für die 13 Gründerkolonien.",
+      "source": "https://de.wikipedia.org/wiki/Flagge_der_Vereinigten_Staaten"
+    },
+    {
+      "id": "gw-neu-004",
+      "cat": "Allgemeinwissen",
+      "q": "Wie viele Sterne hat die Europaflagge?",
+      "a": 12,
+      "u": "Sterne",
+      "exp": "Die Zahl hängt nicht von der Zahl der Mitgliedstaaten ab.",
+      "source": "https://de.wikipedia.org/wiki/Europaflagge"
+    },
+    {
+      "id": "gw-neu-005",
+      "cat": "Allgemeinwissen",
+      "q": "Wie viele Buchstaben hat das griechische Alphabet?",
+      "a": 24,
+      "u": "Buchstaben",
+      "exp": "Es reicht von Alpha bis Omega.",
+      "source": "https://de.wikipedia.org/wiki/Griechisches_Alphabet"
+    },
+    {
+      "id": "gw-neu-006",
+      "cat": "Allgemeinwissen",
+      "q": "Wie viele Sternzeichen gibt es im westlichen Tierkreis?",
+      "a": 12,
+      "u": "Sternzeichen",
+      "exp": "Von Widder bis Fische sind es zwölf.",
+      "source": "https://de.wikipedia.org/wiki/Tierkreiszeichen"
+    },
+    {
+      "id": "gw-neu-007",
+      "cat": "Allgemeinwissen",
+      "q": "Wie viele Tage hat ein Schaltjahr?",
+      "a": 366,
+      "u": "Tage",
+      "exp": "Der zusätzliche Tag ist der 29. Februar.",
+      "source": "https://de.wikipedia.org/wiki/Schaltjahr"
+    },
+    {
+      "id": "gw-neu-008",
+      "cat": "Allgemeinwissen",
+      "q": "Wie viele Sekunden hat eine Stunde?",
+      "a": 3600,
+      "u": "Sekunden",
+      "exp": "60 Minuten mal 60 Sekunden.",
+      "source": "https://de.wikipedia.org/wiki/Stunde"
+    },
+    {
+      "id": "gw-neu-009",
+      "cat": "Allgemeinwissen",
+      "q": "Wie viele Minuten hat ein ganzer Tag?",
+      "a": 1440,
+      "u": "Minuten",
+      "exp": "24 Stunden mal 60 Minuten.",
+      "source": "https://de.wikipedia.org/wiki/Tag"
+    },
+    {
+      "id": "gw-neu-010",
+      "cat": "Allgemeinwissen",
+      "q": "Wie viele Stück sind ein Dutzend?",
+      "a": 12,
+      "u": "Stück",
+      "exp": "Ein Dutzend sind zwölf Stück.",
+      "source": "https://de.wikipedia.org/wiki/Dutzend"
+    },
+    {
+      "id": "gw-neu-011",
+      "cat": "Mathematik",
+      "q": "Wie viele Grad haben alle Innenwinkel eines Dreiecks zusammen?",
+      "a": 180,
+      "u": "Grad",
+      "exp": "In der ebenen Geometrie sind es immer 180 Grad.",
+      "source": "https://de.wikipedia.org/wiki/Dreieck"
+    },
+    {
+      "id": "gw-neu-012",
+      "cat": "Mathematik",
+      "q": "Wie viele Grad hat ein Vollkreis?",
+      "a": 360,
+      "u": "Grad",
+      "exp": "Ein Vollkreis wird in 360 Grad geteilt.",
+      "source": "https://de.wikipedia.org/wiki/Vollwinkel"
+    },
+    {
+      "id": "gw-neu-013",
+      "cat": "Mathematik",
+      "q": "Wie viele Ecken hat ein Würfel?",
+      "a": 8,
+      "u": "Ecken",
+      "exp": "Ein Würfel hat 8 Ecken, 12 Kanten und 6 Flächen.",
+      "source": "https://de.wikipedia.org/wiki/W%C3%BCrfel_(Geometrie)"
+    },
+    {
+      "id": "gw-neu-014",
+      "cat": "Mathematik",
+      "q": "Wie viele Kanten hat ein Würfel?",
+      "a": 12,
+      "u": "Kanten",
+      "exp": "Ein Würfel hat 12 gleich lange Kanten.",
+      "source": "https://de.wikipedia.org/wiki/W%C3%BCrfel_(Geometrie)"
+    },
+    {
+      "id": "gw-neu-015",
+      "cat": "Mathematik",
+      "q": "Wie viele Augen haben alle Seiten eines normalen Spielwürfels zusammen?",
+      "a": 21,
+      "u": "Augen",
+      "exp": "1+2+3+4+5+6 ergibt 21.",
+      "source": "https://de.wikipedia.org/wiki/Spielw%C3%BCrfel"
+    },
+    {
+      "id": "gw-neu-016",
+      "cat": "Geografie",
+      "q": "Wie viele Länder grenzen an Österreich?",
+      "a": 8,
+      "u": "Länder",
+      "exp": "Österreich hat acht Nachbarstaaten.",
+      "source": "https://de.wikipedia.org/wiki/%C3%96sterreich"
+    },
+    {
+      "id": "gw-neu-017",
+      "cat": "Geografie",
+      "q": "Wie viele Kantone hat die Schweiz?",
+      "a": 26,
+      "u": "Kantone",
+      "exp": "Die Schweiz besteht aus 26 Kantonen.",
+      "source": "https://de.wikipedia.org/wiki/Kanton_(Schweiz)"
+    },
+    {
+      "id": "gw-neu-018",
+      "cat": "Geografie",
+      "q": "Wie viele Bundesländer hat Österreich?",
+      "a": 9,
+      "u": "Bundesländer",
+      "exp": "Dazu zählt auch Wien.",
+      "source": "https://de.wikipedia.org/wiki/Land_(%C3%96sterreich)"
+    },
+    {
+      "id": "gw-neu-019",
+      "cat": "Geografie",
+      "q": "Wie viele Bundesstaaten haben die USA?",
+      "a": 50,
+      "u": "Bundesstaaten",
+      "exp": "Die Hauptstadt Washington, D.C. zählt nicht dazu.",
+      "source": "https://de.wikipedia.org/wiki/Bundesstaat_der_Vereinigten_Staaten"
+    },
+    {
+      "id": "gw-neu-020",
+      "cat": "Geografie",
+      "q": "Wie viele Ozeane werden üblicherweise gezählt, wenn man den Südlichen Ozean mitrechnet?",
+      "a": 5,
+      "u": "Ozeane",
+      "exp": "Pazifik, Atlantik, Indik, Südlicher und Arktischer Ozean.",
+      "source": "https://de.wikipedia.org/wiki/Ozean"
+    },
+    {
+      "id": "gw-neu-021",
+      "cat": "Geografie",
+      "q": "Wie hoch ist der Kilimandscharo ungefähr (in Metern)?",
+      "a": 5895,
+      "u": "Meter",
+      "exp": "Er ist der höchste Berg Afrikas.",
+      "source": "https://de.wikipedia.org/wiki/Kilimandscharo"
+    },
+    {
+      "id": "gw-neu-022",
+      "cat": "Geografie",
+      "q": "Wie hoch ist der Mont Blanc ungefähr (in Metern)?",
+      "a": 4806,
+      "u": "Meter",
+      "exp": "Die Höhe schwankt leicht wegen der Eiskappe.",
+      "source": "https://de.wikipedia.org/wiki/Mont_Blanc"
+    },
+    {
+      "id": "gw-neu-023",
+      "cat": "Geografie",
+      "q": "Wie tief ist der Baikalsee an seiner tiefsten Stelle ungefähr (in Metern)?",
+      "a": 1642,
+      "u": "Meter",
+      "exp": "Er ist der tiefste See der Erde.",
+      "source": "https://de.wikipedia.org/wiki/Baikalsee"
+    },
+    {
+      "id": "gw-neu-024",
+      "cat": "Bauwerke",
+      "q": "Wie viele Stufen führen ungefähr auf den Südturm des Kölner Doms?",
+      "a": 533,
+      "u": "Stufen",
+      "exp": "533 Stufen führen zur Aussichtsplattform.",
+      "source": "https://de.wikipedia.org/wiki/K%C3%B6lner_Dom"
+    },
+    {
+      "id": "gw-neu-025",
+      "cat": "Bauwerke",
+      "q": "Wie hoch ist der Berliner Fernsehturm ungefähr (in Metern)?",
+      "a": 368,
+      "u": "Meter",
+      "exp": "Er ist das höchste Bauwerk Deutschlands.",
+      "source": "https://de.wikipedia.org/wiki/Berliner_Fernsehturm"
+    },
+    {
+      "id": "gw-neu-026",
+      "cat": "Bauwerke",
+      "q": "Wie hoch ist das Ulmer Münster (in Metern, gerundet)?",
+      "a": 162,
+      "u": "Meter",
+      "exp": "Sein Turm ist rund 161,5 Meter hoch.",
+      "source": "https://de.wikipedia.org/wiki/Ulmer_M%C3%BCnster"
+    },
+    {
+      "id": "gw-neu-027",
+      "cat": "Bauwerke",
+      "q": "In welchem Jahr wurde der Kölner Dom vollendet?",
+      "a": 1880,
+      "u": "Jahr",
+      "exp": "Der Bau begann 1248.",
+      "source": "https://de.wikipedia.org/wiki/K%C3%B6lner_Dom"
+    },
+    {
+      "id": "gw-neu-028",
+      "cat": "Tiere",
+      "q": "Wie viele Augen haben die meisten Spinnen?",
+      "a": 8,
+      "u": "Augen",
+      "exp": "Die meisten Arten haben acht Augen.",
+      "source": "https://de.wikipedia.org/wiki/Spinnentiere"
+    },
+    {
+      "id": "gw-neu-029",
+      "cat": "Tiere",
+      "q": "Wie viele Arme hat ein Seestern meistens?",
+      "a": 5,
+      "u": "Arme",
+      "exp": "Manche Arten haben deutlich mehr.",
+      "source": "https://de.wikipedia.org/wiki/Seesterne"
+    },
+    {
+      "id": "gw-neu-030",
+      "cat": "Tiere",
+      "q": "Wie viele Halswirbel hat eine Giraffe?",
+      "a": 7,
+      "u": "Wirbel",
+      "exp": "Genauso viele wie ein Mensch.",
+      "source": "https://de.wikipedia.org/wiki/Giraffen"
+    },
+    {
+      "id": "gw-neu-031",
+      "cat": "Tiere",
+      "q": "Wie viele Zehen hat ein Strauß an jedem Fuß?",
+      "a": 2,
+      "u": "Zehen",
+      "exp": "Strauße haben nur zwei Zehen je Fuß.",
+      "source": "https://de.wikipedia.org/wiki/Afrikanischer_Strau%C3%9F"
+    },
+    {
+      "id": "gw-neu-032",
+      "cat": "Tiere",
+      "q": "Wie viele Tage brütet ein Huhn ungefähr seine Eier aus?",
+      "a": 21,
+      "u": "Tage",
+      "exp": "Nach etwa drei Wochen schlüpfen die Küken.",
+      "source": "https://de.wikipedia.org/wiki/Haushuhn"
+    },
+    {
+      "id": "gw-neu-033",
+      "cat": "Körper",
+      "q": "Wie viele Milchzähne hat ein Kind normalerweise?",
+      "a": 20,
+      "u": "Zähne",
+      "exp": "Das Milchgebiss besteht aus 20 Zähnen.",
+      "source": "https://de.wikipedia.org/wiki/Milchzahn"
+    },
+    {
+      "id": "gw-neu-034",
+      "cat": "Körper",
+      "q": "Wie viele Finger und Zehen hat ein Mensch normalerweise zusammen?",
+      "a": 20,
+      "u": "Stück",
+      "exp": "Zehn Finger und zehn Zehen.",
+      "source": "https://de.wikipedia.org/wiki/Finger"
+    },
+    {
+      "id": "gw-neu-035",
+      "cat": "Sport",
+      "q": "Wie viele Felder mit Zahlen hat ein klassisches Roulette mit einer Null?",
+      "a": 37,
+      "u": "Felder",
+      "exp": "Die Zahlen 0 bis 36.",
+      "source": "https://de.wikipedia.org/wiki/Roulette"
+    },
+    {
+      "id": "gw-neu-036",
+      "cat": "Sport",
+      "q": "Wie viele Figuren stehen zu Beginn insgesamt auf einem Schachbrett?",
+      "a": 32,
+      "u": "Figuren",
+      "exp": "Jede Seite hat 16.",
+      "source": "https://de.wikipedia.org/wiki/Schach"
+    },
+    {
+      "id": "gw-neu-037",
+      "cat": "Sport",
+      "q": "Wie viele Spieler stehen beim Eishockey pro Team normalerweise auf dem Eis, mit Torwart?",
+      "a": 6,
+      "u": "Spieler",
+      "exp": "Fünf Feldspieler und ein Torwart.",
+      "source": "https://de.wikipedia.org/wiki/Eishockey"
+    },
+    {
+      "id": "gw-neu-038",
+      "cat": "Sport",
+      "q": "Wie viele Punkte ist der höchste Wurf mit einem einzelnen Dartpfeil wert?",
+      "a": 60,
+      "u": "Punkte",
+      "exp": "Die dreifache 20.",
+      "source": "https://de.wikipedia.org/wiki/Darts"
+    },
+    {
+      "id": "gw-neu-039",
+      "cat": "Sport",
+      "q": "Wie viele Kugeln werden beim Poolbillard 8-Ball verwendet, mit der weißen Kugel?",
+      "a": 16,
+      "u": "Kugeln",
+      "exp": "15 farbige Kugeln und die weiße.",
+      "source": "https://de.wikipedia.org/wiki/8-Ball"
+    },
+    {
+      "id": "gw-neu-040",
+      "cat": "Sport",
+      "q": "Wie weit ist der Elfmeterpunkt vom Tor entfernt (in Metern)?",
+      "a": 11,
+      "u": "Meter",
+      "exp": "Daher der Name Elfmeter.",
+      "source": "https://de.wikipedia.org/wiki/Strafsto%C3%9F_(Fu%C3%9Fball)"
+    },
+    {
+      "id": "gw-neu-041",
+      "cat": "Sport",
+      "q": "Alle wie viele Jahre finden die Olympischen Sommerspiele normalerweise statt?",
+      "a": 4,
+      "u": "Jahre",
+      "exp": "Sie finden alle vier Jahre statt.",
+      "source": "https://de.wikipedia.org/wiki/Olympische_Spiele"
+    },
+    {
+      "id": "gw-neu-042",
+      "cat": "Musik",
+      "q": "Wie viele Saiten hat eine klassische Gitarre?",
+      "a": 6,
+      "u": "Saiten",
+      "exp": "Die übliche Gitarre hat sechs Saiten.",
+      "source": "https://de.wikipedia.org/wiki/Gitarre"
+    },
+    {
+      "id": "gw-neu-043",
+      "cat": "Musik",
+      "q": "Wie viele Saiten hat eine Violine?",
+      "a": 4,
+      "u": "Saiten",
+      "exp": "Gestimmt auf G, D, A und E.",
+      "source": "https://de.wikipedia.org/wiki/Violine"
+    },
+    {
+      "id": "gw-neu-044",
+      "cat": "Musik",
+      "q": "Wie viele Linien hat eine Notenzeile?",
+      "a": 5,
+      "u": "Linien",
+      "exp": "Noten stehen auf und zwischen fünf Linien.",
+      "source": "https://de.wikipedia.org/wiki/Notensystem_(Musik)"
+    },
+    {
+      "id": "gw-neu-045",
+      "cat": "Essen",
+      "q": "In wie viele Stücke teilt man eine Tafel Ritter Sport Quadratisch klassisch?",
+      "a": 16,
+      "u": "Stücke",
+      "exp": "Die 100-Gramm-Tafel hat 4 mal 4 Stücke.",
+      "source": "https://de.wikipedia.org/wiki/Ritter_Sport"
+    },
+    {
+      "id": "gw-neu-047",
+      "cat": "Märchen & Filme",
+      "q": "Wie viele Zwerge hat Schneewittchen?",
+      "a": 7,
+      "u": "Zwerge",
+      "exp": "Es sind die sieben Zwerge.",
+      "source": "https://de.wikipedia.org/wiki/Schneewittchen"
+    },
+    {
+      "id": "gw-neu-048",
+      "cat": "Märchen & Filme",
+      "q": "Wie viele Jahre schläft Dornröschen im Märchen?",
+      "a": 100,
+      "u": "Jahre",
+      "exp": "Nach 100 Jahren wird sie geweckt.",
+      "source": "https://de.wikipedia.org/wiki/Dornr%C3%B6schen"
+    },
+    {
+      "id": "gw-neu-049",
+      "cat": "Märchen & Filme",
+      "q": "Wie viele Geißlein gibt es im Märchen der Brüder Grimm mit dem Wolf?",
+      "a": 7,
+      "u": "Geißlein",
+      "exp": "Das jüngste versteckt sich im Uhrkasten.",
+      "source": "https://de.wikipedia.org/wiki/Der_Wolf_und_die_sieben_jungen_Gei%C3%9Flein"
+    },
+    {
+      "id": "gw-neu-050",
+      "cat": "Märchen & Filme",
+      "q": "Wie viele Häuser gibt es an der Zauberschule Hogwarts?",
+      "a": 4,
+      "u": "Häuser",
+      "exp": "Gryffindor, Hufflepuff, Ravenclaw und Slytherin.",
+      "source": "https://de.wikipedia.org/wiki/Hogwarts"
+    },
+    {
+      "id": "gw-neu-051",
+      "cat": "Märchen & Filme",
+      "q": "Wie viele Dalmatiner kommen im bekannten Disney-Film vor?",
+      "a": 101,
+      "u": "Dalmatiner",
+      "exp": "Der Film heißt 101 Dalmatiner.",
+      "source": "https://de.wikipedia.org/wiki/101_Dalmatiner"
+    },
+    {
+      "id": "gw-neu-052",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr erreichte Christoph Kolumbus Amerika?",
+      "a": 1492,
+      "u": "Jahr",
+      "exp": "Er landete im Oktober 1492.",
+      "source": "https://de.wikipedia.org/wiki/Christoph_Kolumbus"
+    },
+    {
+      "id": "gw-neu-053",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr wurde die Deutsche Einheit vollzogen?",
+      "a": 1990,
+      "u": "Jahr",
+      "exp": "Am 3. Oktober 1990.",
+      "source": "https://de.wikipedia.org/wiki/Deutsche_Wiedervereinigung"
+    },
+    {
+      "id": "gw-neu-054",
+      "cat": "Geschichte",
+      "q": "In welchem Jahr wurde das Deutsche Kaiserreich gegründet?",
+      "a": 1871,
+      "u": "Jahr",
+      "exp": "Die Proklamation war im Januar 1871.",
+      "source": "https://de.wikipedia.org/wiki/Deutsches_Kaiserreich"
+    },
+    {
+      "id": "gw-neu-055",
+      "cat": "Weltraum",
+      "q": "Wie viele Menschen sind bisher auf dem Mond spazieren gegangen?",
+      "a": 12,
+      "u": "Menschen",
+      "exp": "Zwischen 1969 und 1972 waren es zwölf.",
+      "source": "https://de.wikipedia.org/wiki/Apollo-Programm"
+    },
+    {
+      "id": "gw-neu-056",
+      "cat": "Weltraum",
+      "q": "Wie viele Planeten unseres Sonnensystems haben Ringe?",
+      "a": 4,
+      "u": "Planeten",
+      "exp": "Jupiter, Saturn, Uranus und Neptun.",
+      "source": "https://de.wikipedia.org/wiki/Planetenring"
     }
   ]
 }
