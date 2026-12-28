@@ -2559,6 +2559,19 @@
     .lcs-solo-time-actions button{min-height:46px;padding:10px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.06);color:#dbeafe;font:900 .78rem var(--font-main);letter-spacing:.04em;cursor:pointer}
     .lcs-solo-time-actions button:last-child{border-color:var(--neon-cyan);background:linear-gradient(100deg,#06445a,#39205c);color:#fff;box-shadow:0 0 16px rgba(0,240,255,.16)}
 
+
+/* MATH X – isolated embedded game styles */
+#screen-mathx{--bg-card:rgba(18,20,44,.95);--bg-card-soft:rgba(18,20,44,.62);--neon-cyan:#00f0ff;--neon-pink:#ff007f;--neon-purple:#b026ff;--neon-green:#00ff9d;--neon-gold:#ffd000;--text-main:#f0f4ff;--text-muted:#8b93b5;--border-glow:rgba(0,240,255,.25);position:relative;isolation:isolate;overflow:hidden;padding:18px 10px 28px;}
+#screen-mathx .mx-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;color:#aab5d5;font-size:10px;font-weight:800;letter-spacing:.08em}
+#screen-mathx .mx-stats span{border:1px solid rgba(0,240,255,.15);border-radius:999px;padding:6px 10px;background:rgba(0,240,255,.045)}
+#screen-mathx .mx-stats strong{color:#fff;margin-left:4px}
+#screen-mathx{
+ color-scheme:dark;
+ --bg-dark:#070814;--bg-card:rgba(18,20,44,.85);--bg-card-soft:rgba(18,20,44,.62);
+ --neon-cyan:#00f0ff;--neon-pink:#ff007f;--neon-purple:#b026ff;--neon-green:#00ff9d;--neon-gold:#ffd000;
+ --text-main:#f0f4ff;--text-muted:#8b93b5;--border-glow:rgba(0,240,255,.25);
+}#screen-mathx *{box-sizing:border-box}#screen-mathx .mx-orb-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}#screen-mathx .orb{position:absolute;border-radius:50%;filter:blur(85px);opacity:.30;animation:mx-pfFloatOrb 16s ease-in-out infinite alternate}#screen-mathx .orb--cyan{width:280px;height:280px;background:#00f5d4;top:10%;left:-70px}#screen-mathx .orb--purple{width:320px;height:320px;background:#9b5de5;top:42%;right:-90px;animation-delay:-5s}#screen-mathx .orb--pink{width:260px;height:260px;background:#f15bb5;bottom:5%;left:16%;animation-delay:-9s}@keyframes mx-pfFloatOrb{0%{transform:translate(0,0) scale(1)}50%{transform:translate(28px,-24px) scale(1.08)}100%{transform:translate(-20px,22px) scale(.96)}}#screen-mathx .mx-shell{z-index:1;width:100%;max-width:760px;min-height:calc(100dvh - 48px);align-self:stretch;background:linear-gradient(145deg,rgba(22,25,52,.88),rgba(13,15,34,.91));border:1px solid var(--border-glow);border-radius:18px;padding:clamp(16px,3vw,24px);position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:0 12px 42px rgba(0,0,0,.28);overflow:hidden}#screen-mathx .mx-shell:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--neon-cyan),var(--neon-purple),var(--neon-pink),transparent);opacity:.95}#screen-mathx .mx-shell:after{content:"PLAYFINITY";position:absolute;z-index:-1;left:50%;top:48%;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(2rem,10vw,6rem);font-weight:1000;letter-spacing:.045em;color:transparent;background:linear-gradient(100deg,#a900ff 0%,#00eaff 48%,#d000ff 100%);-webkit-background-clip:text;background-clip:text;opacity:.09;filter:drop-shadow(0 0 12px rgba(0,234,255,.3));pointer-events:none}#screen-mathx .mathx-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 15px;border-bottom:1px solid rgba(0,240,255,.16)}#screen-mathx .mathx-brand{min-width:0}#screen-mathx .mathx-eyebrow{font-size:10px;font-weight:850;letter-spacing:.2em;color:var(--neon-cyan);text-transform:uppercase;margin-bottom:5px}#screen-mathx .mathx-title{font-size:clamp(25px,6vw,34px);line-height:1;font-weight:950;letter-spacing:.045em;background:linear-gradient(90deg,#00f5d4,#9b5de5,#f15bb5);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 20px rgba(0,240,255,.18);animation:mx-pfLogoColorFlow 7s ease-in-out infinite alternate}@keyframes mx-pfLogoColorFlow{from{background-position:0% 50%}to{background-position:100% 50%}}#screen-mathx .mathx-subtitle{font-size:12px;color:var(--text-muted);margin-top:7px}#screen-mathx .mathx-tag{flex:0 0 auto;border:1px solid rgba(176,38,255,.42);background:rgba(176,38,255,.12);color:#d8a8ff;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}#screen-mathx .mathx-instructions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 2px}#screen-mathx .mathx-instructions span{border:1px solid rgba(0,240,255,.16);background:rgba(0,240,255,.055);border-radius:999px;padding:6px 10px;color:#b9c4e6;font-size:10px;font-weight:750;letter-spacing:.06em}#screen-mathx .pill{border:0;background:transparent;border-radius:0;padding:0;color:var(--text-muted);font-size:inherit}#screen-mathx .board{display:grid;grid-template-rows:repeat(6,1fr);gap:7px;margin:0 auto 17px;width:min(100%,392px)}#screen-mathx .guess-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}#screen-mathx .cell{aspect-ratio:1;border:1px solid rgba(0,240,255,.25);border-radius:8px;background:rgba(18,20,44,.28);display:grid;place-items:center;font-size:clamp(18px,5vw,25px);font-weight:850;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:border-color .15s,background .2s}#screen-mathx .cell.filled{border-color:rgba(0,240,255,.72);animation:mx-pop .09s ease-out}#screen-mathx .cell.reveal{animation:mx-flip .48s ease both}#screen-mathx .cell.correct{background:#087e59;border-color:var(--neon-green);color:white}#screen-mathx .cell.present{background:#80600d;border-color:var(--neon-gold);color:white}#screen-mathx .cell.absent{background:#252842;border-color:#343956;color:#d4d8e6}@keyframes mx-pop{50%{transform:scale(1.08)}}@keyframes mx-flip{0%{transform:rotateX(0)}48%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}#screen-mathx .shake{animation:mx-shake .34s ease}@keyframes mx-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}#screen-mathx .message{height:25px;text-align:center;font-size:13px;color:var(--neon-gold);font-weight:650;margin:-5px 0 8px}#screen-mathx .keyboard{display:grid;gap:7px;max-width:440px;margin:auto}#screen-mathx .keyrow{display:flex;justify-content:center;gap:5px}#screen-mathx .key{height:48px;min-width:0;flex:1;border:1px solid rgba(0,240,255,.2);border-radius:8px;background:rgba(25,29,55,.48);color:var(--text-main);font-size:17px;font-weight:800;box-shadow:0 3px 0 #0b0d1d;cursor:pointer;touch-action:manipulation}#screen-mathx .key.wide{flex:1.65;font-size:12px}#screen-mathx .key.correct{background:#087e59;border-color:var(--neon-green)}#screen-mathx .key.present{background:#80600d;border-color:var(--neon-gold)}#screen-mathx .key.absent{background:#252842;border-color:#343956;color:#aab0c2}#screen-mathx .key:active{transform:translateY(2px);box-shadow:0 1px 0 #0b0d1d}#screen-mathx .overlay{position:absolute;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:none;place-items:center;padding:18px;z-index:5}#screen-mathx .overlay.show{display:grid}#screen-mathx .modal{width:min(100%,440px);border:1px solid var(--neon-cyan);border-radius:16px;background:var(--bg-card);padding:24px;text-align:center;box-shadow:0 0 30px rgba(0,240,255,.3);animation:mx-rise .35s ease}@keyframes mx-rise{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}#screen-mathx .trophy{font-size:44px}#screen-mathx .modal h2{margin:8px 0;color:var(--text-main);font-size:24px}#screen-mathx .modal p{color:#c3cae4;line-height:1.55}#screen-mathx .answer{font-size:24px;letter-spacing:.16em;font-weight:900;color:#fff;margin:14px 0}#screen-mathx .result-stats{display:flex;justify-content:center;gap:24px;margin:16px 0}#screen-mathx .result-stats strong{display:block;font-size:22px;color:#fff}#screen-mathx .result-stats span{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em}#screen-mathx .action{width:100%;border:0;border-radius:10px;padding:14px 18px;font-size:15px;font-weight:900;color:#000;background:linear-gradient(135deg,var(--neon-cyan),#0077ff);box-shadow:none;cursor:pointer;transition:all .2s}#screen-mathx .action:hover{box-shadow:0 0 15px rgba(0,240,255,.4);transform:translateY(-1px)}#screen-mathx .footer{text-align:center;color:#58617f;font-size:10px;letter-spacing:.13em;margin-top:22px}@media(max-width:600px){#screen-mathx .mx-shell{min-height:calc(100dvh - 28px);padding:16px 10px 18px;border-radius:17px;gap:12px}#screen-mathx .mathx-header{padding-bottom:12px}#screen-mathx .mathx-tag{font-size:9px;padding:6px 8px}#screen-mathx .mathx-subtitle{font-size:11px}#screen-mathx .guess-row{gap:4px}#screen-mathx .board{gap:5px}#screen-mathx .cell{border-radius:6px}#screen-mathx .key{height:44px;font-size:15px}#screen-mathx .keyrow{gap:4px}}@media(prefers-reduced-motion:reduce){#screen-mathx .orb,#screen-mathx .mathx-title{animation:none!important}}
+
 </style>
 
 
@@ -2871,6 +2884,14 @@
             </div>
             <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-gold)">Spielen ›</span></div>
           </div>
+          <div class="game-card card-purple" onclick="PlayfinityRouter.go('mathx')">
+            <div>
+              <div class="card-badge" style="color:var(--neon-purple)">MATHE-RÄTSEL</div>
+              <div class="card-title"><span style="color:var(--neon-cyan)">MATH</span><span style="color:var(--neon-pink)"> X</span></div>
+              <div class="card-desc">Knacke die geheime Gleichung – mit Zahlen und Rechenzeichen in sechs Versuchen.</div>
+            </div>
+            <div class="card-footer"><span class="btn-play-card" style="color:var(--neon-purple)">Spielen ›</span></div>
+          </div>
         </div>
       </section>
     </section>
@@ -2922,6 +2943,33 @@
         </div>
       </div>
     </section>
+
+    <!-- SCREEN: MATH X -->
+    <section class="screen" id="screen-mathx">
+      </head>
+<body>
+<div class="mx-orb-bg" aria-hidden="true"><div class="orb orb--cyan"></div><div class="orb orb--purple"></div><div class="orb orb--pink"></div></div>
+<div class="mx-shell">
+<header class="mathx-header">
+ <div class="mathx-brand">
+  <div class="mathx-eyebrow">PLAYFINITY · LOGIK &amp; ZAHLEN</div>
+  <div class="mathx-title"><span>MATH</span> <span>X</span></div>
+  <div class="mathx-subtitle">Knacke die geheime Gleichung.</div>
+ </div>
+ <div class="mathx-tag">Mathe-Rätsel</div>
+</header>
+<div class="mathx-instructions"><span>8 ZEICHEN</span><span>6 VERSUCHE</span><span>WORDLE-STYLE</span></div><div class="mathx-stats"><span>RUNDE <strong id="mx-round">1</strong></span><span>PUNKTE <strong id="mx-score">0</strong></span><span>STREAK <strong id="mx-streak">0</strong></span></div>
+<section class="board" id="mx-board" aria-label="Rätselraster"></section>
+<div class="message" id="mx-message" aria-live="polite"></div>
+<section class="keyboard" id="mx-keyboard" aria-label="Bildschirmtastatur"></section>
+
+
+</div>
+<div class="overlay" id="mx-overlay" role="dialog" aria-modal="true" aria-labelledby="mx-modalTitle">
+<div class="modal"><div class="trophy" id="mx-trophy">🏆</div><h2 id="mx-modalTitle">Stark gelöst!</h2><p id="mx-modalText"></p><div class="answer" id="mx-answer"></div><div class="result-stats"><div><strong id="mx-earned">+0</strong><span>Punkte</span></div><div><strong id="mx-streakResult">0</strong><span>Streak</span></div></div><button class="action" id="mx-next">Nächste Runde</button></div>
+</div>
+    </section>
+
 
 
     <section class="screen" id="screen-fivex">
@@ -3319,6 +3367,96 @@
       toggle(){this.setPaused(!this.paused);}
     };
 
+    const MathXGame = (() => {
+    let initialized=false;
+    const $=id=>document.getElementById(id), OPS=['+','-','*','/'], ROWS=6,COLS=8;
+    let solution='',row=0,col=0,grid=Array.from({length:ROWS},()=>Array(COLS).fill('')),finished=false,score=0,streak=0,round=1;
+    const keyRanks={correct:3,present:2,absent:1},keyStates={};
+    function evalExpr(s){
+     let i=0, tokens=[];
+     while(i<s.length){let start=i;while(i<s.length&&/[0-9]/.test(s[i]))i++;if(i===start)return null;let n=s.slice(start,i);if(n.length>1&&n[0]==='0')return null;tokens.push(Number(n));if(i<s.length){if(!OPS.includes(s[i]))return null;tokens.push(s[i++]);}}
+     if(tokens.length%2!==1)return null;
+     let vals=[tokens[0]],ops=[];
+     for(let j=1;j<tokens.length;j+=2){let op=tokens[j],n=tokens[j+1];if(op==='*')vals[vals.length-1]*=n;else if(op==='/'){if(n===0)return null;let v=vals[vals.length-1]/n;if(!Number.isFinite(v))return null;vals[vals.length-1]=v;}else{ops.push(op);vals.push(n);}}
+     let result=vals[0];for(let j=0;j<ops.length;j++)result=ops[j]==='+'?result+vals[j+1]:result-vals[j+1];
+     return Number.isSafeInteger(result)?result:null;
+    }
+    function makeEquation(){
+     for(let tries=0;tries<30000;tries++){
+      const count=Math.random()<.58?2:3, nums=Array.from({length:count},()=>String(1+Math.floor(Math.random()*99))),ops=Array.from({length:count-1},()=>OPS[Math.floor(Math.random()*OPS.length)]);
+      const expr=nums.map((n,i)=>i?ops[i-1]+n:n).join(''),result=evalExpr(expr),eq=expr+'='+result;
+      if(result!==null&&result>=0&&result<=999&&eq.length===8&&!eq.includes('=undefined'))return eq;
+     }
+     return '12+34=46';
+    }
+    function renderBoard(){
+     $('mx-board').innerHTML='';
+     for(let r=0;r<ROWS;r++){const line=document.createElement('div');line.className='guess-row';line.id='row'+r;
+      for(let c=0;c<COLS;c++){const cell=document.createElement('div');cell.className='cell';cell.id='cell-'+r+'-'+c;cell.textContent=grid[r][c];if(grid[r][c])cell.classList.add('filled');line.append(cell);}
+      $('mx-board').append(line);
+     }
+    }
+    function buildKeyboard(){
+     const rows=[['1','2','3','4','5','6','7','8','9','0'],['+','-','*','/','='],['⌫','ENTER']];
+     $('mx-keyboard').innerHTML='';
+     rows.forEach((items,idx)=>{const line=document.createElement('div');line.className='keyrow';items.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='key'+(k==='ENTER'||k==='⌫'?' wide':'');b.textContent=k;b.dataset.key=k;b.addEventListener('click',()=>press(k));line.append(b);});$('mx-keyboard').append(line);});
+    }
+    function say(t){$('mx-message').textContent=t;}
+    function press(k){
+     if(finished)return;
+     if(k==='ENTER'){submit();return;}
+     if(k==='⌫'){if(col>0){col--;grid[row][col]='';updateCell(row,col);}return;}
+     if(!/^[0-9+\-*/=]$/.test(k)||col>=COLS)return;
+     grid[row][col]=k;updateCell(row,col);col++;
+    }
+    function updateCell(r,c){const el=$('cell-'+r+'-'+c);if(el){el.textContent=grid[r][c];el.classList.toggle('filled',!!grid[r][c]);}}
+    function validate(s){
+     if(s.length!==8)return 'Bitte gib genau 8 Zeichen ein.';
+     if((s.match(/=/g)||[]).length!==1)return 'Die Gleichung braucht genau ein Gleichheitszeichen.';
+     const parts=s.split('=');if(!parts[0]||!parts[1]||!/^\d+$/.test(parts[1]))return 'Rechts vom = muss nur das Ergebnis stehen.';
+     if(parts[1].length>1&&parts[1][0]==='0')return 'Keine führenden Nullen im Ergebnis.';
+     if(!/^[0-9]+(?:[+*/-][0-9]+)+$/.test(parts[0]))return 'Nutze Zahlen und gültige Rechenzeichen.';
+     const result=evalExpr(parts[0]);if(result===null)return 'Ungültige Rechnung – prüfe Division und Zahlen.';
+     if(String(result)!==parts[1])return 'Die Rechnung ist mathematisch nicht korrekt.';
+     return '';
+    }
+    function colorGuess(guess){
+     const target=solution.split(''),g=guess.split(''),colors=Array(8).fill('absent'),remaining={};
+     for(let i=0;i<8;i++)if(g[i]===target[i]){colors[i]='correct';target[i]=null;}else if(target[i])remaining[target[i]]=(remaining[target[i]]||0)+1;
+     for(let i=0;i<8;i++)if(colors[i]!=='correct'&&remaining[g[i]]>0){colors[i]='present';remaining[g[i]]--;}
+     return colors;
+    }
+    function paint(guess,colors){
+     for(let i=0;i<8;i++){const cell=$('cell-'+row+'-'+i);setTimeout(()=>{cell.classList.add('reveal',colors[i]);},i*75);const k=guess[i],old=keyStates[k]||'';if((keyRanks[colors[i]]||0)>(keyRanks[old]||0)){keyStates[k]=colors[i];const button=[...document.querySelectorAll('#screen-mathx .key')].find(x=>x.dataset.key===k);if(button){button.classList.remove('correct','present','absent');button.classList.add(colors[i]);}}}
+    }
+    function submit(){
+     if(col!==8){invalid('Dein Versuch muss genau 8 Zeichen haben.');return;}
+     const guess=grid[row].join(''),error=validate(guess);if(error){invalid(error);return;}
+     const colors=colorGuess(guess);paint(guess,colors);
+     const won=guess===solution;setTimeout(()=>{
+      if(won){finished=true;streak++;const earned=100+(ROWS-row-1)*25;score+=earned;$('mx-score').textContent=score;$('mx-streak').textContent=streak;showEnd(true,earned);}
+      else if(row===ROWS-1){finished=true;streak=0;$('mx-streak').textContent=streak;showEnd(false,0);}
+      else{row++;col=0;say('');}
+     },8*75+360);
+    }
+    function invalid(message){say(message);const line=$('row'+row);line.classList.remove('shake');void line.offsetWidth;line.classList.add('shake');}
+    function showEnd(won,earned){
+     const sharedWinner=window.parent!==window&&window.parent.showPlayfinityWinner;
+     if(typeof sharedWinner==='function'){
+      sharedWinner({game:'MATH X',winner:won?'Stark gelöst!':'Runde beendet',answer:solution,meta:won?'+'+earned+' Punkte • Streak: '+streak:'Keine Punkte • Streak zurückgesetzt',onNext:newRound});
+      return;
+     }
+     $('mx-trophy').textContent=won?'🏆':'💡';$('mx-modalTitle').textContent=won?'Stark gelöst!':'Runde beendet';$('mx-modalText').textContent=won?'Du hast die Gleichung geknackt. Saubere Mathe-Action!':'Diesmal nicht – in der nächsten Runde knackst du sie.';$('mx-answer').textContent=solution;$('mx-earned').textContent='+'+earned;$('mx-streakResult').textContent=streak;$('mx-overlay').classList.add('show');
+    }
+    function newRound(){
+     solution=makeEquation();row=0;col=0;finished=false;grid=Array.from({length:ROWS},()=>Array(COLS).fill(''));Object.keys(keyStates).forEach(k=>delete keyStates[k]);round++;$('mx-round').textContent=round;$('mx-message').textContent='';$('mx-overlay').classList.remove('show');renderBoard();buildKeyboard();
+    }
+    document.addEventListener('keydown',e=>{if(PlayfinityRouter.currentScreen!=='mathx')return;if($('mx-overlay').classList.contains('show')){if(e.key==='Enter')newRound();return;}if(e.key==='Enter'){e.preventDefault();press('ENTER');}else if(e.key==='Backspace'){e.preventDefault();press('⌫');}else if(/^[0-9+\-*/=]$/.test(e.key)){e.preventDefault();press(e.key);}});
+    $('mx-next').addEventListener('click',newRound);
+    function init(){if(initialized)return;initialized=true;solution=makeEquation();renderBoard();buildKeyboard();$('mx-round').textContent=round;}
+    return {init,newRound};
+    })();
+
     const PlayfinityRouter = {
       currentScreen: 'menu',
 
@@ -3504,6 +3642,7 @@
         if (screenId === 'megasize' && !SizeItUpGame.initialized) SizeItUpGame.init();
         if (screenId === 'guesswhat' && !PriceIsRightGame.initialized) PriceIsRightGame.init();
         if (screenId === 'playduko') PlayDukoGame.init();
+        if (screenId === 'mathx') MathXGame.init();
       }
     };
 
@@ -7994,7 +8133,7 @@
           const row=document.createElement('button'); row.type='button'; row.className='pf-live-streamer-row';
           const copy=document.createElement('span'); copy.textContent='@'+item.username;
           const meta=document.createElement('small'); meta.className='pf-live-streamer-meta';
-          const games={menu:'Noch kein Spiel aktiv',battle:'In der BATTLE ARENA',fivex:'Spielt FIVE-X',wordfinity:'Spielt WORDFINITY',wordchaos:'Spielt WORDCHAOS',hangmann:'Spielt HANGMAN',guesswhat:'Spielt GUESSWHAT',playduko:'Spielt PLAYDOKU',guessmoji:'Spielt GUESSMOJI',megasize:'Spielt MEGASIZE',lastchat:'Spielt LAST CHAT'};
+          const games={menu:'Noch kein Spiel aktiv',battle:'In der BATTLE ARENA',fivex:'Spielt FIVE-X',wordfinity:'Spielt WORDFINITY',wordchaos:'Spielt WORDCHAOS',hangmann:'Spielt HANGMAN',guesswhat:'Spielt GUESSWHAT',playduko:'Spielt PLAYDOKU',mathx:'Spielt MATH X',guessmoji:'Spielt GUESSMOJI',megasize:'Spielt MEGASIZE',lastchat:'Spielt LAST CHAT'};
           meta.textContent=games[item.game]||'Live verbunden'; copy.appendChild(meta);
           const state=document.createElement('span'); state.className='pf-live-streamer-state'; state.textContent='● LIVE';
           row.append(copy,state); row.addEventListener('click',()=>{list.querySelectorAll('.pf-live-streamer-row').forEach(el=>el.classList.remove('selected'));row.classList.add('selected');}); list.appendChild(row);
