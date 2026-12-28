@@ -56,3 +56,12 @@
 /* Alle Bildschirme: Spiel ganz oben, direkt unter der Kopfzeile */
 #screen-wordchaos#screen-wordchaos.active{justify-content:flex-start!important;padding-top:8px!important}
 #screen-wordchaos#screen-wordchaos.active .wordchaos-wrap{justify-content:flex-start!important;margin:0 auto!important;transform:none!important}
+
+/* Chat-Versuche im Feld über dem Rad; die Zeile unter den Buttons entfällt */
+#screen-wordchaos#screen-wordchaos .wc-status{display:none!important}
+#screen-wordchaos#screen-wordchaos .wc-current[class*="chat-"]{display:flex!important;align-items:center;justify-content:center;gap:.4em;font-size:1.2rem!important;letter-spacing:.04em!important;white-space:nowrap;overflow:hidden}
+#screen-wordchaos#screen-wordchaos .wc-current[class*="chat-"] .chat-name{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600;opacity:.85}
+#screen-wordchaos#screen-wordchaos .wc-current[class*="chat-"] b{flex:none}
+#screen-wordchaos#screen-wordchaos .wc-current.chat-richtig{color:#4ade80!important;border-color:#4ade80!important;-webkit-text-fill-color:#4ade80}
+#screen-wordchaos#screen-wordchaos .wc-current.chat-falsch{color:#ff5d73!important;border-color:#ff5d73!important;-webkit-text-fill-color:#ff5d73;animation:wc-wackler .45s ease-in-out}
+@keyframes wc-wackler{15%{translate:-9px 0}35%{translate:8px 0}55%{translate:-6px 0}75%{translate:4px 0}}
