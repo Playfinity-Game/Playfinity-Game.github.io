@@ -606,14 +606,18 @@
       "answer": "Karottenkuchen",
       "category": "Essen & Trinken",
       "difficulty": "normal",
-      "aliases": []
+      "aliases": [
+        "Möhrenkuchen"
+      ]
     },
     {
       "emojis": "🥕 + 🥣",
       "answer": "Karottensuppe",
       "category": "Essen & Trinken",
       "difficulty": "normal",
-      "aliases": []
+      "aliases": [
+        "Möhrensuppe"
+      ]
     },
     {
       "emojis": "🧅 + 🥣",
@@ -686,11 +690,13 @@
       "aliases": []
     },
     {
-      "emojis": "🥛 + 🍫",
+      "emojis": "🍫 + 🥛",
       "answer": "Schokomilch",
       "category": "Essen & Trinken",
       "difficulty": "normal",
-      "aliases": []
+      "aliases": [
+        "Schokoladenmilch"
+      ]
     },
     {
       "emojis": "🥛 + ☕",
@@ -711,28 +717,36 @@
       "answer": "Schokokuchen",
       "category": "Essen & Trinken",
       "difficulty": "normal",
-      "aliases": []
+      "aliases": [
+        "Schokoladenkuchen"
+      ]
     },
     {
       "emojis": "🍫 + 🍦",
       "answer": "Schokoeis",
       "category": "Essen & Trinken",
       "difficulty": "normal",
-      "aliases": []
+      "aliases": [
+        "Schokoladeneis"
+      ]
     },
     {
       "emojis": "🍫 + 🍪",
       "answer": "Schokokeks",
       "category": "Essen & Trinken",
       "difficulty": "normal",
-      "aliases": []
+      "aliases": [
+        "Schokoladenkeks"
+      ]
     },
     {
       "emojis": "🍫 + 🍲",
       "answer": "Schokofondue",
       "category": "Essen & Trinken",
       "difficulty": "normal",
-      "aliases": []
+      "aliases": [
+        "Schokoladenfondue"
+      ]
     },
     {
       "emojis": "🍯 + 🍞",
@@ -812,7 +826,7 @@
       "aliases": []
     },
     {
-      "emojis": "🥚 + 🥣",
+      "emojis": "🥣 + 🥚",
       "answer": "Rührei",
       "category": "Essen & Trinken",
       "difficulty": "normal",
@@ -861,7 +875,7 @@
       "aliases": []
     },
     {
-      "emojis": "🥨 + 🧂",
+      "emojis": "🧂 + 🥨",
       "answer": "Salzbrezel",
       "category": "Essen & Trinken",
       "difficulty": "normal",
@@ -973,7 +987,7 @@
       "aliases": []
     },
     {
-      "emojis": "🚪 + 🦶",
+      "emojis": "🦶 + 🚪",
       "answer": "Fußmatte",
       "category": "Alltag & Gegenstände",
       "difficulty": "normal",
@@ -1459,21 +1473,21 @@
       ]
     },
     {
-      "emojis": "✂️ + 📄",
+      "emojis": "📄 + ✂️",
       "answer": "Papierschere",
       "category": "Alltag & Gegenstände",
       "difficulty": "normal",
       "aliases": []
     },
     {
-      "emojis": "🗑️ + 📄",
+      "emojis": "📄 + 🗑️",
       "answer": "Papierkorb",
       "category": "Alltag & Gegenstände",
       "difficulty": "normal",
       "aliases": []
     },
     {
-      "emojis": "✈️ + 📄",
+      "emojis": "📄 + ✈️",
       "answer": "Papierflieger",
       "category": "Alltag & Gegenstände",
       "difficulty": "normal",
@@ -3381,7 +3395,7 @@
       "aliases": []
     },
     {
-      "emojis": "🧺 + 🌳",
+      "emojis": "🌳 + 🧺",
       "answer": "Picknickkorb",
       "category": "Sport & Freizeit",
       "difficulty": "normal",
