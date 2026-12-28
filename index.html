@@ -3386,7 +3386,7 @@
     const MathXGame = (() => {
     let initialized=false;
     const $=id=>document.getElementById(id), OPS=['+','-','*','/'], ROWS=6,COLS=8;
-    let solution='',row=0,col=0,grid=Array.from({length:ROWS},()=>Array(COLS).fill('')),rowColors=Array.from({length:ROWS},()=>Array(COLS).fill('')),finished=false,processing=false,score=0,streak=0,round=1;
+    let solution='',row=0,col=0,grid=Array.from({length:ROWS},()=>Array(COLS).fill('')),rowColors=Array.from({length:ROWS},()=>Array(COLS).fill('')),finished=false,processing=false,needsNewRow=false,score=0,streak=0,round=1;
     const keyRanks={correct:3,present:2,absent:1},keyStates={};
     function evalExpr(s){
      let i=0, tokens=[];
@@ -3418,11 +3418,19 @@
      rows.forEach((items,idx)=>{const line=document.createElement('div');line.className='mathx-keyrow';items.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='mathx-key'+(k==='ENTER'||k==='⌫'?' wide':'');b.textContent=k;b.dataset.key=k;b.addEventListener('click',()=>press(k));line.append(b);});$('mx-keyboard').append(line);});
     }
     function say(t){$('mx-message').textContent=t;}
+    function startNextGuess(){
+     if(!needsNewRow)return;
+     grid.unshift(Array(COLS).fill(''));grid.pop();
+     rowColors.unshift(Array(COLS).fill(''));rowColors.pop();
+     row=0;col=0;needsNewRow=false;renderBoard();
+    }
     function press(k){
-     if(finished)return;
+     if(finished||processing)return;
      if(k==='ENTER'){submit();return;}
+     if(!/^[0-9+\-*/=]$/.test(k)&&k!=='⌫')return;
+     if(needsNewRow)startNextGuess();
      if(k==='⌫'){if(col>0){col--;grid[row][col]='';updateCell(row,col);}return;}
-     if(!/^[0-9+\-*/=]$/.test(k)||col>=COLS)return;
+     if(col>=COLS)return;
      grid[row][col]=k;updateCell(row,col);col++;
     }
     function updateCell(r,c){const el=$('mx-cell-'+r+'-'+c);if(el){el.textContent=grid[r][c];el.classList.toggle('filled',!!grid[r][c]);}}
@@ -3466,7 +3474,7 @@
         PlayfinityScores.awardGame('mathx',rankingKey,displayName,10,eventId,'correct-equation');
        }
        showEnd(true,earned,winnerName||'');
-      }else{grid.unshift(Array(COLS).fill(''));grid.pop();rowColors.unshift(Array(COLS).fill(''));rowColors.pop();row=0;col=0;renderBoard();say('');processing=false;}
+      }else{row=0;col=0;needsNewRow=true;say('');processing=false;}
      },8*75+360);
      return true;
     }
@@ -3489,7 +3497,7 @@
      $('mx-trophy').textContent=won?'🏆':'💡';$('mx-modalTitle').textContent=won?'Stark gelöst!':'Runde beendet';$('mx-modalText').textContent=won?'Du hast die Gleichung geknackt. Saubere Mathe-Action!':'Diesmal nicht – in der nächsten Runde knackst du sie.';$('mx-answer').textContent=solution;$('mx-earned').textContent='+'+earned;$('mx-streakResult').textContent=streak;$('mx-overlay').classList.add('show');
     }
     function newRound(){
-     solution=makeEquation();row=0;col=0;finished=false;processing=false;grid=Array.from({length:ROWS},()=>Array(COLS).fill(''));rowColors=Array.from({length:ROWS},()=>Array(COLS).fill(''));Object.keys(keyStates).forEach(k=>delete keyStates[k]);round++;$('mx-round').textContent=round;$('mx-message').textContent='';$('mx-overlay').classList.remove('show');renderBoard();buildKeyboard();
+     solution=makeEquation();row=0;col=0;finished=false;processing=false;needsNewRow=false;grid=Array.from({length:ROWS},()=>Array(COLS).fill(''));rowColors=Array.from({length:ROWS},()=>Array(COLS).fill(''));Object.keys(keyStates).forEach(k=>delete keyStates[k]);round++;$('mx-round').textContent=round;$('mx-message').textContent='';$('mx-overlay').classList.remove('show');renderBoard();buildKeyboard();
     }
     document.addEventListener('keydown',e=>{if(PlayfinityRouter.currentScreen!=='mathx')return;if($('mx-overlay').classList.contains('show')){if(e.key==='Enter')newRound();return;}if(e.key==='Enter'){e.preventDefault();press('ENTER');}else if(e.key==='Backspace'){e.preventDefault();press('⌫');}else if(/^[0-9+\-*/=]$/.test(e.key)){e.preventDefault();press(e.key);}});
     $('mx-next').addEventListener('click',newRound);
