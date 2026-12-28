@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13",
+  "updated": "2026-12-28",
   "description": "PLAYFINITY Price Is Right question pool. Each question includes a source URL.",
   "questions": [
     {
@@ -42,7 +42,7 @@
     {
       "id": "pf-005",
       "cat": "Astronomie",
-      "q": "Wie lange benötigt die Erde ungefähr für einen Umlauf um die Sonne?",
+      "q": "Wie lange benötigt die Erde ungefähr für einen Umlauf um die Sonne (in Tagen)?",
       "a": 365,
       "u": "Tage",
       "exp": "Ein Umlauf dauert etwa 365,24 Tage. Dieser Wert ist auch Grundlage der Schaltjahrregel.",
@@ -51,7 +51,7 @@
     {
       "id": "pf-006",
       "cat": "Astronomie",
-      "q": "Wie lange dauert ein Tag auf dem Mars ungefähr?",
+      "q": "Wie lange dauert ein Tag auf dem Mars ungefähr (in Stunden)?",
       "a": 24.6,
       "u": "Stunden",
       "exp": "Ein Marstag, auch Sol genannt, dauert etwa 24 Stunden und 39 Minuten.",
@@ -168,7 +168,7 @@
     {
       "id": "pf-019",
       "cat": "Deutschland",
-      "q": "Wie hoch sind die beiden Türme des Kölner Doms jeweils ungefähr?",
+      "q": "Wie hoch sind die beiden Türme des Kölner Doms jeweils ungefähr (in Metern)?",
       "a": 157,
       "u": "Meter",
       "exp": "Die beiden Türme des Kölner Doms sind rund 157 Meter hoch.",
@@ -276,7 +276,7 @@
     {
       "id": "pf-031",
       "cat": "Biologie",
-      "q": "Welche fünf klassischen Sinne unterscheidet das traditionelle Schulmodell?",
+      "q": "Wie viele klassische Sinne unterscheidet das traditionelle Schulmodell?",
       "a": 5,
       "u": "Sinne",
       "exp": "Zu den fünf klassischen Sinnen zählen Sehen, Hören, Riechen, Schmecken und Tasten.",
@@ -294,7 +294,7 @@
     {
       "id": "pf-033",
       "cat": "Biologie",
-      "q": "Welche vier Blutgruppen gibt es im AB0-System?",
+      "q": "Wie viele Blutgruppen gibt es im AB0-System?",
       "a": 4,
       "u": "Blutgruppen",
       "exp": "Das AB0-System umfasst die Blutgruppen A, B, AB und 0.",
@@ -393,7 +393,7 @@
     {
       "id": "pf-044",
       "cat": "Tiere",
-      "q": "Wie alt können Grönlandhaie höchstens ungefähr werden?",
+      "q": "Wie alt können Grönlandhaie höchstens ungefähr werden (in Jahren)?",
       "a": 400,
       "u": "Jahre",
       "exp": "Untersuchungen legen nahe, dass Grönlandhaie mehrere Jahrhunderte und möglicherweise etwa 400 Jahre alt werden können.",
@@ -402,7 +402,7 @@
     {
       "id": "pf-045",
       "cat": "Tiere",
-      "q": "Wie hoch kann eine Giraffe ungefähr werden?",
+      "q": "Wie hoch kann eine Giraffe ungefähr werden (in Metern)?",
       "a": 5.5,
       "u": "Meter",
       "exp": "Giraffen erreichen eine Höhe von etwa fünf bis sechs Metern.",
@@ -438,7 +438,7 @@
     {
       "id": "pf-049",
       "cat": "Geografie",
-      "q": "Wie hoch liegt der Gipfel des Mount Everest über dem Meeresspiegel?",
+      "q": "Wie hoch liegt der Gipfel des Mount Everest über dem Meeresspiegel (in Metern)?",
       "a": 8849,
       "u": "Meter",
       "exp": "Die offiziell bekannt gegebene Höhe des Mount Everest beträgt 8.848,86 Meter über dem Meeresspiegel.",
@@ -447,7 +447,7 @@
     {
       "id": "pf-050",
       "cat": "Geografie",
-      "q": "Wie lang ist der Äquator ungefähr?",
+      "q": "Wie lang ist der Äquator ungefähr (in Kilometern)?",
       "a": 40075,
       "u": "Kilometer",
       "exp": "Der Erdumfang am Äquator beträgt rund 40.075 Kilometer.",
@@ -483,7 +483,7 @@
     {
       "id": "pf-054",
       "cat": "Geografie",
-      "q": "Wie tief ist die tiefste bekannte Stelle des Marianengrabens ungefähr?",
+      "q": "Wie tief ist die tiefste bekannte Stelle des Marianengrabens ungefähr (in Metern)?",
       "a": 11000,
       "u": "Meter",
       "exp": "Der Challenger Deep liegt ungefähr elf Kilometer unter dem Meeresspiegel.",
@@ -501,7 +501,7 @@
     {
       "id": "pf-056",
       "cat": "Geografie",
-      "q": "Wie weit liegt die Oberfläche des Toten Meeres ungefähr unter dem Meeresspiegel?",
+      "q": "Wie weit liegt die Oberfläche des Toten Meeres ungefähr unter dem Meeresspiegel (in Metern)?",
       "a": 430,
       "u": "Meter",
       "exp": "Die Oberfläche des Toten Meeres liegt mehr als 400 Meter unter dem Meeresspiegel. Der genaue Wert schwankt.",
@@ -634,15 +634,6 @@
       "source": "https://www.britannica.com/topic/Titanic"
     },
     {
-      "id": "pf-071",
-      "cat": "Geschichte",
-      "q": "In welchem Jahr fand die erste bemannte Mondlandung statt?",
-      "a": 1969,
-      "u": "Jahr",
-      "exp": "Apollo 11 brachte 1969 die ersten Menschen auf die Mondoberfläche.",
-      "source": "https://www.nasa.gov/mission/apollo-11/"
-    },
-    {
       "id": "pf-072",
       "cat": "Geschichte",
       "q": "In welchem Jahr wurde die Unabhängigkeitserklärung der USA verabschiedet?",
@@ -686,15 +677,6 @@
       "u": "Pyramiden",
       "exp": "Die Hauptgruppe besteht aus den Pyramiden von Cheops, Chephren und Mykerinos.",
       "source": "https://www.britannica.com/place/Pyramids-of-Giza"
-    },
-    {
-      "id": "pf-077",
-      "cat": "Geschichte",
-      "q": "In welchem Jahr wurde die Berliner Mauer geöffnet?",
-      "a": 1989,
-      "u": "Jahr",
-      "exp": "Die Grenzübergänge wurden am 9. November 1989 geöffnet.",
-      "source": "https://www.chronik-der-mauer.de/"
     },
     {
       "id": "pf-078",
@@ -769,15 +751,6 @@
       "source": "https://www.itftennis.com/en/about-us/governance/rules-and-regulations/"
     },
     {
-      "id": "pf-086",
-      "cat": "Sport",
-      "q": "Wie lang ist ein olympisches Schwimmbecken?",
-      "a": 50,
-      "u": "Meter",
-      "exp": "Olympische Wettkampfbecken sind 50 Meter lang.",
-      "source": "https://www.worldaquatics.com/"
-    },
-    {
       "id": "pf-087",
       "cat": "Sport",
       "q": "Wie viele Minuten dauert ein reguläres Fußballspiel ohne Nachspielzeit?",
@@ -794,15 +767,6 @@
       "u": "Spieler",
       "exp": "Ein Volleyballteam spielt mit sechs Spielern auf dem Feld.",
       "source": "https://www.fivb.com/"
-    },
-    {
-      "id": "pf-089",
-      "cat": "Sport",
-      "q": "Wie hoch hängt der Basketballring über dem Spielfeldboden?",
-      "a": 3.05,
-      "u": "Meter",
-      "exp": "Der Basketballring hängt 3,05 Meter über dem Spielfeldboden.",
-      "source": "https://www.nba.com/rulebook"
     },
     {
       "id": "pf-090",
@@ -843,7 +807,7 @@
     {
       "id": "pf-094",
       "cat": "Essen",
-      "q": "Bei welcher Temperatur kocht Wasser auf Meereshöhe ungefähr?",
+      "q": "Bei welcher Temperatur kocht Wasser auf Meereshöhe ungefähr (in Grad Celsius)?",
       "a": 100,
       "u": "°C",
       "exp": "Reines Wasser siedet bei normalem Luftdruck bei etwa 100 Grad Celsius.",
@@ -868,15 +832,6 @@
       "source": "https://www.bzfe.de/"
     },
     {
-      "id": "pf-097",
-      "cat": "Essen",
-      "q": "Wie viele Eier passen in einen klassischen Zehner-Eierkarton?",
-      "a": 10,
-      "u": "Eier",
-      "exp": "Der klassische deutsche Eierkarton enthält oft zehn Eier; es gibt weitere Packungsgrößen.",
-      "source": "https://www.bzfe.de/"
-    },
-    {
       "id": "pf-098",
       "cat": "Essen",
       "q": "Wie viele Minuten muss ein Ei der Größe M ungefähr in kochendem Wasser garen, damit es weich ist?",
@@ -897,7 +852,7 @@
     {
       "id": "pf-100",
       "cat": "Essen",
-      "q": "Wie viel wiegt ein Ei der Gewichtsklasse M durchschnittlich ungefähr?",
+      "q": "Wie viel wiegt ein Ei der Gewichtsklasse M durchschnittlich ungefähr (in Gramm)?",
       "a": 58,
       "u": "Gramm",
       "exp": "Eier der Gewichtsklasse M wiegen mindestens 53 und weniger als 63 Gramm; ihr mittleres Gewicht liegt ungefähr bei 58 Gramm.",
@@ -911,15 +866,6 @@
       "u": "Milliliter",
       "exp": "Ein Bierglas mit einem halben Liter Fassungsvermögen fasst 500 Milliliter.",
       "source": "https://www.bzfe.de/"
-    },
-    {
-      "id": "pf-102",
-      "cat": "Essen",
-      "q": "Wie lange braucht Licht ungefähr, um einen Kilometer zurückzulegen?",
-      "a": 0.0000033,
-      "u": "Sekunden",
-      "exp": "Licht legt einen Kilometer in etwa 3,3 Mikrosekunden zurück.",
-      "source": "https://www.nist.gov/pml/owm/metric-si/si-units-time"
     },
     {
       "id": "pf-103",
@@ -951,7 +897,7 @@
     {
       "id": "pf-106",
       "cat": "Natur",
-      "q": "Wie hoch kann ein ausgewachsener Küstenmammutbaum ungefähr werden?",
+      "q": "Wie hoch kann ein ausgewachsener Küstenmammutbaum ungefähr werden (in Metern)?",
       "a": 100,
       "u": "Meter",
       "exp": "Küstenmammutbäume können Höhen von über 100 Metern erreichen.",
@@ -960,7 +906,7 @@
     {
       "id": "pf-107",
       "cat": "Natur",
-      "q": "Wie alt kann eine Galápagos-Riesenschildkröte ungefähr werden?",
+      "q": "Wie alt kann eine Galápagos-Riesenschildkröte ungefähr werden (in Jahren)?",
       "a": 150,
       "u": "Jahre",
       "exp": "Galápagos-Riesenschildkröten können weit über 100 Jahre alt werden; einzelne Tiere erreichen ungefähr 150 Jahre.",
@@ -969,20 +915,11 @@
     {
       "id": "pf-108",
       "cat": "Natur",
-      "q": "Wie schnell breitet sich Schall bei Raumtemperatur ungefähr in Luft aus?",
+      "q": "Wie schnell breitet sich Schall bei Raumtemperatur ungefähr in Luft aus (in Kilometern pro Stunde)?",
       "a": 1235,
       "u": "km/h",
       "exp": "Bei 20 Grad Celsius beträgt die Schallgeschwindigkeit in Luft etwa 343 Meter pro Sekunde.",
       "source": "https://www.nist.gov/pml/sound"
-    },
-    {
-      "id": "pf-109",
-      "cat": "Natur",
-      "q": "Wie lange braucht die Erde ungefähr, um sich einmal um ihre eigene Achse zu drehen?",
-      "a": 24,
-      "u": "Stunden",
-      "exp": "Ein Sonnentag dauert im Mittel 24 Stunden. Ein Sterntag ist etwas kürzer.",
-      "source": "https://science.nasa.gov/earth/facts/"
     },
     {
       "id": "pf-110",
@@ -996,20 +933,11 @@
     {
       "id": "pf-111",
       "cat": "Natur",
-      "q": "Wie lang kann der Blitzkanal eines einzelnen Blitzes ungefähr werden?",
+      "q": "Wie lang kann der Blitzkanal eines einzelnen Blitzes ungefähr werden (in Kilometern)?",
       "a": 5,
       "u": "Kilometer",
       "exp": "Ein Blitzkanal kann sich über mehrere Kilometer erstrecken; als grober Schätzwert werden hier bis zu etwa fünf Kilometer angesetzt.",
       "source": "https://www.noaa.gov/jetstream/lightning"
-    },
-    {
-      "id": "pf-112",
-      "cat": "Natur",
-      "q": "Wie groß ist der Durchmesser der Erde ungefähr?",
-      "a": 12742,
-      "u": "Kilometer",
-      "exp": "Der mittlere Durchmesser der Erde beträgt etwa 12.742 Kilometer.",
-      "source": "https://science.nasa.gov/earth/facts/"
     },
     {
       "id": "pf-113",
@@ -1023,7 +951,7 @@
     {
       "id": "pf-114",
       "cat": "Rekorde",
-      "q": "Wie hoch ist der Eiffelturm einschließlich Antenne ungefähr?",
+      "q": "Wie hoch ist der Eiffelturm einschließlich Antenne ungefähr (in Metern)?",
       "a": 330,
       "u": "Meter",
       "exp": "Seit der Installation einer neuen Antenne ist der Eiffelturm 330 Meter hoch.",
@@ -1032,7 +960,7 @@
     {
       "id": "pf-115",
       "cat": "Rekorde",
-      "q": "Wie hoch ist der Burj Khalifa vom Boden bis zur Spitze seiner höchsten baulichen Struktur?",
+      "q": "Wie hoch ist der Burj Khalifa vom Boden bis zur Spitze seiner höchsten baulichen Struktur (in Metern)?",
       "a": 828,
       "u": "Meter",
       "exp": "Der Burj Khalifa ist vom Boden bis zur Spitze seiner höchsten baulichen Struktur 828 Meter hoch.",
@@ -1041,7 +969,7 @@
     {
       "id": "pf-116",
       "cat": "Rekorde",
-      "q": "Wie lang ist die Golden Gate Bridge einschließlich ihrer Zufahrten insgesamt ungefähr?",
+      "q": "Wie lang ist die Golden Gate Bridge einschließlich ihrer Zufahrten insgesamt ungefähr (in Metern)?",
       "a": 2737,
       "u": "Meter",
       "exp": "Die gesamte Brücke ist einschließlich ihrer Zufahrten etwa 2.737 Meter lang.",
@@ -1050,7 +978,7 @@
     {
       "id": "pf-117",
       "cat": "Rekorde",
-      "q": "Wie hoch ist die Freiheitsstatue vom Boden bis zur Spitze der Fackel einschließlich Sockel?",
+      "q": "Wie hoch ist die Freiheitsstatue vom Boden bis zur Spitze der Fackel einschließlich Sockel (in Metern)?",
       "a": 93,
       "u": "Meter",
       "exp": "Vom Boden bis zur Spitze der Fackel misst das gesamte Monument rund 93 Meter.",
@@ -1059,7 +987,7 @@
     {
       "id": "pf-118",
       "cat": "Rekorde",
-      "q": "Welche Höchstgeschwindigkeit kann ein Gepard auf kurzen Strecken erreichen?",
+      "q": "Welche Höchstgeschwindigkeit kann ein Gepard auf kurzen Strecken erreichen (in Kilometern pro Stunde)?",
       "a": 100,
       "u": "km/h",
       "exp": "Geparde erreichen bei kurzen Sprints Geschwindigkeiten von etwa 100 km/h. Die genauen Spitzenwerte variieren.",
@@ -1068,7 +996,7 @@
     {
       "id": "pf-119",
       "cat": "Rekorde",
-      "q": "Wie lang können Blauwale ungefähr werden?",
+      "q": "Wie lang können Blauwale ungefähr werden (in Metern)?",
       "a": 30,
       "u": "Meter",
       "exp": "Blauwale können Längen um 30 Meter erreichen.",
@@ -1077,7 +1005,7 @@
     {
       "id": "pf-120",
       "cat": "Rekorde",
-      "q": "Wie viel kann ein ausgewachsener Blauwal höchstens ungefähr wiegen?",
+      "q": "Wie viel kann ein ausgewachsener Blauwal höchstens ungefähr wiegen (in Tonnen)?",
       "a": 180,
       "u": "Tonnen",
       "exp": "Ein ausgewachsener Blauwal kann bis zu etwa 180 Tonnen wiegen.",
@@ -1086,7 +1014,7 @@
     {
       "id": "pf-121",
       "cat": "Rekorde",
-      "q": "Wie lang ist das Great Barrier Reef ungefähr?",
+      "q": "Wie lang ist das Great Barrier Reef ungefähr (in Kilometern)?",
       "a": 2300,
       "u": "Kilometer",
       "exp": "Das Great Barrier Reef erstreckt sich über eine Länge von ungefähr 2.300 Kilometern.",
@@ -1095,7 +1023,7 @@
     {
       "id": "pf-122",
       "cat": "Rekorde",
-      "q": "Wie hoch ist die Fallhöhe des Salto Ángel, des höchsten bekannten Wasserfalls der Welt, ungefähr?",
+      "q": "Wie hoch ist die Fallhöhe des Salto Ángel, des höchsten bekannten Wasserfalls der Welt, ungefähr (in Metern)?",
       "a": 979,
       "u": "Meter",
       "exp": "Der Salto Ángel in Venezuela hat eine Fallhöhe von rund 979 Metern.",
@@ -1104,7 +1032,7 @@
     {
       "id": "pf-123",
       "cat": "Rekorde",
-      "q": "Wie lang ist der Nil ungefähr?",
+      "q": "Wie lang ist der Nil ungefähr (in Kilometern)?",
       "a": 6650,
       "u": "Kilometer",
       "exp": "Die Länge des Nils wird häufig mit rund 6.650 Kilometern angegeben. Die Messwerte können je nach Methode variieren.",
@@ -1266,7 +1194,7 @@
     {
       "id": "pf-141",
       "cat": "Astronomie",
-      "q": "Wie groß ist der Durchmesser des Mondes ungefähr?",
+      "q": "Wie groß ist der Durchmesser des Mondes ungefähr (in Kilometern)?",
       "a": 3474,
       "u": "km",
       "exp": "Der Durchmesser des Mondes beträgt etwa 3.474 Kilometer.",
@@ -1311,7 +1239,7 @@
     {
       "id": "pf-146",
       "cat": "Deutschland",
-      "q": "Wie hoch liegt der Gipfel der Zugspitze über dem Meeresspiegel?",
+      "q": "Wie hoch liegt der Gipfel der Zugspitze über dem Meeresspiegel (in Metern)?",
       "a": 2962,
       "u": "Meter",
       "exp": "Der Gipfel der Zugspitze liegt 2.962 Meter über dem Meeresspiegel.",
@@ -1320,7 +1248,7 @@
     {
       "id": "pf-147",
       "cat": "Deutschland",
-      "q": "Wie lang ist der Rhein ungefähr?",
+      "q": "Wie lang ist der Rhein ungefähr (in Kilometern)?",
       "a": 1230,
       "u": "km",
       "exp": "Der Rhein ist ungefähr 1.230 Kilometer lang.",
@@ -1347,7 +1275,7 @@
     {
       "id": "pf-150",
       "cat": "Deutschland",
-      "q": "Wie groß ist die Fläche Deutschlands ungefähr?",
+      "q": "Wie groß ist die Fläche Deutschlands ungefähr (in Quadratkilometern)?",
       "a": 357600,
       "u": "Quadratkilometer",
       "exp": "Deutschland hat eine Fläche von rund 357.600 Quadratkilometern.",
@@ -1363,15 +1291,6 @@
       "source": "https://www.bundesregierung.de/breg-de/themen/deutsche-einheit"
     },
     {
-      "id": "pf-152",
-      "cat": "Geografie",
-      "q": "Wie groß ist der Erdumfang am Äquator ungefähr?",
-      "a": 40075,
-      "u": "km",
-      "exp": "Der Erdumfang am Äquator beträgt ungefähr 40.075 Kilometer.",
-      "source": "https://oceanservice.noaa.gov/facts/earth-round.html"
-    },
-    {
       "id": "pf-153",
       "cat": "Geografie",
       "q": "Wie viele Kilometer lang ist der Amazonas ungefähr?",
@@ -1383,7 +1302,7 @@
     {
       "id": "pf-154",
       "cat": "Geografie",
-      "q": "Wie lang ist die Donau ungefähr?",
+      "q": "Wie lang ist die Donau ungefähr (in Kilometern)?",
       "a": 2850,
       "u": "km",
       "exp": "Mit einer Länge von etwa 2.850 Kilometern ist die Donau Europas zweitlängster Fluss.",
@@ -1401,20 +1320,11 @@
     {
       "id": "pf-156",
       "cat": "Geografie",
-      "q": "Wie groß ist die Nord-Süd-Ausdehnung Afrikas ungefähr?",
+      "q": "Wie groß ist die Nord-Süd-Ausdehnung Afrikas ungefähr (in Kilometern)?",
       "a": 8000,
       "u": "km",
       "exp": "Afrika erstreckt sich von Norden nach Süden über ungefähr 8.000 Kilometer.",
       "source": "https://www.britannica.com/place/Africa"
-    },
-    {
-      "id": "pf-157",
-      "cat": "Geografie",
-      "q": "Wie weit liegt das Ufer des Toten Meeres ungefähr unter dem Meeresspiegel?",
-      "a": 430,
-      "u": "Meter unter Meeresspiegel",
-      "exp": "Das Ufer des Toten Meeres liegt mehr als 400 Meter unter dem Meeresspiegel. Die Höhe verändert sich laufend.",
-      "source": "https://www.britannica.com/place/Dead-Sea"
     },
     {
       "id": "pf-158",
@@ -1500,7 +1410,7 @@
     {
       "id": "pf-168",
       "cat": "Natur",
-      "q": "Bei welcher Temperatur gefriert reines Wasser unter Normaldruck?",
+      "q": "Bei welcher Temperatur gefriert reines Wasser unter Normaldruck (in Grad Celsius)?",
       "a": 0,
       "u": "°C",
       "exp": "Der Gefrierpunkt von reinem Wasser liegt unter Normaldruck bei 0 Grad Celsius.",
@@ -1667,15 +1577,6 @@
       "u": "Minuten",
       "exp": "Eine reguläre Halbzeit dauert 45 Minuten; Nachspielzeit kommt gegebenenfalls hinzu.",
       "source": "https://www.theifab.com/laws/latest/the-duration-of-the-match/"
-    },
-    {
-      "id": "pf-187",
-      "cat": "Sport",
-      "q": "Wie lang ist die Strecke beim 100-Meter-Lauf?",
-      "a": 100,
-      "u": "Meter",
-      "exp": "Der Sprint wird über genau 100 Meter ausgetragen.",
-      "source": "https://worldathletics.org/disciplines/sprints/100-metres"
     },
     {
       "id": "pf-188",
@@ -1860,7 +1761,7 @@
     {
       "id": "pf-208",
       "cat": "Rekorde",
-      "q": "Wie hoch ist Hyperion, der höchste bekannte lebende Baum der Welt, ungefähr?",
+      "q": "Wie hoch ist Hyperion, der höchste bekannte lebende Baum der Welt, ungefähr (in Metern)?",
       "a": 116,
       "u": "Meter",
       "exp": "Der Küstenmammutbaum Hyperion ist etwas mehr als 115 Meter hoch.",
@@ -1869,7 +1770,7 @@
     {
       "id": "pf-209",
       "cat": "Rekorde",
-      "q": "Wie hoch ist der Mauna Kea, gemessen vom Meeresboden bis zum Gipfel?",
+      "q": "Wie hoch ist der Mauna Kea, gemessen vom Meeresboden bis zum Gipfel (in Metern)?",
       "a": 10200,
       "u": "Meter",
       "exp": "Vom Meeresboden bis zum Gipfel misst der Mauna Kea ungefähr 10.200 Meter.",
@@ -1878,7 +1779,7 @@
     {
       "id": "pf-210",
       "cat": "Rekorde",
-      "q": "Wie lang ist die Chinesische Mauer laut offizieller Gesamterhebung ungefähr?",
+      "q": "Wie lang ist die Chinesische Mauer laut offizieller Gesamterhebung ungefähr (in Kilometern)?",
       "a": 21196,
       "u": "Kilometer",
       "exp": "Die Gesamtlänge aller Abschnitte wird mit etwa 21.196 Kilometern angegeben.",
@@ -1887,7 +1788,7 @@
     {
       "id": "pf-211",
       "cat": "Rekorde",
-      "q": "Wie lang ist die Hauptspannweite der Golden Gate Bridge zwischen den beiden Hauptpfeilern?",
+      "q": "Wie lang ist die Hauptspannweite der Golden Gate Bridge zwischen den beiden Hauptpfeilern (in Metern)?",
       "a": 1280,
       "u": "Meter",
       "exp": "Die Hauptspannweite zwischen den beiden Hauptpfeilern beträgt rund 1.280 Meter.",
@@ -1896,7 +1797,7 @@
     {
       "id": "pf-212",
       "cat": "Rekorde",
-      "q": "Wie hoch ist das Lakhta Center in Sankt Petersburg vom Boden bis zur Spitze?",
+      "q": "Wie hoch ist das Lakhta Center in Sankt Petersburg vom Boden bis zur Spitze (in Metern)?",
       "a": 462,
       "u": "Meter",
       "exp": "Das Lakhta Center in Sankt Petersburg ist rund 462 Meter hoch.",
@@ -1941,7 +1842,7 @@
     {
       "id": "pf-218",
       "cat": "Tiere",
-      "q": "Welche Geschwindigkeit kann ein Wanderfalke im Sturzflug ungefähr erreichen?",
+      "q": "Welche Geschwindigkeit kann ein Wanderfalke im Sturzflug ungefähr erreichen (in Kilometern pro Stunde)?",
       "a": 320,
       "u": "km/h",
       "exp": "Wanderfalken erreichen im Sturzflug Geschwindigkeiten von mehr als 300 km/h.",
@@ -1950,7 +1851,7 @@
     {
       "id": "pf-219",
       "cat": "Tiere",
-      "q": "Wie alt kann ein Elefant ungefähr werden?",
+      "q": "Wie alt kann ein Elefant ungefähr werden (in Jahren)?",
       "a": 70,
       "u": "Jahre",
       "exp": "Elefanten können etwa 60 bis 70 Jahre alt werden.",
@@ -2182,33 +2083,6 @@
       "source": "https://www.ea.com/games/apex-legends"
     },
     {
-      "id": "pf-245",
-      "cat": "Bauwerke",
-      "q": "Wie hoch ist der Eiffelturm einschließlich seiner Antenne in Metern ungefähr?",
-      "a": 330,
-      "u": "Meter",
-      "exp": "Der Eiffelturm erreicht einschließlich seiner Antenne eine Höhe von ungefähr 330 Metern.",
-      "source": "https://www.toureiffel.paris/en/the-monument/key-figures"
-    },
-    {
-      "id": "pf-246",
-      "cat": "Bauwerke",
-      "q": "Wie hoch ist die Freiheitsstatue einschließlich ihres Sockels in Metern ungefähr?",
-      "a": 93,
-      "u": "Meter",
-      "exp": "Vom Boden bis zur Spitze der Fackel misst die Freiheitsstatue einschließlich Sockel ungefähr 93 Meter.",
-      "source": "https://www.nps.gov/stli/learn/historyculture/statue-of-liberty-faq.htm"
-    },
-    {
-      "id": "pf-247",
-      "cat": "Bauwerke",
-      "q": "Wie hoch ist der Burj Khalifa in Dubai in Metern?",
-      "a": 828,
-      "u": "Meter",
-      "exp": "Der Burj Khalifa ist 828 Meter hoch.",
-      "source": "https://www.burjkhalifa.ae/en/the-tower/facts-figures/"
-    },
-    {
       "id": "pf-248",
       "cat": "Bauwerke",
       "q": "Wie hoch ist das Empire State Building einschließlich seiner Antenne in Metern ungefähr?",
@@ -2216,15 +2090,6 @@
       "u": "Meter",
       "exp": "Mit Antenne erreicht das Empire State Building eine Höhe von ungefähr 443 Metern.",
       "source": "https://www.esbnyc.com/about/facts-figures"
-    },
-    {
-      "id": "pf-249",
-      "cat": "Sport",
-      "q": "Wie viele Kilometer lang ist ein offizieller Marathon?",
-      "a": 42.195,
-      "u": "Kilometer",
-      "exp": "Die offizielle Marathondistanz beträgt 42,195 Kilometer.",
-      "source": "https://olympics.com/en/sports/athletics/"
     },
     {
       "id": "pf-250",
@@ -2263,15 +2128,6 @@
       "source": "https://www.worldaquatics.com/"
     },
     {
-      "id": "pf-254",
-      "cat": "Sport",
-      "q": "Wie viele Spieler einer Volleyballmannschaft stehen gleichzeitig auf dem Feld?",
-      "a": 6,
-      "u": "Spieler",
-      "exp": "Bei Hallenvolleyball stehen pro Mannschaft sechs Spieler gleichzeitig auf dem Feld.",
-      "source": "https://www.fivb.com/"
-    },
-    {
       "id": "pf-255",
       "cat": "Sport",
       "q": "Wie viele Spieler hat eine Rugby-Union-Mannschaft während des regulären Spiels auf dem Feld?",
@@ -2279,15 +2135,6 @@
       "u": "Spieler",
       "exp": "Eine Mannschaft im Rugby Union besteht während des regulären Spiels aus 15 Spielern.",
       "source": "https://www.world.rugby/the-game/laws"
-    },
-    {
-      "id": "pf-256",
-      "cat": "Sport",
-      "q": "Wie viele Golfbahnen (Löcher) umfasst eine vollständige Golfrunde üblicherweise?",
-      "a": 18,
-      "u": "Löcher",
-      "exp": "Eine reguläre Golfrunde wird üblicherweise über 18 Löcher gespielt.",
-      "source": "https://www.randa.org/en/rog/the-rules-of-golf"
     },
     {
       "id": "pf-257",
@@ -2317,15 +2164,6 @@
       "source": "https://www.iso.org/standard/70483.html"
     },
     {
-      "id": "pf-260",
-      "cat": "Deutschland",
-      "q": "Aus wie vielen Ziffern besteht eine deutsche Postleitzahl?",
-      "a": 5,
-      "u": "Ziffern",
-      "exp": "Deutsche Postleitzahlen bestehen aus fünf Ziffern.",
-      "source": "https://www.deutschepost.de/de/p/postleitzahl.html"
-    },
-    {
       "id": "pf-261",
       "cat": "Alltag",
       "q": "Welche dreistellige Notrufnummer gilt europaweit für Feuerwehr und Rettungsdienst?",
@@ -2344,15 +2182,6 @@
       "source": "https://science.nasa.gov/earth/facts/"
     },
     {
-      "id": "pf-263",
-      "cat": "Astronomie",
-      "q": "Wie groß ist der Durchmesser des Mondes in Kilometern ungefähr?",
-      "a": 3475,
-      "u": "Kilometer",
-      "exp": "Der mittlere Durchmesser des Mondes beträgt ungefähr 3.475 Kilometer.",
-      "source": "https://science.nasa.gov/moon/facts/"
-    },
-    {
       "id": "pf-264",
       "cat": "Astronomie",
       "q": "Wie groß ist der Durchmesser der Sonne in Kilometern ungefähr?",
@@ -2362,15 +2191,6 @@
       "source": "https://science.nasa.gov/sun/facts/"
     },
     {
-      "id": "pf-265",
-      "cat": "Naturwissenschaft",
-      "q": "Wie viele Kilometer pro Sekunde legt Licht im Vakuum ungefähr zurück?",
-      "a": 299792,
-      "u": "Kilometer pro Sekunde",
-      "exp": "Die Lichtgeschwindigkeit im Vakuum beträgt exakt 299.792,458 Kilometer pro Sekunde.",
-      "source": "https://physics.nist.gov/cgi-bin/cuu/Value?c"
-    },
-    {
       "id": "pf-266",
       "cat": "Naturwissenschaft",
       "q": "Wie viele Meter pro Sekunde beträgt die Schallgeschwindigkeit in trockener Luft bei 20 Grad Celsius ungefähr?",
@@ -2378,24 +2198,6 @@
       "u": "Meter pro Sekunde",
       "exp": "Bei 20 Grad Celsius beträgt die Schallgeschwindigkeit in trockener Luft ungefähr 343 Meter pro Sekunde.",
       "source": "https://www.britannica.com/science/sound-physics"
-    },
-    {
-      "id": "pf-267",
-      "cat": "Naturwissenschaft",
-      "q": "Bei welcher Temperatur in Grad Celsius gefriert reines Wasser unter normalem Luftdruck?",
-      "a": 0,
-      "u": "Grad Celsius",
-      "exp": "Reines Wasser gefriert unter normalem Luftdruck bei 0 Grad Celsius.",
-      "source": "https://www.nist.gov/pml/owm/si-units-temperature"
-    },
-    {
-      "id": "pf-268",
-      "cat": "Naturwissenschaft",
-      "q": "Bei welcher Temperatur in Grad Celsius siedet reines Wasser auf Meereshöhe ungefähr?",
-      "a": 100,
-      "u": "Grad Celsius",
-      "exp": "Auf Meereshöhe siedet reines Wasser bei normalem Luftdruck ungefähr bei 100 Grad Celsius.",
-      "source": "https://www.nist.gov/pml/owm/si-units-temperature"
     },
     {
       "id": "pf-269",
@@ -2452,15 +2254,6 @@
       "source": "https://www.nist.gov/pml/owm/si-units-length"
     },
     {
-      "id": "pf-275",
-      "cat": "Technik",
-      "q": "Wie viele Bits umfasst ein Byte nach der heute üblichen Definition?",
-      "a": 8,
-      "u": "Bits",
-      "exp": "Ein Byte besteht nach der üblichen Definition aus acht Bits.",
-      "source": "https://www.nist.gov/pml/owm"
-    },
-    {
       "id": "pf-276",
       "cat": "Technik",
       "q": "Wie viele Bits umfasst eine IPv4-Adresse?",
@@ -2479,15 +2272,6 @@
       "source": "https://aa.usno.navy.mil/faq/asa"
     },
     {
-      "id": "pf-278",
-      "cat": "Astronomie",
-      "q": "Wie viele Tage dauert ein siderischer Umlauf des Mondes um die Erde ungefähr?",
-      "a": 27.3,
-      "u": "Tage",
-      "exp": "Für einen Umlauf relativ zu den Fixsternen benötigt der Mond ungefähr 27,3 Tage.",
-      "source": "https://science.nasa.gov/moon/moon-phases/"
-    },
-    {
       "id": "pf-279",
       "cat": "Astronomie",
       "q": "Wie viele Erdentage dauert ein Umlauf der Venus um die Sonne ungefähr?",
@@ -2497,15 +2281,6 @@
       "source": "https://science.nasa.gov/venus/venus-facts/"
     },
     {
-      "id": "pf-280",
-      "cat": "Astronomie",
-      "q": "Wie viele Erdentage dauert ein Umlauf des Merkur um die Sonne ungefähr?",
-      "a": 88,
-      "u": "Tage",
-      "exp": "Der Merkur umrundet die Sonne in ungefähr 88 Erdentagen.",
-      "source": "https://science.nasa.gov/mercury/mercury-facts/"
-    },
-    {
       "id": "pf-281",
       "cat": "Astronomie",
       "q": "Wie viele Stunden benötigt Jupiter ungefähr für eine vollständige Drehung um die eigene Achse?",
@@ -2513,24 +2288,6 @@
       "u": "Stunden",
       "exp": "Jupiter rotiert sehr schnell und benötigt für eine Drehung ungefähr zehn Stunden.",
       "source": "https://science.nasa.gov/jupiter/jupiter-facts/"
-    },
-    {
-      "id": "pf-282",
-      "cat": "Tiere",
-      "q": "Wie lang kann ein ausgewachsener Blauwal in Metern ungefähr werden?",
-      "a": 30,
-      "u": "Meter",
-      "exp": "Ausgewachsene Blauwale können ungefähr 30 Meter lang werden.",
-      "source": "https://www.fisheries.noaa.gov/species/blue-whale"
-    },
-    {
-      "id": "pf-283",
-      "cat": "Tiere",
-      "q": "Welche Höchstgeschwindigkeit kann ein Gepard auf kurzen Strecken in Kilometern pro Stunde ungefähr erreichen?",
-      "a": 100,
-      "u": "Kilometer pro Stunde",
-      "exp": "Geparden können auf kurzen Strecken Geschwindigkeiten von ungefähr 100 Kilometern pro Stunde erreichen.",
-      "source": "https://www.nationalgeographic.com/animals/mammals/facts/cheetah"
     },
     {
       "id": "pf-284",
@@ -2560,24 +2317,6 @@
       "source": "https://www.worldwildlife.org/species/african-elephant"
     },
     {
-      "id": "pf-287",
-      "cat": "Tiere",
-      "q": "Wie alt können Riesenschildkröten in Jahren ungefähr werden?",
-      "a": 100,
-      "u": "Jahre",
-      "exp": "Riesenschildkröten können sehr alt werden und ein Alter von etwa 100 Jahren oder mehr erreichen.",
-      "source": "https://www.nationalgeographic.com/animals/reptiles/facts/giant-tortoise"
-    },
-    {
-      "id": "pf-288",
-      "cat": "Sport",
-      "q": "Wie viele Minuten dauert ein reguläres Fußballspiel ohne Nachspielzeit und Verlängerung?",
-      "a": 90,
-      "u": "Minuten",
-      "exp": "Ein reguläres Fußballspiel dauert zweimal 45 Minuten, also insgesamt 90 Minuten.",
-      "source": "https://www.theifab.com/laws/latest/the-duration-of-the-match/"
-    },
-    {
       "id": "pf-289",
       "cat": "Sport",
       "q": "Wie viele Minuten reine Spielzeit hat ein NBA-Spiel ohne Verlängerung?",
@@ -2585,15 +2324,6 @@
       "u": "Minuten",
       "exp": "Ein NBA-Spiel besteht aus vier Vierteln zu je zwölf Minuten und hat somit 48 Minuten reine Spielzeit.",
       "source": "https://official.nba.com/rule-no-5-scoring-and-timing/"
-    },
-    {
-      "id": "pf-290",
-      "cat": "Sport",
-      "q": "Wie viele Ringe enthält das olympische Symbol?",
-      "a": 5,
-      "u": "Ringe",
-      "exp": "Das olympische Symbol besteht aus fünf miteinander verbundenen Ringen.",
-      "source": "https://olympics.com/ioc/olympic-rings"
     },
     {
       "id": "pf-291",
@@ -2632,15 +2362,6 @@
       "source": "https://www.britannica.com/topic/dominoes"
     },
     {
-      "id": "gw-modern-001",
-      "cat": "Apps & Social Media",
-      "q": "In welchem Jahr wurde das erste iPhone von Apple vorgestellt?",
-      "a": 2007,
-      "u": "Jahr",
-      "exp": "Apple stellte das erste iPhone im Jahr 2007 vor.",
-      "source": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"
-    },
-    {
       "id": "gw-modern-002",
       "cat": "Apps & Social Media",
       "q": "In welchem Jahr wurde das erste Video auf YouTube hochgeladen?",
@@ -2648,15 +2369,6 @@
       "u": "Jahr",
       "exp": "Das erste Video wurde im April 2005 auf YouTube hochgeladen.",
       "source": "https://www.youtube.com/howyoutubeworks/our-history/"
-    },
-    {
-      "id": "gw-modern-003",
-      "cat": "Apps & Social Media",
-      "q": "In welchem Jahr startete Instagram offiziell?",
-      "a": 2010,
-      "u": "Jahr",
-      "exp": "Instagram startete im Oktober 2010.",
-      "source": "https://about.instagram.com/"
     },
     {
       "id": "gw-modern-004",
@@ -2675,15 +2387,6 @@
       "u": "Jahr",
       "exp": "Spotify startete seinen Musikstreamingdienst im Jahr 2008.",
       "source": "https://newsroom.spotify.com/company-info/"
-    },
-    {
-      "id": "gw-modern-006",
-      "cat": "Streaming",
-      "q": "In welchem Jahr führte Netflix sein Streamingangebot ein?",
-      "a": 2007,
-      "u": "Jahr",
-      "exp": "Netflix startete sein Streamingangebot im Jahr 2007.",
-      "source": "https://about.netflix.com/en"
     },
     {
       "id": "gw-modern-007",
@@ -2749,15 +2452,6 @@
       "source": "https://www.minecraft.net/"
     },
     {
-      "id": "gw-modern-014",
-      "cat": "Gaming",
-      "q": "Wie viele Spieler können im klassischen Fortnite-Battle-Royale-Modus maximal in einer Partie antreten?",
-      "a": 100,
-      "u": "Spieler",
-      "exp": "Der klassische Fortnite-Battle-Royale-Modus wurde für bis zu 100 Spieler konzipiert.",
-      "source": "https://www.fortnite.com/news/fortnite-battle-royale-goes-free?lang=de"
-    },
-    {
       "id": "gw-modern-015",
       "cat": "Gaming",
       "q": "In welchem Jahr fand das erste Pokémon-GO-Fest statt?",
@@ -2810,15 +2504,6 @@
       "u": "Jahr",
       "exp": "Google veröffentlichte Chrome im Jahr 2008.",
       "source": "https://blog.google/products/chrome/"
-    },
-    {
-      "id": "gw-modern-021",
-      "cat": "Apps & Social Media",
-      "q": "In welchem Jahr ging Wikipedia online?",
-      "a": 2001,
-      "u": "Jahr",
-      "exp": "Wikipedia startete im Januar 2001.",
-      "source": "https://www.wikipedia.org/"
     },
     {
       "id": "gw-modern-022",
@@ -3071,15 +2756,6 @@
       "u": "Zentimeter",
       "exp": "NFC arbeitet über sehr kurze Distanzen von typischerweise höchstens etwa 10 Zentimetern.",
       "source": "https://nfc-forum.org/learn/what-is-nfc/"
-    },
-    {
-      "id": "gw-modern-050",
-      "cat": "Mobilität",
-      "q": "Wie schnell dürfen Elektrokleinstfahrzeuge wie E-Scooter in Deutschland in Kilometern pro Stunde bauartbedingt höchstens fahren?",
-      "a": 20,
-      "u": "Kilometern pro Stunde",
-      "exp": "In Deutschland dürfen Elektrokleinstfahrzeuge bauartbedingt höchstens 20 Kilometer pro Stunde fahren.",
-      "source": "https://www.gesetze-im-internet.de/ekfv/"
     },
     {
       "id": "gw-modern-051",
@@ -3487,15 +3163,6 @@
       "source": "https://www.nist.gov/pml/owm/metric-si-prefixes"
     },
     {
-      "id": "gw-modern-096",
-      "cat": "Technik",
-      "q": "Wie viele Pixel hat ein 4K-UHD-Bild in der Breite?",
-      "a": 3840,
-      "u": "Pixel",
-      "exp": "Die horizontale Auflösung von 4K-UHD beträgt 3.840 Pixel.",
-      "source": "https://www.itu.int/rec/R-REC-BT.2020"
-    },
-    {
       "id": "gw-modern-097",
       "cat": "Technik",
       "q": "Wie viele Pixel hat ein 4K-UHD-Bild in der Höhe?",
@@ -3503,33 +3170,6 @@
       "u": "Pixel",
       "exp": "Die vertikale Auflösung von 4K-UHD beträgt 2.160 Pixel.",
       "source": "https://www.itu.int/rec/R-REC-BT.2020"
-    },
-    {
-      "id": "gw-modern-098",
-      "cat": "Technik",
-      "q": "Wie viele Hertz Bildwiederholrate bietet ein Bildschirm mit 120-Hz-Technik pro Sekunde?",
-      "a": 120,
-      "u": "Hertz",
-      "exp": "Ein 120-Hertz-Bildschirm kann das Bild bis zu 120-mal pro Sekunde aktualisieren.",
-      "source": "https://www.displayport.org/"
-    },
-    {
-      "id": "gw-modern-099",
-      "cat": "Technik",
-      "q": "Wie viele Millisekunden entsprechen einer Sekunde?",
-      "a": 1000,
-      "u": "Millisekunden",
-      "exp": "Eine Sekunde entspricht 1.000 Millisekunden.",
-      "source": "https://www.nist.gov/pml/owm/metric-si-prefixes"
-    },
-    {
-      "id": "gw-modern-100",
-      "cat": "Technik",
-      "q": "Wie viele Meter legt Licht im Vakuum in einer Sekunde ungefähr zurück?",
-      "a": 299792458,
-      "u": "Meter",
-      "exp": "Licht legt im Vakuum in einer Sekunde exakt 299.792.458 Meter zurück.",
-      "source": "https://www.nist.gov/si-redefinition/meter"
     },
     {
       "id": "gw-allgemein-001",
@@ -3631,15 +3271,6 @@
       "source": "https://www.dhm.de/lemo/"
     },
     {
-      "id": "gw-allgemein-012",
-      "cat": "Geschichte",
-      "q": "In welchem Jahr sank die Titanic?",
-      "a": 1912,
-      "u": "Jahr",
-      "exp": "Die Titanic sank im April 1912.",
-      "source": "https://www.britannica.com/topic/Titanic"
-    },
-    {
       "id": "gw-allgemein-013",
       "cat": "Geschichte",
       "q": "In welchem Jahr veröffentlichte Martin Luther seine 95 Thesen?",
@@ -3647,15 +3278,6 @@
       "u": "Jahr",
       "exp": "Martin Luther veröffentlichte seine 95 Thesen 1517.",
       "source": "https://www.britannica.com/event/Reformation"
-    },
-    {
-      "id": "gw-allgemein-014",
-      "cat": "Geschichte",
-      "q": "In welchem Jahr wurde die Organisation der Vereinten Nationen gegründet?",
-      "a": 1945,
-      "u": "Jahr",
-      "exp": "Die UN-Charta trat 1945 in Kraft.",
-      "source": "https://www.un.org/en/about-us/history-of-the-un"
     },
     {
       "id": "gw-allgemein-015",
@@ -3712,15 +3334,6 @@
       "source": "https://www.britannica.com/place/China"
     },
     {
-      "id": "gw-allgemein-021",
-      "cat": "Wissenschaft",
-      "q": "In welchem Jahr gelang den Brüdern Wright der erste kontrollierte Motorflug?",
-      "a": 1903,
-      "u": "Jahr",
-      "exp": "Die Brüder Wright führten 1903 den ersten erfolgreichen Motorflug durch.",
-      "source": "https://www.nps.gov/wrbr/learn/historyculture/the-wright-brothers.htm"
-    },
-    {
       "id": "gw-allgemein-022",
       "cat": "Wissenschaft",
       "q": "In welchem Jahr entdeckte Alexander Fleming das Penicillin?",
@@ -3746,24 +3359,6 @@
       "u": "Jahr",
       "exp": "Christiaan Barnard führte die erste erfolgreiche menschliche Herztransplantation 1967 durch.",
       "source": "https://www.britannica.com/science/heart-transplant"
-    },
-    {
-      "id": "gw-allgemein-025",
-      "cat": "Wissenschaft",
-      "q": "In welchem Jahr erreichte der Mensch erstmals den Mond?",
-      "a": 1969,
-      "u": "Jahr",
-      "exp": "Apollo 11 brachte 1969 erstmals Menschen auf die Mondoberfläche.",
-      "source": "https://www.nasa.gov/mission/apollo-11/"
-    },
-    {
-      "id": "gw-allgemein-026",
-      "cat": "Wissenschaft",
-      "q": "In welchem Jahr wurde der erste künstliche Erdsatellit Sputnik 1 gestartet?",
-      "a": 1957,
-      "u": "Jahr",
-      "exp": "Die Sowjetunion startete Sputnik 1 im Oktober 1957.",
-      "source": "https://www.nasa.gov/history/sputnik/"
     },
     {
       "id": "gw-allgemein-027",
@@ -3811,42 +3406,6 @@
       "source": "https://about.google/our-story/"
     },
     {
-      "id": "gw-allgemein-032",
-      "cat": "Technik & Erfindungen",
-      "q": "In welchem Jahr wurde Instagram veröffentlicht?",
-      "a": 2010,
-      "u": "Jahr",
-      "exp": "Instagram wurde im Oktober 2010 veröffentlicht.",
-      "source": "https://about.instagram.com/"
-    },
-    {
-      "id": "gw-allgemein-033",
-      "cat": "Technik & Erfindungen",
-      "q": "In welchem Jahr startete Netflix seinen Streamingdienst?",
-      "a": 2007,
-      "u": "Jahr",
-      "exp": "Netflix startete seinen Streamingdienst 2007.",
-      "source": "https://about.netflix.com/"
-    },
-    {
-      "id": "gw-allgemein-034",
-      "cat": "Technik & Erfindungen",
-      "q": "In welchem Jahr wurde Spotify gestartet?",
-      "a": 2008,
-      "u": "Jahr",
-      "exp": "Spotify startete 2008 in Schweden.",
-      "source": "https://newsroom.spotify.com/company-info/"
-    },
-    {
-      "id": "gw-allgemein-035",
-      "cat": "Kultur & Unterhaltung",
-      "q": "In welchem Jahr kam der erste Star-Wars-Kinofilm in die Kinos?",
-      "a": 1977,
-      "u": "Jahr",
-      "exp": "Der erste Star-Wars-Film erschien 1977.",
-      "source": "https://www.starwars.com/films/star-wars-episode-iv-a-new-hope"
-    },
-    {
       "id": "gw-allgemein-036",
       "cat": "Kultur & Unterhaltung",
       "q": "In welchem Jahr kam der erste Teil der Filmtrilogie Der Herr der Ringe ins Kino?",
@@ -3881,24 +3440,6 @@
       "u": "Jahr",
       "exp": "Alexei Paschitnow entwickelte Tetris 1984.",
       "source": "https://tetris.com/about-us"
-    },
-    {
-      "id": "gw-allgemein-040",
-      "cat": "Kultur & Unterhaltung",
-      "q": "In welchem Jahr erschien das erste Super-Mario-Bros.-Spiel?",
-      "a": 1985,
-      "u": "Jahr",
-      "exp": "Super Mario Bros. erschien 1985 in Japan.",
-      "source": "https://www.nintendo.com/"
-    },
-    {
-      "id": "gw-allgemein-041",
-      "cat": "Sport",
-      "q": "In welchem Jahr fanden die ersten Olympischen Sommerspiele der Neuzeit statt?",
-      "a": 1896,
-      "u": "Jahr",
-      "exp": "Die ersten Olympischen Sommerspiele der Neuzeit fanden 1896 in Athen statt.",
-      "source": "https://olympics.com/ioc/ancient-olympic-games"
     },
     {
       "id": "gw-allgemein-042",
@@ -3982,47 +3523,11 @@
       "source": "https://www.britannica.com/topic/Suez-Canal"
     },
     {
-      "id": "gw-tiergroesse-001",
-      "cat": "Tiere",
-      "q": "Wie hoch kann eine ausgewachsene Giraffe ungefähr in Metern werden?",
-      "a": 5.5,
-      "u": "Meter",
-      "exp": "Giraffen können ungefähr 5,5 Meter hoch werden.",
-      "source": "https://www.britannica.com/animal/giraffe"
-    },
-    {
-      "id": "gw-tiergroesse-002",
-      "cat": "Tiere",
-      "q": "Wie schwer kann ein ausgewachsener Afrikanischer Elefant ungefähr in Kilogramm werden?",
-      "a": 6000,
-      "u": "Kilogramm",
-      "exp": "Große Afrikanische Elefantenbullen können ungefähr 6.000 Kilogramm wiegen.",
-      "source": "https://www.britannica.com/animal/African-elephant"
-    },
-    {
-      "id": "gw-tiergroesse-003",
-      "cat": "Tiere",
-      "q": "Wie lang kann ein Blauwal ungefähr in Metern werden?",
-      "a": 30,
-      "u": "Meter",
-      "exp": "Blauwale können ungefähr 30 Meter lang werden.",
-      "source": "https://www.britannica.com/animal/blue-whale"
-    },
-    {
-      "id": "gw-tiergroesse-004",
-      "cat": "Tiere",
-      "q": "Wie schwer kann ein Blauwal ungefähr in Tonnen werden?",
-      "a": 150,
-      "u": "Tonnen",
-      "exp": "Ein großer Blauwal kann ungefähr 150 Tonnen wiegen.",
-      "source": "https://www.britannica.com/animal/blue-whale"
-    },
-    {
       "id": "gw-tiergroesse-005",
       "cat": "Tiere",
       "q": "Wie hoch ist ein ausgewachsener Kaiserpinguin ungefähr in Zentimetern?",
       "a": 115,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Kaiserpinguine erreichen ungefähr 115 Zentimeter Körperhöhe.",
       "source": "https://www.britannica.com/animal/emperor-penguin"
     },
@@ -4031,7 +3536,7 @@
       "cat": "Tiere",
       "q": "Wie groß ist die Flügelspannweite eines Wanderalbatros ungefähr in Metern?",
       "a": 3.5,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Der Wanderalbatros erreicht eine Flügelspannweite von ungefähr 3,5 Metern.",
       "source": "https://www.britannica.com/animal/albatross"
     },
@@ -4040,7 +3545,7 @@
       "cat": "Tiere",
       "q": "Wie lang kann ein ausgewachsenes Salzwasserkrokodil ungefähr in Metern werden?",
       "a": 6,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Sehr große Salzwasserkrokodile können ungefähr 6 Meter lang werden.",
       "source": "https://www.britannica.com/animal/estuarine-crocodile"
     },
@@ -4058,7 +3563,7 @@
       "cat": "Tiere",
       "q": "Wie hoch ist ein ausgewachsener Rothirsch ungefähr an der Schulter in Zentimetern?",
       "a": 150,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Ein großer Rothirsch erreicht ungefähr 150 Zentimeter Schulterhöhe.",
       "source": "https://www.britannica.com/animal/red-deer"
     },
@@ -4067,7 +3572,7 @@
       "cat": "Tiere",
       "q": "Wie lang kann ein ausgewachsener Löwe ohne Schwanz ungefähr in Metern werden?",
       "a": 2.5,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Ein großer männlicher Löwe kann ohne Schwanz ungefähr 2,5 Meter lang werden.",
       "source": "https://www.britannica.com/animal/lion"
     },
@@ -4085,7 +3590,7 @@
       "cat": "Tiere",
       "q": "Wie groß ist ein ausgewachsener Schimpanse ungefähr in Zentimetern, wenn er aufrecht steht?",
       "a": 130,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Ein ausgewachsener Schimpanse erreicht aufrecht ungefähr 130 Zentimeter Körperhöhe.",
       "source": "https://www.britannica.com/animal/chimpanzee"
     },
@@ -4094,7 +3599,7 @@
       "cat": "Tiere",
       "q": "Wie lang kann ein ausgewachsenes Flusspferd ungefähr in Metern werden?",
       "a": 5,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Ein großes Flusspferd kann ungefähr 5 Meter lang werden.",
       "source": "https://www.britannica.com/animal/hippopotamus-mammal"
     },
@@ -4112,7 +3617,7 @@
       "cat": "Tiere",
       "q": "Wie hoch ist ein ausgewachsenes Zebra ungefähr an der Schulter in Zentimetern?",
       "a": 140,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Ein Steppenzebra erreicht ungefähr 140 Zentimeter Schulterhöhe.",
       "source": "https://www.britannica.com/animal/zebra"
     },
@@ -4130,7 +3635,7 @@
       "cat": "Tiere",
       "q": "Wie lang kann ein ausgewachsener Elch ungefähr in Metern werden?",
       "a": 3,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Ein großer Elch kann ungefähr 3 Meter Körperlänge erreichen.",
       "source": "https://www.britannica.com/animal/moose"
     },
@@ -4139,7 +3644,7 @@
       "cat": "Tiere",
       "q": "Wie hoch kann ein ausgewachsener Strauß ungefähr in Metern werden?",
       "a": 2.7,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Ein männlicher Strauß kann ungefähr 2,7 Meter hoch werden.",
       "source": "https://www.britannica.com/animal/ostrich"
     },
@@ -4157,7 +3662,7 @@
       "cat": "Tiere",
       "q": "Wie lang kann eine ausgewachsene Anakonda ungefähr in Metern werden?",
       "a": 6,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Große Grüne Anakondas können ungefähr 6 Meter lang werden.",
       "source": "https://www.britannica.com/animal/anaconda"
     },
@@ -4166,7 +3671,7 @@
       "cat": "Tiere",
       "q": "Wie lang kann ein ausgewachsener Netzpython ungefähr in Metern werden?",
       "a": 7,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Sehr große Netzpythons können ungefähr 7 Meter lang werden.",
       "source": "https://www.britannica.com/animal/reticulated-python"
     },
@@ -4175,7 +3680,7 @@
       "cat": "Tiere",
       "q": "Wie lang kann ein ausgewachsener Komodowaran ungefähr in Metern werden?",
       "a": 3,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Ein großer Komodowaran kann ungefähr 3 Meter lang werden.",
       "source": "https://www.britannica.com/animal/Komodo-dragon"
     },
@@ -4191,9 +3696,9 @@
     {
       "id": "gw-tiergroesse-024",
       "cat": "Tiere",
-      "q": "Wie lang kann ein ausgewachsener Weiße Hai ungefähr in Metern werden?",
+      "q": "Wie lang kann ein ausgewachsener Weißer Hai ungefähr in Metern werden?",
       "a": 6,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Große Weiße Haie können ungefähr 6 Meter lang werden.",
       "source": "https://www.britannica.com/animal/white-shark"
     },
@@ -4202,7 +3707,7 @@
       "cat": "Tiere",
       "q": "Wie lang kann ein ausgewachsener Orca ungefähr in Metern werden?",
       "a": 9,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Männliche Orcas können ungefähr 9 Meter lang werden.",
       "source": "https://www.britannica.com/animal/killer-whale"
     },
@@ -4220,7 +3725,7 @@
       "cat": "Tiere",
       "q": "Wie lang kann ein ausgewachsener Riesenkalmar ungefähr in Metern werden?",
       "a": 13,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Sehr große Riesenkalmare können einschließlich der Fangarme ungefähr 13 Meter lang sein.",
       "source": "https://www.britannica.com/animal/giant-squid"
     },
@@ -4229,7 +3734,7 @@
       "cat": "Tiere",
       "q": "Wie groß ist die Flügelspannweite eines Steinadlers ungefähr in Metern?",
       "a": 2.2,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Ein Steinadler erreicht ungefähr 2,2 Meter Flügelspannweite.",
       "source": "https://www.britannica.com/animal/golden-eagle"
     },
@@ -4238,7 +3743,7 @@
       "cat": "Tiere",
       "q": "Wie groß ist die Flügelspannweite eines Wanderfalken ungefähr in Zentimetern?",
       "a": 110,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Ein Wanderfalke erreicht ungefähr 110 Zentimeter Flügelspannweite.",
       "source": "https://www.britannica.com/animal/peregrine-falcon"
     },
@@ -4247,7 +3752,7 @@
       "cat": "Tiere",
       "q": "Wie hoch kann ein ausgewachsener Flamingo ungefähr in Zentimetern werden?",
       "a": 150,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Große Flamingoarten können ungefähr 150 Zentimeter hoch werden.",
       "source": "https://www.britannica.com/animal/flamingo"
     },
@@ -4265,7 +3770,7 @@
       "cat": "Tiere",
       "q": "Wie hoch ist eine ausgewachsene Hauskatze ungefähr an der Schulter in Zentimetern?",
       "a": 25,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Eine durchschnittliche Hauskatze ist ungefähr 25 Zentimeter hoch an der Schulter.",
       "source": "https://www.britannica.com/animal/cat"
     },
@@ -4274,7 +3779,7 @@
       "cat": "Tiere",
       "q": "Wie lang kann ein ausgewachsener Maine-Coon-Kater einschließlich Schwanz ungefähr in Zentimetern werden?",
       "a": 100,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Große Maine-Coon-Kater können einschließlich Schwanz ungefähr 100 Zentimeter lang werden.",
       "source": "https://www.britannica.com/animal/cat"
     },
@@ -4292,7 +3797,7 @@
       "cat": "Tiere",
       "q": "Wie hoch ist ein ausgewachsener Deutscher Schäferhund ungefähr an der Schulter in Zentimetern?",
       "a": 65,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Ein großer Deutscher Schäferhund erreicht ungefähr 65 Zentimeter Schulterhöhe.",
       "source": "https://www.britannica.com/animal/dog"
     },
@@ -4310,7 +3815,7 @@
       "cat": "Tiere",
       "q": "Wie lang kann ein ausgewachsenes Meerschweinchen ungefähr in Zentimetern werden?",
       "a": 30,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Ein ausgewachsenes Meerschweinchen wird ungefähr 30 Zentimeter lang.",
       "source": "https://www.britannica.com/animal/guinea-pig"
     },
@@ -4319,7 +3824,7 @@
       "cat": "Tiere",
       "q": "Wie lang kann ein ausgewachsener Europäischer Dachs ungefähr in Zentimetern werden?",
       "a": 90,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Ein großer Europäischer Dachs kann ungefähr 90 Zentimeter Körperlänge erreichen.",
       "source": "https://www.britannica.com/animal/badger"
     },
@@ -4337,7 +3842,7 @@
       "cat": "Tiere",
       "q": "Wie lang kann ein ausgewachsener Biber ungefähr in Zentimetern werden, ohne den Schwanz?",
       "a": 100,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Ein großer Biber kann ohne Schwanz ungefähr 100 Zentimeter Körperlänge erreichen.",
       "source": "https://www.britannica.com/animal/beaver"
     },
@@ -4355,7 +3860,7 @@
       "cat": "Tiere",
       "q": "Wie hoch kann ein ausgewachsenes Alpaka ungefähr in Zentimetern an der Schulter werden?",
       "a": 100,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Ein Alpaka erreicht ungefähr 100 Zentimeter Schulterhöhe.",
       "source": "https://www.britannica.com/animal/alpaca"
     },
@@ -4373,7 +3878,7 @@
       "cat": "Tiere",
       "q": "Wie hoch kann ein ausgewachsenes Rentier ungefähr in Zentimetern an der Schulter werden?",
       "a": 120,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Ein großes Rentier erreicht ungefähr 120 Zentimeter Schulterhöhe.",
       "source": "https://www.britannica.com/animal/reindeer"
     },
@@ -4391,7 +3896,7 @@
       "cat": "Tiere",
       "q": "Wie hoch ist ein ausgewachsenes Shetlandpony ungefähr an der Schulter in Zentimetern?",
       "a": 100,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Ein Shetlandpony ist typischerweise ungefähr 100 Zentimeter hoch an der Schulter.",
       "source": "https://www.britannica.com/animal/pony"
     },
@@ -4400,16 +3905,16 @@
       "cat": "Tiere",
       "q": "Wie groß ist die Flügelspannweite eines Seeadlers ungefähr in Metern?",
       "a": 2.4,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Ein Seeadler kann ungefähr 2,4 Meter Flügelspannweite erreichen.",
       "source": "https://www.britannica.com/animal/sea-eagle"
     },
     {
       "id": "gw-tiergroesse-048",
       "cat": "Tiere",
-      "q": "Wie lang kann ein ausgewachsener Riesengürteltier ungefähr in Metern werden?",
+      "q": "Wie lang kann ein ausgewachsenes Riesengürteltier ungefähr in Metern werden?",
       "a": 1.5,
-      "u": "Metern",
+      "u": "Meter",
       "exp": "Ein Riesengürteltier kann einschließlich Schwanz ungefähr 1,5 Meter lang werden.",
       "source": "https://www.britannica.com/animal/armadillo"
     },
@@ -4427,7 +3932,7 @@
       "cat": "Tiere",
       "q": "Wie groß ist ein ausgewachsener Koala ungefähr in Zentimetern?",
       "a": 80,
-      "u": "Zentimetern",
+      "u": "Zentimeter",
       "exp": "Ein großer Koala erreicht ungefähr 80 Zentimeter Körperlänge.",
       "source": "https://www.britannica.com/animal/koala"
     }

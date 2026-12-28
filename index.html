@@ -5950,9 +5950,9 @@
           WordfinityGame.submitGuess(text, chatUser, {source:'chat'});
         } else if (screen === 'wordchaos' && /^\p{L}+$/u.test(String(text||'').trim()) && !String(text||'').trim().startsWith('!')) {
           WordChaosGame.handleChat(chatUser, text);
-        } else if (screen === 'guesswhat' && /^-?\d+(?:[.,]\d+)?$/.test(text)) {
+        } else if (screen === 'guesswhat' && /^-?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:[.,]\d+)?$/.test(text)) {
           // GUESSWHAT verwendet den internen Spielcode "guesswhat" und nimmt Zahlenschätzungen an.
-          PriceIsRightGame.submitChatGuess(Number(text.replace(',', '.')), chatUser);
+          PriceIsRightGame.submitChatGuess(PriceIsRightGame.parseNumber(text), chatUser);
         } else if (screen === 'hangmann' && String(text||'').trim()) {
           // HANGMAN: Unicode-Buchstaben (einschließlich ẞ) als Einzelbuchstaben,
           // vollständige Kommentare als Lösungsversuch behandeln.
@@ -7737,12 +7737,18 @@
         },100);
       },
 
+      // "17.000" zählt als Tausenderpunkt, wenn die Lösung 1000 oder größer ist; sonst als Komma.
+      parseNumber(input) {
+        let text = String(input || '').trim();
+        if (Math.abs(Number(this.currentQuestion?.a)) >= 1000 && /^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(text)) text = text.replace(/\./g, '');
+        return parseFloat(text.replace(',', '.'));
+      },
       async init() {
         if (this.initialized) return;
         this.initialized = true;
         document.getElementById('pir-submit').onclick = () => {
           if(PauseController.paused)return;
-          const val = parseFloat(document.getElementById('pir-input').value);
+          const val = this.parseNumber(document.getElementById('pir-input').value);
           if (!isNaN(val) && this.submitStreamerGuess(val)) {
             document.getElementById('pir-input').value = '';
           }
