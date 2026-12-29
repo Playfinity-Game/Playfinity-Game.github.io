@@ -3436,7 +3436,15 @@
     }
     function updateCell(r,c){const el=$('mx-cell-'+r+'-'+c);if(el){el.textContent=grid[r][c];el.classList.toggle('filled',!!grid[r][c]);}}
     function normalizeGuess(s){
-     return String(s||'').replace(/\s+/g,'').replace(/[x×]/gi,'*').replace(/[:÷]/g,'/');
+     const raw=String(s||'').replace(/\s+/g,'').replace(/[x×]/gi,'*').replace(/[:÷]/g,'/');
+     if(raw.length===8)return raw;
+     const parts=raw.split('=');
+     if(parts.length!==2||!parts[0]||!/^\d+$/.test(parts[1]))return raw;
+     const left=parts[0].replace(/\d+/g,n=>n.padStart(2,'0'));
+     let right=parts[1];
+     if((left+'='+right).length===7)right=right.padStart(2,'0');
+     const normalized=left+'='+right;
+     return normalized.length===8?normalized:raw;
     }
     function validate(s){
      if(s.length!==8)return 'Bitte gib genau 8 Zeichen ein.';
