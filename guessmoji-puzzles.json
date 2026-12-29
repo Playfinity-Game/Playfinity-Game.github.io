@@ -28,63 +28,7 @@
       "aliases": []
     },
     {
-      "emojis": "🌲 + 🐗",
-      "answer": "Wildschwein",
-      "category": "Tiere & Natur",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🌲 + 🐱",
-      "answer": "Wildkatze",
-      "category": "Tiere & Natur",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🌲 + 🦆",
-      "answer": "Wildente",
-      "category": "Tiere & Natur",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🌲 + 🦢",
-      "answer": "Wildgans",
-      "category": "Tiere & Natur",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🌲 + 🐴",
-      "answer": "Wildpferd",
-      "category": "Tiere & Natur",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🌲 + 🐝",
-      "answer": "Wildbiene",
-      "category": "Tiere & Natur",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🌲 + 🌹",
-      "answer": "Wildrose",
-      "category": "Tiere & Natur",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🌲 + 🍒",
-      "answer": "Wildkirsche",
-      "category": "Tiere & Natur",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🪵 + 🐭",
+      "emojis": "🌲 + 🐭",
       "answer": "Waldmaus",
       "category": "Tiere & Natur",
       "difficulty": "normal",
@@ -238,13 +182,6 @@
       "aliases": []
     },
     {
-      "emojis": "👑 + 🐟",
-      "answer": "Königslachs",
-      "category": "Tiere & Natur",
-      "difficulty": "schwer",
-      "aliases": []
-    },
-    {
       "emojis": "👑 + 🌴",
       "answer": "Königspalme",
       "category": "Tiere & Natur",
@@ -280,45 +217,10 @@
       "aliases": []
     },
     {
-      "emojis": "🐅 + 🕷️",
-      "answer": "Tigerspinne",
-      "category": "Tiere & Natur",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
-      "emojis": "🐅 + 🐟",
-      "answer": "Tigerfisch",
-      "category": "Tiere & Natur",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
-      "emojis": "🐅 + 🦎",
-      "answer": "Tigergecko",
-      "category": "Tiere & Natur",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
-      "emojis": "🦓 + 🦈",
-      "answer": "Zebrahai",
-      "category": "Tiere & Natur",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
       "emojis": "🦓 + 🐟",
       "answer": "Zebrafisch",
       "category": "Tiere & Natur",
       "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🦓 + 🐦",
-      "answer": "Zebrafink",
-      "category": "Tiere & Natur",
-      "difficulty": "extrem",
       "aliases": []
     },
     {
@@ -350,13 +252,6 @@
       "aliases": []
     },
     {
-      "emojis": "🐘 + 🦤",
-      "answer": "Elefantenvogel",
-      "category": "Tiere & Natur",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
       "emojis": "🐘 + 🐢",
       "answer": "Elefantenschildkröte",
       "category": "Tiere & Natur",
@@ -368,13 +263,6 @@
       "answer": "Elefantenspitzmaus",
       "category": "Tiere & Natur",
       "difficulty": "extrem",
-      "aliases": []
-    },
-    {
-      "emojis": "🐘 + 🪲",
-      "answer": "Elefantenkäfer",
-      "category": "Tiere & Natur",
-      "difficulty": "schwer",
       "aliases": []
     },
     {
@@ -399,13 +287,6 @@
       "aliases": []
     },
     {
-      "emojis": "🐕 + 🦈",
-      "answer": "Hundshai",
-      "category": "Tiere & Natur",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
       "emojis": "🐎 + 🪰",
       "answer": "Pferdebremse",
       "category": "Tiere & Natur",
@@ -423,13 +304,6 @@
       "emojis": "🍎 + 🧃",
       "answer": "Apfelsaft",
       "category": "Essen & Trinken",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🍎 + 🌳",
-      "answer": "Apfelbaum",
-      "category": "Tiere & Natur",
       "difficulty": "normal",
       "aliases": []
     },
@@ -1197,14 +1071,14 @@
       "aliases": []
     },
     {
-      "emojis": "🧹 + 🗑️",
+      "emojis": "🗑️ + 🪣",
       "answer": "Mülleimer",
       "category": "Alltag & Gegenstände",
       "difficulty": "normal",
       "aliases": []
     },
     {
-      "emojis": "🧹 + 🛍️",
+      "emojis": "🗑️ + 🛍️",
       "answer": "Müllbeutel",
       "category": "Alltag & Gegenstände",
       "difficulty": "normal",
@@ -1330,13 +1204,6 @@
       "aliases": []
     },
     {
-      "emojis": "📷 + ⚙️",
-      "answer": "Fotoapparat",
-      "category": "Alltag & Gegenstände",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
       "emojis": "📸 + 📔",
       "answer": "Fotoalbum",
       "category": "Alltag & Gegenstände",
@@ -1346,13 +1213,6 @@
     {
       "emojis": "🖼️ + 🪵",
       "answer": "Bilderrahmen",
-      "category": "Alltag & Gegenstände",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🕯️ + 🪑",
-      "answer": "Kerzenständer",
       "category": "Alltag & Gegenstände",
       "difficulty": "normal",
       "aliases": []
@@ -1430,13 +1290,6 @@
     {
       "emojis": "🔥 + 🚨",
       "answer": "Feuermelder",
-      "category": "Alltag & Gegenstände",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🔥 + 🪵",
-      "answer": "Feuerholz",
       "category": "Alltag & Gegenstände",
       "difficulty": "normal",
       "aliases": []
@@ -1660,13 +1513,6 @@
       "aliases": []
     },
     {
-      "emojis": "🐖 + 🏰",
-      "answer": "Hamburg",
-      "category": "Länder & Orte",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
       "emojis": "🍎 + 🗽",
       "answer": "New York",
       "category": "Länder & Orte",
@@ -1816,13 +1662,6 @@
     {
       "emojis": "🎶 + 🏠",
       "answer": "Opernhaus",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "📖 + 🏠",
-      "answer": "Verlagshaus",
       "category": "Länder & Orte",
       "difficulty": "normal",
       "aliases": []
@@ -2172,13 +2011,6 @@
       "aliases": []
     },
     {
-      "emojis": "🌌 + 🚀",
-      "answer": "Starfield",
-      "category": "Games",
-      "difficulty": "schwer",
-      "aliases": []
-    },
-    {
       "emojis": "🦾 + 🌃",
       "answer": "Cyberpunk 2077",
       "category": "Games",
@@ -2209,13 +2041,6 @@
       "aliases": [
         "The Sims"
       ]
-    },
-    {
-      "emojis": "🎢 + 🎡",
-      "answer": "RollerCoaster Tycoon",
-      "category": "Games",
-      "difficulty": "schwer",
-      "aliases": []
     },
     {
       "emojis": "🏙️ + 🏗️",
@@ -2431,15 +2256,6 @@
       "category": "Games",
       "difficulty": "normal",
       "aliases": []
-    },
-    {
-      "emojis": "🌾 + 🚜",
-      "answer": "LandwirtschaftsSimulator",
-      "category": "Games",
-      "difficulty": "schwer",
-      "aliases": [
-        "LS"
-      ]
     },
     {
       "emojis": "🚛 + 🛣️",
@@ -2889,13 +2705,6 @@
       "aliases": []
     },
     {
-      "emojis": "🏗️ + 🚛",
-      "answer": "Betonmischer",
-      "category": "Fahrzeuge",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
       "emojis": "🚗 + 🏗️",
       "answer": "Autokran",
       "category": "Fahrzeuge",
@@ -3306,13 +3115,6 @@
     {
       "emojis": "🎡 + 🎟️",
       "answer": "Riesenrad",
-      "category": "Sport & Freizeit",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🎬 + 🏠",
-      "answer": "Kinoabend",
       "category": "Sport & Freizeit",
       "difficulty": "normal",
       "aliases": []
@@ -3874,13 +3676,6 @@
       "aliases": []
     },
     {
-      "emojis": "❄️ + 👸",
-      "answer": "Die Schneekönigin",
-      "category": "Märchen & Figuren",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
       "emojis": "🐀 + 🪈",
       "answer": "Der Rattenfänger von Hameln",
       "category": "Märchen & Figuren",
@@ -4220,7 +4015,7 @@
       "aliases": []
     },
     {
-      "emojis": "🌲 + 📅",
+      "emojis": "🟢 + 📅",
       "answer": "Green Day",
       "category": "Bands & Künstler",
       "difficulty": "schwer",
@@ -4282,34 +4077,6 @@
       "answer": "Black Eyed Peas",
       "category": "Bands & Künstler",
       "difficulty": "schwer",
-      "aliases": []
-    },
-    {
-      "emojis": "🤖 + 🪖",
-      "answer": "Daft Punk",
-      "category": "Bands & Künstler",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
-      "emojis": "🐺 + 👩 + 👶",
-      "answer": "Wolfmother",
-      "category": "Bands & Künstler",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
-      "emojis": "🌊 + 🎨 + 🎬",
-      "answer": "Ocean Colour Scene",
-      "category": "Bands & Künstler",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
-      "emojis": "🦊 + 🚢",
-      "answer": "Fleet Foxes",
-      "category": "Bands & Künstler",
-      "difficulty": "extrem",
       "aliases": []
     },
     {
@@ -4526,6 +4293,443 @@
       "aliases": [
         "Sugar, Sugar"
       ]
+    },
+    {
+      "emojis": "🌊 + 🐴",
+      "answer": "Seepferdchen",
+      "category": "Tiere & Natur",
+      "difficulty": "normal",
+      "aliases": [
+        "Seepferd"
+      ]
+    },
+    {
+      "emojis": "🌊 + ⭐",
+      "answer": "Seestern",
+      "category": "Tiere & Natur",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🌊 + 🐶",
+      "answer": "Seehund",
+      "category": "Tiere & Natur",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🌊 + 🦁",
+      "answer": "Seelöwe",
+      "category": "Tiere & Natur",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🌊 + 🦔",
+      "answer": "Seeigel",
+      "category": "Tiere & Natur",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "💡 + 🪱",
+      "answer": "Glühwürmchen",
+      "category": "Tiere & Natur",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "📚 + 🪱",
+      "answer": "Bücherwurm",
+      "category": "Tiere & Natur",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🏠 + 👞",
+      "answer": "Hausschuh",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": [
+        "Pantoffel"
+      ]
+    },
+    {
+      "emojis": "🏠 + 🚪",
+      "answer": "Haustür",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🏠 + 🔑",
+      "answer": "Hausschlüssel",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "☀️ + 👓",
+      "answer": "Sonnenbrille",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "☀️ + ☂️",
+      "answer": "Sonnenschirm",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "☀️ + 👒",
+      "answer": "Sonnenhut",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "☀️ + 🧴",
+      "answer": "Sonnencreme",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "☀️ + ⌚",
+      "answer": "Sonnenuhr",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "schwer",
+      "aliases": []
+    },
+    {
+      "emojis": "🌧️ + ☂️",
+      "answer": "Regenschirm",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": [
+        "Schirm"
+      ]
+    },
+    {
+      "emojis": "🌧️ + 🧥",
+      "answer": "Regenjacke",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "💪 + ⌚",
+      "answer": "Armbanduhr",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "schwer",
+      "aliases": []
+    },
+    {
+      "emojis": "🏖️ + ⏳",
+      "answer": "Sanduhr",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "👝 + 🔦",
+      "answer": "Taschenlampe",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "📖 + 👓",
+      "answer": "Lesebrille",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🎵 + 📖",
+      "answer": "Notenbuch",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🍝 + 🥣",
+      "answer": "Nudelsuppe",
+      "category": "Essen & Trinken",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🍯 + 🍈",
+      "answer": "Honigmelone",
+      "category": "Essen & Trinken",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🧊 + 🎲",
+      "answer": "Eiswürfel",
+      "category": "Essen & Trinken",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🧈 + 🍪",
+      "answer": "Butterkeks",
+      "category": "Essen & Trinken",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🌸 + 🥬",
+      "answer": "Blumenkohl",
+      "category": "Essen & Trinken",
+      "difficulty": "schwer",
+      "aliases": []
+    },
+    {
+      "emojis": "🍪 + 🏠",
+      "answer": "Lebkuchenhaus",
+      "category": "Essen & Trinken",
+      "difficulty": "schwer",
+      "aliases": [
+        "Knusperhaus"
+      ]
+    },
+    {
+      "emojis": "🌧️ + 🏹",
+      "answer": "Regenbogen",
+      "category": "Natur & Wetter",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "☀️ + 🌼",
+      "answer": "Sonnenblume",
+      "category": "Natur & Wetter",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "☀️ + ⬆️",
+      "answer": "Sonnenaufgang",
+      "category": "Natur & Wetter",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "☀️ + ⬇️",
+      "answer": "Sonnenuntergang",
+      "category": "Natur & Wetter",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "❄️ + ⚽",
+      "answer": "Schneeball",
+      "category": "Natur & Wetter",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "⚡ + ☁️",
+      "answer": "Gewitterwolke",
+      "category": "Natur & Wetter",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "⚡ + 💡",
+      "answer": "Blitzlicht",
+      "category": "Natur & Wetter",
+      "difficulty": "schwer",
+      "aliases": []
+    },
+    {
+      "emojis": "🦁 + 🦷",
+      "answer": "Löwenzahn",
+      "category": "Natur & Wetter",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "❤️ + ✉️",
+      "answer": "Liebesbrief",
+      "category": "Liebe & Gefühle",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "❤️ + 😢",
+      "answer": "Liebeskummer",
+      "category": "Liebe & Gefühle",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "❤️ + 🎵",
+      "answer": "Liebeslied",
+      "category": "Liebe & Gefühle",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "❤️ + 🤕",
+      "answer": "Herzschmerz",
+      "category": "Liebe & Gefühle",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "😄 + 😢",
+      "answer": "Freudentränen",
+      "category": "Liebe & Gefühle",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "💒 + 💍",
+      "answer": "Ehering",
+      "category": "Liebe & Gefühle",
+      "difficulty": "normal",
+      "aliases": [
+        "Trauring"
+      ]
+    },
+    {
+      "emojis": "👰 + 🎂",
+      "answer": "Hochzeitstorte",
+      "category": "Liebe & Gefühle",
+      "difficulty": "normal",
+      "aliases": [
+        "Hochzeitskuchen"
+      ]
+    },
+    {
+      "emojis": "💒 + ✈️",
+      "answer": "Flitterwochen",
+      "category": "Liebe & Gefühle",
+      "difficulty": "schwer",
+      "aliases": [
+        "Hochzeitsreise"
+      ]
+    },
+    {
+      "emojis": "✋ + ⚽",
+      "answer": "Handball",
+      "category": "Sport & Freizeit",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🧺 + ⚽",
+      "answer": "Basketball",
+      "category": "Sport & Freizeit",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "💧 + ⚽",
+      "answer": "Wasserball",
+      "category": "Sport & Freizeit",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🪶 + ⚽",
+      "answer": "Federball",
+      "category": "Sport & Freizeit",
+      "difficulty": "normal",
+      "aliases": [
+        "Badminton"
+      ]
+    },
+    {
+      "emojis": "❄️ + ⚽ + ⚔️",
+      "answer": "Schneeballschlacht",
+      "category": "Sport & Freizeit",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🪢 + 🤸",
+      "answer": "Seilspringen",
+      "category": "Sport & Freizeit",
+      "difficulty": "schwer",
+      "aliases": []
+    },
+    {
+      "emojis": "💤 + 🏰",
+      "answer": "Traumschloss",
+      "category": "Märchen & Figuren",
+      "difficulty": "schwer",
+      "aliases": [
+        "Luftschloss"
+      ]
+    },
+    {
+      "emojis": "🦷 + 🧚",
+      "answer": "Zahnfee",
+      "category": "Märchen & Figuren",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "💰 + 🧰",
+      "answer": "Schatzkiste",
+      "category": "Märchen & Figuren",
+      "difficulty": "normal",
+      "aliases": [
+        "Schatztruhe"
+      ]
+    },
+    {
+      "emojis": "🇫🇷 + 🗼",
+      "answer": "Eiffelturm",
+      "category": "Berühmte Bauwerke",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🐫 + 🔺",
+      "answer": "Pyramiden von Gizeh",
+      "category": "Berühmte Bauwerke",
+      "difficulty": "normal",
+      "aliases": [
+        "Pyramiden"
+      ]
+    },
+    {
+      "emojis": "🇨🇳 + 🧱",
+      "answer": "Chinesische Mauer",
+      "category": "Berühmte Bauwerke",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🇮🇹 + 🏟️",
+      "answer": "Kolosseum",
+      "category": "Berühmte Bauwerke",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "📐 + 🗼",
+      "answer": "Schiefer Turm von Pisa",
+      "category": "Berühmte Bauwerke",
+      "difficulty": "schwer",
+      "aliases": [
+        "Turm von Pisa"
+      ]
+    },
+    {
+      "emojis": "🇬🇧 + 🌉",
+      "answer": "Tower Bridge",
+      "category": "Berühmte Bauwerke",
+      "difficulty": "normal",
+      "aliases": []
     }
   ]
 }
