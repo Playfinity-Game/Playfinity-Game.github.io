@@ -4652,15 +4652,7 @@
       "category": "Freizeit"
     },
     {
-      "word": "Anzug",
-      "category": "Freizeit"
-    },
-    {
       "word": "Badehose",
-      "category": "Freizeit"
-    },
-    {
-      "word": "Badezimmer",
       "category": "Freizeit"
     },
     {
@@ -4685,10 +4677,6 @@
     },
     {
       "word": "Brettspiel",
-      "category": "Freizeit"
-    },
-    {
-      "word": "Brille",
       "category": "Freizeit"
     },
     {
@@ -4725,10 +4713,6 @@
     },
     {
       "word": "Hobby",
-      "category": "Freizeit"
-    },
-    {
-      "word": "Jacke",
       "category": "Freizeit"
     },
     {
@@ -4805,10 +4789,6 @@
     },
     {
       "word": "Schlitten",
-      "category": "Freizeit"
-    },
-    {
-      "word": "Schlafanzug",
       "category": "Freizeit"
     },
     {
@@ -7744,11 +7724,11 @@
       "category": "Freizeit"
     },
     {
-      "word": "Fussballturnier",
+      "word": "Fußballturnier",
       "category": "Freizeit"
     },
     {
-      "word": "Fussballplatz",
+      "word": "Fußballplatz",
       "category": "Freizeit"
     },
     {
@@ -10260,10 +10240,6 @@
       "category": "Tiere"
     },
     {
-      "word": "Affenbrotbaum",
-      "category": "Tiere"
-    },
-    {
       "word": "Affenpinscher",
       "category": "Tiere"
     },
@@ -10509,10 +10485,6 @@
     },
     {
       "word": "Kiefernspinner",
-      "category": "Tiere"
-    },
-    {
-      "word": "Kieselalge",
       "category": "Tiere"
     },
     {
@@ -12436,10 +12408,6 @@
       "category": "Dinge im Haushalt"
     },
     {
-      "word": "Küchenarmatur",
-      "category": "Dinge im Haushalt"
-    },
-    {
       "word": "Küchenbank",
       "category": "Dinge im Haushalt"
     },
@@ -12481,10 +12449,6 @@
     },
     {
       "word": "Küchensieb",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchentimer",
       "category": "Dinge im Haushalt"
     },
     {
@@ -17248,7 +17212,7 @@
       "category": "Berufe"
     },
     {
-      "word": "Orthopäderin",
+      "word": "Orthopädin",
       "category": "Berufe"
     },
     {
@@ -18088,7 +18052,7 @@
       "category": "Berufe"
     },
     {
-      "word": "Abgeordneterin",
+      "word": "Abgeordnete",
       "category": "Berufe"
     },
     {
@@ -18104,7 +18068,7 @@
       "category": "Berufe"
     },
     {
-      "word": "Landratin",
+      "word": "Landrätin",
       "category": "Berufe"
     },
     {
@@ -18112,7 +18076,7 @@
       "category": "Berufe"
     },
     {
-      "word": "Schöfferin",
+      "word": "Schöffin",
       "category": "Berufe"
     },
     {
@@ -18536,10 +18500,6 @@
       "category": "Sport"
     },
     {
-      "word": "Go",
-      "category": "Sport"
-    },
-    {
       "word": "Dame",
       "category": "Sport"
     },
@@ -18804,7 +18764,7 @@
       "category": "Sport"
     },
     {
-      "word": "Unterwasserfussball",
+      "word": "Unterwasserfußball",
       "category": "Sport"
     },
     {
@@ -20252,10 +20212,6 @@
       "category": "Dinge im Haushalt"
     },
     {
-      "word": "Küchenarbeitsplatte",
-      "category": "Dinge im Haushalt"
-    },
-    {
       "word": "Küchenuhr",
       "category": "Dinge im Haushalt"
     },
@@ -20264,39 +20220,11 @@
       "category": "Dinge im Haushalt"
     },
     {
-      "word": "Küchenhelfer",
-      "category": "Dinge im Haushalt"
-    },
-    {
       "word": "Küchenzange",
       "category": "Dinge im Haushalt"
     },
     {
-      "word": "Küchenmesserblock",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenrollenhalter",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenpapierhalter",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenhaken",
-      "category": "Dinge im Haushalt"
-    },
-    {
       "word": "Küchenlampe",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenthermometer",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenhandschuh",
       "category": "Dinge im Haushalt"
     },
     {
@@ -20305,94 +20233,6 @@
     },
     {
       "word": "Küchenreibe",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenschäler",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenquirl",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenschneebesen",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenstampfer",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenöffner",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenpinsel",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenmatte",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenmühle",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenmixer",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenhobel",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchentoaster",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenreiskocher",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchendampfgarer",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenpürierstab",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenfritteuse",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchendunstabzug",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenherd",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenbackofen",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenbrotkasten",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenspülbecken",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenspülbürste",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Küchenkomposteimer",
       "category": "Dinge im Haushalt"
     },
     {
@@ -20488,34 +20328,6 @@
       "category": "Dinge im Haushalt"
     },
     {
-      "word": "Gartenregentonne",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenwasserhahn",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenschlauchkupplung",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenbrausekopf",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartensprühdüse",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenrasensprenger",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartensprinkler",
-      "category": "Dinge im Haushalt"
-    },
-    {
       "word": "Gartenrechen",
       "category": "Dinge im Haushalt"
     },
@@ -20528,47 +20340,7 @@
       "category": "Dinge im Haushalt"
     },
     {
-      "word": "Gartengrabegabel",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenpflanzkelle",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenunkrautstecher",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenjätehacke",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenastschere",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenheckenschere",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenrosenschere",
-      "category": "Dinge im Haushalt"
-    },
-    {
       "word": "Gartensäge",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenhandsäge",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenlaubbesen",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenlaubbläser",
       "category": "Dinge im Haushalt"
     },
     {
@@ -20576,47 +20348,7 @@
       "category": "Dinge im Haushalt"
     },
     {
-      "word": "Gartenvertikutierer",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenkantenschneider",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartentrimmer",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenkomposter",
-      "category": "Dinge im Haushalt"
-    },
-    {
       "word": "Gartenhochbeet",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenpflanzkübel",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenblumenkasten",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenpflanzkasten",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartensonnenschirm",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenschirmständer",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenmarkise",
       "category": "Dinge im Haushalt"
     },
     {
@@ -20624,99 +20356,7 @@
       "category": "Dinge im Haushalt"
     },
     {
-      "word": "Gartenfeuerschale",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartengrillrost",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartengrillzange",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartengrillbürste",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartengrillbesteck",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartengrillhaube",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenvogelhaus",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartennistkasten",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenvogeltränke",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenhängematte",
-      "category": "Dinge im Haushalt"
-    },
-    {
       "word": "Gartenliegestuhl",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartensonnenliege",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenpoolbürste",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenkescher",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenpoolschlauch",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenpoolpumpe",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenabdeckplane",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenregenmesser",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Gartenthermometer",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fensterbeschlag",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fensterriegel",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fenstersicherung",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fensterstopper",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fensterkeil",
       "category": "Dinge im Haushalt"
     },
     {
@@ -20724,63 +20364,11 @@
       "category": "Dinge im Haushalt"
     },
     {
-      "word": "Fensterdichtungsband",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fensterisolierfolie",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fenstersonnenschutzfolie",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fensterfliegengitter",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fensterinsektenschutz",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fensterrollladen",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fensterjalousie",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fensterplissee",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fenstergardine",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fenstervorhang",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Fensterraffrollo",
-      "category": "Dinge im Haushalt"
-    },
-    {
       "word": "Türgriff",
       "category": "Dinge im Haushalt"
     },
     {
-      "word": "Türdrücker",
-      "category": "Dinge im Haushalt"
-    },
-    {
       "word": "Türschloss",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türschließzylinder",
       "category": "Dinge im Haushalt"
     },
     {
@@ -20800,99 +20388,11 @@
       "category": "Dinge im Haushalt"
     },
     {
-      "word": "Türpuffer",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türkeil",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türdichtung",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türdichtungsband",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türbodendichtung",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türzugluftstopper",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türnamensschild",
-      "category": "Dinge im Haushalt"
-    },
-    {
       "word": "Türklingel",
       "category": "Dinge im Haushalt"
     },
     {
       "word": "Türscharnier",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türangel",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türbeschlag",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türsicherheitskette",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türzusatzschloss",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türriegelverschluss",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türkleiderhaken",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türhandtuchhaken",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türlamellenvorhang",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türfliegengittertür",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türinsektenschutztür",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türkatzenklappe",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türhundeklappe",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türbriefschlitz",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türbriefklappe",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Türfußabstreifer",
       "category": "Dinge im Haushalt"
     },
     {
@@ -20904,18 +20404,6 @@
       "category": "Dinge im Haushalt"
     },
     {
-      "word": "Vorratsbehälter",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsbox",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratscontainer",
-      "category": "Dinge im Haushalt"
-    },
-    {
       "word": "Vorratsschrank",
       "category": "Dinge im Haushalt"
     },
@@ -20924,235 +20412,7 @@
       "category": "Dinge im Haushalt"
     },
     {
-      "word": "Vorratskorb",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratskiste",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratseimer",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsflasche",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratskanister",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsspender",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsdeckel",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsverschluss",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsetikett",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsclip",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsbeutel",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratstüte",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratssack",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsfolie",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsalufolie",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsbrotkasten",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsobstkorb",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsölflasche",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsnudelglas",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratsteedose",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratskeksdose",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Vorratstrichter",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungskiste",
-      "category": "Dinge im Haushalt"
-    },
-    {
       "word": "Aufbewahrungskorb",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsbehälter",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsdose",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsschachtel",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsschublade",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsregal",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsschrank",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungscontainer",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungstasche",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsbeutel",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsmappe",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsordner",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungshülle",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsetui",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungskoffer",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungstruhe",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungskommode",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungssortierbox",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungseinsatz",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsteiler",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsbesteckkasten",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsschmuckbox",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsschuhbox",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungskleiderbox",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsspielzeugkiste",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungswerkzeugkoffer",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungswerkzeugkasten",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungskleinteilebox",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungssichtbox",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsstapelbox",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsfaltbox",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsfaltkorb",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungsvakuumbeutel",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungskleidersack",
-      "category": "Dinge im Haushalt"
-    },
-    {
-      "word": "Aufbewahrungskleiderhülle",
       "category": "Dinge im Haushalt"
     },
     {
@@ -23297,7 +22557,7 @@
       "category": "Filme & Serien"
     },
     {
-      "word": "DerKoenigDerLoewen",
+      "word": "DerKönigDerLöwen",
       "category": "Filme & Serien"
     },
     {
@@ -23313,7 +22573,7 @@
       "category": "Filme & Serien"
     },
     {
-      "word": "ZurueckInDieZukunft",
+      "word": "ZurückInDieZukunft",
       "category": "Filme & Serien"
     },
     {
@@ -23513,7 +22773,7 @@
       "category": "Filme & Serien"
     },
     {
-      "word": "DrachenzaehmenLeichtGemacht",
+      "word": "DrachenzähmenLeichtGemacht",
       "category": "Filme & Serien"
     },
     {
@@ -23701,7 +22961,7 @@
       "category": "Filme & Serien"
     },
     {
-      "word": "FackJuGoehte",
+      "word": "FackJuGöhte",
       "category": "Filme & Serien"
     },
     {
@@ -23750,10 +23010,6 @@
     },
     {
       "word": "DerVorname",
-      "category": "Filme & Serien"
-    },
-    {
-      "word": "ManitouS",
       "category": "Filme & Serien"
     },
     {
@@ -23993,7 +23249,7 @@
       "category": "Filme & Serien"
     },
     {
-      "word": "TürkischFuerAnfaenger",
+      "word": "TürkischFürAnfänger",
       "category": "Filme & Serien"
     },
     {
@@ -24001,7 +23257,7 @@
       "category": "Filme & Serien"
     },
     {
-      "word": "AlarmFuerCobra",
+      "word": "AlarmFürCobra",
       "category": "Filme & Serien"
     },
     {
@@ -24009,7 +23265,7 @@
       "category": "Filme & Serien"
     },
     {
-      "word": "AllesWasZaehlt",
+      "word": "AllesWasZählt",
       "category": "Filme & Serien"
     },
     {
@@ -24117,10 +23373,6 @@
       "category": "Filme & Serien"
     },
     {
-      "word": "SexEducation",
-      "category": "Filme & Serien"
-    },
-    {
       "word": "NeverHaveIEver",
       "category": "Filme & Serien"
     },
@@ -24150,10 +23402,6 @@
     },
     {
       "word": "TheGoodDoctor",
-      "category": "Filme & Serien"
-    },
-    {
-      "word": "ER",
       "category": "Filme & Serien"
     },
     {
@@ -24273,7 +23521,7 @@
       "category": "Filme & Serien"
     },
     {
-      "word": "Thaddaeus",
+      "word": "Thaddäus",
       "category": "Filme & Serien"
     },
     {
@@ -24286,10 +23534,6 @@
     },
     {
       "word": "Minion",
-      "category": "Filme & Serien"
-    },
-    {
-      "word": "Po",
       "category": "Filme & Serien"
     },
     {
@@ -24837,11 +24081,7 @@
       "category": "Gaming"
     },
     {
-      "word": "NBAK",
-      "category": "Gaming"
-    },
-    {
-      "word": "WWEK",
+      "word": "NBA",
       "category": "Gaming"
     },
     {
@@ -25201,7 +24441,7 @@
       "category": "Gaming"
     },
     {
-      "word": "TheLastOfUsPart",
+      "word": "TheLastOfUs",
       "category": "Gaming"
     },
     {
@@ -26494,10 +25734,6 @@
     },
     {
       "word": "Bloodshot",
-      "category": "Superhelden & Schurken"
-    },
-    {
-      "word": "XOMowgli",
       "category": "Superhelden & Schurken"
     },
     {
