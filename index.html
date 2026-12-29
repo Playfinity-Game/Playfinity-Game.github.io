@@ -3436,15 +3436,7 @@
     }
     function updateCell(r,c){const el=$('mx-cell-'+r+'-'+c);if(el){el.textContent=grid[r][c];el.classList.toggle('filled',!!grid[r][c]);}}
     function normalizeGuess(s){
-     const raw=String(s||'').trim().replace(/\s+/g,'');
-     if(raw.length===8)return raw;
-     const parts=raw.split('=');
-     if(parts.length!==2||!parts[0]||!/^\d+$/.test(parts[1]))return raw;
-     const left=parts[0].replace(/\d+/g,n=>n.padStart(2,'0'));
-     let right=parts[1];
-     if((left+'='+right).length===7)right=right.padStart(2,'0');
-     const normalized=left+'='+right;
-     return normalized.length===8?normalized:raw;
+     return String(s||'').replace(/\s+/g,'').replace(/[x×]/gi,'*').replace(/[:÷]/g,'/');
     }
     function validate(s){
      if(s.length!==8)return 'Bitte gib genau 8 Zeichen ein.';
@@ -3498,7 +3490,7 @@
     }
     function handleChat(user,text){
      if(!initialized||finished||PlayfinityRouter.currentScreen!=='mathx')return false;
-     const guess=String(text||'').trim().replace(/\s+/g,'');
+     const guess=normalizeGuess(text);
      if(!/^[0-9+*/=\-]+$/.test(guess))return false;
      return processGuess(guess,user);
     }
@@ -7989,7 +7981,7 @@
       });
       brand.textContent='PLAYFINITY • '+String(game).toUpperCase();
       name.textContent=winner||'Lokaler Spieler';
-      answerNode.textContent=answer?'LÖSUNGSWORT: '+answer:'';
+      answerNode.textContent=answer?(game==='MATH X'?'LÖSUNG: ':'LÖSUNGSWORT: ')+answer:'';
       answerNode.style.display=answer?'block':'none';
       metaNode.textContent=meta||'Runde gewonnen • +3 Punkte';
       helpersNode.innerHTML='';
