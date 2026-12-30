@@ -5909,7 +5909,7 @@
         const screen = PlayfinityRouter.currentScreen;
         // Event-Modus hat Vorrang: jede Chatnachricht wird als Feuerwerksname genutzt.
         // Globale Sondertrigger wie DODO und BLACKY bleiben hier bewusst stumm.
-        if (screen === 'playfinity-event') { if (String(text || '').trim()) window.PlayfinityFeuerwerk?.add(chatUser); return; }
+        if (screen === 'playfinity-event') { if (String(text || '').trim()) window.PlayfinityFeuerwerk?.add(chatUser, text); return; }
         // Elite-Sondereffekte: funktionieren unabhängig vom gerade geöffneten Spiel.
         // Nur im Stream von @elite_1964 werden die reservierten Trigger ausgelöst.
         const eliteCommand = String(text || '').trim().match(/^!?\s*(koala|elite2|elite|albo|pinky|peterle|mel|motte)\s*$/i);
