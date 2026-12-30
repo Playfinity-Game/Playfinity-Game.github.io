@@ -500,7 +500,9 @@ function userSummary(user = {}) {
     ? Number(rawFollowStatus)
     : null;
   return {
-    username: user.uniqueId || user.displayId || user.userId || user.id || null,
+    // Keep the immutable platform ID separate from the changeable TikTok handle.
+    id: user.userId || user.id || null,
+    username: user.uniqueId || user.displayId || null,
     nickname: user.nickname || user.displayName || null,
     followStatus
   };
