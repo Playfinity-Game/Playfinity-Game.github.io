@@ -5906,8 +5906,10 @@
             const storage = document.body.classList.contains('stream-mode') ? sessionStorage : localStorage;
             streamUsername = (storage.getItem('playfinity_tiktok_username_v1') || '').trim().replace(/^@/, '').toLowerCase();
           } catch (_) {}
-          if (streamUsername === 'elite_1964') {
-            const command = eliteCommand[1].toLowerCase();
+          const command = eliteCommand[1].toLowerCase();
+          // !elite ist für beide freigeschalteten Streams aktiv; alle anderen
+          // Elite-Sondereffekte bleiben exklusiv bei @elite_1964.
+          if (streamUsername === 'elite_1964' || (streamUsername === 'blackangel16051983' && command === 'elite')) {
             const actions = {koala:'koalaElite',elite2:'elite2',elite:'elite',albo:'albo',pinky:'pinky',peterle:'peterle',mel:'mel',motte:'motte'};
             // Den Effekt auslösen, aber die Nachricht danach zusätzlich an das aktive
             // Wortspiel weitergeben (z. B. ELITE/PINKY in FIVE-X oder WORDFINITY).
