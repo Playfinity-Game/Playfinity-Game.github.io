@@ -5833,7 +5833,7 @@
             try {
               const msg = JSON.parse(event.data);
               if (msg.event === 'chat' && msg.data) {
-                const user = { id: String(msg.data.uniqueId || msg.data.displayId || msg.data.userId || 'unknown'), username: String(msg.data.uniqueId || msg.data.displayId || ''), platformUserId: String(msg.data.userId || msg.data.id || ''), name: String(msg.data.nickname || msg.data.uniqueId || 'Zuschauer') };
+                const user = { id: String(msg.data.uniqueId || msg.data.displayId || msg.data.userId || 'unknown'), username: String(msg.data.uniqueId || msg.data.displayId || ''), platformUserId: String(msg.data.userId || msg.data.id || ''), platform: 'tiktok', name: String(msg.data.nickname || msg.data.uniqueId || 'Zuschauer') };
                 this.lastUserName = user.name;
                 const text = (msg.data.comment || '').trim();
                 this.routeLiveChat(user, text);
