@@ -5967,6 +5967,9 @@
           }
           return;
         }
+        // Silvester-Event: beide TikTok-Eingänge laufen durch routeLiveChat.
+        // Deshalb werden direkte TikTok-LIVE-Kommentare und Stream-Modus-Kommentare hier erfasst.
+        if (screen === 'playfinity-event') { if (String(text || '').trim()) window.PlayfinityFeuerwerk?.add(chatUser); return; }
         // Eigene Nachrichten des Streamers sind keine Zuschauer-Tipps.
         if (screen === 'guesswhat' && this.isStreamerChatMessage(chatUser)) return;
         if (screen === 'guessmoji' && text.trim()) {
