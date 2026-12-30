@@ -5907,6 +5907,9 @@
         if(chatUser&&typeof chatUser==='object')PlayfinityScores.rememberStreamerIdentity(chatUser,platform);
         if(document.body.classList.contains('stream-mode')){try{window.parent.postMessage({type:'pf-stream-chat-activity'},'https://playfinity-game.github.io')}catch(_){}}
         const screen = PlayfinityRouter.currentScreen;
+        // Event-Modus hat Vorrang: jede Chatnachricht wird als Feuerwerksname genutzt.
+        // Globale Sondertrigger wie DODO und BLACKY bleiben hier bewusst stumm.
+        if (screen === 'playfinity-event') { if (String(text || '').trim()) window.PlayfinityFeuerwerk?.add(chatUser); return; }
         // Elite-Sondereffekte: funktionieren unabhängig vom gerade geöffneten Spiel.
         // Nur im Stream von @elite_1964 werden die reservierten Trigger ausgelöst.
         const eliteCommand = String(text || '').trim().match(/^!?\s*(koala|elite2|elite|albo|pinky|peterle|mel|motte)\s*$/i);
@@ -5967,9 +5970,6 @@
           }
           return;
         }
-        // Silvester-Event: beide TikTok-Eingänge laufen durch routeLiveChat.
-        // Deshalb werden direkte TikTok-LIVE-Kommentare und Stream-Modus-Kommentare hier erfasst.
-        if (screen === 'playfinity-event') { if (String(text || '').trim()) window.PlayfinityFeuerwerk?.add(chatUser); return; }
         // Eigene Nachrichten des Streamers sind keine Zuschauer-Tipps.
         if (screen === 'guesswhat' && this.isStreamerChatMessage(chatUser)) return;
         if (screen === 'guessmoji' && text.trim()) {
