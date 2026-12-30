@@ -8766,5 +8766,101 @@
 </script>
 <link rel="stylesheet" href="/wordchaos-neu.css?v=4">
 <script src="/wordchaos-neu.js?v=2"></script>
+<style id="PLAYFINITY-FIREWORKS-STYLE">
+  #screen-menu { isolation:isolate; }
+  #screen-menu > .pf-menu-fireworks { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; pointer-events:none; z-index:-1; opacity:.8; }
+  #pf-winner-overlay { overflow:hidden; }
+  #pf-winner-overlay > .pf-winner-fireworks { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+  #pf-winner-card { position:relative; z-index:2; }
+</style>
+<script id="PLAYFINITY-FIREWORKS">
+/* Feuerwerk: Gewinnfenster (mit Funken-Schriftzug) und Spieleauswahl */
+(function(){
+  'use strict';
+  const HUES=[[255,196,64],[255,80,140],[70,200,255],[170,120,255],[90,255,170],[255,130,60]];
+  function createShow(overlay,card,isMenu){
+    const canvas=document.createElement('canvas');canvas.className=isMenu?'pf-menu-fireworks':'pf-winner-fireworks';canvas.setAttribute('aria-hidden','true');overlay.insertBefore(canvas,overlay.firstChild);
+    const c=canvas.getContext('2d');if(!c)return;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w=0,h=0,raf=0,last=0,t=0,nextShell=0,textDone=false,textY=100;
+    let rockets=[],sparks=[],letters=[],flashes=[];
+    const sprites=new Map();
+    const rnd=(a,b)=>a+Math.random()*(b-a),pick=()=>HUES[Math.floor(Math.random()*HUES.length)];
+    function sprite(rgb){const key=rgb.join(',');let s=sprites.get(key);if(s)return s;s=document.createElement('canvas');s.width=s.height=32;const g=s.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.18,'rgba('+key+',.95)');r.addColorStop(.45,'rgba('+key+',.28)');r.addColorStop(1,'rgba('+key+',0)');g.fillStyle=r;g.fillRect(0,0,32,32);sprites.set(key,s);return s;}
+    function dot(x,y,size,rgb,alpha){c.globalAlpha=Math.max(0,Math.min(1,alpha));c.drawImage(sprite(rgb),x-size/2,y-size/2,size,size);}
+    function size(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=Math.max(1,r.width);h=Math.max(1,r.height);canvas.width=w*d;canvas.height=h*d;c.setTransform(d,0,0,d,0,0);}
+    function launch(x,y,isText){const start=h+10,dur=isText?.85:rnd(.75,1.05);rockets.push({x0:isText?w/2:x+rnd(-40,40),x1:x,y0:start,y1:y,x,y,age:0,dur,rgb:isText?[255,210,110]:pick(),isText});}
+    function burst(x,y,rgb){
+      const type=['peony','peony','ring','willow','crackle'][Math.floor(Math.random()*5)],power=Math.min(w,620)*rnd(.34,.5)*(isMenu?.8:1),second=pick();
+      const n=type==='ring'?70:type==='willow'?90:150;
+      flashes.push({x,y,rgb,life:1});
+      const tilt=rnd(.3,1),rot=rnd(0,6.28);
+      for(let i=0;i<n;i++){
+        let vx,vy;
+        if(type==='ring'){const a=i/n*6.283,px=Math.cos(a),py=Math.sin(a)*tilt;vx=(px*Math.cos(rot)-py*Math.sin(rot))*power;vy=(px*Math.sin(rot)+py*Math.cos(rot))*power;}
+        else{const z=rnd(-1,1),a=rnd(0,6.283),f=Math.sqrt(1-z*z)*power*(type==='willow'?rnd(.5,.8):rnd(.88,1.04));vx=Math.cos(a)*f;vy=Math.sin(a)*f;}
+        const willow=type==='willow';
+        sparks.push({x,y,px:x,py:y,vx,vy,age:0,life:willow?rnd(2,2.7):rnd(1.1,1.7),drag:willow?1.3:2.1,g:willow?70:55,rgb:willow?[255,188,70]:(i%3===0?second:rgb),size:willow?7:9,twinkle:type==='crackle'||willow});
+      }
+    }
+    function buildText(){
+      const off=document.createElement('canvas'),o=off.getContext('2d',{willReadFrequently:true});
+      const max=Math.min(w*.94,760);let fs=100;o.font='900 100px system-ui,Arial,sans-serif';fs=Math.min(96,100*max/o.measureText('PLAYFINITY').width);
+      off.width=Math.ceil(max+8);off.height=Math.ceil(fs*1.3);o.font='900 '+fs+'px system-ui,Arial,sans-serif';o.textAlign='center';o.textBaseline='middle';o.strokeStyle='#fff';o.lineWidth=Math.max(1,fs*.025);o.fillStyle='#fff';o.fillText('PLAYFINITY',off.width/2,off.height/2);
+      const data=o.getImageData(0,0,off.width,off.height).data,step=Math.max(3,Math.round(fs/17));
+      const left=(w-off.width)/2,top=textY-off.height/2;
+      letters=[];
+      for(let y=0;y<off.height;y+=step)for(let x=0;x<off.width;x+=step){
+        if(data[(y*off.width+x)*4+3]<130)continue;
+        const k=x/off.width,rgb=k<.35?[70,200,255]:k<.65?[190,130,255]:[255,90,170];
+        letters.push({tx:left+x+rnd(-.6,.6),ty:top+y+rnd(-.6,.6),rgb:Math.random()<.16?[255,215,120]:rgb,delay:rnd(0,.22),phase:rnd(0,6.28),dx:rnd(-12,12),fall:rnd(18,60),size:step*rnd(1.9,2.5),ox:w/2,oy:textY,age:0});
+      }
+      flashes.push({x:w/2,y:textY,rgb:[190,130,255],life:1.3});
+    }
+    function frame(now){
+      if(!overlay.classList.contains('active')){stop();return;}
+      const dt=Math.min(.033,(now-last)/1000||.016);last=now;t+=dt;
+      c.globalCompositeOperation='destination-out';c.globalAlpha=1;c.fillStyle='rgba(0,0,0,'+Math.min(1,dt*13)+')';c.fillRect(0,0,w,h);
+      c.globalCompositeOperation='lighter';
+      if(!isMenu&&!textDone&&t>.05){textDone=true;launch(w/2,textY,true);}
+      if(isMenu){if(t>nextShell){launch(w*rnd(.08,.92),rnd(h*.08,h*.6),false);nextShell=t+rnd(.8,1.7);}}else if(t>nextShell&&t<9){const side=Math.random()<.5?rnd(.08,.34):rnd(.66,.92);launch(w*side,rnd(h*.07,h*.3),false);if(Math.random()<.65)launch(w*(1-side),rnd(h*.69,h*.87),false);nextShell=t+rnd(.3,.6);}
+      for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.age+=dt;const k=Math.min(1,r.age/r.dur),e=1-Math.pow(1-k,2.2);r.x=r.x0+(r.x1-r.x0)*e;r.y=r.y0+(r.y1-r.y0)*e;
+        dot(r.x,r.y,11,r.rgb,1);for(let j=0;j<2;j++)sparks.push({x:r.x+rnd(-2,2),y:r.y+rnd(0,8),px:r.x,py:r.y,vx:rnd(-12,12),vy:rnd(20,70),age:0,life:rnd(.2,.5),drag:2,g:40,rgb:[255,190,90],size:5,twinkle:true});
+        if(k>=1){rockets.splice(i,1);if(r.isText)buildText();else burst(r.x,r.y,r.rgb);}}
+      for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.life-=dt*4;if(f.life<=0){flashes.splice(i,1);continue;}dot(f.x,f.y,150*f.life,f.rgb,f.life*.55);}
+      for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.age+=dt;if(p.age>=p.life){sparks.splice(i,1);continue;}
+        const d=Math.exp(-p.drag*dt);p.vx*=d;p.vy=p.vy*d+p.g*dt;p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;
+        const fade=1-Math.pow(p.age/p.life,2),blink=p.twinkle&&p.age>p.life*.5?(Math.random()<.45?0:1.4):1;
+        c.globalAlpha=fade*.55*blink;c.strokeStyle='rgb('+p.rgb.join(',')+')';c.lineWidth=1.6;c.beginPath();c.moveTo(p.px-p.vx*dt*1.5,p.py-p.vy*dt*1.5);c.lineTo(p.x,p.y);c.stroke();
+        dot(p.x,p.y,p.size,p.rgb,fade*blink);}
+      for(let i=letters.length-1;i>=0;i--){const l=letters[i];l.age+=dt;const a=l.age-l.delay;if(a<0)continue;
+        const k=Math.min(1,a/.6),e=1-Math.pow(1-k,3);let x=l.ox+(l.tx-l.ox)*e,y=l.oy+(l.ty-l.oy)*e,alpha=1;
+        if(a>4.6){const f=(a-4.6)/1.6;if(f>=1){letters.splice(i,1);continue;}x+=l.dx*f;y+=l.fall*f*f;alpha=(1-f)*(Math.random()<.35?.15:1.3);}
+        const shimmer=.78+.22*Math.sin(t*7+l.phase);
+        dot(x,y,l.size*(Math.random()<.012?2.6:shimmer+.15),l.rgb,alpha*shimmer);}
+      if(t>7.2&&textDone&&!letters.length&&t<7.3)textDone=false;
+      c.globalAlpha=1;
+      if(!isMenu&&t>11&&!rockets.length&&!sparks.length&&!letters.length){raf=0;c.clearRect(0,0,w,h);return;}
+      raf=requestAnimationFrame(frame);
+    }
+    function stop(){if(raf)cancelAnimationFrame(raf);raf=0;rockets=[];sparks=[];letters=[];flashes=[];c.clearRect(0,0,w,h);}
+    function start(){
+      stop();if(reduced)return;size();
+      if(!isMenu){const top=card.offsetTop;textY=Math.max(44,top>90?top-Math.min(75,top/2):44);canvas.style.zIndex=top>90?'1':'3';}
+      t=0;nextShell=.5;textDone=false;last=performance.now();raf=requestAnimationFrame(frame);
+    }
+    let was=false;
+    new MutationObserver(()=>{const on=overlay.classList.contains('active');if(on===was)return;was=on;on?start():stop();}).observe(overlay,{attributes:true,attributeFilter:['class']});
+    addEventListener('resize',()=>{if(was)size();},{passive:true});
+    if(overlay.classList.contains('active')){was=true;start();}
+  }
+  function init(){
+    const overlay=document.getElementById('pf-winner-overlay'),card=document.getElementById('pf-winner-card'),menu=document.getElementById('screen-menu');
+    if(overlay&&card)createShow(overlay,card,false);
+    if(menu)createShow(menu,null,true);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
