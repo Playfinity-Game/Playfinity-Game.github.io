@@ -4495,6 +4495,216 @@
       "category": "Berühmte Bauwerke",
       "difficulty": "normal",
       "aliases": []
+    },
+    {
+      "emojis": "🐜 + 🐻",
+      "answer": "Ameisenbär",
+      "category": "Tiere & Natur",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🧼 + 🐻",
+      "answer": "Waschbär",
+      "category": "Tiere & Natur",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🌵 + 🐷",
+      "answer": "Stachelschwein",
+      "category": "Tiere & Natur",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🧊 + 🐻",
+      "answer": "Eisbär",
+      "category": "Tiere & Natur",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🗡 + 🐟",
+      "answer": "Schwertfisch",
+      "category": "Tiere & Natur",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🔥 + 🪼",
+      "answer": "Feuerqualle",
+      "category": "Tiere & Natur",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🧅 + 🍰",
+      "answer": "Zwiebelkuchen",
+      "category": "Essen & Trinken",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🐟 + 🥢",
+      "answer": "Fischstäbchen",
+      "category": "Essen & Trinken",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🥜 + 📐",
+      "answer": "Nussecke",
+      "category": "Essen & Trinken",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🍐 + 🧃",
+      "answer": "Birnensaft",
+      "category": "Essen & Trinken",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "☝ + 🎩",
+      "answer": "Fingerhut",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "👗 + 🪝",
+      "answer": "Kleiderbügel",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "💧 + 🐓",
+      "answer": "Wasserhahn",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🦷 + 🛞",
+      "answer": "Zahnrad",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "💅 + ✂",
+      "answer": "Nagelschere",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🐶 + 🛖",
+      "answer": "Hundehütte",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🐦 + 🏠",
+      "answer": "Vogelhaus",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🧼 + 🥣",
+      "answer": "Seifenschale",
+      "category": "Alltag & Gegenstände",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🛷 + 👞",
+      "answer": "Schlittschuh",
+      "category": "Sport & Freizeit",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🛏 + ⚔",
+      "answer": "Kissenschlacht",
+      "category": "Sport & Freizeit",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🐉 + 🛶",
+      "answer": "Drachenboot",
+      "category": "Sport & Freizeit",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "⭐ + 🤧",
+      "answer": "Sternschnuppe",
+      "category": "Natur & Wetter",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "💧 + 🍂",
+      "answer": "Wasserfall",
+      "category": "Natur & Wetter",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🌅 + 💧",
+      "answer": "Morgentau",
+      "category": "Natur & Wetter",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🌴 + 🍃",
+      "answer": "Palmblatt",
+      "category": "Natur & Wetter",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "❄ + 🌪",
+      "answer": "Schneesturm",
+      "category": "Natur & Wetter",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🐸 + 👑",
+      "answer": "Froschkönig",
+      "category": "Märchen & Figuren",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "❄ + 👸",
+      "answer": "Schneekönigin",
+      "category": "Märchen & Figuren",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🥚 + 🐰",
+      "answer": "Osterhase",
+      "category": "Märchen & Figuren",
+      "difficulty": "normal",
+      "aliases": []
+    },
+    {
+      "emojis": "🎄 + 👨",
+      "answer": "Weihnachtsmann",
+      "category": "Märchen & Figuren",
+      "difficulty": "normal",
+      "aliases": []
     }
   ]
 }
