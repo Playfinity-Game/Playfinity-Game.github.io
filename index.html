@@ -5833,7 +5833,7 @@
             try {
               const msg = JSON.parse(event.data);
               if (msg.event === 'chat' && msg.data) {
-                const user = { id: String(msg.data.uniqueId || msg.data.userId || msg.data.nickname || 'unknown'), name: String(msg.data.nickname || msg.data.uniqueId || 'Zuschauer') };
+                const user = { id: String(msg.data.uniqueId || msg.data.displayId || msg.data.userId || 'unknown'), username: String(msg.data.uniqueId || msg.data.displayId || ''), platformUserId: String(msg.data.userId || msg.data.id || ''), name: String(msg.data.nickname || msg.data.uniqueId || 'Zuschauer') };
                 this.lastUserName = user.name;
                 const text = (msg.data.comment || '').trim();
                 this.routeLiveChat(user, text);
@@ -5894,6 +5894,7 @@
         if (PauseController.paused || activeLiveSource !== source) return;
         const platform = source === 'twitch' ? 'twitch' : source === 'tiktok' ? 'tiktok' : (user?.platform || 'unknown');
         const chatUser = user && typeof user === 'object' ? { ...user, platform } : user;
+        if(chatUser&&typeof chatUser==='object')PlayfinityScores.rememberStreamerIdentity(chatUser,platform);
         if(document.body.classList.contains('stream-mode')){try{window.parent.postMessage({type:'pf-stream-chat-activity'},'https://playfinity-game.github.io')}catch(_){}}
         const screen = PlayfinityRouter.currentScreen;
         // Elite-Sondereffekte: funktionieren unabhängig vom gerade geöffneten Spiel.
@@ -6181,7 +6182,9 @@
               const message = JSON.parse(event.data);
               if (message.type === 'chat') {
                 const user = {
-                  id: String(message.user?.username || message.user?.uniqueId || message.user?.unique_id || message.user?.userId || message.user?.id || message.user?.nickname || 'unknown'),
+                  id: String(message.user?.username || message.user?.uniqueId || message.user?.unique_id || message.user?.userId || message.user?.id || 'unknown'),
+                  username: String(message.user?.username || message.user?.uniqueId || message.user?.unique_id || ''),
+                  platformUserId: String(message.user?.id || message.user?.userId || ''),
                   name: String(message.user?.nickname || message.user?.displayName || message.user?.display_name || message.user?.name || message.user?.username || message.user?.uniqueId || message.user?.unique_id || 'Zuschauer')
                 };
                 TikTokConnector.rememberStreamerDisplayName(user);
@@ -6408,7 +6411,7 @@
             try {
               const message = JSON.parse(event.data);
               if (message.type === 'chat') {
-                const user = { id: String(message.user?.username || 'unknown'), name: String(message.user?.nickname || message.user?.username || 'Zuschauer') };
+                const user = { id: String(message.user?.username || 'unknown'), username: String(message.user?.username || ''), platformUserId: String(message.user?.id || message.user?.userId || ''), name: String(message.user?.nickname || message.user?.username || 'Zuschauer') };
                 TikFinity.lastUserName = user.name;
                 TikFinity.routeLiveChat(user, String(message.comment || '').trim(), 'twitch');
               } else if (message.type === 'connector_error') this.setStatus(String(message.message || 'Twitch-Verbindung fehlgeschlagen.'));
@@ -6445,6 +6448,18 @@
     window.PlayfinityTwitchConnector = TwitchConnector;
 
     const PlayfinityScores = {
+      streamerIdentityAliases:new Map(),
+      rememberStreamerIdentity(user,platform){
+        const source=String(platform||user?.platform||'unknown').toLowerCase();
+        const stable=String(user?.platformUserId||user?.userId||user?.id||user?.username||'').trim().replace(/^@/,'');
+        if(!stable||stable.toLowerCase()==='unknown')return '';
+        const canonical=source+':'+stable.toLowerCase();
+        [user?.id,user?.userId,user?.platformUserId,user?.username].forEach(value=>{
+          const alias=String(value||'').trim().replace(/^@/,'').toLowerCase();
+          if(alias&&alias!=='unknown')this.streamerIdentityAliases.set(alias,canonical);
+        });
+        return canonical;
+      },
       url:'https://vfandcnxeiuakxmjewmr.supabase.co',
       key:'sb_publishable_xKoGwElLMCcZ42q-Q5jbmA_uhllFi1H',
       getCurrentStreamer(){
@@ -6463,7 +6478,8 @@
       async awardStreamer(playerName,points,eventId,awardKey,playerKey){
         const streamer=this.getCurrentStreamer();
         const name=String(playerName||'').trim().replace(/^@/,'').slice(0,40);
-        const key=String(playerKey||name).trim().replace(/^@/,'').slice(0,80).toLowerCase();
+        const rawKey=String(playerKey||name).trim().replace(/^@/,'').slice(0,80).toLowerCase();
+        const key=this.streamerIdentityAliases.get(rawKey)||rawKey;
         if(!streamer||!name||!key||!eventId||!awardKey||![1,3,5,10].includes(Number(points)))return false;
         try{
           const response=await fetch(this.url+'/rest/v1/rpc/award_streamer_rangliste_points',{
