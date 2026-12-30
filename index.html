@@ -5833,7 +5833,7 @@
             try {
               const msg = JSON.parse(event.data);
               if (msg.event === 'chat' && msg.data) {
-                const user = { id: String(msg.data.uniqueId || msg.data.userId || msg.data.nickname || 'unknown'), name: String(msg.data.nickname || msg.data.uniqueId || 'Zuschauer') };
+                const user = { id: String(msg.data.userId || msg.data.id || msg.data.uniqueId || msg.data.nickname || 'unknown'), username: String(msg.data.uniqueId || msg.data.displayId || ''), name: String(msg.data.nickname || msg.data.uniqueId || 'Zuschauer'), platform: 'tiktok' };
                 this.lastUserName = user.name;
                 const text = (msg.data.comment || '').trim();
                 this.routeLiveChat(user, text);
@@ -5885,7 +5885,7 @@
           streamerUsername = (document.getElementById('tiktok-username')?.value || '').trim().replace(/^@/, '').toLowerCase();
         }
         if (!streamerUsername) return false;
-        const userId = String(user?.id || '').trim().replace(/^@/, '').toLowerCase();
+        const userId = String(user?.username || user?.id || '').trim().replace(/^@/, '').toLowerCase();
         const userName = String(user?.name || '').trim().replace(/^@/, '').toLowerCase();
         return userId === streamerUsername || userName === streamerUsername;
       },
@@ -5893,7 +5893,9 @@
       routeLiveChat(user, text, source = 'tikfinity') {
         if (PauseController.paused || activeLiveSource !== source) return;
         const platform = source === 'twitch' ? 'twitch' : source === 'tiktok' ? 'tiktok' : (user?.platform || 'unknown');
-        const chatUser = user && typeof user === 'object' ? { ...user, platform } : user;
+        const rawUserId = String(user?.id || user?.userId || user?.username || user?.name || 'unknown').trim().replace(/^@/, '');
+        const scoreUserId = rawUserId.toLowerCase().startsWith(platform + ':') ? rawUserId : platform + ':' + rawUserId;
+        const chatUser = user && typeof user === 'object' ? { ...user, id: scoreUserId, platformUserId: rawUserId, platform } : user;
         if(document.body.classList.contains('stream-mode')){try{window.parent.postMessage({type:'pf-stream-chat-activity'},'https://playfinity-game.github.io')}catch(_){}}
         const screen = PlayfinityRouter.currentScreen;
         // Elite-Sondereffekte: funktionieren unabhängig vom gerade geöffneten Spiel.
@@ -6015,7 +6017,7 @@
         const storage = this.getUsernameStorage();
         let username = '';
         try { username = (storage.getItem(this.savedUsernameKey) || '').trim().replace(/^@/, '').toLowerCase(); } catch (_) {}
-        const senderId = String(user?.id || '').trim().replace(/^@/, '').toLowerCase();
+        const senderId = String(user?.username || user?.id || '').trim().replace(/^@/, '').toLowerCase();
         if (!username || senderId !== username) return user;
         const candidate = String(user?.name || '').trim();
         const candidateKey = candidate.replace(/^@/, '').toLowerCase();
@@ -6181,7 +6183,8 @@
               const message = JSON.parse(event.data);
               if (message.type === 'chat') {
                 const user = {
-                  id: String(message.user?.username || message.user?.uniqueId || message.user?.unique_id || message.user?.userId || message.user?.id || message.user?.nickname || 'unknown'),
+                  id: String(message.user?.id || message.user?.userId || message.user?.username || message.user?.uniqueId || message.user?.unique_id || message.user?.nickname || 'unknown'),
+                  username: String(message.user?.username || message.user?.uniqueId || message.user?.unique_id || ''),
                   name: String(message.user?.nickname || message.user?.displayName || message.user?.display_name || message.user?.name || message.user?.username || message.user?.uniqueId || message.user?.unique_id || 'Zuschauer')
                 };
                 TikTokConnector.rememberStreamerDisplayName(user);
@@ -6408,7 +6411,7 @@
             try {
               const message = JSON.parse(event.data);
               if (message.type === 'chat') {
-                const user = { id: String(message.user?.username || 'unknown'), name: String(message.user?.nickname || message.user?.username || 'Zuschauer') };
+                const user = { id: String(message.user?.id || message.user?.userId || message.user?.username || 'unknown'), username: String(message.user?.username || ''), name: String(message.user?.nickname || message.user?.username || 'Zuschauer') };
                 TikFinity.lastUserName = user.name;
                 TikFinity.routeLiveChat(user, String(message.comment || '').trim(), 'twitch');
               } else if (message.type === 'connector_error') this.setStatus(String(message.message || 'Twitch-Verbindung fehlgeschlagen.'));
