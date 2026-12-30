@@ -2577,6 +2577,9 @@
 @keyframes mathx-pop{50%{transform:scale(1.08)}}@keyframes mathx-flip{0%{transform:rotateX(0)}48%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
 #screen-mathx .mathx-shake{animation:mathx-shake .34s ease}@keyframes mathx-shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 #screen-mathx .mathx-message{min-height:22px;text-align:center;font-size:.8rem;color:var(--neon-gold);font-weight:650}
+#screen-mathx .mathx-input{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;width:min(100%,392px);margin:2px auto 0;padding:4px;border:2px solid var(--neon-gold);border-radius:10px;box-sizing:border-box}
+#screen-mathx .mathx-input div{height:36px;display:grid;place-items:center;font-size:20px;font-weight:850;color:#fff;background:rgba(18,20,44,.8);border:1px solid rgba(0,240,255,.3);border-radius:6px}
+#screen-mathx .mathx-input div.filled{border-color:rgba(0,240,255,.8)}
 #screen-mathx .mathx-keyboard{display:grid;gap:6px;width:min(100%,440px);margin:0 auto}
 #screen-mathx .mathx-keyrow{display:flex;justify-content:center;gap:5px}
 #screen-mathx .mathx-key{height:clamp(40px,6vh,48px);min-width:0;flex:1;border:1px solid rgba(0,240,255,.25);border-radius:8px;background:linear-gradient(145deg,rgba(28,32,68,.9),rgba(18,20,44,.92));color:var(--text-main);font-size:clamp(14px,3vw,17px);font-weight:800;box-shadow:0 3px 0 #0b0d1d;cursor:pointer;touch-action:manipulation}
@@ -2980,6 +2983,7 @@
         <section class="mathx-board" id="mx-board" aria-label="Rätselraster"></section>
         <div class="mathx-message" id="mx-message" aria-live="polite"></div>
         <section class="mathx-keyboard" id="mx-keyboard" aria-label="Bildschirmtastatur"></section>
+        <div class="mathx-input" id="mx-input" aria-label="Eingabezeile" aria-live="polite"></div>
       </div>
       <div hidden><span id="mx-round">1</span><span id="mx-score">0</span><span id="mx-streak">0</span></div>
       <div class="mathx-overlay" id="mx-overlay" role="dialog" aria-modal="true" aria-labelledby="mx-modalTitle">
@@ -3418,6 +3422,11 @@
      $('mx-keyboard').innerHTML='';
      rows.forEach((items,idx)=>{const line=document.createElement('div');line.className='mathx-keyrow';items.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='mathx-key'+(k==='ENTER'||k==='⌫'?' wide':'');b.textContent=k;b.dataset.key=k;b.addEventListener('click',()=>press(k));line.append(b);});$('mx-keyboard').append(line);});
     }
+    let draft='';
+    function renderInput(){
+     const line=$('mx-input');line.innerHTML='';
+     for(let i=0;i<8;i++){const cell=document.createElement('div');cell.textContent=draft[i]||'';if(draft[i])cell.className='filled';line.append(cell);}
+    }
     function say(t){$('mx-message').textContent=t;}
     function startNextGuess(){
      if(!needsNewRow)return;
@@ -3429,10 +3438,9 @@
      if(finished||processing)return;
      if(k==='ENTER'){submit();return;}
      if(!/^[0-9+\-*/=]$/.test(k)&&k!=='⌫')return;
-     if(needsNewRow)startNextGuess();
-     if(k==='⌫'){if(col>0){col--;grid[row][col]='';updateCell(row,col);}return;}
-     if(col>=COLS)return;
-     grid[row][col]=k;updateCell(row,col);col++;
+     if(k==='⌫'){draft=draft.slice(0,-1);renderInput();return;}
+     if(draft.length>=8)return;
+     draft+=k;say('');renderInput();
     }
     function updateCell(r,c){const el=$('mx-cell-'+r+'-'+c);if(el){el.textContent=grid[r][c];el.classList.toggle('filled',!!grid[r][c]);}}
     function normalizeGuess(s){
@@ -3467,9 +3475,10 @@
     function processGuess(guess,user=null){
      if(finished||processing)return false;
      guess=normalizeGuess(guess);
-     if(needsNewRow)startNextGuess();
      const error=validate(guess);
      if(error){if(!user)invalid(error);return false;}
+     if(needsNewRow)startNextGuess();
+     if(!user){draft='';renderInput();}
      processing=true;grid[row]=guess.split('');col=8;renderBoard();
      const colors=colorGuess(guess);rowColors[row]=colors.slice();paint(guess,colors);
      const won=guess===solution;
@@ -3494,7 +3503,7 @@
      return true;
     }
     function submit(){
-     processGuess(grid[row].slice(0,col).join(''));
+     processGuess(draft);
     }
     function handleChat(user,text){
      if(!initialized||finished||PlayfinityRouter.currentScreen!=='mathx')return false;
@@ -3502,7 +3511,7 @@
      if(!/^[0-9+*/=\-]+$/.test(guess))return false;
      return processGuess(guess,user);
     }
-    function invalid(message){say(message);const line=$('mx-row'+row);line.classList.remove('mathx-shake');void line.offsetWidth;line.classList.add('mathx-shake');}
+    function invalid(message){say(message);const line=$('mx-input');line.classList.remove('mathx-shake');void line.offsetWidth;line.classList.add('mathx-shake');}
     function showEnd(won,earned,winnerName=''){
      if(typeof showPlayfinityWinner==='function'){
       showPlayfinityWinner({game:'MATH X',winner:won?(winnerName||'Stark gelöst!'):'Runde beendet',answer:solution,meta:won?'+'+(winnerName?'10':earned)+' Punkte • Streak: '+streak:'Keine Punkte • Streak zurückgesetzt',onNext:newRound});
@@ -3511,11 +3520,11 @@
      $('mx-trophy').textContent=won?'🏆':'💡';$('mx-modalTitle').textContent=won?'Stark gelöst!':'Runde beendet';$('mx-modalText').textContent=won?'Du hast die Gleichung geknackt. Saubere Mathe-Action!':'Diesmal nicht – in der nächsten Runde knackst du sie.';$('mx-answer').textContent=solution;$('mx-earned').textContent='+'+earned;$('mx-streakResult').textContent=streak;$('mx-overlay').classList.add('show');
     }
     function newRound(){
-     solution=makeEquation();row=0;col=0;finished=false;processing=false;needsNewRow=false;grid=Array.from({length:ROWS},()=>Array(COLS).fill(''));rowColors=Array.from({length:ROWS},()=>Array(COLS).fill(''));Object.keys(keyStates).forEach(k=>delete keyStates[k]);round++;$('mx-round').textContent=round;$('mx-message').textContent='';$('mx-overlay').classList.remove('show');renderBoard();buildKeyboard();
+     solution=makeEquation();row=0;col=0;finished=false;processing=false;needsNewRow=false;grid=Array.from({length:ROWS},()=>Array(COLS).fill(''));rowColors=Array.from({length:ROWS},()=>Array(COLS).fill(''));Object.keys(keyStates).forEach(k=>delete keyStates[k]);round++;$('mx-round').textContent=round;$('mx-message').textContent='';$('mx-overlay').classList.remove('show');draft='';renderBoard();buildKeyboard();renderInput();
     }
     document.addEventListener('keydown',e=>{if(PlayfinityRouter.currentScreen!=='mathx')return;if($('mx-overlay').classList.contains('show')){if(e.key==='Enter')newRound();return;}if(e.key==='Enter'){e.preventDefault();press('ENTER');}else if(e.key==='Backspace'){e.preventDefault();press('⌫');}else if(/^[0-9+\-*/=]$/.test(e.key)){e.preventDefault();press(e.key);}});
     $('mx-next').addEventListener('click',newRound);
-    function init(){if(initialized)return;initialized=true;solution=makeEquation();renderBoard();buildKeyboard();$('mx-round').textContent=round;}
+    function init(){if(initialized)return;initialized=true;solution=makeEquation();renderBoard();buildKeyboard();renderInput();$('mx-round').textContent=round;}
     return {init,newRound,handleChat};
     })();
 
