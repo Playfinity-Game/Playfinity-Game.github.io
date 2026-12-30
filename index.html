@@ -5833,7 +5833,7 @@
             try {
               const msg = JSON.parse(event.data);
               if (msg.event === 'chat' && msg.data) {
-                const user = { id: String(msg.data.userId || msg.data.id || msg.data.uniqueId || msg.data.nickname || 'unknown'), username: String(msg.data.uniqueId || msg.data.displayId || ''), name: String(msg.data.nickname || msg.data.uniqueId || 'Zuschauer'), platform: 'tiktok' };
+                const user = { id: String(msg.data.userId || msg.data.id || msg.data.uniqueId || 'unknown'), username: String(msg.data.uniqueId || msg.data.displayId || ''), name: String(msg.data.nickname || msg.data.uniqueId || 'Zuschauer'), platform: 'tiktok' };
                 this.lastUserName = user.name;
                 const text = (msg.data.comment || '').trim();
                 this.routeLiveChat(user, text);
@@ -5893,8 +5893,8 @@
       routeLiveChat(user, text, source = 'tikfinity') {
         if (PauseController.paused || activeLiveSource !== source) return;
         const platform = source === 'twitch' ? 'twitch' : source === 'tiktok' ? 'tiktok' : (user?.platform || 'unknown');
-        const rawUserId = String(user?.id || user?.userId || user?.username || user?.name || 'unknown').trim().replace(/^@/, '');
-        const scoreUserId = rawUserId.toLowerCase().startsWith(platform + ':') ? rawUserId : platform + ':' + rawUserId;
+        const rawUserId = String(user?.id || user?.userId || user?.username || 'unknown').trim().replace(/^@/, '');
+        const scoreUserId = !rawUserId || rawUserId.toLowerCase() === 'unknown' ? 'unknown' : (rawUserId.toLowerCase().startsWith(platform + ':') ? rawUserId : platform + ':' + rawUserId);
         const chatUser = user && typeof user === 'object' ? { ...user, id: scoreUserId, platformUserId: rawUserId, platform } : user;
         if(document.body.classList.contains('stream-mode')){try{window.parent.postMessage({type:'pf-stream-chat-activity'},'https://playfinity-game.github.io')}catch(_){}}
         const screen = PlayfinityRouter.currentScreen;
