@@ -5697,6 +5697,7 @@
       next.textContent='Nächste Runde ›';
       next.onclick=()=>{overlay.classList.remove('active');onNext();};
       overlay.classList.add('active');
+      window.PlayfinityFireworks?.winner();
       playPlayfinityWinSound();
       try {
         if(typeof window.confetti==='function'){
@@ -6357,3 +6358,58 @@ Diese Regeln gelten für alle zukünftigen WordChaos-Rätselsets.
      geprüft werden.
    - Ein Rätselset mit auch nur einem Regelverstoß darf nicht veröffentlicht werden.
 -->
+
+<style id="PLAYFINITY-SILVESTER-FIREWORKS-2026">
+  #screen-menu { position:relative; }
+  #screen-menu > .pf-menu-fireworks { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; pointer-events:none; z-index:0; }
+  #screen-menu > *:not(.pf-menu-fireworks) { position:relative; z-index:1; }
+  #pf-winner-overlay { overflow:hidden; }
+  #pf-winner-overlay > .pf-winner-fireworks { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+  #pf-winner-card { position:relative; z-index:2; }
+</style>
+<script>
+/* PLAYFINITY-SILVESTER-FIREWORKS-2026 – ausschließlich Testversion */
+(function(){
+  'use strict';
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function createShow(canvas,isWinner){
+    const c=canvas.getContext('2d');if(!c)return{start(){},stop(){}};
+    let w=0,h=0,dpr=1,raf=0,next=0,active=false,until=0;
+    const rockets=[],sparks=[],words=[],palette=['#ffd166','#ff5d8f','#55d6ff','#b98cff','#7cffcb','#ffffff','#ff9f43'];
+    function size(){const r=canvas.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);c.setTransform(dpr,0,0,dpr,0,0);}
+    function launch(){const x=w*(.12+Math.random()*.76),y=h*(.16+Math.random()*.42);rockets.push({x,y:h+8,vy:-(5.2+Math.random()*2.2),target:y,color:palette[Math.floor(Math.random()*palette.length)]});}
+    function burst(x,y,color){for(let i=0,n=isWinner?68:48;i<n;i++){const a=Math.PI*2*i/n+(Math.random()-.5)*.12,v=1.2+Math.random()*(isWinner?4.1:3.3);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:55+Math.random()*35,size:1.1+Math.random()*2.1,color:i%5===0?'#fff':color});}words.push({x,y,life:78});}
+    function draw(now){
+      if(!active)return;
+      if(!w||!h)size();
+      c.clearRect(0,0,w,h);
+      const showing=isWinner?(document.getElementById('pf-winner-overlay')?.classList.contains('active')&&now<until):document.getElementById('screen-menu')?.classList.contains('active');
+      if(showing&&!reduced&&now>=next){launch();next=now+(isWinner?360+Math.random()*300:700+Math.random()*850);}
+      c.save();c.globalCompositeOperation='lighter';
+      for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y+=r.vy;r.vy+=.035;c.beginPath();c.moveTo(r.x,r.y+13);c.lineTo(r.x,r.y+28);c.strokeStyle=r.color;c.globalAlpha=.72;c.lineWidth=2;c.stroke();c.beginPath();c.arc(r.x,r.y,2.2,0,Math.PI*2);c.fillStyle='#fff';c.fill();if(r.y<=r.target||r.vy>=-.4){burst(r.x,r.y,r.color);rockets.splice(i,1);}}
+      for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.991;p.vy*=.991;p.life--;if(p.life<=0){sparks.splice(i,1);continue;}c.globalAlpha=Math.max(0,p.life/90);c.fillStyle=p.color;c.shadowBlur=9;c.shadowColor=p.color;c.beginPath();c.arc(p.x,p.y,p.size,0,Math.PI*2);c.fill();}
+      c.shadowBlur=0;
+      for(let i=words.length-1;i>=0;i--){const t=words[i];t.life--;if(t.life<=0){words.splice(i,1);continue;}c.globalAlpha=Math.min(1,t.life/24)*.9;c.textAlign='center';c.textBaseline='middle';c.font='1000 '+Math.max(14,Math.min(27,w*.052))+'px system-ui,sans-serif';c.lineWidth=3;c.strokeStyle='rgba(5,8,24,.9)';c.strokeText('PLAYFINITY',t.x,t.y-23);const g=c.createLinearGradient(t.x-90,t.y-23,t.x+90,t.y-23);g.addColorStop(0,'#55d6ff');g.addColorStop(.5,'#fff');g.addColorStop(1,'#ff72c6');c.fillStyle=g;c.shadowBlur=18;c.shadowColor='#9b5de5';c.fillText('PLAYFINITY',t.x,t.y-23);}
+      c.restore();
+      if(!showing&&!rockets.length&&!sparks.length&&!words.length){raf=0;return;}
+      raf=requestAnimationFrame(draw);
+    }
+    function start(ms){size();active=true;until=performance.now()+(ms||0);next=0;if(!raf)raf=requestAnimationFrame(draw);}
+    function stop(){active=false;if(raf)cancelAnimationFrame(raf);raf=0;c.clearRect(0,0,w,h);rockets.length=sparks.length=words.length=0;}
+    addEventListener('resize',size,{passive:true});
+    return{start,stop};
+  }
+  function init(){
+    const menu=document.getElementById('screen-menu'),overlay=document.getElementById('pf-winner-overlay');
+    if(!menu||!overlay)return;
+    const mc=document.createElement('canvas');mc.className='pf-menu-fireworks';mc.setAttribute('aria-hidden','true');menu.insertBefore(mc,menu.firstChild);
+    const wc=document.createElement('canvas');wc.className='pf-winner-fireworks';wc.setAttribute('aria-hidden','true');overlay.insertBefore(wc,overlay.firstChild);
+    const menuShow=createShow(mc,false),winShow=createShow(wc,true);
+    new MutationObserver(()=>menu.classList.contains('active')?menuShow.start():menuShow.stop()).observe(menu,{attributes:true,attributeFilter:['class']});
+    new MutationObserver(()=>overlay.classList.contains('active')?winShow.start(5200):winShow.stop()).observe(overlay,{attributes:true,attributeFilter:['class']});
+    if(menu.classList.contains('active'))menuShow.start();
+    window.PlayfinityFireworks={winner:()=>winShow.start(5200)};
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
