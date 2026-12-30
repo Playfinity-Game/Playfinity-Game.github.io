@@ -57,11 +57,14 @@
     c.globalAlpha=1;
   }
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;rockets=[];sparks=[];letters=[];queue.length=0;busy.fill(0);if(w)c.clearRect(0,0,w,h);}
-  function add(user){
-    const name=Array.from(String(user&&user.name||'').trim()).slice(0,16).join('');
+  function add(user,message){
+    // Im Live-Chat wird der eingegebene Nachrichtentext angezeigt, nicht der Anzeigename.
+    // Das lokale Testfeld nutzt weiterhin seinen eingegebenen Beispielnamen.
+    const raw=message==null?(user&&user.local?user.name:''):message;
+    const name=Array.from(String(raw||'').trim()).slice(0,32).join('');
     if(!name||queue.length>=40||queue.includes(name))return;
-    const key=String(user.id||name),now=Date.now();
-    if(!user.local&&now-(lastBy.get(key)||0)<8000)return;
+    const key=String(user&&user.id||user&&user.name||name),now=Date.now();
+    if(!(user&&user.local)&&now-(lastBy.get(key)||0)<8000)return;
     lastBy.set(key,now);queue.push(name);
   }
   function tick(){
@@ -80,7 +83,7 @@
     if(typeof TikFinity==='undefined'||TikFinity.__playfinityEventRouteInstalled)return;
     const route=TikFinity.routeLiveChat;
     TikFinity.routeLiveChat=function(user,text,source){
-      if(PlayfinityRouter.currentScreen==='playfinity-event'){if(text)add(user);return;}
+      if(PlayfinityRouter.currentScreen==='playfinity-event'){if(String(text||'').trim())add(user,text);return;}
       return route.apply(this,arguments);
     };
     TikFinity.__playfinityEventRouteInstalled=true;
