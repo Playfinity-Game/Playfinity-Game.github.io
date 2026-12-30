@@ -7463,6 +7463,15 @@
       },
       triggerChatWordEffect(word){
         const effects={frosch:'frog',rakete:'rocket',geist:'ghost',skelett:'skeleton',hund:'dog',katze:'cat',pinguin:'penguin',affe:'monkey',hai:'shark',banane:'banana',ente:'duck',pizza:'pizza',ufo:'ufo',roboter:'robot',huhn:'chicken',blitz:'lightning',konfetti:'confetti',kartoffel:'potato',kanoffel:'potato',koala:'koala',elite:'elite',feuer:'fire'};
+        // Der allgemeine WORDFINITY-Trigger „elite“ ist exklusiv für den Stream von @elite_1964.
+        if(word==='elite'){
+          let streamUsername='';
+          try{
+            const storage=document.body.classList.contains('stream-mode')?sessionStorage:localStorage;
+            streamUsername=(storage.getItem('playfinity_tiktok_username_v1')||'').trim().replace(/^@/,'').toLowerCase();
+          }catch(_){}
+          if(streamUsername!=='elite_1964')return;
+        }
         const action=effects[word],now=Date.now();
         if(!action||now-this.lastKeywordEffectAt<6000)return;
         this.lastKeywordEffectAt=now;
