@@ -368,7 +368,7 @@ function startTwitchEventSocket(account, reconnectUrl = "wss://eventsub.wss.twit
       }
       const payload = {
         type: "chat",
-        user: { username: event.chatter_user_login, nickname: event.chatter_user_name }
+        user: { id: event.chatter_user_id || null, username: event.chatter_user_login, nickname: event.chatter_user_name }
       };
       payload.user.username = event.chatter_user_login || "unknown";
       payload.user.nickname = event.chatter_user_name || event.chatter_user_login || "Zuschauer";
@@ -500,7 +500,8 @@ function userSummary(user = {}) {
     ? Number(rawFollowStatus)
     : null;
   return {
-    username: user.uniqueId || user.displayId || user.userId || user.id || null,
+    id: user.userId || user.id || null,
+    username: user.uniqueId || user.displayId || null,
     nickname: user.nickname || user.displayName || null,
     followStatus
   };
