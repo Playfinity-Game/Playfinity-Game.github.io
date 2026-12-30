@@ -63,7 +63,7 @@
       "aliases": []
     },
     {
-      "emojis": "🌲 + 🌿",
+      "emojis": "🌲 + 🏆",
       "answer": "Waldmeister",
       "category": "Tiere & Natur",
       "difficulty": "normal",
@@ -77,7 +77,7 @@
       "aliases": []
     },
     {
-      "emojis": "🏜️ + 🐭",
+      "emojis": "🏜️ + 🏃 + 🐭",
       "answer": "Wüstenrennmaus",
       "category": "Tiere & Natur",
       "difficulty": "normal",
@@ -86,13 +86,6 @@
     {
       "emojis": "🏜️ + 🌹",
       "answer": "Wüstenrose",
-      "category": "Tiere & Natur",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🏜️ + 🦎",
-      "answer": "Wüstenleguan",
       "category": "Tiere & Natur",
       "difficulty": "normal",
       "aliases": []
@@ -182,13 +175,6 @@
       "aliases": []
     },
     {
-      "emojis": "👑 + 🌴",
-      "answer": "Königspalme",
-      "category": "Tiere & Natur",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
       "emojis": "🐅 + 🦈",
       "answer": "Tigerhai",
       "category": "Tiere & Natur",
@@ -245,24 +231,10 @@
       "aliases": []
     },
     {
-      "emojis": "🐺 + 🌿",
-      "answer": "Wolfsmilch",
-      "category": "Tiere & Natur",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
       "emojis": "🐘 + 🐢",
       "answer": "Elefantenschildkröte",
       "category": "Tiere & Natur",
       "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🐘 + 🐭",
-      "answer": "Elefantenspitzmaus",
-      "category": "Tiere & Natur",
-      "difficulty": "extrem",
       "aliases": []
     },
     {
@@ -700,14 +672,14 @@
       "aliases": []
     },
     {
-      "emojis": "🥣 + 🥚",
+      "emojis": "🌀 + 🥚",
       "answer": "Rührei",
       "category": "Essen & Trinken",
       "difficulty": "normal",
       "aliases": []
     },
     {
-      "emojis": "🍳 + 🥚",
+      "emojis": "🪞 + 🥚",
       "answer": "Spiegelei",
       "category": "Essen & Trinken",
       "difficulty": "normal",
@@ -1316,7 +1288,7 @@
       "aliases": []
     },
     {
-      "emojis": "✏️ + 📦",
+      "emojis": "🪶 + 👝",
       "answer": "Federmäppchen",
       "category": "Alltag & Gegenstände",
       "difficulty": "schwer",
@@ -1424,88 +1396,6 @@
       "aliases": []
     },
     {
-      "emojis": "🍝 + 🇮🇹",
-      "answer": "Italien",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🐂 + 🇪🇸",
-      "answer": "Spanien",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🧀 + 🇳🇱",
-      "answer": "Holland",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": [
-        "Niederlande"
-      ]
-    },
-    {
-      "emojis": "🍁 + 🇨🇦",
-      "answer": "Kanada",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🦘 + 🇦🇺",
-      "answer": "Australien",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🍣 + 🇯🇵",
-      "answer": "Japan",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🐼 + 🇨🇳",
-      "answer": "China",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🌮 + 🇲🇽",
-      "answer": "Mexiko",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "💃 + 🇧🇷",
-      "answer": "Brasilien",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🗽 + 🇺🇸",
-      "answer": "Amerika",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": [
-        "USA",
-        "Vereinigte Staaten"
-      ]
-    },
-    {
-      "emojis": "🏺 + 🇬🇷",
-      "answer": "Griechenland",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
       "emojis": "🐻 + 🏙️",
       "answer": "Berlin",
       "category": "Länder & Orte",
@@ -1531,13 +1421,6 @@
       "answer": "Salzburg",
       "category": "Länder & Orte",
       "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "👑 + ❄️",
-      "answer": "Königswinter",
-      "category": "Länder & Orte",
-      "difficulty": "extrem",
       "aliases": []
     },
     {
@@ -1576,13 +1459,6 @@
       "aliases": []
     },
     {
-      "emojis": "🏛️ + 🏠",
-      "answer": "Rathaus",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
       "emojis": "⛪ + 🏠",
       "answer": "Gotteshaus",
       "category": "Länder & Orte",
@@ -1597,13 +1473,6 @@
       "aliases": []
     },
     {
-      "emojis": "🌲 + 🏠",
-      "answer": "Forsthaus",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
       "emojis": "🏔️ + 🛖",
       "answer": "Berghütte",
       "category": "Länder & Orte",
@@ -1613,20 +1482,6 @@
     {
       "emojis": "🏖️ + 🏠",
       "answer": "Strandhaus",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🌊 + 🏠",
-      "answer": "Seehaus",
-      "category": "Länder & Orte",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🍷 + 🏠",
-      "answer": "Weinhaus",
       "category": "Länder & Orte",
       "difficulty": "normal",
       "aliases": []
@@ -1922,7 +1777,7 @@
       "aliases": []
     },
     {
-      "emojis": "🐉 + 🏔️",
+      "emojis": "🌌 + 🐉",
       "answer": "Skyrim",
       "category": "Games",
       "difficulty": "schwer",
@@ -2080,7 +1935,7 @@
       "aliases": []
     },
     {
-      "emojis": "🧙 + ⚔️",
+      "emojis": "🌍 + ⚔️ + 🔨",
       "answer": "World of Warcraft",
       "category": "Games",
       "difficulty": "schwer",
@@ -2089,14 +1944,14 @@
       ]
     },
     {
-      "emojis": "🃏 + 🔥",
+      "emojis": "❤️ + 🪨",
       "answer": "Hearthstone",
       "category": "Games",
       "difficulty": "extrem",
       "aliases": []
     },
     {
-      "emojis": "🛡️ + 🔫",
+      "emojis": "⬆️ + ⌚",
       "answer": "Overwatch",
       "category": "Games",
       "difficulty": "schwer",
@@ -2109,22 +1964,6 @@
       "difficulty": "schwer",
       "aliases": [
         "CS"
-      ]
-    },
-    {
-      "emojis": "🔫 + 🧪",
-      "answer": "Valorant",
-      "category": "Games",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
-      "emojis": "👑 + ⚔️",
-      "answer": "League of Legends",
-      "category": "Games",
-      "difficulty": "schwer",
-      "aliases": [
-        "LoL"
       ]
     },
     {
@@ -2142,7 +1981,7 @@
       "aliases": []
     },
     {
-      "emojis": "🌵 + 🔫",
+      "emojis": "👊 + ⭐ + ⭐",
       "answer": "Brawl Stars",
       "category": "Games",
       "difficulty": "normal",
@@ -2170,22 +2009,15 @@
       "aliases": []
     },
     {
-      "emojis": "🥊 + 🥋",
+      "emojis": "🛣️ + 🥊",
       "answer": "Street Fighter",
       "category": "Games",
       "difficulty": "normal",
       "aliases": []
     },
     {
-      "emojis": "🐉 + 🥋",
+      "emojis": "💀 + ⚔️",
       "answer": "Mortal Kombat",
-      "category": "Games",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "👊 + 🏆",
-      "answer": "Tekken",
       "category": "Games",
       "difficulty": "normal",
       "aliases": []
@@ -2230,15 +2062,8 @@
       "aliases": []
     },
     {
-      "emojis": "🏹 + 💎",
+      "emojis": "🪦 + 🏹",
       "answer": "Tomb Raider",
-      "category": "Games",
-      "difficulty": "schwer",
-      "aliases": []
-    },
-    {
-      "emojis": "🧭 + 💎",
-      "answer": "Uncharted",
       "category": "Games",
       "difficulty": "schwer",
       "aliases": []
@@ -2353,22 +2178,8 @@
       "aliases": []
     },
     {
-      "emojis": "🛣️ + 🚛",
-      "answer": "Lastwagen",
-      "category": "Fahrzeuge",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
       "emojis": "🐎 + 🛻",
       "answer": "Pferdeanhänger",
-      "category": "Fahrzeuge",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🌾 + 🚜",
-      "answer": "Traktor",
       "category": "Fahrzeuge",
       "difficulty": "normal",
       "aliases": []
@@ -2654,7 +2465,7 @@
       "aliases": []
     },
     {
-      "emojis": "🌊 + 🚢",
+      "emojis": "🇺 + 🚤",
       "answer": "UBoot",
       "category": "Fahrzeuge",
       "difficulty": "normal",
@@ -2698,7 +2509,7 @@
       "aliases": []
     },
     {
-      "emojis": "🌾 + 🚜 + ⚙️",
+      "emojis": "✂️ + 🌾 + 🚜",
       "answer": "Mähdrescher",
       "category": "Fahrzeuge",
       "difficulty": "schwer",
@@ -2845,7 +2656,7 @@
       "aliases": []
     },
     {
-      "emojis": "❄️ + 📏 + 🏃",
+      "emojis": "🎿 + 📏 + 🏃",
       "answer": "Skilanglauf",
       "category": "Sport & Freizeit",
       "difficulty": "schwer",
@@ -3099,13 +2910,6 @@
       "aliases": []
     },
     {
-      "emojis": "🤸 + 🏟️",
-      "answer": "Bodenturnen",
-      "category": "Sport & Freizeit",
-      "difficulty": "schwer",
-      "aliases": []
-    },
-    {
       "emojis": "🎪 + 🤸",
       "answer": "Zirkusartist",
       "category": "Sport & Freizeit",
@@ -3206,13 +3010,6 @@
     {
       "emojis": "🧖 + 🛁",
       "answer": "Wellnessbad",
-      "category": "Sport & Freizeit",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "💆 + 🧖",
-      "answer": "Wellness",
       "category": "Sport & Freizeit",
       "difficulty": "normal",
       "aliases": []
@@ -3393,15 +3190,6 @@
       "difficulty": "schwer",
       "aliases": [
         "Schokoladenfabrik"
-      ]
-    },
-    {
-      "emojis": "👠 + 🎃 + 🕛",
-      "answer": "Cinderella",
-      "category": "Filme & Serien",
-      "difficulty": "normal",
-      "aliases": [
-        "Aschenputtel"
       ]
     },
     {
@@ -4036,14 +3824,7 @@
       "aliases": []
     },
     {
-      "emojis": "🩷 + 🌊",
-      "answer": "Pink Floyd",
-      "category": "Bands & Künstler",
-      "difficulty": "extrem",
-      "aliases": []
-    },
-    {
-      "emojis": "📻 + 🗣️",
+      "emojis": "📻 + 👤",
       "answer": "Radiohead",
       "category": "Bands & Künstler",
       "difficulty": "schwer",
@@ -4082,13 +3863,6 @@
     {
       "emojis": "🦍 + 🎶",
       "answer": "Gorillaz",
-      "category": "Bands & Künstler",
-      "difficulty": "normal",
-      "aliases": []
-    },
-    {
-      "emojis": "🐝 + 🐝",
-      "answer": "Bee Gees",
       "category": "Bands & Künstler",
       "difficulty": "normal",
       "aliases": []
@@ -4201,7 +3975,7 @@
       "aliases": []
     },
     {
-      "emojis": "🎄 + 🎶",
+      "emojis": "🔚 + 🎄",
       "answer": "Last Christmas",
       "category": "Bekannte Songs",
       "difficulty": "normal",
@@ -4284,15 +4058,6 @@
       "category": "Bekannte Songs",
       "difficulty": "normal",
       "aliases": []
-    },
-    {
-      "emojis": "🍭 + 🍬",
-      "answer": "Sugar Sugar",
-      "category": "Bekannte Songs",
-      "difficulty": "normal",
-      "aliases": [
-        "Sugar, Sugar"
-      ]
     },
     {
       "emojis": "🌊 + 🐴",
