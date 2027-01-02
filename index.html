@@ -7230,6 +7230,22 @@
         ['wordfinity-input','wordfinity-submit','wordfinity-category','wordfinity-letter','wordfinity-hint'].forEach(id=>{
           const node=document.getElementById(id);if(node)node.disabled=!enabled||this.won||(id==='wordfinity-hint'&&this.attemptsSinceHint<50);
         });
+        this.updateCounters();
+      },
+      // Zeigt auf den Knöpfen, wie viele Versuche bis zum nächsten Tipp bzw. Buchstaben fehlen.
+      updateCounters(){
+        const badge=(id,left)=>{
+          const button=document.getElementById(id);if(!button)return;
+          let node=button.querySelector('.wf-count');
+          if(left<=0){node?.remove();return;}
+          if(!node){node=document.createElement('em');node.className='wf-count';node.style.cssText='position:absolute;bottom:1px;right:3px;padding:0 5px;border-radius:99px;background:#ffd000;color:#070814;font:900 .6rem/1.25 system-ui,sans-serif;font-style:normal;white-space:nowrap;pointer-events:none';button.style.position='relative';button.appendChild(node);}
+          node.textContent='noch '+left;
+        };
+        const active=!!this.puzzle&&!this.won;
+        const letter=document.getElementById('wordfinity-letter');
+        const revealed=Number(letter?.dataset.revealedCount||0),length=Array.from(this.puzzle?.target||'').length;
+        badge('wordfinity-hint',active?50-this.attemptsSinceHint:0);
+        badge('wordfinity-letter',active&&revealed>0&&revealed<length?50-this.attemptsSinceLetter:0);
       },
       resetHintDisplays(){
         const hintButton=document.getElementById('wordfinity-hint');if(hintButton)delete hintButton.dataset.streamTip;
@@ -7493,6 +7509,7 @@
           this.renderLastChatGuess();
         }
         this.renderGuesses();
+        this.updateCounters();
         document.getElementById('wordfinity-status').textContent=rank===1?'🎉 '+displayName+' hat das Zielwort gefunden!':(options.isHint?'💡 Tipp hinzugefügt.':'„'+word+'“ erreicht Rang '+rank+'.');
         if(rank===1){
           this.won=true;this.setControls(false);
@@ -7588,6 +7605,7 @@
         button.title='Anfang des Lösungswortes: '+prefix;
         button.setAttribute('aria-label','Buchstaben anzeigen: '+prefix);
         button.disabled=nextCount>=letters.length||this.attemptsSinceLetter<50;
+        this.updateCounters();
       },
       showHint(){
         if(!this.puzzle||this.won)return;
@@ -7614,6 +7632,7 @@
           return;
         }
         this.attemptsSinceHint=0;
+        this.updateCounters();
         const tipText=hintWord+' (#'+selectedRank+')';
         const hintButton=document.getElementById('wordfinity-hint');if(hintButton){hintButton.dataset.streamTip=tipText;hintButton.disabled=true;}
         reportStreamSolution('wordfinity',this.puzzle.target,{category:this.puzzle.kategorie,firstLetter:Array.from(this.puzzle.target)[0]?.toLocaleUpperCase('de-DE')||'',tip:tipText});
