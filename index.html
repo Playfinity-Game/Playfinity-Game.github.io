@@ -3911,7 +3911,7 @@
         WordfinityGame.triggerChatWordEffect(word);
         return PlayfinityPlayerPresence.sendBattle({action:'guess',word,playerName:String(playerName||'LIVE-Chat').slice(0,40)});
       }
-      function submitFiveXGuess(value,playerName){if(!current||current.game!=='fivex'||current.status!=='running'||current.roundEnded)return false;const word=String(value||'').replace(/ß/g,'ẞ').toLocaleUpperCase('de-DE');if(!/^[A-ZÄÖÜẞ]{5}$/.test(word))return false;return PlayfinityPlayerPresence.sendBattle({action:'guess-fivex',word,playerName:String(playerName||'LIVE-Chat').slice(0,40)});}
+      function submitFiveXGuess(value,playerName){if(!current||current.game!=='fivex'||current.status!=='running'||current.roundEnded)return false;const word=String(value||'').replace(/ß/g,'ẞ').toLocaleUpperCase('de-DE');if(!/^[A-ZÄÖÜẞ]{5}$/.test(word))return false;if(WordleGame.allowedWords&&!WordleGame.allowedWords.has(word))return false;return PlayfinityPlayerPresence.sendBattle({action:'guess-fivex',word,playerName:String(playerName||'LIVE-Chat').slice(0,40)});}
       function isFiveXRunning(){return !!(current&&current.game==='fivex'&&current.status==='running');}
       function isWordfinityRunning(){return !!(current&&current.game==='wordfinity'&&current.status==='running');}
       function retryStart(){startRequested=false;if(current?.status==='ready'&&current.you==='host')PlayfinityPlayerPresence.renderBattleStatus('Wordfinity konnte nicht starten. Du kannst es erneut versuchen.',true);}
@@ -6738,6 +6738,23 @@
         this.wordPoolIndex = 0;
       },
 
+      // Nur echte Wörter sind als Eingabe erlaubt (data/fivex-allowed.json, ohne anstößige Wörter).
+      allowedWords: null,
+      loadAllowedWords() {
+        return fetch('data/fivex-allowed.json')
+          .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
+          .then(words => { this.allowedWords = new Set(words); })
+          .catch(error => { console.error('[FIVE X] Erlaubte Wörter konnten nicht geladen werden:', error); });
+      },
+      isAllowedWord(word) {
+        // Ist die große Liste nicht geladen, gelten die Lösungswörter.
+        return word === this.targetWord || (this.allowedWords ? this.allowedWords.has(word) : this.wordPool.includes(word));
+      },
+      rejectWord() {
+        const board = document.getElementById('wordle-board');
+        board?.animate([{transform:'translateX(0)'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'translateX(0)'}], {duration:220, iterations:2});
+      },
+
       async loadWordPool() {
         if (!this.wordPoolLoadPromise) {
           this.wordPoolLoadPromise = fetch('data/fivex-words.json', { cache: 'no-store' })
@@ -6755,6 +6772,7 @@
 
       init() {
         if (this.initialized) return;
+        this.loadAllowedWords();
         this.buildKeyboard();
         window.addEventListener('keydown', (e) => this.handlePhysicalKey(e));
         const streamerForm = document.getElementById('wordle-streamer-entry');
@@ -6875,7 +6893,8 @@
       submitCurrentGuess() {
         if (PauseController.paused) return;
         if (this.currentGuess.length === 5) {
-          this.submitGuess(this.currentGuess);
+          if (!this.isAllowedWord(this.currentGuess)) this.rejectWord();
+          else this.submitGuess(this.currentGuess);
           this.currentGuess = '';
           this.renderBoard();
         }
@@ -6900,6 +6919,12 @@
         }
 
         if (input) input.setCustomValidity('');
+        if (!this.isAllowedWord(word)) {
+          this.rejectWord();
+          if (useBoardWord) { this.currentGuess = ''; this.renderBoard(); }
+          else if (input) input.value = '';
+          return;
+        }
         const accepted = this.submitGuess(word, { id: 'streamer', name: TikTokConnector.getStreamerDisplayName() });
         if (accepted) {
           if (useBoardWord) {
@@ -6914,6 +6939,7 @@
 
       submitGuess(word, player = null) {
         if (PauseController.paused || this.roundLocked || !/^[A-ZÄÖÜẞ]{5}$/.test(word)) return false;
+        if (!this.isAllowedWord(word)) return false;
         if (this.guesses.some(item => item.word === word)) return false;
         // Exakte Auswertung mit Berücksichtigung doppelter Buchstaben
         const targetArr = this.targetWord.split('');
