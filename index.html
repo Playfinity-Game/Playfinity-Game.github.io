@@ -2708,7 +2708,6 @@
   body.game-active.pf-xmas-effects-off #pf-xmas-lottie-flyover{display:none!important}
 
 </style>
-  <link rel="stylesheet" href="/playfinity-event.css?v=1">
 </head>
 
 <body>
@@ -5907,9 +5906,6 @@
         if(chatUser&&typeof chatUser==='object')PlayfinityScores.rememberStreamerIdentity(chatUser,platform);
         if(document.body.classList.contains('stream-mode')){try{window.parent.postMessage({type:'pf-stream-chat-activity'},'https://playfinity-game.github.io')}catch(_){}}
         const screen = PlayfinityRouter.currentScreen;
-        // Event-Modus hat Vorrang: jede Chatnachricht wird als Feuerwerksname genutzt.
-        // Globale Sondertrigger wie DODO und BLACKY bleiben hier bewusst stumm.
-        if (screen === 'playfinity-event') { if (String(text || '').trim()) window.PlayfinityFeuerwerk?.add(chatUser, text); return; }
         // Elite-Sondereffekte: funktionieren unabhängig vom gerade geöffneten Spiel.
         // Nur im Stream von @elite_1964 werden die reservierten Trigger ausgelöst.
         const eliteCommand = String(text || '').trim().match(/^!?\s*(koala|elite2|elite|albo|pinky|peterle|mel|motte)\s*$/i);
@@ -8902,6 +8898,5 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
-  <script src="/playfinity-event.js?v=4"></script>
 </body>
 </html>
