@@ -4484,7 +4484,8 @@
         const list=document.getElementById('guessmoji-guesses');
         const row=document.createElement('div');row.className='guessmoji-guess'+(correct?' correct':'');
         const name=document.createElement('span');name.className='guessmoji-guess-name';const platformIcon=identity.platform==='twitch'?'https://cdn.simpleicons.org/twitch/9146FF':identity.platform==='tiktok'?'https://cdn.simpleicons.org/tiktok/111111':'';if(platformIcon){const icon=document.createElement('img');icon.src=platformIcon;icon.alt=identity.platform==='twitch'?'Twitch':'TikTok';icon.width=16;icon.height=16;icon.style.cssText='vertical-align:middle;margin-right:6px';name.appendChild(icon);}name.append(document.createTextNode(identity.name||identity.uniqueId||identity.unique_id||'Zuschauer'));
-        const message=document.createElement('span');message.className='guessmoji-guess-text';message.textContent=String(value).slice(0,60);
+        const message=document.createElement('span');message.className='guessmoji-guess-text';// Richtige Lösungen werden nicht angezeigt, damit niemand abschreiben kann.
+        message.textContent=correct?'✓ richtig gelöst!':String(value).slice(0,60);
         row.append(name,message);list.prepend(row);
         if(correct){
           const key=String(identity.id||identity.name||'unknown');
